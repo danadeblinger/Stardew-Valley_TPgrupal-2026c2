@@ -1,0 +1,36 @@
+#ifndef COMMON_CONSTANTES_H
+#define COMMON_CONSTANTES_H
+
+#include <cstdint>
+
+enum Herramienta : std::uint8_t {
+    PICO = 0x01,
+    REGADERA = 0x02,
+    PALA = 0x03,
+    ESPADA = 0x04
+};
+
+enum Objeto : std::uint8_t {
+    CARBON = 0x01,
+    LAPISLAZULI = 0x02,
+    PLATA = 0x03,
+    ORO = 0x04,
+
+    FRUTILLA = 0x05,
+    CEBOLLA_VERDEO = 0x06,
+    PAPA = 0x07,
+    CALABAZA = 0x08,
+
+    LECHE = 0x09,
+    HUEVO = 0x0A
+};
+
+enum Enemigo : std::uint8_t {
+    ESQUELETO = 0x01,
+    ORCO = 0x02,
+    VAMPIRO = 0x03,
+    CALAVERA = 0x04,
+    TRAMPA = 0x05
+};
+
+#endif

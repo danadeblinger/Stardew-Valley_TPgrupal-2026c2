@@ -8,7 +8,8 @@ target_sources(taller_common
     common_socket.cpp
     PUBLIC
     # .h files
-    common_constants.h
+    common_constantes.h
+    common_comandos.h
     common_dtos.h
     common_liberror.h
     common_protocolo.h

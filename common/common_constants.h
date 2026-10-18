@@ -1,5 +1,0 @@
-#ifndef COMMON_CONSTANTS_H
-#define COMMON_CONSTANTS_H
-
-
-#endif
