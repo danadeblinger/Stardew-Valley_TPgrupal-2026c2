@@ -14,6 +14,8 @@ Posicion Entidad::get_posicion() const { return hitbox.get_posicion(); }
 
 const Hitbox& Entidad::get_hitbox() const { return hitbox; }
 
+bool Entidad::esta_moviendose() const { return esta_moviendo; }
+
 void Entidad::iniciar_movimiento(Direccion direccion) {
     this->direccion = direccion;
     esta_moviendo = true;

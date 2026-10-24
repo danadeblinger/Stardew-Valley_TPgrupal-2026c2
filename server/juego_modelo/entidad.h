@@ -20,6 +20,7 @@ public:
     uint32_t get_id() const;
     Posicion get_posicion() const;
     const Hitbox& get_hitbox() const;
+    bool esta_moviendose() const;
 
     // delta_time: es el tiempo transcurrido entre dos iteraciones del Gameloop
     virtual Posicion mover(float delta_time) = 0;
