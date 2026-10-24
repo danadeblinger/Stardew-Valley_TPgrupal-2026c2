@@ -1,9 +1,10 @@
 #include "common_protocolo.h"
 
-#include <vector>
 #include <iostream>
+#include <utility>
+#include <vector>
 
-Protocolo::Protocolo(Socket&& socket) : socket(std::move(socket)) {}
+Protocolo::Protocolo(Socket&& socket): socket(std::move(socket)) {}
 
 uint8_t Protocolo::recibir_uint8() {
     uint8_t valor;
@@ -23,13 +24,9 @@ std::string Protocolo::recibir_string(uint16_t long_str) {
     return std::string(buf.begin(), buf.end());
 }
 
-void Protocolo::enviar_uint8(uint8_t valor) {
-    socket.sendall(&valor, sizeof(value));
-}
+void Protocolo::enviar_uint8(uint8_t valor) { socket.sendall(&valor, sizeof(valor)); }
 
-void Protocolo::enviar_string(const std::string& str) {
-    socket.sendall(str.c_str(), str.size());
-}
+void Protocolo::enviar_string(const std::string& str) { socket.sendall(str.c_str(), str.size()); }
 
 void Protocolo::enviar_uint16(uint16_t valor) {
     uint16_t valor_net = htons(valor);

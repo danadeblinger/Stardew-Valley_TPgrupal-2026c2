@@ -1,8 +1,10 @@
 #ifndef COMMON_DTOS_H
 #define COMMON_DTOS_H
 
+#include <cstdint>
 #include <vector>
 
+#include "common_constantes.h"
 struct JugadorDTO {
     uint32_t id;
     float x;
