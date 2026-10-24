@@ -18,7 +18,6 @@ protected:
 public:
     Entidad(uint32_t id, Posicion posicion, float ancho_hitbox, float alto_hitbox, float velocidad);
     uint32_t get_id() const;
-    Posicion get_posicion() const;
     const Hitbox& get_hitbox() const;
     bool esta_moviendose() const;
 
