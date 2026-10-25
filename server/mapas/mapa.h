@@ -4,9 +4,11 @@
 #include <string>
 #include <vector>
 
-#include "hitbox.h"
-#include "tile.h"
+#include <toml++/toml.hpp>
 
+#include "../juego_modelo/hitbox.h"
+
+#include "tile.h"
 
 enum TipoObjetoEstatico {
     OBSTACULO_FISICO,  // Rocas, arboles, paredes, paredes, limites

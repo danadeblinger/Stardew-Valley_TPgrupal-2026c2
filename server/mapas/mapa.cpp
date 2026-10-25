@@ -2,7 +2,6 @@
 
 #include <cmath>
 
-#include <toml++/toml.hpp>
 
 Mapa::Mapa(const std::string& ruta_archivo) { cargar_mapa(ruta_archivo); }
 
@@ -14,15 +13,15 @@ void Mapa::cargar_tiles(const toml::table& config) {
     terreno.reserve(ancho_en_tiles * alto_en_tiles);
 
     for (const auto& fila_def: *matriz) {
-        const auto* fila = fila_def.as_array();
+        auto* fila = fila_def.as_array();
 
-        for (const auto& tile: *fila) {
-            int tipo_terreno = static_cast<int>(*tile.value<int64_t>());
+        for (const auto& celda: *fila) {
+            int tipo_terreno = static_cast<int>(*celda.value<int64_t>());
 
             std::string clave = std::to_string(tipo_terreno);
-            auto* definicion = defs > get(clave);
+            auto* tipo_terreno_datos = (*defs)[clave].as_table();
 
-            bool transitable = *(*definicion->as_table())["transitable"].value<bool>();
+            bool transitable = *(*tipo_terreno_datos)["transitable"].value<bool>();
 
             Tile tile{static_cast<TipoTerreno>(tipo_terreno), transitable};
 
@@ -80,7 +79,7 @@ bool Mapa::esta_dentro_de_los_limites(const Hitbox& hitbox) const {
 
 // Comprueba si todos los tiles que ocupa la hitbox futura son transitables.
 bool Mapa::tiles_son_transitables(const Hitbox& entidad_futura_hitbox) const {
-    const Posicion& posicion = hitbox.get_posicion();
+    const Posicion& posicion = entidad_futura_hitbox.get_posicion();
 
     int tile_x_inicial = static_cast<int>(posicion.get_x() / tamano_tile);
     int tile_y_inicial = static_cast<int>(posicion.get_y() / tamano_tile);
@@ -89,9 +88,13 @@ bool Mapa::tiles_son_transitables(const Hitbox& entidad_futura_hitbox) const {
     //  Se resta uno para no incluir el tile siguiente cuando el borde  de la hitbox coincide
     //  exactamente con el comienzo de ese tile
     int tile_x_final =
-            static_cast<int>(std::ceil((posicion.get_x() + hitbox.get_ancho()) / tamano_tile)) - 1;
+            static_cast<int>(std::ceil((posicion.get_x() + entidad_futura_hitbox.get_ancho()) /
+                                       tamano_tile)) -
+            1;
     int tile_y_final =
-            static_cast<int>(std::ceil((posicion.get_y() + hitbox.get_alto()) / tamano_tile)) - 1;
+            static_cast<int>(std::ceil((posicion.get_y() + entidad_futura_hitbox.get_alto()) /
+                                       tamano_tile)) -
+            1;
 
     for (int tile_y = tile_y_inicial; tile_y <= tile_y_final; tile_y++) {
         for (int tile_x = tile_x_inicial; tile_x <= tile_x_final; tile_x++) {
@@ -128,6 +131,7 @@ bool Mapa::puede_transitar(const Hitbox& entidad_futura_hitbox) const {
 }
 
 bool Mapa::hay_colision(const Hitbox& entidad_futura_hitbox) const {
+    // cppcheck-suppress useStlAlgorithm
     for (const auto& objeto: objetos_estaticos) {
         if (objeto.tipo == OBSTACULO_FISICO || objeto.tipo == PIEDRA_MINERAL) {
             if (entidad_futura_hitbox.colisiona_con(objeto.hitbox)) {
