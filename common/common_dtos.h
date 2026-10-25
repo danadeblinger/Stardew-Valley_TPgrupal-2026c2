@@ -24,7 +24,7 @@ struct ItemDTO {
     float y;
 };
 
-struct Snapshot {
+struct JuegoSnapshot {
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
     std::vector<ItemDTO> items;
