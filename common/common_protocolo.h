@@ -1,23 +1,36 @@
-#ifndef COMMON_PROTOCOL_H
-#define COMMON_PROTOCOL_H
+#ifndef COMMON_PROTOCOLO_H
+#define COMMON_PROTOCOLO_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
-
-#include <netinet/in.h>
 
 #include "common_socket.h"
 
 class Protocolo {
 private:
     Socket socket;
-    bool cerrado = false;
 
-public:
-    //Recibe el socket que se usara para la comunicacion.
+    void enviar_o_lanzar(const void* datos, unsigned int tam);
+    void recibir_o_lanzar(void* datos, unsigned int tam);
+
+protected:
     explicit Protocolo(Socket&& socket);
 
-    // Impide copiar el protocolo.
+    // Devuelve nullopt si el otro extremo cierra la conexion
+    std::optional<std::uint8_t> intentar_recibir_uint8();
+
+    std::uint8_t recibir_uint8();
+    std::uint16_t recibir_uint16();
+    std::string recibir_string();
+
+    void enviar_uint8(std::uint8_t valor);
+    void enviar_uint16(std::uint16_t valor);
+    void enviar_uint32(std::uint32_t valor);
+    void enviar_string(const std::string& valor);
+
+public:
+    // Impide copiar el protocolo
     Protocolo(const Protocolo&) = delete;
     Protocolo& operator=(const Protocolo&) = delete;
 
@@ -25,14 +38,7 @@ public:
     Protocolo(Protocolo&&) = default;
     Protocolo& operator=(Protocolo&&) = default;
 
-    uint8_t recibir_uint8();
-    uint16_t recibir_uint16();
-    std::string recibir_string( uint16_t long_str);
-    void enviar_uint8(uint8_t valor);
-    void enviar_uint16(uint16_t valor);
-    void enviar_string(const std::string& str);
-
-    void cerrar();
+    void apagar();
 };
 
 #endif
