@@ -22,12 +22,17 @@ protected:
 
     std::uint8_t recibir_uint8();
     std::uint16_t recibir_uint16();
+    std::uint32_t recibir_uint32();
+    float recibir_float();
     std::string recibir_string();
 
     void enviar_uint8(std::uint8_t valor);
     void enviar_uint16(std::uint16_t valor);
     void enviar_uint32(std::uint32_t valor);
+    void enviar_float(float valor);
     void enviar_string(const std::string& valor);
+
+public:
 
 public:
     // Impide copiar el protocolo

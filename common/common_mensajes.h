@@ -9,6 +9,8 @@
 
 enum class TipoPedidoLobby : std::uint8_t { CREAR = 0x01, UNIRSE = 0x02, LISTAR = 0x03 };
 
+enum class TipoMensajeServidor : std::uint8_t { SNAPSHOT = 0x10 };
+
 struct PedidoLobby {
     TipoPedidoLobby tipo = TipoPedidoLobby::LISTAR;
     std::string nombre_partida;

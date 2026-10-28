@@ -1,10 +1,9 @@
 #include "common_protocolo.h"
 
-#include <iostream>
-#include <utility>
-#include <vector>
+#include <cstring>
 #include <limits>
 #include <stdexcept>
+#include <utility>
 
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -45,6 +44,19 @@ std::uint16_t Protocolo::recibir_uint16() {
     return ntohs(valor_red);
 }
 
+std::uint32_t Protocolo::recibir_uint32() {
+    std::uint32_t valor_red = 0;
+    recibir_o_lanzar(&valor_red, sizeof(valor_red));
+    return ntohl(valor_red);
+}
+
+float Protocolo::recibir_float() {
+    const std::uint32_t bits = recibir_uint32();
+    float valor = 0.0F;
+    std::memcpy(&valor, &bits, sizeof(valor));
+    return valor;
+}
+
 std::string Protocolo::recibir_string() {
     const std::uint16_t largo = recibir_uint16();
     std::string valor(largo, '\0');
@@ -52,7 +64,9 @@ std::string Protocolo::recibir_string() {
     return valor;
 }
 
-void Protocolo::enviar_uint8(std::uint8_t valor) { enviar_o_lanzar(&valor, sizeof(valor)); }
+void Protocolo::enviar_uint8(std::uint8_t valor) { 
+    enviar_o_lanzar(&valor, sizeof(valor)); 
+}
 
 void Protocolo::enviar_uint16(std::uint16_t valor) {
     const std::uint16_t valor_red = htons(valor);
@@ -64,6 +78,12 @@ void Protocolo::enviar_uint32(std::uint32_t valor) {
     enviar_o_lanzar(&valor_red, sizeof(valor_red));
 }
 
+void Protocolo::enviar_float(float valor) {
+    std::uint32_t bits = 0;
+    std::memcpy(&bits, &valor, sizeof(bits));
+    enviar_uint32(bits);
+}
+
 void Protocolo::enviar_string(const std::string& valor) {
     if (valor.size() > std::numeric_limits<std::uint16_t>::max()) {
         throw std::length_error("El string no entra en un campo de 2 bytes");
@@ -71,6 +91,7 @@ void Protocolo::enviar_string(const std::string& valor) {
     enviar_uint16(static_cast<std::uint16_t>(valor.size()));
     enviar_o_lanzar(valor.data(), static_cast<unsigned int>(valor.size()));
 }
+
 
 void Protocolo::apagar() {
     try {
