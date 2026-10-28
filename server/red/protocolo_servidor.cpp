@@ -85,10 +85,49 @@ Direccion ProtocoloServidor::a_direccion(std::uint8_t valor) const {
         case ABAJO:
         case IZQUIERDA:
         case DERECHA:
+        case ARRIBA_IZQUIERDA:
+        case ARRIBA_DERECHA:
+        case ABAJO_IZQUIERDA:
+        case ABAJO_DERECHA:
             return static_cast<Direccion>(valor);
         default:
             throw std::invalid_argument("Direccion desconocida recibida del cliente");
     }
+}
+
+void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadores) {
+    enviar_uint16(static_cast<std::uint16_t>(jugadores.size()));
+    for (const JugadorDTO& jugador: jugadores) {
+        enviar_uint32(jugador.id);
+        enviar_float(jugador.x);
+        enviar_float(jugador.y);
+    }
+}
+
+void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
+    enviar_uint16(static_cast<std::uint16_t>(enemigos.size()));
+    for (const EnemigoDTO& enemigo: enemigos) {
+        enviar_uint32(enemigo.id);
+        enviar_float(enemigo.x);
+        enviar_float(enemigo.y);
+    }
+}
+
+void ProtocoloServidor::enviar_items(const std::vector<ItemDTO>& items) {
+    enviar_uint16(static_cast<std::uint16_t>(items.size()));
+    for (const ItemDTO& item: items) {
+        enviar_uint32(item.id);
+        enviar_uint8(static_cast<std::uint8_t>(item.tipo));
+        enviar_float(item.x);
+        enviar_float(item.y);
+    }
+}
+
+void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
+    enviar_uint8(static_cast<std::uint8_t>(TipoMensajeServidor::SNAPSHOT));
+    enviar_jugadores(snapshot.jugadores);
+    enviar_enemigos(snapshot.enemigos);
+    enviar_items(snapshot.items);
 }
 
 std::optional<Accion> ProtocoloServidor::recibir_accion() {

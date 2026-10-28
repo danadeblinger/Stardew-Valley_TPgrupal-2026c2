@@ -1,4 +1,3 @@
-// client_handler.h
 #ifndef CLIENT_HANDLER_H
 #define CLIENT_HANDLER_H
 
@@ -8,7 +7,9 @@
 #include "common/common_mensajes.h"
 #include "common/common_socket.h"
 #include "common/common_thread.h"
+#include "emisor.h"
 #include "protocolo_servidor.h"
+#include "server/lobby/cola_actualizacion.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/lobby/resultado_union.h"
 #include "server/lobby/sala.h"
@@ -17,6 +18,7 @@ class ClientHandler: public Thread {
 private:
     ProtocoloServidor protocolo;
     MonitorLobby& lobby;
+    ColaActualizacionPtr cola_actualizacion;
 
     void run() override;
 
@@ -27,6 +29,7 @@ private:
 
     void jugar(Sala& sala, std::uint32_t id_jugador);
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
+    void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);
 
 public:
     ClientHandler(Socket&& socket, MonitorLobby& lobby);
