@@ -25,3 +25,5 @@ void Entidad::detener_movimiento() { esta_moviendo = false; }
 void Entidad::actualizar_posicion(const Posicion& nueva_posicion) {
     hitbox.actualizar_posicion(nueva_posicion);
 }
+
+Entidad::~Entidad() = default;
