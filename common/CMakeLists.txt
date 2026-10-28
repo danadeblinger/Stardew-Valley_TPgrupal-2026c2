@@ -13,6 +13,7 @@ target_sources(taller_common
     common_comandos.h
     common_dtos.h
     common_liberror.h
+    common_mensajes.h
     common_protocolo.h
     common_queue.h
     common_resolver.h

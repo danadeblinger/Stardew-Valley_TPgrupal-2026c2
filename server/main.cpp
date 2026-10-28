@@ -1,21 +1,22 @@
-#include <iostream>
-#include <string>
 #include <exception>
+#include <iostream>
 
-#include "server.h"
+#include "common/common_constantes.h"
+#include "servidor.h"
 
 int main(int argc, char* argv[]) {
-    if (argc != 2) {
+    if (argc != ARGC_SERVIDOR) {
         std::cerr << "Uso: " << argv[0] << " <puerto>\n";
         return 1;
     }
-
     try {
-        const std::string puerto = argv[1];
-        Server server(puerto);
-        server.run();
-    } catch(const std::exception& e) {
-        std::cerr << "Error del server: " << e.what() << "\n";
+        Servidor servidor(argv[1]);
+        servidor.ejecutar();
+    } catch (const std::exception& error) {
+        std::cerr << "Error del servidor: " << error.what() << "\n";
+        return 1;
+    } catch (...) {
+        std::cerr << "Error desconocido del servidor\n";
         return 1;
     }
     return 0;

@@ -33,4 +33,10 @@ enum Enemigo : std::uint8_t {
     TRAMPA = 0x05
 };
 
+constexpr char TECLA_SALIDA_SERVER = 'q';
+constexpr int ARGC_SERVIDOR = 2;
+constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
+constexpr std::uint8_t RESPUESTA_EXITO = 1;
+constexpr std::uint8_t RESPUESTA_ERROR = 0;
+
 #endif

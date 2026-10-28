@@ -7,6 +7,7 @@ target_sources(taller_server
     juego_modelo/hitbox.cpp
     juego_modelo/jugador.cpp
     juego_modelo/juego.cpp
+    servidor.cpp
     PUBLIC
     # .h files
     mapas/mapa.h
@@ -15,4 +16,8 @@ target_sources(taller_server
     juego_modelo/hitbox.h
     juego_modelo/jugador.h
     juego_modelo/juego.h
-    )
+    servidor.h
+)
+
+add_subdirectory(lobby)
+add_subdirectory(red)
