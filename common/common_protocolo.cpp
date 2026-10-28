@@ -45,11 +45,6 @@ std::uint16_t Protocolo::recibir_uint16() {
     return ntohs(valor_red);
 }
 
-<<<<<<< HEAD
-void Protocolo::enviar_uint8(uint8_t valor) { socket.sendall(&valor, sizeof(valor)); }
-
-void Protocolo::enviar_string(const std::string& str) { socket.sendall(str.c_str(), str.size()); }
-=======
 std::string Protocolo::recibir_string() {
     const std::uint16_t largo = recibir_uint16();
     std::string valor(largo, '\0');
@@ -63,7 +58,6 @@ void Protocolo::enviar_uint16(std::uint16_t valor) {
     const std::uint16_t valor_red = htons(valor);
     enviar_o_lanzar(&valor_red, sizeof(valor_red));
 }
->>>>>>> origin/red-servidor
 
 void Protocolo::enviar_uint32(std::uint32_t valor) {
     const std::uint32_t valor_red = htonl(valor);
@@ -84,12 +78,4 @@ void Protocolo::apagar() {
     } catch (const LibError&) {
         // Si el socket ya estaba apagado
     }
-<<<<<<< HEAD
-    try {
-        socket.close();
-    } catch (...) {
-        std::cerr << "Error al cerrar el socket." << std::endl;
-    }
-=======
->>>>>>> origin/red-servidor
 }
