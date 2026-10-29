@@ -61,4 +61,26 @@ bool Inventario::retirar_objeto(uint8_t indice, TipoObjeto& objeto_a_retirar,
 
 bool Inventario::esta_lleno() const { return inventario.size() == capacidad_maxima; }
 
+
+InventarioDTO Inventario::get_dto() const {
+    InventarioDTO dto;
+    dto.capacidad_maxima = this->capacidad_maxima;
+
+    for (const auto& slot: inventario) {
+        CasilleroDTO slot_dto;
+        if (slot.esta_vacio()) {
+            slot_dto.objeto = TipoObjeto::NINGUNO;
+            slot_dto.cantidad = 0;
+            slot_dto.esta_vacio = true;
+        } else {
+            slot_dto.objeto = slot.objeto->get_tipo();
+            slot_dto.cantidad = slot.cantidad;
+            slot_dto.esta_vacio = false;
+        }
+        dto.casilleros.push_back(slot_dto);
+    }
+
+    return dto;
+}
+
 Inventario::~Inventario() {}

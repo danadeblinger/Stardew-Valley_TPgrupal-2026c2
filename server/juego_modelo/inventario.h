@@ -5,6 +5,8 @@
 #include <memory>
 #include <vector>
 
+#include "common/common_dtos.h"
+
 #include "casillero.h"
 
 class Inventario {
@@ -19,6 +21,8 @@ public:
     bool guardar_objeto(std::unique_ptr<Objeto> objeto_a_guardar, uint8_t cantidad_a_guardar);
     bool retirar_objeto(uint8_t indice, TipoObjeto& objeto_a_retirar, uint8_t cantidad_a_sacar);
     bool esta_lleno() const;
+
+    InventarioDTO get_dto() const;
     ~Inventario();
 };
 

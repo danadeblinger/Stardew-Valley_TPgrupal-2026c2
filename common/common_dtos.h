@@ -5,10 +5,23 @@
 #include <vector>
 
 #include "common_constantes.h"
+
+struct CasilleroDTO {
+    TipoObjeto objeto;
+    uint8_t cantidad;
+    bool esta_vacio;
+};
+
+struct InventarioDTO {
+    uint8_t capacidad_maxima;
+    std::vector<CasilleroDTO> casilleros;
+};
+
 struct JugadorDTO {
     uint32_t id;
     float x;
     float y;
+    InventarioDTO inventario;
 };
 
 struct EnemigoDTO {
@@ -17,9 +30,9 @@ struct EnemigoDTO {
     float y;
 };
 
-struct ItemDTO {
+struct ObjetoDTO {
     uint32_t id;
-    Objeto tipo;
+    TipoObjeto tipo;
     float x;
     float y;
 };
@@ -27,7 +40,7 @@ struct ItemDTO {
 struct JuegoSnapshot {
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
-    std::vector<ItemDTO> items;
+    std::vector<ObjetoDTO> items;
 };
 
 #endif
