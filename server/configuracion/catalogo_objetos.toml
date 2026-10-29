@@ -1,0 +1,217 @@
+# --- HERRAMIENTAS ---
+[[objetos.herramientas]]
+id = 0x01
+nombre = "Pico"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 0
+
+[[objetos.herramientas]]
+id = 0x02
+nombre = "Regadera"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 0
+
+[[objetos.herramientas]]
+id = 0x03
+nombre = "Pala"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 0
+
+[[objetos.herramientas]]
+id = 0x04
+nombre = "Espada"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 0
+
+
+# --- MINERALES ---
+[[objetos.minerales]]
+id = 0x05
+nombre = "Carbón"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 30
+
+[[objetos.minerales]]
+id = 0x06
+nombre = "Lapislázuli"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 50
+
+[[objetos.minerales]]
+id = 0x07
+nombre = "Plata"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 150
+
+
+[[objetos.minerales]]
+id = 0x08
+nombre = "Oro"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 250
+
+
+# --- CULTIVOS Y PRODUCTOS ---
+[[objetos.productos_granja]]
+id = 0x09
+nombre = "Frutilla"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 30
+precio_venta = 25
+
+[[objetos.productos_granja]]
+id = 0x0A
+nombre = "Cebolla de Verdeo"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 20
+precio_venta = 12
+
+[[objetos.productos_granja]]
+id = 0x0B
+nombre = "Papa"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 25
+precio_venta = 18
+
+[[objetos.productos_granja]]
+id = 0x0C
+nombre = "Calabaza"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 80
+precio_venta = 50
+
+[[objetos.productos_granja]]
+id = 0x0D
+nombre = "Leche"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 30
+
+[[objetos.productos_granja]]
+id = 0x0E
+nombre = "Huevo"
+es_colocable = false
+tipo_estatico = 0
+precio_compra = 0
+precio_venta = 3
+
+# --- COFRE ---
+[[objetos.decorativos]]
+id = 0x20
+nombre = "Cofre"
+es_colocable = true
+tipo_estatico = 2
+ancho = 1
+alto = 1
+precio_compra = 400
+precio_venta = 200
+
+# --- DECORACIONES Y MUEBLES ---
+[[objetos.decorativos]]
+id = 0x21
+nombre = "Silla"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 150
+precio_venta = 50
+
+[[objetos.decorativos]]
+id = 0x22
+nombre = "Barril de Agua"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 250
+precio_venta = 100
+
+[[objetos.decorativos]]
+id = 0x23
+nombre = "Barril de Armas"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+
+[[objetos.decorativos]]
+id = 0x24
+nombre = "Florero 1"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 80
+precio_venta = 40
+
+[[objetos.decorativos]]
+id = 0x25
+nombre = "Florero 2"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 90
+precio_venta = 50
+
+[[objetos.decorativos]]
+id = 0x26
+nombre = "Cuadro 1"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 100
+precio_venta = 80
+
+[[objetos.decorativos]]
+id = 0x27
+nombre = "Cuadro 2"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 1
+precio_compra = 100
+precio_venta = 80
+
+[[objetos.decorativos]]
+id = 0x28
+nombre = "Pozo"
+es_colocable = true
+tipo_estatico = 3
+ancho = 2
+alto = 2
+precio_compra = 300
+precio_venta = 150
+
+[[objetos.decorativos]]
+id = 0x29
+nombre = "Estatua"
+es_colocable = true
+tipo_estatico = 3
+ancho = 1
+alto = 2
+precio_compra = 500
+precio_venta = 200
