@@ -11,19 +11,24 @@
 #include "cola_actualizacion.h"
 #include "common/common_mensajes.h"
 #include "resultado_union.h"
-#include "sala.h"
+#include "server/partida/partida.h"
 
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
-    std::map<std::string, Sala> salas;
+    const std::string ruta_mapa;
+    std::map<std::string, Partida> partidas;
     std::optional<ResultadoUnion> unir_a(Sala& sala, const ColaActualizacionPtr& cola);
 
 public:
-    MonitorLobby() = default;
+    explicit MonitorLobby(const std::string& ruta_mapa);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
 
+    // asi se frenan todos los game loops
+    ~MonitorLobby();
+
+    // crea la partida, arranca su game loop y agrega al creador
     std::optional<ResultadoUnion> crear_partida(const std::string& nombre,
         std::uint8_t max_jugadores,
         const ColaActualizacionPtr& cola);
