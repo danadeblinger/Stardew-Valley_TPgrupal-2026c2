@@ -1,0 +1,161 @@
+# ---------- Herramientas ----------
+[[objetos.herramientas]]
+id = 1
+nombre = "Pico"
+
+[[objetos.herramientas]]
+id = 2
+nombre = "Regadera"
+
+[[objetos.herramientas]]
+id = 3
+nombre = "Pala"
+
+[[objetos.herramientas]]
+id = 4
+nombre = "Espada"
+
+# ---------- Minerales ----------
+[[objetos.minerales]]
+id = 5
+nombre = "Carbon"
+precio_venta = 10
+
+[[objetos.minerales]]
+id = 6
+nombre = "Lapislazuli"
+precio_venta = 40
+
+[[objetos.minerales]]
+id = 7
+nombre = "Plata"
+precio_venta = 50
+
+[[objetos.minerales]]
+id = 8
+nombre = "Oro"
+precio_venta = 80
+
+# ---------- Productos de granja  ----------
+# El precio es el base, se multiplica segun la calidad
+[[objetos.productos_granja]]
+id = 9
+nombre = "Frutilla"
+precio_venta = 25
+
+[[objetos.productos_granja]]
+id = 10
+nombre = "Cebolla de verdeo"
+precio_venta = 12
+
+[[objetos.productos_granja]]
+id = 11
+nombre = "Papa"
+precio_venta = 18
+
+[[objetos.productos_granja]]
+id = 12
+nombre = "Calabaza"
+precio_venta = 50
+
+[[objetos.productos_granja]]
+id = 13
+nombre = "Leche"
+precio_venta = 30
+
+[[objetos.productos_granja]]
+id = 14
+nombre = "Huevo"
+precio_venta = 3
+
+# ---------- Semillas ----------
+
+[[objetos.semillas]]
+id = 16
+nombre = "Semilla de frutilla"
+precio_compra = 10
+
+[[objetos.semillas]]
+id = 17
+nombre = "Semilla de cebolla de verdeo"
+precio_compra = 5
+
+[[objetos.semillas]]
+id = 18
+nombre = "Semilla de papa"
+precio_compra = 10
+
+[[objetos.semillas]]
+id = 19
+nombre = "Semilla de calabaza"
+precio_compra = 25
+
+# ---------- Muebles ----------
+[[objetos.muebles]]
+id = 31
+nombre = "Cama"
+ancho = 2
+alto = 2
+
+
+[[objetos.muebles]]
+id = 32
+nombre = "Cofre"
+precio_compra = 100
+
+# ---------- Decorativos----------
+[[objetos.decorativos]]
+id = 33
+nombre = "Silla"
+precio_compra = 50
+
+[[objetos.decorativos]]
+id = 34
+nombre = "Barril de agua"
+precio_compra = 60
+
+[[objetos.decorativos]]
+id = 35
+nombre = "Barril de armas"
+precio_compra = 60
+
+[[objetos.decorativos]]
+id = 36
+nombre = "Flor 1"
+precio_compra = 20
+
+[[objetos.decorativos]]
+id = 37
+nombre = "Flor 2"
+precio_compra = 20
+
+[[objetos.decorativos]]
+id = 38
+nombre = "Cuadro 1"
+precio_compra = 100
+
+[[objetos.decorativos]]
+id = 39
+nombre = "Cuadro 2"
+precio_compra = 100
+
+[[objetos.decorativos]]
+id = 40
+nombre = "Pozo"
+precio_compra = 200
+ancho = 2
+alto = 2
+
+[[objetos.decorativos]]
+id = 41
+nombre = "Estatua"
+precio_compra = 300
+ancho = 2
+alto = 2
+
+[calidades]
+base = 1.0
+bueno = 1.25
+excelente = 2.0
+increible = 4.0
+perfecta = 8.0
