@@ -96,9 +96,9 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
 }
 
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {
-    sala.quitar_jugador(id_jugador);
     cola_actualizacion->close();  // despierta al Emisor
     emisor.join();
+    sala.quitar_jugador(id_jugador);
 }
 
 void ClientHandler::matar() {
