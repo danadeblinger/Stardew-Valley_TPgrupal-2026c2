@@ -64,6 +64,11 @@ std::string Protocolo::recibir_string() {
     return valor;
 }
 
+bool Protocolo::recibir_bool() {
+    std::uint8_t byte_recibido = this->recibir_uint8();
+    return (byte_recibido != 0);
+}
+
 void Protocolo::enviar_uint8(std::uint8_t valor) { 
     enviar_o_lanzar(&valor, sizeof(valor)); 
 }
@@ -92,6 +97,10 @@ void Protocolo::enviar_string(const std::string& valor) {
     enviar_o_lanzar(valor.data(), static_cast<unsigned int>(valor.size()));
 }
 
+void Protocolo::enviar_bool(bool valor) {
+    std::uint8_t byte_a_enviar = valor ? 1 : 0;
+    this->enviar_uint8(byte_a_enviar);
+}
 
 void Protocolo::apagar() {
     try {
