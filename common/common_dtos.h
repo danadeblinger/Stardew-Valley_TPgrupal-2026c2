@@ -6,6 +6,20 @@
 
 #include "common_constantes.h"
 
+struct ObjetoMapaDTO {
+    std::uint8_t tipo;  
+    float x;
+    float y;
+};
+
+struct MapaDatosDTO {
+    std::string nombre;
+    std::uint16_t ancho_tiles = 0;
+    std::uint16_t alto_tiles = 0;
+    std::vector<TipoTerreno> terreno;   // ancho * alto, fila por fila
+    std::vector<ObjetoMapaDTO> objetos;
+};
+
 struct CasilleroDTO {
     TipoObjeto objeto;
     uint8_t cantidad;
