@@ -56,6 +56,21 @@ enum Enemigo : std::uint8_t {
     TRAMPA_LANZALLAMAS = 0x07
 };
 
+enum class TipoTerreno : uint8_t {
+    PASTO_1 = 0,
+    PASTO_2 = 1,
+    PISO_ADOQUIN = 2,
+    AGUA = 3,
+    TIERRA_1 = 4,
+    TIERRA_2 = 5,
+    PISO_CAVERNA = 6,
+    PISO_MADERA = 7,
+    PARED_CABANIA = 8,
+    PARED_CAVERNA = 9
+};
+
+enum class TipoObstaculo : std::uint8_t { ROCA = 0, ARBOL = 1, CABANIA = 2 };
+
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
@@ -65,7 +80,8 @@ constexpr unsigned int MAX_SNAPSHOTS_PENDIENTES = 8;
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
 constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
-constexpr const char* RUTA_MAPA_POR_DEFECTO = "server/mapas/mapa_prueba.toml";
+constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
+constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
 
 // ESTO ES SOLO PARA LAS PRUEBAS PERO SE DEFINE EN EL MAPA
 constexpr float POSICION_INICIAL_X = 640.0F;
