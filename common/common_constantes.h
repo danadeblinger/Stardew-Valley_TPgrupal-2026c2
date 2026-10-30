@@ -39,5 +39,13 @@ constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
 constexpr unsigned int MAX_SNAPSHOTS_PENDIENTES = 8;
+constexpr unsigned int TICKS_POR_SEGUNDO = 30;
+constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
+constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
+constexpr const char* RUTA_MAPA_POR_DEFECTO = "server/mapas/mapa_prueba.toml";
+
+// ESTO ES SOLO PARA LAS PRUEBAS PERO SE DEFINE EN EL MAPA
+constexpr float POSICION_INICIAL_X = 640.0F;
+constexpr float POSICION_INICIAL_Y = 640.0F;
 
 #endif
