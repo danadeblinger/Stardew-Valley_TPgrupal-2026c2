@@ -13,7 +13,7 @@
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
 #include "common/common_queue.h"
-#include "server/partida/comando.h"
+#include "server/partida/comandos/comando.h"
 
 class Sala {
 private:
