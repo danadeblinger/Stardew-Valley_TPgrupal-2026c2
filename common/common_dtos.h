@@ -9,6 +9,7 @@
 struct CasilleroDTO {
     TipoObjeto objeto;
     uint8_t cantidad;
+    Calidad calidad;
     bool esta_vacio;
 };
 
@@ -21,7 +22,8 @@ struct JugadorDTO {
     uint32_t id;
     float x;
     float y;
-    InventarioDTO inventario;
+    Direccion dir;
+    bool esta_moviendose;
 };
 
 struct EnemigoDTO {
