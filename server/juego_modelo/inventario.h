@@ -2,7 +2,7 @@
 #define INVENTARIO_H
 
 #include <cstdint>
-#include <memory>
+#include <optional>
 #include <vector>
 
 #include "common/common_dtos.h"
@@ -13,16 +13,24 @@ class Inventario {
 private:
     uint8_t capacidad_maxima;
     uint8_t apilamiento_maximo;
-    std::vector<Casillero> inventario;
+    std::vector<Casillero> casilleros;  // siempre capacidad_maxima elementos
 
 public:
     Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo);
 
-    bool guardar_objeto(std::unique_ptr<Objeto> objeto_a_guardar, uint8_t cantidad_a_guardar);
-    bool retirar_objeto(uint8_t indice, TipoObjeto& objeto_a_retirar, uint8_t cantidad_a_sacar);
-    bool esta_lleno() const;
+    // Devuelve la cantidad de unidades que no entraron (0 si se guardo todo correctamente)
+    uint8_t guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
+
+    std::optional<Casillero> retirar(uint8_t indice, uint8_t cantidad);
+
+    bool hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
+
+    std::optional<Casillero> operator[](uint8_t indice) const;
+
+    bool tiene_lugar_libre() const;  // hay algun casillero vacio
 
     InventarioDTO get_dto() const;
+
     ~Inventario();
 };
 

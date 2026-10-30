@@ -1,15 +1,16 @@
 #ifndef CASILLERO_H
 #define CASILLERO_H
 
-#include <memory>
+#include <cstdint>
 
-#include "objeto.h"
+#include "common/common_constantes.h"
 
 struct Casillero {
-    std::unique_ptr<Objeto> objeto = nullptr;
+    TipoObjeto objeto = TipoObjeto::NINGUNO;
+    Calidad calidad = Calidad::BASE;
     uint8_t cantidad = 0;
 
-    bool esta_vacio() const { return objeto == nullptr && cantidad == 0; }
+    bool esta_vacio() const { return cantidad == 0; }
 };
 
 #endif

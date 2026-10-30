@@ -1,85 +1,93 @@
 #include "inventario.h"
 
 #include <algorithm>
-#include <utility>
 
 Inventario::Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo):
         capacidad_maxima(capacidad_maxima),
         apilamiento_maximo(apilamiento_maximo),
-        inventario(capacidad_maxima) {}
+        casilleros(capacidad_maxima) {}
 
-
-bool Inventario::guardar_objeto(std::unique_ptr<Objeto> objeto_a_guardar,
-                                uint8_t cantidad_a_guardar) {
-
-    for (auto& slot: inventario) {
-        if (!slot.esta_vacio() && slot.objeto->get_tipo() == objeto_a_guardar->get_tipo()) {
-            uint8_t espacio_disponible = apilamiento_maximo - slot.cantidad;
-            if (cantidad_a_guardar <= espacio_disponible) {
-                slot.cantidad += cantidad_a_guardar;
-                return true;
+uint8_t Inventario::guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
+    // Buscamos si hay un slot con ese objeto
+    for (auto& casillero: casilleros) {
+        if (!casillero.esta_vacio() && casillero.objeto == objeto && casillero.calidad == calidad) {
+            uint8_t disponible = apilamiento_maximo - casillero.cantidad;
+            uint8_t cant_a_guardar = std::min(disponible, cantidad);
+            casillero.cantidad += cant_a_guardar;
+            cantidad -= cant_a_guardar;
+            if (cantidad == 0) {
+                return 0;
             }
         }
     }
 
-    // Si no se pudo apilar, buscamos casillero vacio
-    if (cantidad_a_guardar <= apilamiento_maximo) {
-        auto it = std::find_if(inventario.begin(), inventario.end(),
-                               [](const Casillero& slot) { return slot.esta_vacio(); });
-
-        if (it != inventario.end()) {
-            it->objeto = std::move(objeto_a_guardar);
-            it->cantidad = cantidad_a_guardar;
-            return true;
+    // Guardamos en un casillero vacio
+    for (auto& casillero: casilleros) {
+        if (casillero.esta_vacio()) {
+            uint8_t cant_a_guardar = std::min(apilamiento_maximo, cantidad);
+            casillero = Casillero{objeto, calidad, cant_a_guardar};
+            cantidad -= cant_a_guardar;
+            if (cantidad == 0) {
+                return 0;
+            }
         }
     }
 
-    return false;
+    return cantidad;
 }
 
-bool Inventario::retirar_objeto(uint8_t indice, TipoObjeto& objeto_a_retirar,
-                                uint8_t cantidad_a_sacar) {
-    if (indice >= inventario.size() || inventario[indice].esta_vacio()) {
-        return false;
+std::optional<Casillero> Inventario::retirar(uint8_t indice, uint8_t cantidad) {
+    if (indice >= casilleros.size() || cantidad == 0) {
+        return std::nullopt;
     }
 
-    Casillero& slot = inventario[indice];
-    if (cantidad_a_sacar > slot.cantidad) {
-        return false;
+    Casillero& casillero = casilleros[indice];
+    if (casillero.esta_vacio() || cantidad > casillero.cantidad) {
+        return std::nullopt;
     }
 
-    objeto_a_retirar = slot.objeto->get_tipo();
-
-    if (cantidad_a_sacar == slot.cantidad) {
-        slot.objeto = nullptr;
-        slot.cantidad = 0;
-    } else {
-        slot.cantidad -= cantidad_a_sacar;
+    Casillero retirado{casillero.objeto, casillero.calidad, cantidad};
+    casillero.cantidad -= cantidad;
+    if (casillero.cantidad == 0) {
+        casillero = Casillero{};
     }
-    return true;
+    return retirado;
 }
 
-bool Inventario::esta_lleno() const { return inventario.size() == capacidad_maxima; }
+std::optional<Casillero> Inventario::operator[](uint8_t indice) const {
+    if (indice >= casilleros.size() || casilleros[indice].esta_vacio()) {
+        return std::nullopt;
+    }
+    return casilleros[indice];
+}
 
+bool Inventario::tiene_lugar_libre() const {
+    return std::any_of(casilleros.begin(), casilleros.end(),
+                       [](const Casillero& casillero) { return casillero.esta_vacio(); });
+}
 
+bool Inventario::hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const {
+    uint32_t disponible = 0;
+    for (const auto& casillero: casilleros) {
+        if (casillero.esta_vacio()) {
+            disponible += apilamiento_maximo;
+        } else if (casillero.objeto == objeto && casillero.calidad == calidad) {
+            disponible += apilamiento_maximo - casillero.cantidad;
+        }
+    }
+    return disponible >= cantidad;
+}
 InventarioDTO Inventario::get_dto() const {
     InventarioDTO dto;
-    dto.capacidad_maxima = this->capacidad_maxima;
+    dto.capacidad_maxima = capacidad_maxima;
 
-    for (const auto& slot: inventario) {
-        CasilleroDTO slot_dto;
-        if (slot.esta_vacio()) {
-            slot_dto.objeto = TipoObjeto::NINGUNO;
-            slot_dto.cantidad = 0;
-            slot_dto.esta_vacio = true;
-        } else {
-            slot_dto.objeto = slot.objeto->get_tipo();
-            slot_dto.cantidad = slot.cantidad;
-            slot_dto.esta_vacio = false;
-        }
-        dto.casilleros.push_back(slot_dto);
+    for (const auto& casillero: casilleros) {
+        CasilleroDTO casillero_dto;
+        casillero_dto.objeto = casillero.esta_vacio() ? TipoObjeto::NINGUNO : casillero.objeto;
+        casillero_dto.cantidad = casillero.cantidad;
+        casillero_dto.esta_vacio = casillero.esta_vacio();
+        dto.casilleros.push_back(casillero_dto);
     }
-
     return dto;
 }
 
