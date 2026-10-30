@@ -30,7 +30,7 @@ void ClientHandler::run() {
 
 std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
     while (should_keep_running()) {
-        const std::optional<PedidoLobby> pedido = protocolo.recibir_pedido_lobby();
+        const std::optional<PedidoLobby> pedido = protocolo.recibir_pedido();
         if (!pedido) {
             return std::nullopt;
         }
@@ -45,12 +45,12 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::ejecutar_pedido(const PedidoLobby& pedido) const {
     switch (pedido.tipo) {
-        case TipoPedidoLobby::CREAR:
+        case OpcodeCliente::CREAR_PARTIDA:
             return lobby.crear_partida(pedido.nombre_partida, pedido.max_jugadores,
                 cola_actualizacion);
-        case TipoPedidoLobby::UNIRSE:
+        case OpcodeCliente::UNIRSE:
             return lobby.unirse(pedido.nombre_partida, cola_actualizacion);
-        case TipoPedidoLobby::LISTAR:
+        case OpcodeCliente::LISTAR:
             return std::nullopt;
         default:
             throw std::invalid_argument("Pedido de lobby desconocido");
@@ -61,7 +61,7 @@ RespuestaLobby ClientHandler::armar_respuesta(
         const PedidoLobby& pedido, const std::optional<ResultadoUnion>& resultado) const {
     RespuestaLobby respuesta;
     respuesta.tipo = pedido.tipo;
-    if (pedido.tipo == TipoPedidoLobby::LISTAR) {
+    if (pedido.tipo == OpcodeCliente::LISTAR) {
         respuesta.exito = true;
         respuesta.partidas = lobby.listar();
         return respuesta;
