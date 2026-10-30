@@ -8,8 +8,8 @@ Emisor::Emisor(ProtocoloServidor& protocolo, ColaActualizacion& cola):
 void Emisor::run() {
     try {
         while (should_keep_running()) {
-            const JuegoSnapshot snapshot = cola.pop();
-            protocolo.enviar_snapshot(snapshot);
+            const MensajeServidor mensaje = cola.pop();
+            protocolo.enviar_mensaje(mensaje);
         }
     } catch (const ClosedQueue&) {
         // el ClientHandler cerro la cola

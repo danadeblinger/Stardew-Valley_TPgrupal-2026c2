@@ -7,7 +7,7 @@
 #include "common/common_queue.h"
 
 // cola de cada cliente
-using ColaActualizacion = Queue<JuegoSnapshot>;
+using ColaActualizacion = Queue<MensajeServidor>;
 // ver si la mejor referencia para usar es shared_ptr
 using ColaActualizacionPtr = std::shared_ptr<ColaActualizacion>;
 

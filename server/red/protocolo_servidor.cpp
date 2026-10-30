@@ -7,9 +7,13 @@
 
 ProtocoloServidor::ProtocoloServidor(Socket&& socket): Protocolo(std::move(socket)) {}
 
+// ------------------------
+// RECEPCIÓN DE LOBBY
+// ------------------------
+
 PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     PedidoLobby pedido;
-    pedido.tipo = TipoPedidoLobby::CREAR;
+    pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
     pedido.nombre_partida = recibir_string();
     pedido.max_jugadores = recibir_uint8();
     return pedido;
@@ -17,29 +21,93 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
 
 PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     PedidoLobby pedido;
-    pedido.tipo = TipoPedidoLobby::UNIRSE;
+    pedido.tipo = OpcodeCliente::UNIRSE;
     pedido.nombre_partida = recibir_string();
     return pedido;
 }
 
-std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido_lobby() {
-    const std::optional<std::uint8_t> opcode = intentar_recibir_uint8();
-    if (!opcode) {
+std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
+    const std::optional<std::uint8_t> opcode_recibido = intentar_recibir_uint8();
+    if (!opcode_recibido) {
         return std::nullopt;
     }
-    switch (*opcode) {
-        case static_cast<std::uint8_t>(TipoPedidoLobby::CREAR):
+
+    OpcodeCliente opcode = static_cast<OpcodeCliente>(*opcode_recibido);
+    switch (opcode) {
+        case OpcodeCliente::CREAR_PARTIDA:
             return recibir_pedido_crear();
-        case static_cast<std::uint8_t>(TipoPedidoLobby::UNIRSE):
+        case OpcodeCliente::UNIRSE:
             return recibir_pedido_unirse();
-        case static_cast<std::uint8_t>(TipoPedidoLobby::LISTAR): {
+        case OpcodeCliente::LISTAR: {
             PedidoLobby pedido;
-            pedido.tipo = TipoPedidoLobby::LISTAR;
+            pedido.tipo = OpcodeCliente::LISTAR;
             return pedido;
         }
         default:
-            throw std::invalid_argument("Pedido de lobby desconocido recibido del cliente");
+            throw std::invalid_argument("Opcode de lobby desconocido recibido del cliente");
     }
+}
+
+// --------------------------------
+// RECEPCIÓN DE ACCIONES DE JUEGO 
+// --------------------------------
+
+std::optional<Accion> ProtocoloServidor::recibir_accion() {
+    const std::optional<std::uint8_t> opcode_recibido = intentar_recibir_uint8();
+    if (!opcode_recibido) {
+        return std::nullopt;
+    }
+
+    OpcodeCliente opcode = static_cast<OpcodeCliente>(*opcode_recibido);
+    Accion accion;
+
+    switch (opcode) {
+        case OpcodeCliente::INICIAR_MOVIMIENTO: {
+            accion.tipo = TipoComando::COMENZAR_MOVIMIENTO;
+            std::uint8_t dir = recibir_uint8();
+            accion.direccion = static_cast<Direccion>(dir);
+            break;
+        }
+        case OpcodeCliente::DETENER_MOVIMIENTO: {
+            accion.tipo = TipoComando::DETENER_MOVIMIENTO;
+            break;
+        }
+        default:
+            throw std::invalid_argument("Opcode de acción de juego desconocido recibido");
+    }
+    return accion;
+}
+
+// -------------------------------
+// ENVIO DE RESPUESTAS Y MENSAJES 
+// -------------------------------
+
+void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY));
+    enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
+    
+    // Dependiendo del tipo de pedido, enviamos su payload correspondiente
+    if (respuesta.tipo == OpcodeCliente::CREAR_PARTIDA || respuesta.tipo == OpcodeCliente::UNIRSE) {
+        if (respuesta.exito) {
+            enviar_uint32(respuesta.id_jugador);
+        }
+    } else if (respuesta.tipo == OpcodeCliente::LISTAR) {
+        enviar_partidas(respuesta.partidas);
+    }
+}
+
+void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
+    std::visit(
+        [this](const auto& respuesta) {
+            using T = std::decay_t<decltype(respuesta)>;
+            if constexpr (std::is_same_v<T, JuegoSnapshot>) {
+                this->enviar_snapshot(respuesta); 
+            } else if constexpr (std::is_same_v<T, InventarioDTO>) {
+                this->enviar_inventario_datos(respuesta); 
+            }
+        },
+        mensaje
+    );
 }
 
 void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas) {
@@ -51,92 +119,31 @@ void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas
     }
 }
 
-void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) {
-    enviar_uint8(static_cast<std::uint8_t>(respuesta.tipo));
-    enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
-    switch (respuesta.tipo) {
-        case TipoPedidoLobby::CREAR:
-        case TipoPedidoLobby::UNIRSE:
-            if (respuesta.exito) {
-                enviar_uint32(respuesta.id_jugador);
-            }
-            break;
-        case TipoPedidoLobby::LISTAR:
-            enviar_partidas(respuesta.partidas);
-            break;
-        default:
-            throw std::invalid_argument("Tipo de respuesta de lobby desconocido");
-    }
-}
-
-TipoComando ProtocoloServidor::a_tipo_comando(std::uint8_t valor) const {
-    switch (valor) {
-        case COMENZAR_MOVIMIENTO:
-        case DETENER_MOVIMIENTO:
-            return static_cast<TipoComando>(valor);
-        default:
-            throw std::invalid_argument("Comando desconocido recibido del cliente");
-    }
-}
-
-Direccion ProtocoloServidor::a_direccion(std::uint8_t valor) const {
-    switch (valor) {
-        case ARRIBA:
-        case ABAJO:
-        case IZQUIERDA:
-        case DERECHA:
-        case ARRIBA_IZQUIERDA:
-        case ARRIBA_DERECHA:
-        case ABAJO_IZQUIERDA:
-        case ABAJO_DERECHA:
-            return static_cast<Direccion>(valor);
-        default:
-            throw std::invalid_argument("Direccion desconocida recibida del cliente");
-    }
-}
-
 void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadores) {
     enviar_uint16(static_cast<std::uint16_t>(jugadores.size()));
     for (const JugadorDTO& jugador: jugadores) {
         enviar_uint32(jugador.id);
         enviar_float(jugador.x);
         enviar_float(jugador.y);
-    }
-}
-
-void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
-    enviar_uint16(static_cast<std::uint16_t>(enemigos.size()));
-    for (const EnemigoDTO& enemigo: enemigos) {
-        enviar_uint32(enemigo.id);
-        enviar_float(enemigo.x);
-        enviar_float(enemigo.y);
-    }
-}
-
-void ProtocoloServidor::enviar_items(const std::vector<ItemDTO>& items) {
-    enviar_uint16(static_cast<std::uint16_t>(items.size()));
-    for (const ItemDTO& item: items) {
-        enviar_uint32(item.id);
-        enviar_uint8(static_cast<std::uint8_t>(item.tipo));
-        enviar_float(item.x);
-        enviar_float(item.y);
+        enviar_uint8(static_cast<std::uint8_t>(jugador.dir));
+        enviar_bool(jugador.esta_moviendose);
     }
 }
 
 void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
-    enviar_uint8(static_cast<std::uint8_t>(TipoMensajeServidor::SNAPSHOT));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::SNAPSHOT));
     enviar_jugadores(snapshot.jugadores);
-    enviar_enemigos(snapshot.enemigos);
-    enviar_items(snapshot.items);
+    //enviar_enemigos(snapshot.enemigos);
+    //enviar_items(snapshot.items);
 }
 
-std::optional<Accion> ProtocoloServidor::recibir_accion() {
-    const std::optional<std::uint8_t> tipo = intentar_recibir_uint8();
-    if (!tipo) {
-        return std::nullopt;
+void ProtocoloServidor::enviar_inventario_datos(const InventarioDTO& inventario) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::INVENTARIO));
+    enviar_uint8(inventario.capacidad_maxima);
+    enviar_uint16(static_cast<std::uint16_t>(inventario.casilleros.size()));
+    for (const auto& casillero : inventario.casilleros) {
+        enviar_uint8(static_cast<std::uint8_t>(casillero.objeto));
+        enviar_uint8(static_cast<std::uint8_t>(casillero.calidad));
+        enviar_uint8(casillero.cantidad);
     }
-    Accion accion;
-    accion.tipo = a_tipo_comando(*tipo);
-    accion.direccion = a_direccion(recibir_uint8());
-    return accion;
 }
