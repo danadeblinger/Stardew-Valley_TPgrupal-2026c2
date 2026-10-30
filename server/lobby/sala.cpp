@@ -70,6 +70,20 @@ void Sala::publicar_snapshot(const JuegoSnapshot& snapshot) {
     }
 }
 
+//Se manda el inventario modificado solo al id especificado
+bool Sala::publicar_inventario(std::uint32_t id, const InventarioDTO& inventario) {
+    std::lock_guard<std::mutex> lock(mtx);
+    const auto it = colas_jugadores.find(id);
+    if (it == colas_jugadores.end()) {
+        return true;  // el jugador ya se fue
+    }
+    try {
+        return it->second->try_push(inventario);
+    } catch (const ClosedQueue&) {
+        return true;
+    }
+}
+
 void Sala::cerrar() { 
     cola_comandos.close(); 
 }

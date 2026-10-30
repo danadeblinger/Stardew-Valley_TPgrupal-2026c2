@@ -8,6 +8,7 @@
 GameLoop::GameLoop(Sala& sala, const std::string& ruta_mapa):
     sala(sala), 
     ruta_mapa(ruta_mapa), 
+    juego();
     proxima_iteracion(0) {}
 
 void GameLoop::run() {
@@ -50,12 +51,21 @@ void GameLoop::tick(std::uint64_t iteracion) {
     procesar_comandos();
     avanzar_juego(iteracion);
     sala.publicar_snapshot(juego->get_snapshot());
+    publicar_inventarios();
+}
+
+void GameLoop::publicar_inventarios() {
+    for (const auto& [id, inventario]: juego.sacar_inventarios_modificados()) {
+        if (!sala.publicar_inventario(id, inventario)) {
+            juego.marcar_inventario_modificado(id);  // cola llena: reintenta en el proximo tick
+        }
+    }
 }
 
 void GameLoop::procesar_comandos() {
     std::optional<ComandoPtr> comando = sala.sacar_comando();
     while (comando) {
-        (*comando)->ejecutar(*juego);
+        (*comando)->ejecutar(juego);
         comando = sala.sacar_comando();
     }
 }
@@ -64,7 +74,8 @@ void GameLoop::avanzar_juego(std::uint64_t iteracion) {
     const std::uint64_t pendientes =
             std::min(iteracion - proxima_iteracion + 1, MAX_ACTUALIZACIONES_POR_TICK);
     for (std::uint64_t i = 0; i < pendientes; ++i) {
-        juego->actualizar(SEGUNDOS_POR_TICK);
+        juego.actualizar(SEGUNDOS_POR_TICK);
     }
     proxima_iteracion = iteracion + 1;
 }
+

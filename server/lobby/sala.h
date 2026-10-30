@@ -37,6 +37,9 @@ public:
 
     std::optional<ComandoPtr> sacar_comando();
 
+    // false si la cola del jugador estaba llena y no se pudo entregar
+    bool publicar_inventario(std::uint32_t id, const InventarioDTO& inventario);
+
     void publicar_snapshot(const JuegoSnapshot& snapshot);
 
     void cerrar();

@@ -18,7 +18,7 @@ private:
 
     Sala& sala;
     const std::string ruta_mapa;
-    std::optional<Juego> juego;
+    Juego juego;
     std::uint64_t proxima_iteracion;
 
     void run() override;
@@ -26,6 +26,7 @@ private:
     void tick(std::uint64_t iteracion);
     void procesar_comandos();
     void avanzar_juego(std::uint64_t iteracion);
+    void publicar_inventarios();
 
 public:
     GameLoop(Sala& sala, const std::string& ruta_mapa);

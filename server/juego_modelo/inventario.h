@@ -14,6 +14,7 @@ private:
     uint8_t capacidad_maxima;
     uint8_t apilamiento_maximo;
     std::vector<Casillero> casilleros; 
+    bool modificado; 
 
 public:
     Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo);
@@ -30,7 +31,9 @@ public:
     bool tiene_lugar_libre() const;  // hay algun casillero vacio
 
     InventarioDTO get_dto() const;
+    std::optional<InventarioDTO> get_dto_si_cambio();
 
+    void marcar_modificado();
     ~Inventario();
 };
 
