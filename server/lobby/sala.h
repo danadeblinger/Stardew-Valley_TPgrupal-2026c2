@@ -13,6 +13,7 @@
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
 #include "common/common_queue.h"
+#include "server/partida/comando.h"
 
 class Sala {
 private:
@@ -21,18 +22,24 @@ private:
     mutable std::mutex mtx;
     std::uint32_t proximo_id;
     std::map<std::uint32_t, ColaActualizacionPtr> colas_jugadores;
-    Queue<AccionDeJugador> cola_acciones;
+    Queue<ComandoPtr> cola_comandos;
+
+    ComandoPtr crear_comando(const AccionDeJugador& accion) const;
 
 public:
     Sala(const std::string& nombre, std::uint8_t max_jugadores);
 
     std::optional<std::uint32_t> agregar_jugador(const ColaActualizacionPtr& cola);
+    
     void quitar_jugador(std::uint32_t id);
+    
     void encolar_accion(const AccionDeJugador& accion);
-    std::optional<AccionDeJugador> sacar_accion();
 
-    // (para que use el game loop para mandar el estado a todos los jugadores)
+    std::optional<ComandoPtr> sacar_comando();
+
     void publicar_snapshot(const JuegoSnapshot& snapshot);
+
+    void cerrar();
 
     InfoPartida obtener_info() const;
 };

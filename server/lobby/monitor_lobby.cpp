@@ -3,6 +3,14 @@
 // Sacar cuando quite el reference_wrapper en ResultadoUNion y ponga la ref &
 #include <functional>  
 
+MonitorLobby::MonitorLobby(const std::string& ruta_mapa): ruta_mapa(ruta_mapa) {}
+
+MonitorLobby::~MonitorLobby() {
+    for (auto& entrada: partidas) {
+        entrada.second.detener();
+    }
+}
+
 std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const ColaActualizacionPtr& cola) {
     const std::optional<std::uint32_t> id = sala.agregar_jugador(cola);
     if (!id) {
@@ -11,35 +19,42 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const ColaActuali
     return ResultadoUnion{std::ref(sala), *id}; // el std::ref sacarlo 
 }
 
+// modularizar
 std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,
     std::uint8_t max_jugadores,
     const ColaActualizacionPtr& cola) {
+    
     if (max_jugadores == 0) {
         return std::nullopt;
     }
+    
     std::lock_guard<std::mutex> lock(mtx);
-    const auto resultado = salas.try_emplace(nombre, nombre, max_jugadores);
+    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, ruta_mapa);
+    
     if (!resultado.second) {
         return std::nullopt;
     }
-    return unir_a(resultado.first->second, cola);
+    
+    Partida& partida = resultado.first->second;
+    partida.iniciar();
+    return unir_a(partida.obtener_sala(), cola);
 }
 
 std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
     const ColaActualizacionPtr& cola) {
     std::lock_guard<std::mutex> lock(mtx);
-    const auto it = salas.find(nombre);
-    if (it == salas.end()) {
+    const auto it = partidas.find(nombre);
+    if (it == partidas.end()) {
         return std::nullopt;
     }
-    return unir_a(it->second, cola);
+    return unir_a(it->second.obtener_sala(), cola);
 }
 
 std::vector<InfoPartida> MonitorLobby::listar() const {
     std::lock_guard<std::mutex> lock(mtx);
     std::vector<InfoPartida> lista;
-    lista.reserve(salas.size());
-    for (const auto& entrada: salas) {
+    lista.reserve(partidas.size());
+    for (const auto& entrada: partidas) {
         lista.push_back(entrada.second.obtener_info());
     }
     return lista;
