@@ -14,7 +14,7 @@ private:
     GameLoop game_loop;
 
 public:
-    Partida(const std::string& nombre, std::uint8_t max_jugadores, const std::string& ruta_mapa);
+    Partida(const std::string& nombre, std::uint8_t max_jugadores, const GestorMapas& gestor);
     Partida(const Partida&) = delete;
     Partida& operator=(const Partida&) = delete;
 

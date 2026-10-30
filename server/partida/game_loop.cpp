@@ -5,15 +5,13 @@
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const std::string& ruta_mapa):
+GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa):
     sala(sala), 
-    ruta_mapa(ruta_mapa), 
-    juego();
+    juego(gestor_mapa),
     proxima_iteracion(0) {}
 
 void GameLoop::run() {
     try {
-        juego.emplace(ruta_mapa);
         bucle();
     } catch (...) {
         sala.cerrar(); 
@@ -50,7 +48,7 @@ void GameLoop::bucle() {
 void GameLoop::tick(std::uint64_t iteracion) {
     procesar_comandos();
     avanzar_juego(iteracion);
-    sala.publicar_snapshot(juego->get_snapshot());
+    sala.publicar_snapshot(juego.get_snapshot());
     publicar_inventarios();
 }
 

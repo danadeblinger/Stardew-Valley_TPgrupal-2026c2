@@ -16,12 +16,12 @@
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
-    const std::string ruta_mapa;
+    const GestorMapas& gestor_mapas;       
     std::map<std::string, Partida> partidas;
     std::optional<ResultadoUnion> unir_a(Sala& sala, const ColaActualizacionPtr& cola);
-
+    
 public:
-    explicit MonitorLobby(const std::string& ruta_mapa);
+    explicit MonitorLobby(const GestorMapas& gestor_mapas);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
 

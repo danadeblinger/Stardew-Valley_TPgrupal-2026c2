@@ -17,7 +17,6 @@ private:
     using Duracion = Reloj::duration;
 
     Sala& sala;
-    const std::string ruta_mapa;
     Juego juego;
     std::uint64_t proxima_iteracion;
 
@@ -29,7 +28,7 @@ private:
     void publicar_inventarios();
 
 public:
-    GameLoop(Sala& sala, const std::string& ruta_mapa);
+    GameLoop(Sala& sala, const GestorMapas& gestor_mapa);
 };
 
 #endif

@@ -3,7 +3,7 @@
 // Sacar cuando quite el reference_wrapper en ResultadoUNion y ponga la ref &
 #include <functional>  
 
-MonitorLobby::MonitorLobby(const std::string& ruta_mapa): ruta_mapa(ruta_mapa) {}
+MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas): gestor_mapas(gestor_mapas) {}
 
 MonitorLobby::~MonitorLobby() {
     for (auto& entrada: partidas) {
@@ -29,7 +29,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     }
     
     std::lock_guard<std::mutex> lock(mtx);
-    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, ruta_mapa);
+    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas);
     
     if (!resultado.second) {
         return std::nullopt;
