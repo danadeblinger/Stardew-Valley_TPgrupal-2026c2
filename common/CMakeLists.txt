@@ -11,6 +11,7 @@ target_sources(taller_common
     # .h files
     common_constantes.h
     common_comandos.h
+    common_opcodes_protocolo.h
     common_dtos.h
     common_liberror.h
     common_mensajes.h

@@ -1,0 +1,29 @@
+target_sources(taller_server
+    PRIVATE
+    # .cpp files
+    mapas/mapa.cpp
+    personaje.cpp
+    gestor_mapas.cpp
+    hitbox.cpp
+    inventario.cpp
+    juego.cpp
+    jugador.cpp
+    lector_mapa.cpp
+    registro_objetos.cpp
+    resultado_comando.cpp
+    PUBLIC
+    # .h files
+    mapas/mapa.h
+    casillero.h
+    personaje.h
+    envio_mensaje.h
+    gestor_mapas.h
+    hitbox.h
+    inventario.h
+    juego.h
+    jugador.h
+    lector_mapa.h
+    registro_objetos.h
+    resultado_comando.h
+)
+
