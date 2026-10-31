@@ -2,7 +2,8 @@
 
 #include <stdexcept>
 #include <utility>
-
+#include <type_traits>
+#include <variant>
 #include "common/common_constantes.h"
 
 ProtocoloServidor::ProtocoloServidor(Socket&& socket): Protocolo(std::move(socket)) {}
@@ -101,13 +102,12 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
         [this](const auto& respuesta) {
             using T = std::decay_t<decltype(respuesta)>;
             if constexpr (std::is_same_v<T, JuegoSnapshot>) {
-                this->enviar_snapshot(respuesta); 
-            } else if constexpr (std::is_same_v<T, InventarioDTO>) {
-                this->enviar_inventario_datos(respuesta); 
+                this->enviar_snapshot(respuesta);
+            } else if constexpr (std::is_same_v<T, JugadorCreadoMensaje>) {
+                this->enviar_jugador_creado(respuesta);
             }
         },
-        mensaje
-    );
+        mensaje);
 }
 
 void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas) {
@@ -138,7 +138,7 @@ void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
 }
 
 void ProtocoloServidor::enviar_inventario_datos(const InventarioDTO& inventario) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::INVENTARIO));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::INVENTARIO_ACTUALIZACION));
     enviar_uint8(inventario.capacidad_maxima);
     enviar_uint16(static_cast<std::uint16_t>(inventario.casilleros.size()));
     for (const auto& casillero : inventario.casilleros) {
@@ -146,4 +146,27 @@ void ProtocoloServidor::enviar_inventario_datos(const InventarioDTO& inventario)
         enviar_uint8(static_cast<std::uint8_t>(casillero.calidad));
         enviar_uint8(casillero.cantidad);
     }
+}
+
+void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::MAPA_DATA));
+    enviar_string(mapa.nombre);
+    enviar_uint16(mapa.ancho_tiles);
+    enviar_uint16(mapa.alto_tiles);
+    for (const TipoTerreno tile: mapa.terreno) {
+        enviar_uint8(static_cast<std::uint8_t>(tile));
+    }
+    enviar_uint16(static_cast<std::uint16_t>(mapa.objetos.size()));
+    for (const ObjetoMapaDTO& objeto: mapa.objetos) {
+        enviar_uint8(objeto.tipo);
+        enviar_float(objeto.x);
+        enviar_float(objeto.y);
+    }
+}
+
+void ProtocoloServidor::enviar_jugador_creado(const JugadorCreadoMensaje& mensaje) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::JUGADOR_CREADO));
+    enviar_uint32(mensaje.id_jugador);
+    enviar_mapa(mensaje.mapa);
+    enviar_inventario_datos(mensaje.inventario);
 }

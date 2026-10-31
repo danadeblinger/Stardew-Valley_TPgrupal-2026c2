@@ -24,6 +24,8 @@ private:
     void enviar_partidas(const std::vector<InfoPartida>& partidas);
     void enviar_jugadores(const std::vector<JugadorDTO>& jugadores);
     void enviar_snapshot(const JuegoSnapshot& snapshot);
+    void enviar_mapa(const MapaDatosDTO& mapa);
+    void enviar_jugador_creado(const JugadorCreadoMensaje& jugador_creado_mensaje);
     //void enviar_enemigos(const std::vector<EnemigoDTO>& enemigos);
     //void enviar_items(const std::vector<ObjetoDTO>& items);
     void enviar_inventario_datos(const InventarioDTO& inventario);

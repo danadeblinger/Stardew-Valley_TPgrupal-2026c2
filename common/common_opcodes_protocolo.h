@@ -27,16 +27,20 @@ enum class OpcodeServidor : std::uint8_t {
     //   CREAR_PARTIDA / UNIRSE, exito=0 : (sin payload)
 
     RESPUESTA_LOBBY = 0x01,
- 
-    MAPA_DATA= 0x02,
+
+    // Se envia: JUGADOR_CREADO | id_jugador | MAPA_DATA | datos del mapa| INVENTARIO_ACTUALIZACION | datos_inventario
+    //Ver en protocolo servidor
+    JUGADOR_CREADO = 0x02,
+    
+    MAPA_DATA= 0x03,
  
     // Juego
     // SNAPSHOT | cant_jugadores [ id | x | y ]*cant_jugadores
     SNAPSHOT = 0x10,
 
-    // INVENTARIO | cant_casilleros [ tipo_objeto | cantidad ]*cant_casilleros
+    // INVENTARIO |  capacidad_maxima | cant_casilleros [ objeto |  calidad |  cantidad ] 
     // Solo se envia al dueño: al unirse y cada vez que su inventario cambia
-    INVENTARIO = 0x11,
+    INVENTARIO_ACTUALIZACION = 0x11,
 };
  
 #endif

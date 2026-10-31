@@ -30,10 +30,15 @@ struct RespuestaLobby {
 
 struct Accion {
     TipoComando tipo = COMENZAR_MOVIMIENTO;
-    Direccion direccion = ARRIBA;
+    Direccion direccion = Direccion::ARRIBA;
 };
 
-// Lo que el Emisor saca de la cola de cada cliente y manda por el socket
-using MensajeServidor = std::variant<JuegoSnapshot, InventarioDTO>;
+struct JugadorCreadoMensaje {
+    std::uint32_t id_jugador = 0;
+    MapaDatosDTO mapa;
+    InventarioDTO inventario; //Inventario inicial
+};
+
+using MensajeServidor = std::variant<JuegoSnapshot, JugadorCreadoMensaje>;
 
 #endif

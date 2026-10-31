@@ -19,12 +19,9 @@ public:
 
     GestorMapas(const GestorMapas&) = delete;
     GestorMapas& operator=(const GestorMapas&) = delete;
-
-    // Para el servidor 
+    
     const Mapa& obtener_mapa(const std::string& nombre) const;
 
-    // Para enviar la data al cliente
-    MapaDatosDTO obtener_datos_mapa(const std::string& nombre) const;
 };
 
 #endif

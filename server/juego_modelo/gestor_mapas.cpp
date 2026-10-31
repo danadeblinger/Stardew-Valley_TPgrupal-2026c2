@@ -33,7 +33,3 @@ const Mapa& GestorMapas::obtener_mapa(const std::string& nombre) const {
     }
     return it->second;
 }
-
-MapaDatosDTO GestorMapas::obtener_datos_mapa(const std::string& nombre) const {
-    return obtener_mapa(nombre).get_dto();
-}
