@@ -5,7 +5,7 @@
 Inventario::Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo):
         capacidad_maxima(capacidad_maxima),
         apilamiento_maximo(apilamiento_maximo),
-        casilleros(capacidad_maxima), modificado(true) {}
+        casilleros(capacidad_maxima){}
 
 uint8_t Inventario::guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
     // Buscamos si hay un slot con ese objeto
@@ -91,14 +91,5 @@ InventarioDTO Inventario::get_dto() const {
     }
     return dto;
 }
-std::optional<InventarioDTO> Inventario::get_dto_si_cambio() {
-    if (!modificado) {
-        return std::nullopt;
-    }
-    modificado = false;
-    return get_dto();
-}
-
-void Inventario::marcar_modificado() { modificado = true; }
 
 Inventario::~Inventario() {}
