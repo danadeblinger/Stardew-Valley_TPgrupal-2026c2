@@ -83,8 +83,5 @@ constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
 
-// ESTO ES SOLO PARA LAS PRUEBAS PERO SE DEFINE EN EL MAPA
-constexpr float POSICION_INICIAL_X = 640.0F;
-constexpr float POSICION_INICIAL_Y = 640.0F;
 
 #endif
