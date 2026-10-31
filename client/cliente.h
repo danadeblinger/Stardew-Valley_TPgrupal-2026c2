@@ -1,15 +1,20 @@
 #ifndef CLIENTE_H
 #define CLIENTE_H
 
-#include "common/common_protocolo.h"
+#include "protocolo_cliente.h"
 
 class Cliente {
 private:
-    Protocolo protocolo;
-
+    ProtocoloCliente protocolo;
 public:
     // Crea el cliente y lo conecta al servidor.
     Cliente(const char* hostname, const char* puerto);
+
+    // Envia una accion de movimiento
+    void enviar_accion(const Accion& accion);
+
+    //recibe el estado actual del juego
+    JuegoSnapshot recibir_snapshot();
 };
 
 #endif

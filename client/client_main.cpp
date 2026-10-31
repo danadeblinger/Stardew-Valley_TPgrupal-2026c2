@@ -1,28 +1,31 @@
-
 #include <iostream>
 #include <exception>
 
 #include <SDL2pp/SDL2pp.hh>
 #include "client_evento.h"
+#include "cliente.h"
+#include "common/common_comandos.h"
 
 int main() try {
     SDL2pp::SDL sdl(SDL_INIT_VIDEO);
+    Cliente cliente("localhost", "8080");
 
     SDL2pp::Window ventana(
-        "Prueba de teclado",
+        "Prueba de movimiento",
         SDL_WINDOWPOS_UNDEFINED,
         SDL_WINDOWPOS_UNDEFINED,
         640, 480,
         SDL_WINDOW_RESIZABLE
     );
 
-   SDL2pp::Renderer renderizador(
-    ventana, -1, SDL_RENDERER_SOFTWARE
+    SDL2pp::Renderer renderizador(
+        ventana, -1, SDL_RENDERER_SOFTWARE
     );
 
-    std::cout << "Prueba de teclado iniciada.\n";
-    std::cout << "Usa W, A, S y D para moverte.\n";
-    std::cout << "Presiona Escape para salir.\n" << std::flush;
+    std::cout << "Prueba de movimiento iniciada.\n";
+    std::cout << "Mantené W, A, S o D para moverte.\n";
+    std::cout << "Soltá la tecla para detenerte.\n";
+    std::cout << "Presioná Escape para salir.\n" << std::flush;
 
     bool en_ejecucion = true;
 
@@ -30,41 +33,55 @@ int main() try {
         SDL_Event evento;
 
         while (SDL_PollEvent(&evento)) {
-            Movimiento movimiento = procesar_evento(evento);
+            EventoMovimiento resultado = procesar_evento(evento);
 
-            switch (movimiento) {
+            if (resultado.movimiento == Movimiento::SALIR) {
+                en_ejecucion = false;
+                break;
+            }
+
+            if (resultado.movimiento == Movimiento::NINGUNO) {
+                continue;
+            }
+
+            Accion accion;
+            if (resultado.tecla_presionada) {
+                accion.tipo = COMENZAR_MOVIMIENTO;
+            } else {
+                accion.tipo = DETENER_MOVIMIENTO;
+            }
+
+            switch (resultado.movimiento) {
             case Movimiento::ARRIBA:
-                std::cout << "Movimiento: arriba\n";
+                accion.direccion = ARRIBA;
                 break;
 
             case Movimiento::ABAJO:
-                std::cout << "Movimiento: abajo\n";
+                accion.direccion = ABAJO;
                 break;
 
             case Movimiento::IZQUIERDA:
-                std::cout << "Movimiento: izquierda\n";
+                accion.direccion = IZQUIERDA;
                 break;
 
             case Movimiento::DERECHA:
-                std::cout << "Movimiento: derecha\n";
+                accion.direccion = DERECHA;
                 break;
-
-            case Movimiento::SALIR:
-                en_ejecucion = false;
-                break;
-
-            case Movimiento::NINGUNO:
-                break;
+            
+            default:
+                continue;
             }
+            cliente.enviar_accion(accion);
         }
 
         renderizador.Clear();
         renderizador.Present();
+
         SDL_Delay(1);
     }
 
     return 0;
-} catch (const std::exception&) {
-    std::cerr << "Error" << '\n';
+} catch (const std::exception& e) {
+    std::cerr << "Error" << e.what() << '\n';
     return 1;
 }
