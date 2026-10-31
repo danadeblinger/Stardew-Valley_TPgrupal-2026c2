@@ -1,4 +1,3 @@
-
 #ifndef CLIENT_EVENTO_H
 #define CLIENT_EVENTO_H
 
@@ -13,6 +12,11 @@ enum class Movimiento {
     SALIR
 };
 
-Movimiento procesar_evento(const SDL_Event& evento);
+struct EventoMovimiento {
+    Movimiento movimiento;
+    bool tecla_presionada;
+};
+
+EventoMovimiento procesar_evento(const SDL_Event& evento);
 
 #endif
