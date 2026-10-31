@@ -9,7 +9,7 @@ enum TipoComando : std::uint8_t {
 
 };
 
-enum Direccion : std::uint8_t {
+enum class Direccion : std::uint8_t {
     ARRIBA = 0x01,
     ABAJO = 0x02,
     IZQUIERDA = 0x03,
