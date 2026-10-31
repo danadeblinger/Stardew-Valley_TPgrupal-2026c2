@@ -13,11 +13,7 @@ enum Direccion : std::uint8_t {
     ARRIBA = 0x01,
     ABAJO = 0x02,
     IZQUIERDA = 0x03,
-    DERECHA = 0x04,
-    ARRIBA_IZQUIERDA = 0x05,
-    ARRIBA_DERECHA = 0x06,
-    ABAJO_IZQUIERDA = 0x07,
-    ABAJO_DERECHA = 0x08
+    DERECHA = 0x04
 };
 
 #endif
