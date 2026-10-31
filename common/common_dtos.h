@@ -3,8 +3,9 @@
 
 #include <cstdint>
 #include <vector>
-
+#include <string>
 #include "common_constantes.h"
+#include "common_comandos.h"
 
 struct ObjetoMapaDTO {
     std::uint8_t tipo;  
