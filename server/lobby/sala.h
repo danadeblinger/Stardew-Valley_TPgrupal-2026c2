@@ -1,4 +1,3 @@
-// sala.h
 #ifndef SALA_H
 #define SALA_H
 
@@ -37,10 +36,9 @@ public:
 
     std::optional<ComandoPtr> sacar_comando();
 
-    // false si la cola del jugador estaba llena y no se pudo entregar
-    bool publicar_inventario(std::uint32_t id, const InventarioDTO& inventario);
+    void enviar_a(std::uint32_t id, const MensajeServidor& mensaje);
 
-    void publicar_snapshot(const JuegoSnapshot& snapshot);
+    void enviar_a_todos(const MensajeServidor& mensaje);
 
     void cerrar();
 

@@ -15,7 +15,7 @@ private:
 
 public:
     explicit ComandoCrearJugador(std::uint32_t id_jugador);
-    void ejecutar(Juego& juego) override;
+    ResultadoComando ejecutar(Juego& juego) override;
 };
 
 
@@ -25,7 +25,7 @@ private:
 
 public:
     explicit ComandoRemoverJugador(std::uint32_t id_jugador);
-    void ejecutar(Juego& juego) override;
+    ResultadoComando ejecutar(Juego& juego) override;
 };
 
 
@@ -36,7 +36,7 @@ private:
 
 public:
     ComandoIniciarMovimiento(std::uint32_t id_jugador, Direccion direccion);
-    void ejecutar(Juego& juego) override;
+    ResultadoComando ejecutar(Juego& juego) override;
 };
 
 
@@ -46,7 +46,7 @@ private:
 
 public:
     explicit ComandoDetenerMovimiento(std::uint32_t id_jugador);
-    void ejecutar(Juego& juego) override;
+    ResultadoComando ejecutar(Juego& juego) override;
 };
 
 #endif

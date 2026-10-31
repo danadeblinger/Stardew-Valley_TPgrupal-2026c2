@@ -3,13 +3,15 @@
 
 #include <memory>
 
+#include "server/juego_modelo/resultado_comando.h"
+
 class Juego;
 
 // me baso en el patron Command
 class Comando {
 public:
     virtual ~Comando() = default;
-    virtual void ejecutar(Juego& juego) = 0;
+    virtual ResultadoComando ejecutar(Juego& juego) = 0;
 };
 
 using ComandoPtr = std::shared_ptr<Comando>;

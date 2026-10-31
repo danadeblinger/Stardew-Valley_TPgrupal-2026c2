@@ -48,22 +48,15 @@ void GameLoop::bucle() {
 void GameLoop::tick(std::uint64_t iteracion) {
     procesar_comandos();
     avanzar_juego(iteracion);
-    sala.publicar_snapshot(juego.get_snapshot());
-    publicar_inventarios();
+    publicar_snapshot();
 }
 
-void GameLoop::publicar_inventarios() {
-    for (const auto& [id, inventario]: juego.sacar_inventarios_modificados()) {
-        if (!sala.publicar_inventario(id, inventario)) {
-            juego.marcar_inventario_modificado(id);  // cola llena: reintenta en el proximo tick
-        }
-    }
-}
+
 
 void GameLoop::procesar_comandos() {
     std::optional<ComandoPtr> comando = sala.sacar_comando();
     while (comando) {
-        (*comando)->ejecutar(juego);
+        despachar((*comando)->ejecutar(juego));
         comando = sala.sacar_comando();
     }
 }
@@ -72,8 +65,33 @@ void GameLoop::avanzar_juego(std::uint64_t iteracion) {
     const std::uint64_t pendientes =
             std::min(iteracion - proxima_iteracion + 1, MAX_ACTUALIZACIONES_POR_TICK);
     for (std::uint64_t i = 0; i < pendientes; ++i) {
-        juego.actualizar(SEGUNDOS_POR_TICK);
+        despachar(juego.actualizar(SEGUNDOS_POR_TICK));
     }
     proxima_iteracion = iteracion + 1;
 }
+void GameLoop::publicar_snapshot() {
+    const MensajeServidor snapshot = juego.get_snapshot();
+    for (const std::uint32_t id: juego.ids_jugadores()) {
+        sala.enviar_a(id, snapshot);
+    }
+}
 
+void GameLoop::despachar(const ResultadoComando& resultado) {
+    for (const EnvioMensaje& envio: resultado.get_envios()) {
+        std::visit([&](const auto& destino) { enviar(destino, envio.mensaje); }, envio.destino);
+    }
+}
+
+void GameLoop::enviar(const AJugador& destino, const MensajeServidor& mensaje) {
+    sala.enviar_a(destino.id, mensaje);
+}
+
+void GameLoop::enviar(const ATodos&, const MensajeServidor& mensaje) {
+    sala.enviar_a_todos(mensaje);
+}
+
+void GameLoop::enviar(const AMapa& destino, const MensajeServidor& mensaje) {
+    for (const std::uint32_t id: juego.ids_en_mapa(destino.nombre)) {
+        sala.enviar_a(id, mensaje);
+    }
+}

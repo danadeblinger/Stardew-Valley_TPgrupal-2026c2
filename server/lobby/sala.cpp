@@ -4,7 +4,7 @@
 #include <stdexcept>
 
 #include "common/common_constantes.h"
-#include "server/partida/comandos_juego.h"
+#include "server/partida/comandos/comandos_juego.h"
 
 Sala::Sala(const std::string& nombre, std::uint8_t max_jugadores):
         nombre(nombre),
@@ -59,28 +59,27 @@ std::optional<ComandoPtr> Sala::sacar_comando() {
     return comando;
 }
 
-void Sala::publicar_snapshot(const JuegoSnapshot& snapshot) {
-    std::lock_guard<std::mutex> lock(mtx);
-    for (auto& entrada: colas_jugadores) {
-        try {
-            entrada.second->try_push(snapshot);
-        } catch (const ClosedQueue&) {
-
-        }
-    }
-}
-
-//Se manda el inventario modificado solo al id especificado
-bool Sala::publicar_inventario(std::uint32_t id, const InventarioDTO& inventario) {
+void Sala::enviar_a(std::uint32_t id, const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
     const auto it = colas_jugadores.find(id);
     if (it == colas_jugadores.end()) {
-        return true;  // el jugador ya se fue
+        return;  // el jugador ya se fue
     }
     try {
-        return it->second->try_push(inventario);
+        it->second->try_push(mensaje);
     } catch (const ClosedQueue&) {
-        return true;
+        // el cliente se esta desconectando
+    }
+}
+
+void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
+    std::lock_guard<std::mutex> lock(mtx);
+    for (auto& [id, cola]: colas_jugadores) {
+        try {
+            cola->try_push(mensaje);
+        } catch (const ClosedQueue&) {
+            // el cliente se esta desconectando
+        }
     }
 }
 
