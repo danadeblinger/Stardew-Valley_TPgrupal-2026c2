@@ -6,13 +6,13 @@ Posicion::Posicion(float x, float y): x(x), y(y) {}
 
 Posicion Posicion::desplazar_a(Direccion direccion, float distancia) const {
     switch (direccion) {
-        case ARRIBA:
-            return Posicion(x, y + distancia);
-        case ABAJO:
+        case Direccion::ARRIBA:
             return Posicion(x, y - distancia);
-        case DERECHA:
+        case Direccion::ABAJO:
+            return Posicion(x, y + distancia);
+        case Direccion::DERECHA:
             return Posicion(x + distancia, y);
-        case IZQUIERDA:
+        case Direccion::IZQUIERDA:
             return Posicion(x - distancia, y);
         default:
             return Posicion(x, y);
