@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "juego_modelo/hitbox.h"
+#include "server/juego_modelo/hitbox.h"
 
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
@@ -44,12 +44,11 @@ public:
  
     // true si la hitbox entra en el mapa, pisa solo terreno transitable y no toca ningun obstaculo
     bool puede_ocupar(const Hitbox& hitbox) const;
- 
-    // Puntos de aparicion en pixeles. Quien decide cual usar es el Juego
-    std::size_t cantidad_de_apariciones() const;
-    Posicion obtener_aparicion(std::size_t indice) const;
- 
     
+    std::size_t cantidad_de_apariciones() const;
+    Posicion get_aparicion(std::size_t indice) const;
+ 
+
     MapaDatosDTO get_dto() const;
 };
  

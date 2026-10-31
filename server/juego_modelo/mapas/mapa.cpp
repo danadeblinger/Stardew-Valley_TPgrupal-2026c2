@@ -89,9 +89,7 @@ bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
 
 std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
 
-Posicion Mapa::obtener_aparicion(std::size_t indice) const {
-    return apariciones[indice % apariciones.size()];
-}
+Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
 
 MapaDatosDTO Mapa::get_dto() const {
     MapaDatosDTO dto;
