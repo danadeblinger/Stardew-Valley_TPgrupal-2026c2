@@ -5,7 +5,7 @@
 #include <utility>
 
 #include "common/common_constantes.h"
-#include "lector_mapas.h"
+#include "lector_mapa.h"
 
 
 GestorMapas::GestorMapas(const std::string& directorio) { cargar_mapas(directorio); }
