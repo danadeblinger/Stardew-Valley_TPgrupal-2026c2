@@ -28,7 +28,8 @@ enum class OpcodeServidor : std::uint8_t {
 
     RESPUESTA_LOBBY = 0x01,
 
-    // Se envia: JUGADOR_CREADO | id_jugador | MAPA_DATA | datos del mapa| INVENTARIO_ACTUALIZACION | datos_inventario
+    // Se envia: JUGADOR_CREADO | id_jugador | MAPA_DATA | datos del mapa |
+    // INVENTARIO_ACTUALIZACION | datos_inventario
     //Ver en protocolo servidor
     JUGADOR_CREADO = 0x02,
     

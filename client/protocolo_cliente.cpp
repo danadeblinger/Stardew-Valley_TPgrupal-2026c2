@@ -133,7 +133,7 @@ std::vector<ObjetoDTO> ProtocoloCliente::recibir_items() {
 }
 JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     const std::uint8_t tipo = recibir_uint8();
-    if(tipo != static_cast<std::uint8_t>(OpcodeServidor::SNAPSHOT)){
+    if (tipo != static_cast<std::uint8_t>(OpcodeServidor::SNAPSHOT)){
         throw std::runtime_error("Error en el tipo de mensaje recibido del servidor");
     }
     JuegoSnapshot snapshot;

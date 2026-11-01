@@ -10,4 +10,4 @@ void Cliente::enviar_accion(const Accion& accion) {
 
 JuegoSnapshot Cliente::recibir_snapshot() {
     return protocolo.recibir_snapshot();
-}    
+}

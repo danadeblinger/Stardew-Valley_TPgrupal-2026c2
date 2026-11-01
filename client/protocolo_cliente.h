@@ -5,6 +5,7 @@
 #include "common/common_mensajes.h"
 #include "common/common_dtos.h"
 
+#include <vector>
 
 class ProtocoloCliente : public Protocolo {
 private:

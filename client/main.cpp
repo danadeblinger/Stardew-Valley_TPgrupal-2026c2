@@ -15,12 +15,10 @@ int main() try {
         SDL_WINDOWPOS_UNDEFINED,
         SDL_WINDOWPOS_UNDEFINED,
         640, 480,
-        SDL_WINDOW_RESIZABLE
-    );
+        SDL_WINDOW_RESIZABLE);
 
     SDL2pp::Renderer renderizador(
-        ventana, -1, SDL_RENDERER_SOFTWARE
-    );
+        ventana, -1, SDL_RENDERER_SOFTWARE);
 
     std::cout << "Prueba de movimiento iniciada.\n";
     std::cout << "Mantené W, A, S o D para moverte.\n";
