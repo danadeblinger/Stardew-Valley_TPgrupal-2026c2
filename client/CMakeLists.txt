@@ -1,11 +1,11 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
-    client_main.cpp
-    client_evento.cpp
+    cliente_evento.cpp
+    main.cpp
     protocolo_cliente.cpp
     PUBLIC
     cliente.h
-    client_evento.h
+    cliente_evento.h
     protocolo_cliente.h
 )

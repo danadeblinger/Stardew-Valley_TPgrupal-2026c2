@@ -1,4 +1,4 @@
-#include "client_evento.h"
+#include "cliente_evento.h"
 
 EventoMovimiento procesar_evento(const SDL_Event& evento) {
     if (evento.type == SDL_QUIT) {

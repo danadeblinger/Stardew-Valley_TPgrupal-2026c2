@@ -1,5 +1,5 @@
-#ifndef CLIENT_EVENTO_H
-#define CLIENT_EVENTO_H
+#ifndef CLIENTE_EVENTO_H
+#define CLIENTE_EVENTO_H
 
 #include <SDL2/SDL.h>
 

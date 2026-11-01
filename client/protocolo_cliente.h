@@ -12,7 +12,7 @@ private:
     std::vector<InfoPartida> recibir_lista_partidas();
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
-    std::vector<ItemDTO> recibir_items();
+    std::vector<ObjetoDTO> recibir_items();
 public:
     explicit ProtocoloCliente(Socket&& socket);
 
