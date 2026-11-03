@@ -73,6 +73,7 @@ enum class TipoObstaculo : std::uint8_t { ROCA = 0, ARBOL = 1, CABANIA = 2 };
 
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
+constexpr int ARGC_CLIENTE = 1;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;

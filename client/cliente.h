@@ -18,7 +18,7 @@ private:
     SDL2pp::SDL sdl;
     ProtocoloCliente protocolo;
 
-    bool running;
+    bool en_ejecucion;
 public:
     Cliente(const char* hostname, const char* puerto);
     Cliente(const Cliente&) = delete;

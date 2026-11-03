@@ -1,11 +1,12 @@
 #include <thread>
 
+#include "cliente_evento.h"
 #include "cliente.h"
 
 Cliente::Cliente(const char* hostname, const char* puerto):
     sdl(SDL_INIT_VIDEO),
     protocolo(Socket(hostname, puerto)),
-    running(true)
+    en_ejecucion(true)
 {}
 
 void Cliente::ejecutar() {
@@ -20,16 +21,70 @@ void Cliente::ejecutar() {
     SDL2pp::Renderer renderizador(
         ventana, -1, SDL_RENDERER_SOFTWARE);
 
+    std::cout << "Prueba de movimiento iniciada.\n";
+    std::cout << "Mantené W, A, S o D para moverte.\n";
+    std::cout << "Soltá la tecla para detenerte.\n";
+    std::cout << "Presioná Escape para salir.\n" << std::flush;
+
     const Duracion delta =
         std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
     Reloj::time_point t_inicio, t_final;
 
-    while (this->running) {
+    while (this->en_ejecucion) {
         t_inicio = Reloj::now();
 
-        
+        SDL_Event evento;
 
+        while (SDL_PollEvent(&evento)) {
+            EventoMovimiento resultado = procesar_evento(evento);
 
+            if (resultado.movimiento == Movimiento::SALIR) {
+                en_ejecucion = false;
+                break;
+            }
+
+            if (resultado.movimiento == Movimiento::NINGUNO) {
+                continue;
+            }
+
+            Accion accion;
+            if (resultado.tecla_presionada) {
+                accion.tipo = COMENZAR_MOVIMIENTO;
+            } else {
+                accion.tipo = DETENER_MOVIMIENTO;
+            }
+
+            switch (resultado.movimiento) {
+            case Movimiento::ARRIBA:
+                std::cout << "tecla w presionada" << '\n';
+                accion.direccion = Direccion::ARRIBA;
+                break;
+
+            case Movimiento::ABAJO:
+                std::cout << "tecla s presionada" << '\n';
+                accion.direccion = Direccion::ABAJO;
+                break;
+
+            case Movimiento::IZQUIERDA:
+                std::cout << "tecla a presionada" << '\n';
+                accion.direccion = Direccion::IZQUIERDA;
+                break;
+
+            case Movimiento::DERECHA:
+                std::cout << "tecla d presionada" << '\n';
+                accion.direccion = Direccion::DERECHA;
+                break;
+            
+            default:
+                continue;
+            }
+            this->enviar_accion(accion);
+        }
+
+        renderizador.Clear();
+        renderizador.Present();
+
+        SDL_Delay(1);
 
 
         t_final = Reloj::now();

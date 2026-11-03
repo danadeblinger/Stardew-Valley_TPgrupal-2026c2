@@ -7,6 +7,7 @@
 #include <SDL2/SDL.h>
 
 enum class TipoPantalla : std::uint8_t {
+    NINGUNA = 0x00,
     TITULO = 0x01,
     JUEGO = 0x03,
 };
@@ -22,6 +23,7 @@ public:
     Pantalla(const Pantalla&) = delete;
     Pantalla& operator=(const Pantalla&) = delete;
 
+    //puede pedir cambio de pantalla
     virtual TipoPantalla manejar_evento(const SDL_Event& evento) = 0;
 
     virtual void actualizar() {}
