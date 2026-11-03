@@ -14,19 +14,26 @@ private:
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
     std::vector<ObjetoDTO> recibir_items();
+
+    // Envia un pedido al lobby
+    void enviar_pedido_lobby(const PedidoLobby& pedido);
+
+    // Envia el opcode de inicio de movimiento junto con la direccion
+    void enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje);
+
+    // Envia el opcode para detener el movimiento, sin datos adicionales
+    void enviar_detener_movimiento(const DetenerMovimientoMensaje&);
 public:
     explicit ProtocoloCliente(Socket&& socket);
 
-    // Envía una acción de movimiento al servidor.
-    void enviar_accion(const Accion& accion);
+    // Envia cualquier mensaje del cliente al servidor
+    void enviar_mensaje(const MensajeCliente& mensaje);
 
-    // Recibe un snapshot del servidor.
+    // Recibe un snapshot del servidor
     JuegoSnapshot recibir_snapshot();
 
-    // Envía un pedido al lobby.
-    void enviar_pedido_lobby(const PedidoLobby& pedido);
 
-    // Recibe la respuesta del lobby.
+    // Recibe la respuesta del lobby
     RespuestaLobby recibir_respuesta_lobby();
 };
 

@@ -53,38 +53,38 @@ void Cliente::ejecutar() {
                 continue;
             }
 
-            Accion accion;
-            if (resultado.tecla_presionada) {
-                accion.tipo = COMENZAR_MOVIMIENTO;
-            } else {
-                accion.tipo = DETENER_MOVIMIENTO;
-            }
+            Direccion direccion;
 
             switch (resultado.movimiento) {
-            case Movimiento::ARRIBA:
-                std::cout << "tecla w presionada" << '\n';
-                accion.direccion = Direccion::ARRIBA;
-                break;
+                case Movimiento::ARRIBA:
+                    std::cout << "tecla w presionada" << '\n';
+                    direccion = Direccion::ARRIBA;
+                    break;
 
-            case Movimiento::ABAJO:
-                std::cout << "tecla s presionada" << '\n';
-                accion.direccion = Direccion::ABAJO;
-                break;
+                case Movimiento::ABAJO:
+                    std::cout << "tecla s presionada" << '\n';
+                    direccion = Direccion::ABAJO;
+                    break;
 
-            case Movimiento::IZQUIERDA:
-                std::cout << "tecla a presionada" << '\n';
-                accion.direccion = Direccion::IZQUIERDA;
-                break;
+                case Movimiento::IZQUIERDA:
+                    std::cout << "tecla a presionada" << '\n';
+                    direccion = Direccion::IZQUIERDA;
+                    break;
 
-            case Movimiento::DERECHA:
-                std::cout << "tecla d presionada" << '\n';
-                accion.direccion = Direccion::DERECHA;
-                break;
-            
-            default:
-                continue;
-            }
-            this->enviar_accion(accion);
+                case Movimiento::DERECHA:
+                    std::cout << "tecla d presionada" << '\n';
+                    direccion = Direccion::DERECHA;
+                    break;
+
+                default:
+                    continue;
+                }
+
+                if (resultado.tecla_presionada) {
+                    this->enviar_mensaje(IniciarMovimientoMensaje{direccion});
+                } else {
+                    this->enviar_mensaje(DetenerMovimientoMensaje{});
+                }
         }
 
         sdl_renderer.Clear();
@@ -103,8 +103,8 @@ void Cliente::ejecutar() {
     }
 }
 
-void Cliente::enviar_accion(const Accion& accion) {
-    protocolo.enviar_accion(accion);
+void Cliente::enviar_mensaje(const MensajeCliente& mensaje) {
+    protocolo.enviar_mensaje(mensaje);
 }
 
 JuegoSnapshot Cliente::recibir_snapshot() {

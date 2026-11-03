@@ -28,7 +28,7 @@ public:
 
     void ejecutar();
 
-    void enviar_accion(const Accion& accion);
+    void enviar_mensaje(const MensajeCliente& mensaje);
     JuegoSnapshot recibir_snapshot();
 };
 

@@ -4,14 +4,34 @@
 #include <stdexcept>
 #include <cstdint>
 #include <vector>
+#include <variant>
 
 ProtocoloCliente::ProtocoloCliente(Socket&& socket)
     : Protocolo(std::move(socket)){}
 
-void ProtocoloCliente::enviar_accion(const Accion& accion){
-    enviar_uint8(accion.tipo);
-    enviar_uint8(static_cast<uint8_t>(accion.direccion));
+
+void ProtocoloCliente::enviar_mensaje(const MensajeCliente& mensaje) {
+    if (const auto* pedido = std::get_if<PedidoLobby>(&mensaje)) {
+        enviar_pedido_lobby(*pedido);
+
+    } else if (const auto* inicio = std::get_if<IniciarMovimientoMensaje>(&mensaje)) {
+        enviar_inicio_movimiento(*inicio);
+
+    } else if (const auto* detener = std::get_if<DetenerMovimientoMensaje>(&mensaje)) {
+        enviar_detener_movimiento(*detener);
+    }
 }
+
+void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::INICIAR_MOVIMIENTO));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.direccion));
+}
+
+
+void ProtocoloCliente::enviar_detener_movimiento(const DetenerMovimientoMensaje&) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::DETENER_MOVIMIENTO));
+}
+
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
     std::vector<InfoPartida> partidas;
     std::uint16_t cantidad = recibir_uint16();
@@ -31,6 +51,10 @@ std::uint32_t ProtocoloCliente::recibir_id_jugador() {
 }
 
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
+    const std::uint8_t opcode = recibir_uint8();
+    if (opcode != static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY)) {
+        throw std::runtime_error("Opcode de respuesta de lobby desconocido");
+    }
     RespuestaLobby respuesta;
     respuesta.tipo = static_cast<OpcodeCliente>(recibir_uint8());
     std::uint8_t resultado = recibir_uint8();
@@ -95,6 +119,8 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.id = recibir_uint32();
         jugador.x = recibir_float();
         jugador.y = recibir_float();
+        jugador.dir = static_cast<Direccion>(recibir_uint8());
+        jugador.esta_moviendose = recibir_bool();
         jugadores.push_back(jugador);
     }
 
