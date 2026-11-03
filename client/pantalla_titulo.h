@@ -8,7 +8,12 @@
 
 class PantallaTitulo: public Pantalla {
 private:
-
+    SDL2pp::Texture fondo;
+    SDL2pp::Texture titulo;
+    SDL2pp::Texture boton_cargar;
+    SDL2pp::Texture boton_nueva;
+    SDL2pp::Texture boton_unirse;
+    SDL2pp::Texture boton_salir;
 public:
     explicit PantallaTitulo(SDL2pp::Renderer& renderizador);
 
