@@ -1,0 +1,34 @@
+#ifndef PANTALLA_H
+#define PANTALLA_H
+
+#include <cstdint>
+
+#include <SDL2pp/SDL2pp.hh>
+#include <SDL2/SDL.h>
+
+enum class TipoPantalla : std::uint8_t {
+    TITULO = 0x01,
+    JUEGO = 0x03,
+};
+
+class Pantalla {
+private:
+    SDL2pp::Renderer &renderizador;
+public:
+    explicit Pantalla(SDL2pp::Renderer& renderizador):
+        renderizador(renderizador)
+    {}
+
+    Pantalla(const Pantalla&) = delete;
+    Pantalla& operator=(const Pantalla&) = delete;
+
+    virtual TipoPantalla manejar_evento(const SDL_Event& evento) = 0;
+
+    virtual void actualizar() {}
+
+    virtual void dibujar() = 0;
+
+    virtual ~Pantalla() = default;
+};
+
+#endif
