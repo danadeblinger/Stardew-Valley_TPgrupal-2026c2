@@ -1,11 +1,15 @@
 #include <thread>
+#include <chrono>
+#include <memory>
 
 #include "cliente_evento.h"
 #include "cliente.h"
+#include "pantalla_titulo.h"
 
 Cliente::Cliente(const char* hostname, const char* puerto):
     sdl(SDL_INIT_VIDEO),
     protocolo(Socket(hostname, puerto)),
+    pantallaActual(),
     en_ejecucion(true)
 {}
 
@@ -18,13 +22,15 @@ void Cliente::ejecutar() {
         640, 480,
         SDL_WINDOW_RESIZABLE);
 
-    SDL2pp::Renderer renderizador(
+    SDL2pp::Renderer sdl_renderer(
         ventana, -1, SDL_RENDERER_SOFTWARE);
 
     std::cout << "Prueba de movimiento iniciada.\n";
     std::cout << "Mantené W, A, S o D para moverte.\n";
     std::cout << "Soltá la tecla para detenerte.\n";
     std::cout << "Presioná Escape para salir.\n" << std::flush;
+
+    this->pantallaActual.reset(new PantallaTitulo(sdl_renderer));
 
     const Duracion delta =
         std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
@@ -81,8 +87,9 @@ void Cliente::ejecutar() {
             this->enviar_accion(accion);
         }
 
-        renderizador.Clear();
-        renderizador.Present();
+        sdl_renderer.Clear();
+        this->pantallaActual->dibujar();
+        sdl_renderer.Present();
 
         SDL_Delay(1);
 

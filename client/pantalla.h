@@ -13,7 +13,7 @@ enum class TipoPantalla : std::uint8_t {
 };
 
 class Pantalla {
-private:
+protected:
     SDL2pp::Renderer &renderizador;
 public:
     explicit Pantalla(SDL2pp::Renderer& renderizador):

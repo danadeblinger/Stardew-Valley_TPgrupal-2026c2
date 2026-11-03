@@ -2,6 +2,7 @@
 #define CLIENTE_H
 
 #include <chrono>
+#include <memory>
 
 #include <SDL2pp/SDL2pp.hh>
 #include <SDL2/SDL.h>
@@ -18,6 +19,7 @@ private:
     SDL2pp::SDL sdl;
     ProtocoloCliente protocolo;
 
+    std::unique_ptr<Pantalla> pantallaActual;
     bool en_ejecucion;
 public:
     Cliente(const char* hostname, const char* puerto);
