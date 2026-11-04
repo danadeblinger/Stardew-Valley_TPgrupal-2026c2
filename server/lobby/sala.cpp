@@ -15,19 +15,24 @@ Sala::Sala(const std::string& nombre, std::uint8_t max_jugadores):
 
 std::optional<std::uint32_t> Sala::agregar_jugador(const ColaActualizacionPtr& cola) {
     std::uint32_t id = 0;
-    std::lock_guard<std::mutex> lock(mtx);
-    if (colas_jugadores.size() >= max_jugadores) {
-        return std::nullopt;
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        if (colas_jugadores.size() >= max_jugadores) {
+            return std::nullopt;
+        }
+        id = proximo_id++;
+        colas_jugadores.emplace(id, cola);
     }
-    id = proximo_id++;
-    colas_jugadores.emplace(id, cola);
+    // lo dejo fuera del lock porque push puede bloquear si la cola esta llena
     cola_comandos.push(std::make_shared<ComandoCrearJugador>(id));
     return id;
 }
 
 void Sala::quitar_jugador(std::uint32_t id) {
-    std::lock_guard<std::mutex> lock(mtx);
-    colas_jugadores.erase(id);
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        colas_jugadores.erase(id);
+    }
     try {
         cola_comandos.push(std::make_shared<ComandoRemoverJugador>(id));
     } catch (const ClosedQueue&) {
@@ -48,7 +53,7 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
 }
 
 void Sala::encolar_accion(const AccionDeJugador& accion) {
-    cola_comandos.push(crear_comando(accion));
+    cola_comandos.try_push(crear_comando(accion));
 }
 
 std::optional<ComandoPtr> Sala::sacar_comando() {
