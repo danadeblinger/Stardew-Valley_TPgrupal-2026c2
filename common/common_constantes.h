@@ -73,12 +73,15 @@ enum class TipoObstaculo : std::uint8_t { ROCA = 0, ARBOL = 1, CABANIA = 2 };
 
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
+constexpr int ARGC_CLIENTE = 1;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
 constexpr unsigned int MAX_SNAPSHOTS_PENDIENTES = 8;
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
 constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
+constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
+constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";

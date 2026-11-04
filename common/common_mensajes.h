@@ -33,6 +33,13 @@ struct Accion {
     Direccion direccion = Direccion::ARRIBA;
 };
 
+struct IniciarMovimientoMensaje {
+    Direccion direccion = Direccion::ARRIBA;
+};
+
+struct DetenerMovimientoMensaje {
+};
+
 struct JugadorCreadoMensaje {
     std::uint32_t id_jugador = 0;
     MapaDatosDTO mapa;
@@ -40,5 +47,5 @@ struct JugadorCreadoMensaje {
 };
 
 using MensajeServidor = std::variant<JuegoSnapshot, JugadorCreadoMensaje>;
-
+using MensajeCliente = std::variant<PedidoLobby, IniciarMovimientoMensaje, DetenerMovimientoMensaje>;
 #endif

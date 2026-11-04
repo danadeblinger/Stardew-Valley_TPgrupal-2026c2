@@ -3,9 +3,12 @@ target_sources(taller_client
     cliente.cpp
     cliente_evento.cpp
     main.cpp
+    pantalla_titulo.cpp
     protocolo_cliente.cpp
     PUBLIC
     cliente.h
     cliente_evento.h
+    pantalla.h
+    pantalla_titulo.h
     protocolo_cliente.h
 )

@@ -105,6 +105,8 @@ if(TALLER_CLIENT OR TALLER_EDITOR)
         URL https://github.com/libSDL2pp/libSDL2pp/archive/cc198c9a5657048bee67ece82de620b2d5661084.zip
     )
 
+    set(SDL2PP_WITH_IMAGE ON CACHE BOOL "" FORCE)
+
     FetchContent_MakeAvailable(SDL2 SDL2_image SDL2_mixer SDL2_ttf libSDL2pp)
 endif()
 
@@ -144,9 +146,14 @@ if(TALLER_SERVER)
     set_project_warnings(taller_server ${TALLER_MAKE_WARNINGS_AS_ERRORS} FALSE)
 
     # Link the taller_common lib target
-    target_link_libraries(taller_server taller_common)
+    find_package(Threads REQUIRED)
 
-    target_link_libraries(taller_server taller_common tomlplusplus::tomlplusplus)
+    target_link_libraries(taller_server
+        taller_common
+        tomlplusplus::tomlplusplus
+        Threads::Threads
+        stdc++fs
+    )
 endif()
 
 if(TALLER_EDITOR)
