@@ -1,6 +1,7 @@
 #include <thread>
 #include <chrono>
 #include <memory>
+#include <stdexcept>
 
 #include "cliente_evento.h"
 #include "cliente.h"
@@ -26,11 +27,26 @@ void Cliente::ejecutar() {
         ventana, -1, SDL_RENDERER_SOFTWARE);
 
     std::cout << "Prueba de movimiento iniciada.\n";
-    std::cout << "Mantené W, A, S o D para moverte.\n";
-    std::cout << "Soltá la tecla para detenerte.\n";
-    std::cout << "Presioná Escape para salir.\n" << std::flush;
+    std::cout << "Mantene W, A, S o D para moverte.\n";
+    std::cout << "Solta la tecla para detenerte.\n";
+    std::cout << "Presiona Escape para salir.\n" << std::flush;
 
     this->pantallaActual.reset(new PantallaTitulo(sdl_renderer));
+    // Prueba temporal: crear una partida automaticamente.
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
+    pedido.nombre_partida = "prueba";
+    pedido.max_jugadores = 4;
+
+    this->enviar_mensaje(pedido);
+
+    RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();
+
+    if (!respuesta.exito) {
+        throw std::runtime_error("No se pudo crear la partida de prueba");
+    }
+
+    std::cout << "Partida creada correctamente. ID de jugador: "<< respuesta.id_jugador << '\n';
 
     const Duracion delta =
         std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
@@ -86,7 +102,6 @@ void Cliente::ejecutar() {
                     this->enviar_mensaje(DetenerMovimientoMensaje{});
                 }
         }
-
         sdl_renderer.Clear();
         this->pantallaActual->dibujar();
         sdl_renderer.Present();
@@ -102,6 +117,7 @@ void Cliente::ejecutar() {
         }
     }
 }
+
 
 void Cliente::enviar_mensaje(const MensajeCliente& mensaje) {
     protocolo.enviar_mensaje(mensaje);

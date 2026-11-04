@@ -146,9 +146,14 @@ if(TALLER_SERVER)
     set_project_warnings(taller_server ${TALLER_MAKE_WARNINGS_AS_ERRORS} FALSE)
 
     # Link the taller_common lib target
-    target_link_libraries(taller_server taller_common)
+    find_package(Threads REQUIRED)
 
-    target_link_libraries(taller_server taller_common tomlplusplus::tomlplusplus)
+    target_link_libraries(taller_server
+        taller_common
+        tomlplusplus::tomlplusplus
+        Threads::Threads
+        stdc++fs
+    )
 endif()
 
 if(TALLER_EDITOR)

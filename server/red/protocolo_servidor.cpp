@@ -85,6 +85,7 @@ std::optional<Accion> ProtocoloServidor::recibir_accion() {
 
 void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY));
+    enviar_uint8(static_cast<std::uint8_t>(respuesta.tipo));
     enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
     
     // Dependiendo del tipo de pedido, enviamos su payload correspondiente
