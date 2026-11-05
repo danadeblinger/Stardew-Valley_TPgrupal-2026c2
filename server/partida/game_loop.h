@@ -28,7 +28,7 @@ private:
 
     void publicar_snapshot();
 
-    void despachar(const ResultadoComando& resultado);
+    void despachar(const ResultadoMensajeCliente& resultado);
 
     //Interesa cuando: mapa e inventario iniciales, inventario después de comprar o vender, respuesta a /comprar, chat privado @usuario, un regalo que se recibe
     void enviar(const AJugador& destino, const MensajeServidor& mensaje);
@@ -42,7 +42,7 @@ private:
     void enviar(const AMapa& destino, const MensajeServidor& mensaje);
 
 public:
-    GameLoop(Sala& sala, const GestorMapas& gestor_mapa);
+    GameLoop(Sala& sala, const GestorMapas& gestor_map, const RegistroObjetos& registro_objetos);
 };
 
 #endif

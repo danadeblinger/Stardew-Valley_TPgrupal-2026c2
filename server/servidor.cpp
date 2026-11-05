@@ -5,7 +5,8 @@
 
 Servidor::Servidor(const std::string& puerto):
     gestor_mapas(RUTA_DIRECTORIO_MAPAS),
-    lobby(gestor_mapas), 
+    registro_objetos(),
+    lobby(gestor_mapas, registro_objetos), 
     aceptador(Socket(puerto.c_str()), 
     lobby) {}
 

@@ -3,7 +3,7 @@
 // Sacar cuando quite el reference_wrapper en ResultadoUNion y ponga la ref &
 #include <functional>  
 
-MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas): gestor_mapas(gestor_mapas) {}
+MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos): gestor_mapas(gestor_mapas), registro_objetos(registro_objetos) {}
 
 MonitorLobby::~MonitorLobby() {
     for (auto& entrada: partidas) {
@@ -11,8 +11,8 @@ MonitorLobby::~MonitorLobby() {
     }
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const ColaActualizacionPtr& cola) {
-    const std::optional<std::uint32_t> id = sala.agregar_jugador(cola);
+std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+    const std::optional<std::uint32_t> id = sala.agregar_jugador(nombre_personaje, cola);
     if (!id) {
         return std::nullopt;
     }
@@ -20,7 +20,7 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const ColaActuali
 }
 
 // modularizar
-std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,
+std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre, const std::string& nombre_personaje,
     std::uint8_t max_jugadores,
     const ColaActualizacionPtr& cola) {
     
@@ -29,7 +29,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     }
     
     std::lock_guard<std::mutex> lock(mtx);
-    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas);
+    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas, registro_objetos);
     
     if (!resultado.second) {
         return std::nullopt;
@@ -37,17 +37,17 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     
     Partida& partida = resultado.first->second;
     partida.iniciar();
-    return unir_a(partida.obtener_sala(), cola);
+    return unir_a(partida.obtener_sala(), nombre_personaje, cola);
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
+std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre, const std::string& nombre_personaje,
     const ColaActualizacionPtr& cola) {
     std::lock_guard<std::mutex> lock(mtx);
     const auto it = partidas.find(nombre);
     if (it == partidas.end()) {
         return std::nullopt;
     }
-    return unir_a(it->second.obtener_sala(), cola);
+    return unir_a(it->second.obtener_sala(), nombre_personaje, cola );
 }
 
 std::vector<InfoPartida> MonitorLobby::listar() const {

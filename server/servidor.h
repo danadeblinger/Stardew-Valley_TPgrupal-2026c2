@@ -4,13 +4,15 @@
 #include <string>
 
 #include "server/lobby/monitor_lobby.h"
-#include "juego_modelo/gestor_mapas.h"
+#include "server/juego_modelo/gestor_mapas.h"
 #include "server/red/aceptador.h"
 #include "server/red/consola_servidor.h"
+#include "server/juego_modelo/registro_objetos.h"
 
 class Servidor {
 private:
     GestorMapas gestor_mapas;
+    RegistroObjetos registro_objetos;
     MonitorLobby lobby;
     Aceptador aceptador;
     ConsolaServidor consola;
