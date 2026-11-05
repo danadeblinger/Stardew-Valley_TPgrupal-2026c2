@@ -1,7 +1,5 @@
 #include "monitor_lobby.h"
 
-// Sacar cuando quite el reference_wrapper en ResultadoUNion y ponga la ref &
-#include <functional>  
 
 MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas): gestor_mapas(gestor_mapas) {}
 
@@ -16,7 +14,7 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const ColaActuali
     if (!id) {
         return std::nullopt;
     }
-    return ResultadoUnion{std::ref(sala), *id}; // el std::ref sacarlo 
+    return ResultadoUnion{sala, *id};
 }
 
 // modularizar
@@ -27,8 +25,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     if (max_jugadores == 0) {
         return std::nullopt;
     }
-    
-    std::lock_guard<std::mutex> lock(mtx);
+    std::unique_lock<std::mutex> lock(mtx);
     const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas);
     
     if (!resultado.second) {
@@ -36,18 +33,21 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     }
     
     Partida& partida = resultado.first->second;
+    lock.unlock();
     partida.iniciar();
     return unir_a(partida.obtener_sala(), cola);
 }
 
 std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
     const ColaActualizacionPtr& cola) {
-    std::lock_guard<std::mutex> lock(mtx);
+    std::unique_lock<std::mutex> lock(mtx);
     const auto it = partidas.find(nombre);
     if (it == partidas.end()) {
         return std::nullopt;
     }
-    return unir_a(it->second.obtener_sala(), cola);
+    Sala& sala = it->second.obtener_sala();
+    lock.unlock();
+    return unir_a(sala, cola);
 }
 
 std::vector<InfoPartida> MonitorLobby::listar() const {
