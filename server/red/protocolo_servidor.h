@@ -18,8 +18,6 @@ private:
     PedidoLobby recibir_pedido_crear();
     PedidoLobby recibir_pedido_unirse();
     
-    //Accion recibir_movimiento(OpcodeCliente opcode);
-
     // Metodos auxiliares de envio
     void enviar_partidas(const std::vector<InfoPartida>& partidas);
     void enviar_jugadores(const std::vector<JugadorDTO>& jugadores);
@@ -28,8 +26,11 @@ private:
     void enviar_jugador_creado(const JugadorCreadoMensaje& jugador_creado_mensaje);
     //void enviar_enemigos(const std::vector<EnemigoDTO>& enemigos);
     //void enviar_items(const std::vector<ObjetoDTO>& items);
+    
+    void enviar_mensaje_chat(const MensajeChat& mensaje);
     void enviar_inventario_datos(const InventarioDTO& inventario);
-
+    void enviar_regalo_recibido(const RegaloRecibidoMensaje& mensaje);
+    void enviar_resultado_regalo(const ResultadoRegaloMensaje& mensaje);
 public:
     explicit ProtocoloServidor(Socket&& socket);
 

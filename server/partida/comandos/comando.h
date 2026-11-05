@@ -3,7 +3,7 @@
 
 #include <memory>
 
-#include "server/juego_modelo/resultado_comando.h"
+#include "server/juego_modelo/resultado_mensaje_cliente.h"
 
 class Juego;
 
@@ -11,7 +11,7 @@ class Juego;
 class Comando {
 public:
     virtual ~Comando() = default;
-    virtual ResultadoComando ejecutar(Juego& juego) = 0;
+    virtual ResultadoMensajeCliente ejecutar(Juego& juego) = 0;
 };
 
 using ComandoPtr = std::shared_ptr<Comando>;

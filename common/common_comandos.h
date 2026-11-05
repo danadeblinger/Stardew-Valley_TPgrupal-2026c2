@@ -6,6 +6,10 @@
 enum TipoComando : std::uint8_t {
     COMENZAR_MOVIMIENTO = 0x01,
     DETENER_MOVIMIENTO = 0x02,
+    CHAT_PUBLICO = 0x03,
+    CHAT_PRIVADO = 0x04,
+    OFRECER_REGALO = 0x05,
+    RESPONDER_REGALO = 0x06,
 
 };
 
