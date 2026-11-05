@@ -72,7 +72,7 @@ void GameLoop::avanzar_juego(std::uint64_t iteracion) {
 void GameLoop::publicar_snapshot() {
     const MensajeServidor snapshot = juego.get_snapshot();
     for (const std::uint32_t id: juego.ids_jugadores()) {
-        sala.enviar_a(id, snapshot);
+        sala.enviar_descartable_a(id, snapshot);
     }
 }
 
