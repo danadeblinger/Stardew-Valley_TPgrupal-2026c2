@@ -1,7 +1,7 @@
 #include "juego.h"
 #include <cmath>
 
-Juego::Juego(const GestorMapas& gestor_mapas): gestor_mapas(gestor_mapas) {}
+Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos): gestor_mapas(gestor_mapas), registro_objetos(registro_objetos) {}
 
 
 bool Juego::colisiona_con_otra_personaje(uint32_t id, const std::string& nombre_mapa,
@@ -36,20 +36,70 @@ Posicion Juego::elegir_spawn(const Mapa& mapa) const {
     return mapa.get_aparicion(0);
 }
 
-ResultadoComando Juego::crear_jugador(uint32_t id_jugador) {
+std::optional<uint32_t> Juego::buscar_id_por_nombre(const std::string& nombre) const {
+    for (const auto& [id, jugador]: jugadores) {       
+        if (jugador.get_nombre() == nombre) {          
+            return id;                                 
+        }
+    }
+    return std::nullopt;                              
+}
+
+void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
+    // El jugador que se desconecta era el destinatario (tenia un regalo esperando respuesta)
+    auto it_destinatario = regalos_pendientes.find(id_jugador);
+    if (it_destinatario != regalos_pendientes.end()) {
+        RegaloPendiente regalo = it_destinatario->second;
+        
+        // Se devuelve el item que se queria regalar al emisor si este todavia esta conectado
+        auto it_emisor = jugadores.find(regalo.id_emisor);
+        if (it_emisor != jugadores.end()) {
+            auto& emisor = it_emisor->second;
+            emisor.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
+            
+            // Podriamos notificar al emisor por chat que el regalo fue devuelto??
+        }
+        regalos_pendientes.erase(it_destinatario);
+    }
+
+    // El jugador que se desconecta era el emisor (ofreció un regalo y el destinatario no respondió)
+    for (auto it = regalos_pendientes.begin(); it != regalos_pendientes.end(); ) {
+        if (it->second.id_emisor == id_jugador) {
+            it = regalos_pendientes.erase(it); 
+            //Por ahora cuando se desconecta pierde tambien el objeto que queria regalar 
+            //asi que cuando implementemos persistencia tendriamos que persistirlo y que se guarde en el inventario cuando se desconecte 
+        } else {
+            ++it;
+        }
+    }
+}
+
+ResultadoMensajeCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
     const Mapa& mapa = gestor_mapas.obtener_mapa(NOMBRE_MAPA_INICIAL);
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, elegir_spawn(mapa), 70);
+    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, elegir_spawn(mapa), 70,
+                                           nombre_personaje);
     Jugador& jugador = insercion.first->second;
     jugador.set_mapa(NOMBRE_MAPA_INICIAL);
 
-    ResultadoComando resultado;
-    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
-                                                         jugador.get_inventario_dto()});
+    ResultadoMensajeCliente resultado;
+    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(), jugador.get_inventario_dto()});
+
+    for (const auto& [otro_id_jugador, otro]: jugadores) {
+        if (otro_id_jugador == id_jugador) {
+            continue;
+        }
+        resultado.a_jugador(id_jugador, InfoJugadorMensaje{otro_id_jugador, otro.get_nombre()});
+        resultado.a_jugador(otro_id_jugador, InfoJugadorMensaje{id_jugador, nombre_personaje});
+    }
     return resultado;
 }
 
-void Juego::remover_jugador(uint32_t id) { jugadores.erase(id); }
+void Juego::remover_jugador(uint32_t id) { 
+    manejo_desconexion_jugador_regalo(id);    
+    jugadores.erase(id); 
+
+}
 
 void Juego::iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion) {
     auto jugador = jugadores.find(id_jugador);
@@ -66,6 +116,134 @@ void Juego::detener_movimiento_jugador(uint32_t id) {
         jugador->second.detener_movimiento();
     }
 }
+
+ResultadoMensajeCliente Juego::chat_publico(uint32_t id_emisor, const std::string& texto) {
+    ResultadoMensajeCliente resultado;
+
+    const auto emisor = jugadores.find(id_emisor);
+    if (emisor == jugadores.end()) {
+        return resultado;
+    }
+
+    resultado.a_todos(MensajeChat{TipoChat::PUBLICO, emisor->second.get_nombre(), texto});
+    return resultado;
+}
+
+ResultadoMensajeCliente Juego::chat_privado(uint32_t id_emisor, const std::string& destinatario,
+                                            const std::string& texto) {
+    ResultadoMensajeCliente resultado;
+
+    const auto emisor = jugadores.find(id_emisor);
+    if (emisor == jugadores.end()) {
+        return resultado;
+    }
+
+    const std::optional<uint32_t> id_destino = buscar_id_por_nombre(destinatario);
+    if (!id_destino) {
+        resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR", "No se encontro al jugador " + destinatario});
+        return resultado;
+    }
+
+    const std::string& nombre_emisor = emisor->second.get_nombre();
+    MensajeChat privado_destino{TipoChat::PRIVADO, nombre_emisor, texto};
+    MensajeChat privado_copia_emisor{TipoChat::PRIVADO, nombre_emisor, "/@" + destinatario + " " + texto};
+    resultado.a_jugador(id_emisor, privado_copia_emisor);  
+    resultado.a_jugador(*id_destino, privado_destino);
+    return resultado;
+}
+
+
+ResultadoMensajeCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad) {
+    ResultadoMensajeCliente resultado;
+
+    if (jugadores.find(id_emisor) == jugadores.end() || jugadores.find(id_destinatario) == jugadores.end()) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "No se encontró al jugador destino."};
+        resultado.a_jugador(id_emisor, msj_error);
+        return resultado;
+    }
+
+    auto& emisor = jugadores.at(id_emisor);
+
+    // Falta validar cercania entre el emisor y receptor → en un metodo privado
+
+    Casillero casillero_retirado;
+    bool exito = emisor.retirar_objeto(casillero, cantidad, casillero_retirado);
+    
+    if (!exito) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "El casillero seleccionado está vacío o es inválido."};
+        resultado.a_jugador(id_emisor, msj_error);
+        return resultado;
+    }
+
+    if (!registro_objetos.existe(casillero_retirado.objeto) || !registro_objetos[casillero_retirado.objeto].es_regalable) {
+        
+        // Si no se puede regalar,  se lo devolvemos inmediatamente al emisor
+        emisor.guardar_objeto(casillero_retirado.objeto, casillero_retirado.calidad, casillero_retirado.cantidad);
+        
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "Las herramientas de trabajo no se pueden regalar."};
+        resultado.a_jugador(id_emisor, msj_error);
+        return resultado;
+    }
+
+    //Registrar el regalo como pendiente a la espera de la respuesta del receptor
+    regalos_pendientes[id_destinatario] = RegaloPendiente{id_emisor, casillero_retirado.objeto, casillero_retirado.calidad, casillero_retirado.cantidad};
+
+   
+    // Al receptor le llega la ventana de que tiene un regalo pendiente
+    RegaloRecibidoMensaje regalo_msj{id_emisor,casillero_retirado.objeto,casillero_retirado.calidad, casillero_retirado.cantidad
+};
+    resultado.a_jugador(id_destinatario, regalo_msj);
+
+    // Al emisor se le actualiza su inventario (ya no tiene el objeto)
+    InventarioActualizadoMensaje inv_msj{emisor.get_inventario_dto()};
+    resultado.a_jugador(id_emisor, inv_msj);
+
+    return resultado;
+}
+
+ResultadoMensajeCliente Juego::responder_regalo(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado) {
+    ResultadoMensajeCliente resultado;
+
+    auto it = regalos_pendientes.find(id_destinatario);
+    if (it == regalos_pendientes.end() || it->second.id_emisor != id_emisor) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "Este jugador no tiene ningun solicitud de regalo pendiente a responder."};
+        resultado.a_jugador(id_destinatario, msj_error);
+        return resultado;
+    }
+
+    RegaloPendiente regalo = it->second;
+    auto& destinatario = jugadores.at(id_destinatario);
+    auto& emisor = jugadores.at(id_emisor);
+
+    if (es_aceptado) {
+        bool hay_lugar = destinatario.tiene_lugar_para_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
+        
+        if (hay_lugar) {
+            destinatario.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
+            resultado.a_jugador(id_destinatario, InventarioActualizadoMensaje{destinatario.get_inventario_dto()});
+        } else {
+            emisor.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
+            es_aceptado = false; 
+            
+            resultado.a_jugador(id_emisor, InventarioActualizadoMensaje{emisor.get_inventario_dto()});
+            
+            std::string texto_error = "Tu inventario esta lleno. El regalo fue devuelto a " + emisor.get_nombre() + ".";
+            MensajeChat msj_error{TipoChat::ERROR, "ERROR", texto_error};
+            resultado.a_jugador(id_destinatario, msj_error);
+        }
+    } else {
+        emisor.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
+        resultado.a_jugador(id_emisor, InventarioActualizadoMensaje{emisor.get_inventario_dto()});
+    }
+
+    ResultadoRegaloMensaje resultado_msj{es_aceptado, destinatario.get_nombre()};
+    resultado.a_jugador(id_emisor, resultado_msj);
+
+    regalos_pendientes.erase(it);
+
+    return resultado;
+}
+
 
 std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
     std::vector<uint32_t> ids;
@@ -95,7 +273,7 @@ JuegoSnapshot Juego::get_snapshot() const {
 }
 
 
-ResultadoComando Juego::actualizar(float delta_time) {
+ResultadoMensajeCliente Juego::actualizar(float delta_time) {
     for (auto& [id, jugador]: jugadores) {
         if (!jugador.esta_moviendose()) {
             continue;
