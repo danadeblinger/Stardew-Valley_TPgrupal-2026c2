@@ -10,13 +10,13 @@ target_sources(taller_server
     jugador.cpp
     lector_mapa.cpp
     registro_objetos.cpp
-    resultado_comando.cpp
+    resultado_mensaje_cliente.cpp
     PUBLIC
     # .h files
     mapas/mapa.h
     casillero.h
     personaje.h
-    envio_mensaje.h
+    envio_resultado.h
     gestor_mapas.h
     hitbox.h
     inventario.h
@@ -24,6 +24,6 @@ target_sources(taller_server
     jugador.h
     lector_mapa.h
     registro_objetos.h
-    resultado_comando.h
+    resultado_mensaje_cliente.h
 )
 

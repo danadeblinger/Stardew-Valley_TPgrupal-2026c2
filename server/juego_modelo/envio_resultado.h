@@ -1,5 +1,5 @@
-#ifndef ENVIO_MENSAJE_H
-#define ENVIO_MENSAJE_H
+#ifndef ENVIO_RESULTADO_H
+#define ENVIO_RESULTADO_H
 
 #include <cstdint>
 #include <string>
@@ -13,7 +13,7 @@ struct AMapa { std::string nombre; };
 
 using Destino = std::variant<AJugador, ATodos, AMapa>;
 
-struct EnvioMensaje {
+struct EnvioResultado {
     Destino destino;
     MensajeServidor mensaje;
 };
