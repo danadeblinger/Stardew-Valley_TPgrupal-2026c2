@@ -14,6 +14,8 @@ public:
     float get_x() const;
     float get_y() const;
 
+    float distancia_a(const Posicion& otra_pos) const;
+
     ~Posicion();
 };
 
