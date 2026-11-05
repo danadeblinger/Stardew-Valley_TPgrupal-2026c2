@@ -45,12 +45,12 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::ejecutar_pedido(const PedidoLobby& pedido) const {
     switch (pedido.tipo) {
-        case OpcodeCliente::CREAR_PARTIDA:
-            return lobby.crear_partida(pedido.nombre_partida, pedido.max_jugadores,
+        case OpcodeCS::CREAR_PARTIDA:
+            return lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores,
                 cola_actualizacion);
-        case OpcodeCliente::UNIRSE:
-            return lobby.unirse(pedido.nombre_partida, cola_actualizacion);
-        case OpcodeCliente::LISTAR:
+        case OpcodeCS::UNIRSE:
+            return lobby.unirse(pedido.nombre_partida, pedido.nombre_personaje, cola_actualizacion);
+        case OpcodeCS::LISTAR:
             return std::nullopt;
         default:
             throw std::invalid_argument("Pedido de lobby desconocido");
@@ -61,7 +61,7 @@ RespuestaLobby ClientHandler::armar_respuesta(
         const PedidoLobby& pedido, const std::optional<ResultadoUnion>& resultado) const {
     RespuestaLobby respuesta;
     respuesta.tipo = pedido.tipo;
-    if (pedido.tipo == OpcodeCliente::LISTAR) {
+    if (pedido.tipo == OpcodeCS::LISTAR) {
         respuesta.exito = true;
         respuesta.partidas = lobby.listar();
         return respuesta;
