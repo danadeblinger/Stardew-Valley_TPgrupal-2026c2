@@ -28,8 +28,8 @@ public:
 
     void ejecutar();
 
-    void enviar_mensaje(const MensajeCliente& mensaje);
-    JuegoSnapshot recibir_snapshot();
+    void enviar_pedido(const PedidoLobby&);
+    void enviar_accion(const AccionCliente&);
 };
 
 #endif

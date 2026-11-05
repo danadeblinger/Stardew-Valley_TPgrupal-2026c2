@@ -38,7 +38,7 @@ void Cliente::ejecutar() {
     pedido.nombre_partida = "prueba";
     pedido.max_jugadores = 4;
 
-    this->enviar_mensaje(pedido);
+    this->enviar_pedido(pedido);
 
     RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();
 
@@ -97,9 +97,9 @@ void Cliente::ejecutar() {
                 }
 
                 if (resultado.tecla_presionada) {
-                    this->enviar_mensaje(IniciarMovimientoMensaje{direccion});
+                    this->enviar_accion(IniciarMovimientoMensaje{direccion});
                 } else {
-                    this->enviar_mensaje(DetenerMovimientoMensaje{});
+                    this->enviar_accion(DetenerMovimientoMensaje{});
                 }
         }
         sdl_renderer.Clear();
@@ -119,10 +119,10 @@ void Cliente::ejecutar() {
 }
 
 
-void Cliente::enviar_mensaje(const MensajeCliente& mensaje) {
-    protocolo.enviar_mensaje(mensaje);
+void Cliente::enviar_pedido(const PedidoLobby& pedido) {
+    protocolo.enviar_pedido(pedido);
 }
 
-JuegoSnapshot Cliente::recibir_snapshot() {
-    return protocolo.recibir_snapshot();
+void Cliente::enviar_accion(const AccionCliente& accion) {
+    protocolo.enviar_accion(accion);
 }

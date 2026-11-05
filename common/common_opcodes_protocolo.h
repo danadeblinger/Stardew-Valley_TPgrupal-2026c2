@@ -33,8 +33,6 @@ enum class OpcodeServidor : std::uint8_t {
     //Ver en protocolo servidor
     JUGADOR_CREADO = 0x02,
     
-    MAPA_DATA= 0x03,
- 
     // Juego
     // SNAPSHOT | cant_jugadores [ id | x | y ]*cant_jugadores
     SNAPSHOT = 0x10,
