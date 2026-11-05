@@ -7,9 +7,6 @@
 #include "common/common_constantes.h"
 #include "server/lobby/accion_de_jugador.h"
 
-// MODULARIZAR BASTANTE, CREAR UNA NUEVA CLASE PARA ESTO?
-// POSIBLE RACE CONDICION
-
 ClientHandler::ClientHandler(Socket&& socket, MonitorLobby& lobby):
     protocolo(std::move(socket)),
     lobby(lobby),
@@ -17,9 +14,9 @@ ClientHandler::ClientHandler(Socket&& socket, MonitorLobby& lobby):
 
 void ClientHandler::run() {
     try {
-        const std::optional<ResultadoUnion> resultado = atender_lobby();
-        if (resultado) {
-            jugar(resultado->sala.get(), resultado->id_jugador);
+        const std::optional<ResultadoUnion> ingreso = atender_lobby();
+        if (ingreso) {
+            jugar(ingreso->sala, ingreso->id_jugador);
         }
     } catch (...) {
         protocolo.apagar();
@@ -34,44 +31,59 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
         if (!pedido) {
             return std::nullopt;
         }
-        const std::optional<ResultadoUnion> resultado = ejecutar_pedido(*pedido);
-        protocolo.enviar_respuesta_lobby(armar_respuesta(*pedido, resultado));
-        if (resultado) {
-            return resultado;
+        const std::optional<ResultadoUnion> ingreso = atender_pedido(*pedido);
+        if (ingreso) {
+            return ingreso;
         }
     }
     return std::nullopt;
 }
 
-std::optional<ResultadoUnion> ClientHandler::ejecutar_pedido(const PedidoLobby& pedido) const {
+std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCliente::CREAR_PARTIDA:
-            return lobby.crear_partida(pedido.nombre_partida, pedido.max_jugadores,
-                cola_actualizacion);
+            return responder_ingreso(pedido.tipo, lobby.crear_partida(
+                pedido.nombre_partida, pedido.max_jugadores, cola_actualizacion
+            ));
         case OpcodeCliente::UNIRSE:
-            return lobby.unirse(pedido.nombre_partida, cola_actualizacion);
+            return responder_ingreso(pedido.tipo, lobby.unirse(
+                pedido.nombre_partida, cola_actualizacion
+            ));
         case OpcodeCliente::LISTAR:
+            responder_listado();
             return std::nullopt;
         default:
             throw std::invalid_argument("Pedido de lobby desconocido");
     }
 }
 
-RespuestaLobby ClientHandler::armar_respuesta(
-        const PedidoLobby& pedido, const std::optional<ResultadoUnion>& resultado) const {
+std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
+        OpcodeCliente tipo, const std::optional<ResultadoUnion>& ingreso) {
     RespuestaLobby respuesta;
-    respuesta.tipo = pedido.tipo;
-    if (pedido.tipo == OpcodeCliente::LISTAR) {
-        respuesta.exito = true;
-        respuesta.partidas = lobby.listar();
-        return respuesta;
+    respuesta.tipo = tipo;
+    respuesta.exito = ingreso.has_value();
+    if (ingreso) {
+        respuesta.id_jugador = ingreso->id_jugador;
     }
-    respuesta.exito = resultado.has_value();
-    if (resultado) {
-        respuesta.id_jugador = resultado->id_jugador;
+    try {
+        protocolo.enviar_respuesta_lobby(respuesta);
+    } catch (...) {
+        if (ingreso) {
+            ingreso->sala.quitar_jugador(ingreso->id_jugador);
+        }
+        throw;
     }
-    return respuesta;
+    return ingreso;
 }
+
+void ClientHandler::responder_listado() {
+    RespuestaLobby respuesta;
+    respuesta.tipo = OpcodeCliente::LISTAR;
+    respuesta.exito = true;
+    respuesta.partidas = lobby.listar();
+    protocolo.enviar_respuesta_lobby(respuesta);
+}
+
 
 void ClientHandler::jugar(Sala& sala, std::uint32_t id_jugador) {
     Emisor emisor(protocolo, *cola_actualizacion);
@@ -87,7 +99,7 @@ void ClientHandler::jugar(Sala& sala, std::uint32_t id_jugador) {
 
 void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
     while (should_keep_running()) {
-        const std::optional<Accion> accion = protocolo.recibir_accion();
+        const std::optional<AccionCliente> accion = protocolo.recibir_accion();
         if (!accion) {
             return; 
         }
@@ -96,9 +108,8 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
 }
 
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {
-    cola_actualizacion->close();  // despierta al Emisor
+    sala.quitar_jugador(id_jugador);  // cierra la cola y despierta al Emisor
     emisor.join();
-    sala.quitar_jugador(id_jugador);
 }
 
 void ClientHandler::matar() {

@@ -28,11 +28,6 @@ struct RespuestaLobby {
     std::vector<InfoPartida> partidas;
 };
 
-struct Accion {
-    TipoComando tipo = COMENZAR_MOVIMIENTO;
-    Direccion direccion = Direccion::ARRIBA;
-};
-
 struct IniciarMovimientoMensaje {
     Direccion direccion = Direccion::ARRIBA;
 };
@@ -47,5 +42,6 @@ struct JugadorCreadoMensaje {
 };
 
 using MensajeServidor = std::variant<JuegoSnapshot, JugadorCreadoMensaje>;
-using MensajeCliente = std::variant<PedidoLobby, IniciarMovimientoMensaje, DetenerMovimientoMensaje>;
+using AccionCliente = std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje>;
+
 #endif

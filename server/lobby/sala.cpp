@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <stdexcept>
+#include <vector>
 
 #include "common/common_constantes.h"
 #include "server/partida/comandos/comandos_juego.h"
@@ -31,7 +32,11 @@ std::optional<std::uint32_t> Sala::agregar_jugador(const ColaActualizacionPtr& c
 void Sala::quitar_jugador(std::uint32_t id) {
     {
         std::lock_guard<std::mutex> lock(mtx);
-        colas_jugadores.erase(id);
+        const auto it = colas_jugadores.find(id);
+        if (it != colas_jugadores.end()) {
+            it->second->close();  // despierta al Emisor
+            colas_jugadores.erase(it);
+        }
     }
     try {
         cola_comandos.push(std::make_shared<ComandoRemoverJugador>(id));
@@ -41,19 +46,18 @@ void Sala::quitar_jugador(std::uint32_t id) {
 }
 
 ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
-    switch (accion.accion.tipo) {
-        case COMENZAR_MOVIMIENTO:
-            return std::make_shared<ComandoIniciarMovimiento>(accion.id_jugador,
-                accion.accion.direccion);
-        case DETENER_MOVIMIENTO:
-            return std::make_shared<ComandoDetenerMovimiento>(accion.id_jugador);
-        default:
-            throw std::invalid_argument("Accion desconocida");
+    if (std::holds_alternative<IniciarMovimientoMensaje>(accion.accion)) {
+        const auto& inicio = std::get<IniciarMovimientoMensaje>(accion.accion);
+        return std::make_shared<ComandoIniciarMovimiento>(accion.id_jugador, inicio.direccion);
     }
+    if (std::holds_alternative<DetenerMovimientoMensaje>(accion.accion)) {
+        return std::make_shared<ComandoDetenerMovimiento>(accion.id_jugador);
+    }
+    throw std::invalid_argument("Accion desconocida");
 }
 
 void Sala::encolar_accion(const AccionDeJugador& accion) {
-    cola_comandos.try_push(crear_comando(accion));
+    cola_comandos.push(crear_comando(accion));
 }
 
 std::optional<ComandoPtr> Sala::sacar_comando() {
@@ -66,25 +70,38 @@ std::optional<ComandoPtr> Sala::sacar_comando() {
 
 void Sala::enviar_a(std::uint32_t id, const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
-    const auto it = colas_jugadores.find(id);
-    if (it == colas_jugadores.end()) {
-        return;  // el jugador ya se fue
-    }
-    try {
-        it->second->try_push(mensaje);
-    } catch (const ClosedQueue&) {
-        // el cliente se esta desconectando
-    }
+    enviar_confiable(id, mensaje);
 }
+
 
 void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
-    for (auto& [id, cola]: colas_jugadores) {
-        try {
-            cola->try_push(mensaje);
-        } catch (const ClosedQueue&) {
-            // el cliente se esta desconectando
-        }
+    std::vector<std::uint32_t> ids;  // copia de las claves ids
+    for (const auto& entrada: colas_jugadores) {
+        ids.push_back(entrada.first);
+    }
+    for (const std::uint32_t id: ids) {
+        enviar_confiable(id, mensaje);
+    }
+}
+
+void Sala::enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje) {
+    const auto it = colas_jugadores.find(id);
+    if (it == colas_jugadores.end()) {
+        return; // el jugador se fue
+    }
+    if (!it->second->try_push(mensaje)) {
+        it->second->close();
+        colas_jugadores.erase(it);
+    }
+}
+
+// si no entra, se descarta a proposito
+void Sala::enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje) {
+    std::lock_guard<std::mutex> lock(mtx);
+    const auto it = colas_jugadores.find(id);
+    if (it != colas_jugadores.end()) {
+        it->second->try_push(mensaje);  
     }
 }
 
