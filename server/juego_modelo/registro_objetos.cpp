@@ -52,6 +52,7 @@ std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config,
         info.categoria = categoria;
         info.es_colocable =
                 (categoria == CategoriaObjeto::DECORATIVO || categoria == CategoriaObjeto::MUEBLE);
+        info.es_regalable = (categoria != CategoriaObjeto::HERRAMIENTA && info.id != TipoObjeto::CAMA);
         info.precio_compra = static_cast<uint16_t>((*tabla)["precio_compra"].value_or(int64_t{0}));
         info.precio_venta = static_cast<uint16_t>((*tabla)["precio_venta"].value_or(int64_t{0}));
         info.ancho = static_cast<uint8_t>((*tabla)["ancho"].value_or(int64_t{1}));

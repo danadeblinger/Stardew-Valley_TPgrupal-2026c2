@@ -24,6 +24,7 @@ struct InfoObjeto {
     std::string nombre;
     CategoriaObjeto categoria = CategoriaObjeto::HERRAMIENTA;
     bool es_colocable = false;
+    bool es_regalable = true;
     uint16_t precio_compra = 0;
     uint16_t precio_venta = 0;
 
