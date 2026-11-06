@@ -10,7 +10,7 @@ target_sources(taller_server
     jugador.cpp
     lector_mapa.cpp
     registro_objetos.cpp
-    resultado_mensaje_cliente.cpp
+    resultado_accion_cliente.cpp
     PUBLIC
     # .h files
     mapas/mapa.h
@@ -24,6 +24,6 @@ target_sources(taller_server
     jugador.h
     lector_mapa.h
     registro_objetos.h
-    resultado_mensaje_cliente.h
+    resultado_accion_cliente.h
 )
 

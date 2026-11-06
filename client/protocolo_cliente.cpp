@@ -9,16 +9,13 @@
 ProtocoloCliente::ProtocoloCliente(Socket&& socket)
     : Protocolo(std::move(socket)){}
 
-
-void ProtocoloCliente::enviar_mensaje(const MensajeCliente& mensaje) {
-    if (const auto* pedido = std::get_if<PedidoLobby>(&mensaje)) {
-        enviar_pedido_lobby(*pedido);
-
-    } else if (const auto* inicio = std::get_if<IniciarMovimientoMensaje>(&mensaje)) {
-        enviar_inicio_movimiento(*inicio);
-
-    } else if (const auto* detener = std::get_if<DetenerMovimientoMensaje>(&mensaje)) {
-        enviar_detener_movimiento(*detener);
+void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
+    if (std::holds_alternative<IniciarMovimientoMensaje>(accion)) {
+        enviar_inicio_movimiento(std::get<IniciarMovimientoMensaje>(accion));
+    } else if (std::holds_alternative<DetenerMovimientoMensaje>(accion)) {
+        enviar_detener_movimiento();
+    } else {
+        throw std::invalid_argument("Accion de cliente desconocida");
     }
 }
 
@@ -28,7 +25,7 @@ void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& 
 }
 
 
-void ProtocoloCliente::enviar_detener_movimiento(const DetenerMovimientoMensaje&) {
+void ProtocoloCliente::enviar_detener_movimiento() {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::DETENER_MOVIMIENTO));
 }
 
@@ -44,10 +41,6 @@ std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
         partidas.push_back(partida);
     }
     return partidas;
-}
-
-std::uint32_t ProtocoloCliente::recibir_id_jugador() {
-    return recibir_uint32();
 }
 
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
@@ -68,13 +61,13 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     switch (respuesta.tipo) {
     case OpcodeCS::CREAR_PARTIDA:
         if (respuesta.exito) {
-            respuesta.id_jugador = recibir_id_jugador();
+            respuesta.id_jugador = recibir_uint32();
         }
         break;
 
     case OpcodeCS::UNIRSE:
         if (respuesta.exito) {
-            respuesta.id_jugador = recibir_id_jugador();
+            respuesta.id_jugador = recibir_uint32();
         }
         break;
 
@@ -89,7 +82,7 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     return respuesta;
 }
 
-void ProtocoloCliente::enviar_pedido_lobby(const PedidoLobby& pedido) {
+void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
     enviar_uint8(static_cast<std::uint8_t>(pedido.tipo));
 
     switch (pedido.tipo) {
@@ -157,15 +150,73 @@ std::vector<ObjetoDTO> ProtocoloCliente::recibir_items() {
 
     return items;
 }
-JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
-    const std::uint8_t tipo = recibir_uint8();
-    if (tipo != static_cast<std::uint8_t>(OpcodeSC::SNAPSHOT)){
-        throw std::runtime_error("Error en el tipo de mensaje recibido del servidor");
+
+std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
+    std::optional<OpcodeSC> opcode = intentar_recibir_opcode_sc();
+    if (!opcode) {
+        return std::nullopt;
     }
+    switch (*opcode) {
+        case OpcodeSC::SNAPSHOT:
+            return recibir_snapshot();
+        case OpcodeSC::JUGADOR_CREADO:
+            return recibir_jugador_creado();
+        default:
+            throw std::runtime_error("Opcode de servidor desconocido");
+    }
+}
+
+JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.items = recibir_items();
 
     return snapshot;
+}
+
+JugadorCreadoMensaje ProtocoloCliente::recibir_jugador_creado() {
+    JugadorCreadoMensaje mensaje;
+    mensaje.id_jugador = recibir_uint32();
+    mensaje.mapa = recibir_mapa();
+    mensaje.inventario = recibir_inventario();
+    return mensaje;
+}
+
+MapaDatosDTO ProtocoloCliente::recibir_mapa() {
+    MapaDatosDTO mapa;
+    mapa.nombre = recibir_string();
+    mapa.ancho_tiles = recibir_uint16();
+    mapa.alto_tiles = recibir_uint16();
+    const std::size_t cantidad_tiles = static_cast<std::size_t>(mapa.ancho_tiles) * mapa.alto_tiles;
+    mapa.terreno.reserve(cantidad_tiles);
+    for (std::size_t i = 0; i < cantidad_tiles; ++i) {
+        mapa.terreno.push_back(static_cast<TipoTerreno>(recibir_uint8()));
+    }
+    const std::uint16_t cantidad_objetos = recibir_uint16();
+    mapa.objetos.reserve(cantidad_objetos);
+    for (std::uint16_t i = 0; i < cantidad_objetos; ++i) {
+        ObjetoMapaDTO objeto;
+        objeto.tipo = recibir_uint8();
+        objeto.x = recibir_float();
+        objeto.y = recibir_float();
+        mapa.objetos.push_back(objeto);
+    }
+    return mapa;
+}
+
+InventarioDTO ProtocoloCliente::recibir_inventario() {
+    InventarioDTO inventario;
+    inventario.capacidad_maxima = recibir_uint8();
+    const std::uint16_t cantidad = recibir_uint16();
+    inventario.casilleros.reserve(cantidad);
+    for (std::uint16_t i = 0; i < cantidad; ++i) {
+        CasilleroDTO casillero;
+        casillero.objeto = static_cast<TipoObjeto>(recibir_uint8());
+        casillero.calidad = static_cast<Calidad>(recibir_uint8());
+        casillero.cantidad = recibir_uint8();
+        casillero.esta_vacio = (casillero.cantidad == 0);
+        inventario.casilleros.push_back(casillero);
+    }
+    return inventario;
 }

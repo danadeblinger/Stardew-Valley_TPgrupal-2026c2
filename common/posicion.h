@@ -1,6 +1,6 @@
 #ifndef POSICION_H
 #define POSICION_H
-#include "common_comandos.h"
+#include "common_direccion.h"
 
 class Posicion {
 private:

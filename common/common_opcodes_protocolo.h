@@ -153,12 +153,10 @@ enum class OpcodeSC : std::uint8_t {
 
     // Lo que el cliente necesita para construirse al entrar a la partida.
     // Cuándo: tras un CREAR_PARTIDA, UNIRSE o RETOMAR_PARTIDA exitoso.
-    // Se envía: JUGADOR_CREADO | uint32_t id_jugador | AparienciaDTO |
-    //           MAPA_DATA | datos_mapa |
-    //           INVENTARIO_ACTUALIZACION | datos_inventario
+    // Se envía: JUGADOR_CREADO | uint32_t id_jugador | AparienciaDTO | datos_mapa | datos_inventario
     JUGADOR_CREADO = 0x02,
 
-    // Va dentro de JUGADOR_CREADO (y de CAMBIO_MAPA)
+    // Va dentro de  CAMBIO_MAPA
     // Se envía: MAPA_DATA | string nombre | uint16_t ancho_tiles | uint16_t alto_tiles |
     //           terreno [ ancho * alto ] | uint16_t cant_objetos [ tipo | x | y ]
     MAPA_DATA = 0x03,
@@ -190,7 +188,7 @@ enum class OpcodeSC : std::uint8_t {
     SNAPSHOT = 0x10,
 
     // Inventario propio, solo al dueño.
-    // Cuándo: al unirse y cada vez que cambia.
+    // Cuándo: cada vez que cambia.
     // Se envía: INVENTARIO_ACTUALIZACION | uint8_t capacidad_maxima |
     //           uint8_t cant_casilleros [ objeto | calidad | cantidad ]
     INVENTARIO_ACTUALIZACION = 0x11,
@@ -230,7 +228,7 @@ enum class OpcodeSC : std::uint8_t {
     REGALO_RECIBIDO = 0x31,
 
     // Cuándo: el destinatario respondió tu regalo.
-    // Se envía: RESULTADO_REGALO | uint8_t aceptado | uint32_t id_destinatario
+    // Se envía: RESULTADO_REGALO | uint8_t aceptado |  string destinatario
     RESULTADO_REGALO = 0x32,
 
 

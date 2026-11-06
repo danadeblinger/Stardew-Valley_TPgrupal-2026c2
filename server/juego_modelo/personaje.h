@@ -3,7 +3,7 @@
 
 #include <cstdint>
 
-#include "common/common_comandos.h"
+#include "common/common_direccion.h"
 #include <string>
 #include "hitbox.h"
 

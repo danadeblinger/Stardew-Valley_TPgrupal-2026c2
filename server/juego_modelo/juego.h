@@ -8,7 +8,7 @@
 #include "common/common_dtos.h"
 #include <vector>
 #include "jugador.h"
-#include "resultado_mensaje_cliente.h"
+#include "resultado_accion_cliente.h"
 #include "registro_objetos.h"
 
 
@@ -36,28 +36,37 @@ private:
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const ;
 
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
+
+   
+    ResultadoAccionCliente interactuar_con_cofre(uint32_t id_jugador, uint16_t id_cofre);
+    ResultadoAccionCliente interactuar_con_npc(uint32_t id_jugador, uint16_t id_npc);
+    ResultadoAccionCliente interactuar_con_cultivo(uint32_t id_jugador, uint16_t id_npc);
+   
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos);
 
-    ResultadoMensajeCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
+    ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
     void remover_jugador(uint32_t id_jugador);
 
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);
 
-    ResultadoMensajeCliente chat_publico(uint32_t id_emisor, const std::string& texto);
-    ResultadoMensajeCliente chat_privado(uint32_t id_emisor, const std::string& destinatario, const std::string& texto);
+    ResultadoAccionCliente chat_publico(uint32_t id_emisor, const std::string& texto);
+    ResultadoAccionCliente chat_privado(uint32_t id_emisor, const std::string& destinatario, const std::string& texto);
 
 
-    ResultadoMensajeCliente ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad);
-    ResultadoMensajeCliente responder_regalo(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado);
+    ResultadoAccionCliente ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad);
+    ResultadoAccionCliente responder_regalo(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado);
+    
+    ResultadoAccionCliente interactuar(std::uint32_t id_jugador, std::uint8_t x, std::uint8_t y);
+
 
     std::vector<uint32_t> ids_en_mapa(const std::string& nombre_mapa) const;
     std::vector<uint32_t> ids_jugadores() const;
     JuegoSnapshot get_snapshot() const;
 
     
-    ResultadoMensajeCliente actualizar(float delta_time);
+    ResultadoAccionCliente actualizar(float delta_time);
 };
 
 #endif

@@ -5,7 +5,7 @@
 #include <vector>
 #include <string>
 #include "common_constantes.h"
-#include "common_comandos.h"
+#include "common_direccion.h"
 
 struct ObjetoMapaDTO {
     std::uint8_t tipo;  
@@ -58,6 +58,13 @@ struct JuegoSnapshot {
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
     std::vector<ObjetoDTO> items;
+};
+
+
+struct ObjetoCatalogoComercianteDTO {
+    TipoObjeto id_item; 
+    std::string nombre;
+    uint16_t precio;
 };
 
 #endif

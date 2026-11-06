@@ -77,12 +77,17 @@ std::optional<OpcodeCS> Protocolo::intentar_recibir_opcode_cs() {
     return static_cast<OpcodeCS>(*valor);
 }
 
-void Protocolo::enviar_opcode_cs(OpcodeCS opcode) {
-    enviar_uint8(static_cast<std::uint8_t>(opcode));
+std::optional<OpcodeSC> Protocolo::intentar_recibir_opcode_sc() {
+    const std::optional<std::uint8_t> valor = intentar_recibir_uint8();
+    if (!valor) {
+        return std::nullopt;
+    }
+    return static_cast<OpcodeSC>(*valor);
 }
 
-OpcodeSC Protocolo::recibir_opcode_sc() {
-    return static_cast<OpcodeSC>(recibir_uint8());
+
+void Protocolo::enviar_opcode_cs(OpcodeCS opcode) {
+    enviar_uint8(static_cast<std::uint8_t>(opcode));
 }
 
 void Protocolo::enviar_opcode_sc(OpcodeSC opcode) {

@@ -74,7 +74,53 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
     }
 }
 
-ResultadoMensajeCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
+/*
+ResultadoAccionCliente Juego::interactuar_con_npc(uint32_t id_jugador, uint32_t id_npc) {
+    const Npc& npc = mundo.get_npc(id_npc);
+
+    ResultadoAccionCliente resultado;
+
+    if (jugador.get_hitbox().get_posicion().distancia_a(npc.get_posicion()) > DISTANCIA_NPC_MAX) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "Necesitas estar más cerca del comerciante para hablar."};
+        resultado.a_jugador(id_jugador, msj_error);
+        return resultado;
+    }
+
+    std::string bienvenida = npc.get_mensaje_bienvenida();
+
+    MensajeChat msj_npc{TipoChat::NPC, npc.get_nombre(), bienvenida};
+    resultado.a_jugador(id_jugador, msj_npc);
+
+    return resultado;
+}
+*/
+
+/*
+ResultadoAccionCliente Juego::interactuar_con_cofre(uint32_t id_jugador, uint32_t id_cofre) {
+    Jugador& jugador = mundo.get_jugador(id_jugador);
+    Cofre& cofre = mundo.get_cofre(id_cofre);
+
+    ResultadoAccionCliente resultado;
+
+    if (cofre.get_id_duenio() != id_jugador) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "El cofre no es tuyo."};
+        resultado.a_jugador(id_jugador, msj_error);
+        return resultado;
+    }
+
+    if (jugador.get.hitbox().get_posicion().distancia_a(cofre.get_posicion()) > DISTANCIA_COFRE_MAX) {
+        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "Necesitas estar más cerca del cofre para abrirlo."};
+        resultado.a_jugador(id_jugador, msj_error);
+        return resultado;
+    }
+
+    MensajeAbrirCofre msj_cofre{id_cofre, cofre.get_dto()};
+    resultado.a_jugador(id_jugador, msj_cofre);
+    return resultado;
+}
+
+*/
+ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
     const Mapa& mapa = gestor_mapas.obtener_mapa(NOMBRE_MAPA_INICIAL);
 
     auto insercion = jugadores.try_emplace(id_jugador, id_jugador, elegir_spawn(mapa), 70,
@@ -82,7 +128,7 @@ ResultadoMensajeCliente Juego::crear_jugador(uint32_t id_jugador, const std::str
     Jugador& jugador = insercion.first->second;
     jugador.set_mapa(NOMBRE_MAPA_INICIAL);
 
-    ResultadoMensajeCliente resultado;
+    ResultadoAccionCliente resultado;
     resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(), jugador.get_inventario_dto()});
 
     for (const auto& [otro_id_jugador, otro]: jugadores) {
@@ -117,8 +163,8 @@ void Juego::detener_movimiento_jugador(uint32_t id) {
     }
 }
 
-ResultadoMensajeCliente Juego::chat_publico(uint32_t id_emisor, const std::string& texto) {
-    ResultadoMensajeCliente resultado;
+ResultadoAccionCliente Juego::chat_publico(uint32_t id_emisor, const std::string& texto) {
+    ResultadoAccionCliente resultado;
 
     const auto emisor = jugadores.find(id_emisor);
     if (emisor == jugadores.end()) {
@@ -129,9 +175,9 @@ ResultadoMensajeCliente Juego::chat_publico(uint32_t id_emisor, const std::strin
     return resultado;
 }
 
-ResultadoMensajeCliente Juego::chat_privado(uint32_t id_emisor, const std::string& destinatario,
+ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string& destinatario,
                                             const std::string& texto) {
-    ResultadoMensajeCliente resultado;
+    ResultadoAccionCliente resultado;
 
     const auto emisor = jugadores.find(id_emisor);
     if (emisor == jugadores.end()) {
@@ -153,8 +199,8 @@ ResultadoMensajeCliente Juego::chat_privado(uint32_t id_emisor, const std::strin
 }
 
 
-ResultadoMensajeCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad) {
-    ResultadoMensajeCliente resultado;
+ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad) {
+    ResultadoAccionCliente resultado;
 
     if (jugadores.find(id_emisor) == jugadores.end() || jugadores.find(id_destinatario) == jugadores.end()) {
         MensajeChat msj_error{TipoChat::ERROR, "ERROR", "No se encontró al jugador destino."};
@@ -201,8 +247,8 @@ ResultadoMensajeCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_de
     return resultado;
 }
 
-ResultadoMensajeCliente Juego::responder_regalo(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado) {
-    ResultadoMensajeCliente resultado;
+ResultadoAccionCliente Juego::responder_regalo(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado) {
+    ResultadoAccionCliente resultado;
 
     auto it = regalos_pendientes.find(id_destinatario);
     if (it == regalos_pendientes.end() || it->second.id_emisor != id_emisor) {
@@ -244,6 +290,32 @@ ResultadoMensajeCliente Juego::responder_regalo(uint32_t id_destinatario, uint32
     return resultado;
 }
 
+ResultadoAccionCliente Juego::interactuar(std::uint32_t id_jugador, std::uint8_t x, std::uint8_t y) {
+    //Jugador& jugador = jugadores.at(id_jugador);
+    //MundoMapa& mundo = mundos_activos.at(jugador.get_mapa()); 
+    
+
+    //MundoMapa administra todas las entidades y objetos que cambian o con los que se interactuan durante la partida dentro un mapa especifico
+    //-Cofres, enemigos, npc, cultivos. Pendiente de implementacion
+
+
+    //ResultadoEntidad entidad = mundo.get_entidad_en(x, y);
+
+    /*
+    switch (interaccion.tipo) {
+        case TipoEntidad::COFRE:
+            return interactuar_con_cofre(id_jugador, interaccion.id_entidad);
+        case TipoEntidad::NPC:
+            return interactuar_con_npc(id_jugador, interaccion.id_entidad);
+        case TipoEntidad::CULTIVO:
+            return interactuar_con_cultivo(id_jugador, interaccion.id_entidad);
+        default:
+            return {}
+    }
+    */
+
+    return {};
+}
 
 std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
     std::vector<uint32_t> ids;
@@ -273,7 +345,7 @@ JuegoSnapshot Juego::get_snapshot() const {
 }
 
 
-ResultadoMensajeCliente Juego::actualizar(float delta_time) {
+ResultadoAccionCliente Juego::actualizar(float delta_time) {
     for (auto& [id, jugador]: jugadores) {
         if (!jugador.esta_moviendose()) {
             continue;

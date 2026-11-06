@@ -25,6 +25,8 @@ private:
 
     ComandoPtr crear_comando(const AccionDeJugador& accion) const;
 
+    void enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje);  // requiere mtx tomado
+
 public:
     Sala(const std::string& nombre, std::uint8_t max_jugadores);
 
@@ -39,6 +41,8 @@ public:
     void enviar_a(std::uint32_t id, const MensajeServidor& mensaje);
 
     void enviar_a_todos(const MensajeServidor& mensaje);
+
+    void enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje);
 
     void cerrar();
 

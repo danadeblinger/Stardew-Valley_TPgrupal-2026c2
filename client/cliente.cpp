@@ -6,6 +6,7 @@
 #include "cliente_evento.h"
 #include "cliente.h"
 #include "pantalla_titulo.h"
+#include "pantalla_juego.h"
 
 Cliente::Cliente(const char* hostname, const char* puerto):
     sdl(SDL_INIT_VIDEO),
@@ -20,7 +21,7 @@ void Cliente::ejecutar() {
         "Stardew Valley",
         SDL_WINDOWPOS_UNDEFINED,
         SDL_WINDOWPOS_UNDEFINED,
-        640, 480,
+        800, 480,
         SDL_WINDOW_RESIZABLE);
 
     SDL2pp::Renderer sdl_renderer(
@@ -38,7 +39,7 @@ void Cliente::ejecutar() {
     pedido.nombre_partida = "prueba";
     pedido.max_jugadores = 4;
 
-    this->enviar_mensaje(pedido);
+    this->enviar_pedido(pedido);
 
     RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();
 
@@ -47,7 +48,7 @@ void Cliente::ejecutar() {
     }
 
     std::cout << "Partida creada correctamente. ID de jugador: "<< respuesta.id_jugador << '\n';
-
+    this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
     const Duracion delta =
         std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
     Reloj::time_point t_inicio, t_final;
@@ -97,9 +98,9 @@ void Cliente::ejecutar() {
                 }
 
                 if (resultado.tecla_presionada) {
-                    this->enviar_mensaje(IniciarMovimientoMensaje{direccion});
+                    this->enviar_accion(IniciarMovimientoMensaje{direccion});
                 } else {
-                    this->enviar_mensaje(DetenerMovimientoMensaje{});
+                    this->enviar_accion(DetenerMovimientoMensaje{});
                 }
         }
         sdl_renderer.Clear();
@@ -119,10 +120,10 @@ void Cliente::ejecutar() {
 }
 
 
-void Cliente::enviar_mensaje(const MensajeCliente& mensaje) {
-    protocolo.enviar_mensaje(mensaje);
+void Cliente::enviar_pedido(const PedidoLobby& pedido) {
+    protocolo.enviar_pedido(pedido);
 }
 
-JuegoSnapshot Cliente::recibir_snapshot() {
-    return protocolo.recibir_snapshot();
+void Cliente::enviar_accion(const AccionCliente& accion) {
+    protocolo.enviar_accion(accion);
 }

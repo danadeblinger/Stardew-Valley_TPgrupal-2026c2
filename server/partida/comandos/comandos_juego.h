@@ -5,94 +5,138 @@
 #include <string>
 
 #include "comando.h"
-#include "common/common_comandos.h"
+#include "common/common_direccion.h"
 
 // comandos que los hilos de la red le dejan al game loop
 // ver si no hacer un archivo para cada clase
 
 class ComandoCrearJugador: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
     const std::string nombre_personaje;
 
 public:
-    ComandoCrearJugador(std::uint32_t id_jugador, const std::string& nombre_personaje);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
 class ComandoRemoverJugador: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
 
 public:
-    explicit ComandoRemoverJugador(std::uint32_t id_jugador);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    explicit ComandoRemoverJugador(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
-
 
 class ComandoIniciarMovimiento: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
     const Direccion direccion;
 
 public:
-    ComandoIniciarMovimiento(std::uint32_t id_jugador, Direccion direccion);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoIniciarMovimiento(uint32_t id_jugador, Direccion direccion);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
-
 
 class ComandoDetenerMovimiento: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
 
 public:
-    explicit ComandoDetenerMovimiento(std::uint32_t id_jugador);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    explicit ComandoDetenerMovimiento(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
 class ComandoChatPublico: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
     const std::string texto;
 
 public:
-    ComandoChatPublico(std::uint32_t id_jugador, const std::string& texto);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoChatPublico(uint32_t id_jugador, const std::string& texto);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
 class ComandoChatPrivado: public Comando {
 private:
-    const std::uint32_t id_jugador;
+    const uint32_t id_jugador;
     const std::string destinatario;
     const std::string texto;
 
 public:
-    ComandoChatPrivado(std::uint32_t id_jugador, const std::string& destinatario,const std::string& texto);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoChatPrivado(uint32_t id_jugador, const std::string& destinatario,
+                       const std::string& texto);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
 class ComandoOfrecerRegalo: public Comando {
 private:
-    const std::uint32_t id_jugador;
-    const std::uint32_t id_destinatario;
-    const std::uint8_t casillero;
+    const uint32_t id_jugador;
+    const uint32_t id_destinatario;
+    const uint8_t casillero;
     const uint8_t cantidad;
 
 public:
-    ComandoOfrecerRegalo(std::uint32_t id_jugador, std::uint32_t id_destinatario,
-                         std::uint8_t casillero, uint8_t cantidad);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoOfrecerRegalo(uint32_t id_jugador, uint32_t id_destinatario, uint8_t casillero,
+                         uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
-
 
 class ComandoResponderRegalo: public Comando {
 private:
-    const std::uint32_t id_jugador;
-    const std::uint32_t id_emisor_del_regalo;
-    const bool aceptar;
+    const uint32_t id_jugador;
+    const uint32_t id_emisor_del_regalo;
+    const bool es_aceptado;
 
 public:
-    ComandoResponderRegalo(std::uint32_t id_jugador, std::uint32_t id_emisor, bool aceptar);
-    ResultadoMensajeCliente ejecutar(Juego& juego) override;
+    ComandoResponderRegalo(uint32_t id_jugador, uint32_t id_emisor, bool es_aceptado);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
+
+class ComandoInteractuar: public Comando {
+private:
+    const uint32_t id_jugador;
+    const uint16_t x_tile;
+    const uint16_t y_tile;
+
+public:
+    ComandoInteractuar(uint32_t id_jugador, uint16_t x_tile, uint16_t y_tile);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoConsultarCatalogo: public Comando {
+private:
+    const uint32_t id_jugador;
+
+public:
+    explicit ComandoConsultarCatalogo(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+/*
+class ComandoComprar: public Comando {
+private:
+    const uint32_t id_jugador;
+    const TipoObjeto item;
+    const uint8_t cantidad;
+
+public:
+    ComandoComprar(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoVender: public Comando {
+private:
+    const uint32_t id_jugador;
+    const TipoObjeto obj;
+    const uint8_t cantidad;
+
+public:
+    ComandoVender(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+*/
+
 #endif

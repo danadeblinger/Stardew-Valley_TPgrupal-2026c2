@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 #include <variant>
-#include "common_comandos.h"
+#include "common_direccion.h"
 #include "common_dtos.h"
 #include "common_opcodes_protocolo.h" 
 
@@ -16,7 +16,7 @@ struct PedidoLobby {
     OpcodeCS tipo = OpcodeCS::LISTAR;
     std::string nombre_partida;
     std::string nombre_personaje;
-    std::uint8_t max_jugadores = 0;
+    uint8_t max_jugadores = 0;
 };
 
 // ---- Juego: lo que arma el cliente para enviar ----
@@ -35,19 +35,20 @@ struct ChatPrivadoMensaje {
     std::string texto;
 };
 
-using MensajeCliente = std::variant<PedidoLobby, IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje, ChatPrivadoMensaje>;
-
-//============================================
-struct Accion {
-    TipoComando tipo = COMENZAR_MOVIMIENTO;
-    Direccion direccion = Direccion::ARRIBA;  // movimiento
-    std::string texto; // chat
-    std::string destinatario; // solo chat_privado
-    std::uint32_t id_objetivo = 0;  // regalos: destino al ofrecer, origen al responder
-    std::uint8_t casillero = 0;// Para ofrecer_regalo
-    std::uint8_t cantidad = 0; //Para ofrecer_regalo
-    bool es_aceptado = false; //Para responder_regalo
+struct OfrecerRegaloMensaje {
+    uint32_t id_objetivo = 0;
+    uint8_t casillero = 0;
+    uint8_t cantidad = 0;
 };
+
+struct ResponderRegaloMensaje {
+    uint32_t id_objetivo = 0;
+    bool es_aceptado = false;
+};
+
+using AccionCliente = std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje, ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje>;
+
+
 //============================================
 
 // Lo que el servidor le manda a los clientes
@@ -55,19 +56,19 @@ struct Accion {
 // ---- Lobby ----
 struct InfoPartida {
     std::string nombre;
-    std::uint8_t jugadores_actuales = 0;
-    std::uint8_t max_jugadores = 0;
+    uint8_t jugadores_actuales = 0;
+    uint8_t max_jugadores = 0;
 };
 
 struct RespuestaLobby {
     OpcodeCS tipo = OpcodeCS::LISTAR;  // a qué pedido responde
     bool exito = false;
-    std::uint32_t id_jugador = 0;
+    uint32_t id_jugador = 0;
     std::vector<InfoPartida> partidas;
 };
 
 // ---- Juego ----
-enum class TipoChat : std::uint8_t { PUBLICO, PRIVADO, NPC, ERROR };
+enum class TipoChat : uint8_t { PUBLICO, PRIVADO, NPC, ERROR };
 
 struct MensajeChat {
     TipoChat tipo = TipoChat::ERROR;
@@ -76,7 +77,7 @@ struct MensajeChat {
 };
 
 struct JugadorCreadoMensaje {
-    std::uint32_t id_jugador = 0;
+    uint32_t id_jugador = 0;
     MapaDatosDTO mapa;
     InventarioDTO inventario;  // inventario inicial
 };
@@ -86,15 +87,15 @@ struct InventarioActualizadoMensaje {
 };
 
 struct InfoJugadorMensaje {
-    std::uint32_t id_jugador = 0;
+    uint32_t id_jugador = 0;
     std::string nombre;
 };
 
 struct RegaloRecibidoMensaje {
-    std::uint32_t id_origen = 0;
+    uint32_t id_origen = 0;
     TipoObjeto objeto = TipoObjeto::NINGUNO;
     Calidad calidad = Calidad::BASE;
-    std::uint8_t cantidad = 0;
+    uint8_t cantidad = 0;
 };
 
 struct ResultadoRegaloMensaje {

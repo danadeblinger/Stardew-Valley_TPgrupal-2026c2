@@ -28,7 +28,7 @@ private:
 
     void publicar_snapshot();
 
-    void despachar(const ResultadoMensajeCliente& resultado);
+    void despachar(const ResultadoAccionCliente& resultado);
 
     //Interesa cuando: mapa e inventario iniciales, inventario después de comprar o vender, respuesta a /comprar, chat privado @usuario, un regalo que se recibe
     void enviar(const AJugador& destino, const MensajeServidor& mensaje);

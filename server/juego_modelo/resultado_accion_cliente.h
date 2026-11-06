@@ -1,5 +1,5 @@
-#ifndef RESULTADO_MENSAJE_CLIENTE_H
-#define RESULTADO_MENSAJE_CLIENTE_H
+#ifndef RESULTADO_ACCION_CLIENTE_H
+#define RESULTADO_ACCION_CLIENTE_H
 
 #include <cstdint>
 #include <string>
@@ -8,7 +8,7 @@
 #include "common/common_mensajes.h"
 #include "envio_resultado.h"
 
-class ResultadoMensajeCliente {
+class ResultadoAccionCliente {
 private:
     std::vector<EnvioResultado> envios;
 

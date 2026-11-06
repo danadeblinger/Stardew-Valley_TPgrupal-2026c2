@@ -23,10 +23,11 @@ private:
     void run() override;
 
     std::optional<ResultadoUnion> atender_lobby();
-    std::optional<ResultadoUnion> ejecutar_pedido(const PedidoLobby& pedido) const;
-    RespuestaLobby armar_respuesta(const PedidoLobby& pedido,
-        const std::optional<ResultadoUnion>& resultado) const;
+    std::optional<ResultadoUnion> atender_pedido(const PedidoLobby& pedido);
+    std::optional<ResultadoUnion> responder_ingreso(OpcodeCS tipo,
+        const std::optional<ResultadoUnion>& ingreso);
 
+    void responder_listado();
     void jugar(Sala& sala, std::uint32_t id_jugador);
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);

@@ -26,8 +26,8 @@ protected:
     float recibir_float();
     std::string recibir_string();
     bool recibir_bool();
-    std::optional<OpcodeCS> intentar_recibir_opcode_cs();   
-    OpcodeSC recibir_opcode_sc();
+    std::optional<OpcodeCS> intentar_recibir_opcode_cs();
+    std::optional<OpcodeSC> intentar_recibir_opcode_sc();   
 
     void enviar_opcode_cs(OpcodeCS opcode);
     void enviar_opcode_sc(OpcodeSC opcode);
