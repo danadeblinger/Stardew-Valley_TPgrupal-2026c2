@@ -51,14 +51,14 @@ enum class OpcodeCS : std::uint8_t {
 
     // Usa un objeto del inventario sobre un tile. El servidor decide qué hace
     // (espada ataca, pico pica, pala cava, regadera riega) y si puede.
-    // El servidor valida que el tile esté al alcance del jugador.
+    // El servidor valida que el tile esté al alcance del jugador. CLICK CON CLICK IZQUIERDO!!
     // Se envía: USAR_HERRAMIENTA | uint8_t casillero_inventario | uint16_t x_tile | uint16_t y_tile
     // Devuelve: si corresponde: INVENTARIO_ACTUALIZACION (recogió algo).
     //           Si no se pudo (sin energía, herramienta incorrecta, tile fuera de
-    //           alcance, objetivo inválido): MENSAJE_CHAT tipo ERROR con el motivo.
+    //           alcance, objetivo invalido): MENSAJE_CHAT tipo ERROR con el motivo que se mostrara en el chat de algun color especifico.
     USAR_HERRAMIENTA = 0x12,
 
-    // Click sobre algo del mundo.
+    // Click sobre algo del mundo. CLICK CON CLICK DERECHO!!
     // Se envía: INTERACTUAR | uint16_t x_tile | uint16_t y_tile
     // Devuelve: según el objetivo:
     //           NPC           -> MENSAJE_CHAT tipo NPC (saludo y comandos que entiende)
@@ -78,13 +78,11 @@ enum class OpcodeCS : std::uint8_t {
     // Devuelve: ESPERANDO_JUGADORES a todos; cuando están todos: INICIO_DIA
     CONFIRMAR_FIN_DIA = 0x15,
 
-
-
-    // Se envía: DEPOSITAR_EN_COFRE | uint32_t id_cofre | uint8_t casillero_inventario
+    // Se envía: DEPOSITAR_EN_COFRE | uint32_t id_cofre | uint8_t casillero_inventario |uint8_t cantidad
     // Devuelve: INVENTARIO_COFRE + INVENTARIO_ACTUALIZACION
     DEPOSITAR_EN_COFRE = 0x20,
 
-    // Se envía: RETIRAR_DE_COFRE | uint32_t id_cofre | uint8_t casillero_cofre
+    // Se envía: RETIRAR_DE_COFRE | uint32_t id_cofre | uint8_t casillero_cofre | uint8_t cantidad
     // Devuelve: INVENTARIO_COFRE + INVENTARIO_ACTUALIZACION
     RETIRAR_DE_COFRE = 0x21,
 
@@ -101,7 +99,7 @@ enum class OpcodeCS : std::uint8_t {
     CHAT_PRIVADO = 0x31,
 
     // Se envía: OFRECER_REGALO | uint32_t id_jugador_destino | uint8_t casillero_inventario | uint8_t cantidad_a_regalar
-    // Devuelve: REGALO_RECIBIDO al destinatario
+    // Devuelve: REGALO_RECIBIDO al destinatario CLICK CON CLICK DERECHO CUANDO TIENE SELECCIONADO ALGO EN EL INVENTARIO!!
     OFRECER_REGALO = 0x32,
 
     // Se envía: RESPONDER_REGALO | uint32_t id_jugador_origen | uint8_t aceptar (1/0)
@@ -125,8 +123,7 @@ enum class OpcodeCS : std::uint8_t {
 
 
     // El servidor valida que el NPC exista en el mapa del jugador y que esté cerca.
-
-    // Se envía: CONSULTAR_CATALOGO | uint32_t id_npc
+    // Se envía: CONSULTAR_CATALOGO | 
     // Devuelve: CATALOGO_NPC
     CONSULTAR_CATALOGO = 0x60,
 
@@ -189,8 +186,7 @@ enum class OpcodeSC : std::uint8_t {
     // Se envía: SNAPSHOT | uint16_t cant_jugadores [ id | x | y | dir | estado | vida | energia | oro ] |
     //           uint16_t cant_enemigos [ id | tipo | x | y | dir | estado ] |
     //           uint16_t cant_items [ id | tipo | x | y ]
-    // "estado" es un EstadoPersonaje (uint8_t): QUIETO, CAMINANDO, ATACANDO, PICANDO...
-    // Futuro: cultivos, animales y hora_del_dia.
+   
     SNAPSHOT = 0x10,
 
     // Inventario propio, solo al dueño.
@@ -246,17 +242,17 @@ enum class OpcodeSC : std::uint8_t {
     // Se envía: CENTRO_COMUNITARIO | uint8_t cant [ uint8_t id_set | uint8_t completo | uint16_t progreso por item ]
     CENTRO_COMUNITARIO = 0x50,
 
+    // Respuesta a CONSULTAR_CATALOGO 
+    // Se envía: CATALOGO_NPC | uint32_t id_npc | uint16_t cant [ uint16_t id_item | string nombre | uint16_t precio ]
+    CATALOGO_NPC = 0x51,
+    
     // Cuando: se completó un set .
     // Se envía: SET_COMPLETADO | uint8_t id_set
-    SET_COMPLETADO = 0x51,
+    SET_COMPLETADO = 0x52,
 
     // Cuándo: se completaron todos los sets.
     // Se envía: JUEGO_COMPLETADO |
-    JUEGO_COMPLETADO = 0x52,
-
-    // Respuesta a CONSULTAR_CATALOGO (y a INTERACTUAR con un comerciante, si lo decidís así).
-    // Se envía: CATALOGO_NPC | uint32_t id_npc | uint16_t cant [ uint16_t id_item | string nombre | uint16_t precio ]
-    CATALOGO_NPC = 0x60,
+    JUEGO_COMPLETADO = 0x53,
 
 };
 
