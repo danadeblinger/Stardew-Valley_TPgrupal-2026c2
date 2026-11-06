@@ -69,6 +69,16 @@ enum class TipoTerreno : uint8_t {
     PARED_CAVERNA = 9
 };
 
+enum class CategoriaObjeto : uint8_t {
+    HERRAMIENTA,
+    MINERAL,
+    PRODUCTO_GRANJA,
+    SEMILLA,
+    DECORATIVO,
+    MUEBLE
+};
+
+
 enum class TipoObstaculo : std::uint8_t { ROCA = 0, ARBOL = 1, CABANIA = 2 };
 
 constexpr char TECLA_SALIDA_SERVER = 'q';
@@ -83,6 +93,7 @@ constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
 constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
+constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
 

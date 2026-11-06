@@ -10,15 +10,6 @@
 
 #include "common/common_constantes.h"
 
-enum class CategoriaObjeto : uint8_t {
-    HERRAMIENTA,
-    MINERAL,
-    PRODUCTO_GRANJA,
-    SEMILLA,
-    DECORATIVO,
-    MUEBLE
-};
-
 struct InfoObjeto {
     TipoObjeto id = TipoObjeto::NINGUNO;
     std::string nombre;
