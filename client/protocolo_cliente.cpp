@@ -23,13 +23,13 @@ void ProtocoloCliente::enviar_mensaje(const MensajeCliente& mensaje) {
 }
 
 void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::INICIAR_MOVIMIENTO));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::INICIAR_MOVIMIENTO));
     enviar_uint8(static_cast<std::uint8_t>(mensaje.direccion));
 }
 
 
 void ProtocoloCliente::enviar_detener_movimiento(const DetenerMovimientoMensaje&) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::DETENER_MOVIMIENTO));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::DETENER_MOVIMIENTO));
 }
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
@@ -52,11 +52,11 @@ std::uint32_t ProtocoloCliente::recibir_id_jugador() {
 
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     const std::uint8_t opcode = recibir_uint8();
-    if (opcode != static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY)) {
+    if (opcode != static_cast<std::uint8_t>(OpcodeSC::RESPUESTA_LOBBY)) {
         throw std::runtime_error("Opcode de respuesta de lobby desconocido");
     }
     RespuestaLobby respuesta;
-    respuesta.tipo = static_cast<OpcodeCliente>(recibir_uint8());
+    respuesta.tipo = static_cast<OpcodeCS>(recibir_uint8());
     std::uint8_t resultado = recibir_uint8();
 
     if (resultado == RESPUESTA_EXITO) {
@@ -66,19 +66,19 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     }
 
     switch (respuesta.tipo) {
-    case OpcodeCliente::CREAR_PARTIDA:
+    case OpcodeCS::CREAR_PARTIDA:
         if (respuesta.exito) {
             respuesta.id_jugador = recibir_id_jugador();
         }
         break;
 
-    case OpcodeCliente::UNIRSE:
+    case OpcodeCS::UNIRSE:
         if (respuesta.exito) {
             respuesta.id_jugador = recibir_id_jugador();
         }
         break;
 
-    case OpcodeCliente::LISTAR:
+    case OpcodeCS::LISTAR:
         respuesta.partidas = recibir_lista_partidas();
         break;
 
@@ -93,16 +93,16 @@ void ProtocoloCliente::enviar_pedido_lobby(const PedidoLobby& pedido) {
     enviar_uint8(static_cast<std::uint8_t>(pedido.tipo));
 
     switch (pedido.tipo) {
-    case OpcodeCliente::CREAR_PARTIDA:
+    case OpcodeCS::CREAR_PARTIDA:
         enviar_string(pedido.nombre_partida);
         enviar_uint8(pedido.max_jugadores);
         break;
 
-    case OpcodeCliente::UNIRSE:
+    case OpcodeCS::UNIRSE:
         enviar_string(pedido.nombre_partida);
         break;
 
-    case OpcodeCliente::LISTAR:
+    case OpcodeCS::LISTAR:
         break;
 
     default:
@@ -159,7 +159,7 @@ std::vector<ObjetoDTO> ProtocoloCliente::recibir_items() {
 }
 JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     const std::uint8_t tipo = recibir_uint8();
-    if (tipo != static_cast<std::uint8_t>(OpcodeServidor::SNAPSHOT)){
+    if (tipo != static_cast<std::uint8_t>(OpcodeSC::SNAPSHOT)){
         throw std::runtime_error("Error en el tipo de mensaje recibido del servidor");
     }
     JuegoSnapshot snapshot;

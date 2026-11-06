@@ -34,7 +34,7 @@ void Cliente::ejecutar() {
     this->pantallaActual.reset(new PantallaTitulo(sdl_renderer));
     // Prueba temporal: crear una partida automaticamente.
     PedidoLobby pedido;
-    pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
+    pedido.tipo = OpcodeCS::CREAR_PARTIDA;
     pedido.nombre_partida = "prueba";
     pedido.max_jugadores = 4;
 
