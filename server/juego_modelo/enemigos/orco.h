@@ -1,0 +1,20 @@
+#ifndef ORCO_H
+
+#include "enemigo.h"
+
+class Orco: public Enemigo {
+public:
+    Orco(uint32_t id, Posicion pos);
+
+    void recibir_danio(uint16_t cantidad) override;
+    void actualizar(float delta_time) override;
+    bool esta_esperando_revivir() const override;
+    bool debe_ser_eliminado() override;
+    bool debe_entregar_recompensa() override;
+    void notificar_muerte_aliado() override;
+
+    bool debe_droppear_oro() override;
+    bool debe_droppear_plata() override;
+};
+
+#endif
