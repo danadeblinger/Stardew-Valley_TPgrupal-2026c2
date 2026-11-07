@@ -1,0 +1,45 @@
+#include "enemigo.h"
+
+Enemigo::Enemigo(uint32_t id, TipoEnemigo tipo, uint16_t vida, uint16_t danio, Posicion posicion,
+                 float ancho, float alto, float velocidad, float rango_vision, float rango_ataque,
+                 float cooldown):
+        Personaje(id, vida, danio, posicion, ancho, alto, velocidad, cooldown, rango_ataque),
+        tipo(tipo),
+        rango_vision(rango_vision),
+        tiene_objetivo(false),
+        posicion_objetivo(0, 0),
+        recompensa_entregada(false) {}
+
+TipoEnemigo Enemigo::get_tipo() const { return tipo; }
+
+void Enemigo::actualizar_objetivo(bool hay_objetivo, const Posicion& pos_objetivo) {
+    tiene_objetivo = hay_objetivo;
+    if (hay_objetivo) {
+        posicion_objetivo = pos_objetivo;
+    }
+}
+
+Posicion Enemigo::calcular_proxima_posicion(float delta_time) {
+    if (!tiene_objetivo) {
+        esta_moviendo = false;
+        return hitbox.get_posicion();
+    }
+
+    Posicion pos_actual = hitbox.get_posicion();
+    float distancia = pos_actual.distancia_hasta(posicion_objetivo);
+
+    if (distancia <= rango_accion || distancia > rango_vision) {
+        esta_moviendo = false;
+        return pos_actual;
+    }
+
+    esta_moviendo = true;
+
+    direccion = pos_actual.calcular_direccion_hacia(posicion_objetivo);
+
+    return pos_actual.avanzar_hacia(posicion_objetivo, velocidad * delta_time);
+}
+
+bool Enemigo::recompensa_fue_entregada() const { return recompensa_entregada; }
+
+void Enemigo::recompensa_ya_entregada() { recompensa_entregada = true; }
