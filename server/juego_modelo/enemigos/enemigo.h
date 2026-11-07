@@ -1,10 +1,9 @@
 #ifndef ENEMIGO_H
 #define ENEMIGO_H
 
+#include "common/common_constantes.h"
 #include "common/posicion.h"
 #include "server/juego_modelo/personaje.h"
-
-enum class TipoEnemigo { ESQUELETO, ORCO, VAMPIRA, VAMPIRO, CALAVERA };
 
 class Enemigo: public Personaje {
 protected:
@@ -27,8 +26,8 @@ public:
     virtual bool debe_entregar_recompensa() = 0;
     virtual void notificar_muerte_aliado() = 0;
 
-    virtual bool debe_droppear_oro();
-    virtual bool debe_droppear_plata();
+    virtual bool debe_droppear_oro() = 0;
+    virtual bool debe_droppear_plata() = 0;
 
 
     void actualizar_objetivo(bool hay_objetivo, const Posicion& pos_objetivo);
