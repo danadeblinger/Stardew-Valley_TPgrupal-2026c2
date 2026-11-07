@@ -1,5 +1,6 @@
 #include "common_protocolo.h"
 
+#include <cerrno>
 #include <cstring>
 #include <limits>
 #include <stdexcept>
@@ -14,13 +15,13 @@ Protocolo::Protocolo(Socket&& socket): socket(std::move(socket)) {}
 
 void Protocolo::enviar_o_lanzar(const void* datos, unsigned int tam) {
     if (socket.sendall(datos, tam) != static_cast<int>(tam)) {
-        throw std::runtime_error("Conexion cerrada durante el envio");
+        throw LibError(EPIPE, "Conexion cerrada durante el envio: ");
     }
 }
 
 void Protocolo::recibir_o_lanzar(void* datos, unsigned int tam) {
     if (socket.recvall(datos, tam) != static_cast<int>(tam)) {
-        throw std::runtime_error("Conexion cerrada durante la recepcion");
+        throw LibError(EPIPE, "Conexion cerrada durante la recepcion: ");
     }
 }
 
