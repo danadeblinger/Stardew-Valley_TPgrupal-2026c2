@@ -3,6 +3,10 @@
 
 #include "common_direccion.h"
 
+struct Vector2D {
+    float x;
+    float y;
+};
 class Posicion {
 private:
     float x;
@@ -18,7 +22,8 @@ public:
 
     Posicion avanzar_hacia(const Posicion& destino, float paso) const;
     Direccion calcular_direccion_hacia(const Posicion& destino) const;
-    float distancia_hasta(const Posicion& otra_pos) const;    
+    float distancia_hasta(const Posicion& otra_pos) const;
+    Vector2D vector_hacia(const Posicion& destino) const;
     ~Posicion();
 };
 
