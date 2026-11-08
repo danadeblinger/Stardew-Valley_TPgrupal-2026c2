@@ -1,0 +1,55 @@
+#ifndef INTERACTUABLE_H
+#define INTERACTUABLE_H
+
+#include <cstdint>
+
+#include "common/common_constantes.h"
+#include "server/juego_modelo/hitbox.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
+
+class Jugador;
+class MundoMapa;
+
+enum class TipoInteractuable : std::uint8_t {
+    NPC,
+    COFRE,
+    CAMA,
+    DECORACION,
+    CULTIVO,
+    ANIMAL,
+    MINERAL
+};
+
+class Interactuable {
+protected:
+    uint32_t id;
+    TipoInteractuable tipo;
+    TipoObjeto subtipo;  // NINGUNO si no corresponde
+    bool bloquea_paso;
+
+    Hitbox hitbox;
+
+public:
+    Interactuable(uint32_t id, TipoInteractuable tipo, TipoObjeto tipo_objeto, bool bloquea_paso,
+                  Hitbox hitbox);
+
+    uint32_t get_id() const;
+    TipoInteractuable get_tipo() const;
+    TipoObjeto get_subtipo() const;
+    bool bloquea() const;
+    const Hitbox& get_hitbox() const;
+
+    virtual void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) = 0;
+    virtual void actualizar(float delta_time, MundoMapa& mundo,
+                            ResultadoAccionCliente& resultado) = 0;
+    virtual void al_terminar_dia(ResultadoAccionCliente& resultado) = 0;
+    virtual bool debe_ser_eliminado() const = 0;
+
+
+    Interactuable(const Interactuable&) = delete;
+    Interactuable& operator=(const Interactuable&) = delete;
+
+    virtual ~Interactuable() = default;
+};
+
+#endif
