@@ -12,10 +12,48 @@ Cliente::Cliente(const char* hostname, const char* puerto):
     sdl(SDL_INIT_VIDEO),
     protocolo(Socket(hostname, puerto)),
     pantallaActual(),
-    en_ejecucion(true)
+    en_ejecucion(true),
+    id_jugador(0)
 {}
 
-void Cliente::ejecutar() {
+void Cliente::recibir_mensajes() {
+    while (en_ejecucion) {
+        try {
+            std::optional<MensajeServidor> mensaje = protocolo.recibir_mensaje();
+
+            if (mensaje.has_value()) {
+                std::lock_guard<std::mutex> lock(mutex_mensajes);
+                mensajes_recibidos.push(std::move(mensaje.value()));
+            } else {
+                en_ejecucion = false;
+                break;
+            }
+        } catch (const std::exception&) {
+            en_ejecucion = false;
+            break;
+        }
+    }
+}
+
+std::queue<MensajeServidor> Cliente::obtener_mensajes() {
+    std::lock_guard<std::mutex> lock(mutex_mensajes);
+    std::queue<MensajeServidor> mensajes;
+    std::swap(mensajes, mensajes_recibidos);
+    return mensajes;
+}
+
+void Cliente::procesar_mensajes() {
+    std::queue<MensajeServidor> mensajes = obtener_mensajes();
+    while (!mensajes.empty()) {
+        MensajeServidor mensaje = std::move(mensajes.front());
+        mensajes.pop();
+        if (JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
+            pantallaActual->actualizar_jugadores(snapshot->jugadores, this->id_jugador);
+        }
+    }
+}
+
+void Cliente::ejecutar(bool unirse_a_partida) {
 
     SDL2pp::Window ventana(
         "Stardew Valley",
@@ -33,28 +71,66 @@ void Cliente::ejecutar() {
     std::cout << "Presiona Escape para salir.\n" << std::flush;
 
     this->pantallaActual.reset(new PantallaTitulo(sdl_renderer));
-    // Prueba temporal: crear una partida automaticamente.
+    // Configurar el pedido de lobby
     PedidoLobby pedido;
-    pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
-    pedido.nombre_partida = "prueba";
-    pedido.max_jugadores = 4;
 
+    pedido.nombre_partida = "prueba";
+
+    if (unirse_a_partida) {
+        // El segundo cliente se une a la partida existente
+        pedido.tipo = OpcodeCliente::UNIRSE;
+        std::cout << "Intentando unirse a la partida: " << pedido.nombre_partida << '\n';
+
+    } else {
+        // El primer cliente crea la partida
+        pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
+        pedido.max_jugadores = 4;
+        std::cout << "Creando partida: " << pedido.nombre_partida << '\n';
+    }
+
+    // Enviar pedido al servidor
     this->enviar_pedido(pedido);
 
+    // Recibir respuesta del lobby
     RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();
 
     if (!respuesta.exito) {
+
+        if (unirse_a_partida) {
+            throw std::runtime_error("No se pudo unir a la partida de prueba");
+        }
+
         throw std::runtime_error("No se pudo crear la partida de prueba");
     }
 
-    std::cout << "Partida creada correctamente. ID de jugador: "<< respuesta.id_jugador << '\n';
+    std::cout << "Ingreso correcto. ID de jugador: " << respuesta.id_jugador << '\n';
+    this->id_jugador = respuesta.id_jugador;
+    std::optional<MensajeServidor> mensaje = protocolo.recibir_mensaje();
+
+    if (!mensaje.has_value()) {
+        throw std::runtime_error("No se recibio ningun mensaje del servidor");
+    }
+
+    const JugadorCreadoMensaje* jugador_creado = std::get_if<JugadorCreadoMensaje>(&mensaje.value());
+
+    if (jugador_creado == nullptr) {
+        throw std::runtime_error("El primer mensaje no es JUGADOR_CREADO");
+    }
+
+    if (jugador_creado->id_jugador != this->id_jugador) {
+        throw std::runtime_error("El ID del jugador no coincide");
+    }
+
     this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
+    hilo_receptor = std::thread(&Cliente::recibir_mensajes, this);
+    
     const Duracion delta =
         std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
     Reloj::time_point t_inicio, t_final;
 
     while (this->en_ejecucion) {
         t_inicio = Reloj::now();
+        this->procesar_mensajes();
 
         SDL_Event evento;
 
@@ -117,6 +193,9 @@ void Cliente::ejecutar() {
             std::this_thread::sleep_for(t_restante);
         }
     }
+    en_ejecucion = false;
+    protocolo.apagar();
+    hilo_receptor.join(); 
 }
 
 

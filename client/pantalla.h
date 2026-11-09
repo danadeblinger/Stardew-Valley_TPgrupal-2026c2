@@ -2,9 +2,12 @@
 #define PANTALLA_H
 
 #include <cstdint>
-
+#include <vector>
 #include <SDL2pp/SDL2pp.hh>
 #include <SDL2/SDL.h>
+
+#include "common/common_dtos.h"
+
 
 enum class TipoPantalla : std::uint8_t {
     NINGUNA = 0x00,
@@ -27,6 +30,8 @@ public:
     virtual TipoPantalla manejar_evento(const SDL_Event& evento) = 0;
 
     virtual void actualizar() {}
+
+    virtual void actualizar_jugadores(const std::vector<JugadorDTO>&, std::uint32_t) {}
 
     virtual void dibujar() = 0;
 

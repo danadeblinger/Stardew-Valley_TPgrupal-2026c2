@@ -129,7 +129,13 @@ if(TALLER_CLIENT)
     target_include_directories(taller_client PRIVATE ${libSDL2pp_SOURCE_DIR})
 
     # Link the taller_common lib target
-    target_link_libraries(taller_client taller_common SDL2pp::SDL2pp)
+    find_package(Threads REQUIRED)
+
+    target_link_libraries(taller_client
+        taller_common
+        SDL2pp::SDL2pp
+        Threads::Threads
+    )
 endif()
 
 if(TALLER_SERVER)
