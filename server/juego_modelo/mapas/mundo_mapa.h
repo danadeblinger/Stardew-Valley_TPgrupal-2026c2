@@ -1,0 +1,121 @@
+#ifndef MUNDO_MAPA_H
+#define MUNDO_MAPA_H
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+#include "common/common_constantes.h"
+
+#include "proyectil.h"
+//#include "common/common_estado_objeto.h"
+
+#include "server/juego_modelo/enemigos/enemigo.h"
+#include "server/juego_modelo/interactuables/interactuable.h"
+#include "server/juego_modelo/jugador.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
+
+#include "mapa.h"
+/*
+struct StatsEnemigo {
+    uint16_t vida_maxima;
+    float velocidad;
+    uint16_t danio_ataque;
+    ...
+};
+
+struct ConfigEnemigos {
+    StatsEnemigo esqueleto;
+    StatsEnemigo orco;
+    ...
+};
+*/
+
+
+class Cofre;
+class Cultivo;
+class Npc;
+
+struct ItemSuelo {
+    uint32_t id;
+    TipoObjeto tipo;
+    uint8_t cantidad;
+    Hitbox hitbox;
+};
+
+class MundoMapa {
+private:
+    using Jugadores = std::unordered_map<uint32_t, Jugador>;
+    Mapa mapa;
+    uint32_t id_item;
+    uint32_t id_npc;
+    uint32_t id_cultivo;
+    uint32_t id_cofre;
+    uint32_t id_enemigo;
+    uint32_t id_proyectil;
+    std::unordered_map<uint32_t, Proyectil> proyectiles;
+    std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
+    std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
+    std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
+
+    void actualizar_jugadores(float delta_time, Jugadores& jugadores);
+    void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
+    void actualizar_enemigos(float delta_time, Jugadores& jugadores,
+                             ResultadoAccionCliente& resultado);
+    void actualizar_proyectiles(float delta_time, Jugadores& jugadores,
+                                ResultadoAccionCliente& resultado);
+    void eliminar_enemigos_muertos();
+    void limpiar_eliminados(ResultadoAccionCliente& resultado);
+    void procesar_recoleccion_items(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+
+    Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
+    void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
+    void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
+
+    bool colisiona_con_interactuables(const Hitbox& hitbox) const;
+    bool colisiona_con_enemigos(const Hitbox& hitbox, const Enemigo* enemigo_comparar) const;
+    bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
+                                 const Jugadores& jugadores) const;
+    bool jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
+                              const Jugadores& jugadores) const;
+    bool enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
+                              const Jugadores& jugadores) const;
+
+    void disparar(const Enemigo& origen, const Jugador& objetivo, float velocidad, uint16_t danio,
+                  TipoLlama tipo);
+
+    void enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
+                       ResultadoAccionCliente& resultado);
+
+    void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
+                     ResultadoAccionCliente& resultado);
+    Interactuable* get_interactuable_por_id(uint32_t id);
+    Interactuable* interactuable_en(const Hitbox& zona);
+
+public:
+    explicit MundoMapa(const Mapa& mapa);
+
+    void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
+
+
+    bool atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool cavar_en(const Hitbox& hitbox, Jugador& jugador, ResultadoAccionCliente& resultado);
+
+    void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
+                         ResultadoAccionCliente& resultado);
+
+    Cofre* get_cofre(uint32_t id);
+    Npc* get_npc(uint32_t id);
+
+    void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
+
+    const std::string& obtener_nombre() const;
+
+
+    MundoMapa(const MundoMapa&) = delete;
+    MundoMapa& operator=(const MundoMapa&) = delete;
+};
+
+#endif
