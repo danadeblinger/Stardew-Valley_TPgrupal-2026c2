@@ -115,9 +115,8 @@ MapaDatosDTO Mapa::get_dto() const {
     dto.objetos.reserve(obstaculos.size());
     for (const Obstaculo& obstaculo: obstaculos) {
         const Posicion& posicion = obstaculo.hitbox.get_posicion();
-        ObjetoMapaDTO objDTO{static_cast<std::uint8_t>(obstaculo.tipo), posicion.get_x(),
-                             posicion.get_y()};
-        dto.objetos.push_back(objDTO);
+        ObjetoMapaDTO objeto_dto{obstaculo.tipo, posicion.get_x(), posicion.get_y()};
+        dto.objetos.push_back(objeto_dto);
     }
     return dto;
 }
