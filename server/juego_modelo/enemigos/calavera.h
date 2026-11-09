@@ -3,8 +3,6 @@
 
 #include "enemigo.h"
 
-enum class TipoLlama { AZUL, VERDE };
-
 class Calavera: public Enemigo {
 private:
     float temporizador_disparo;
@@ -20,12 +18,12 @@ public:
     bool debe_ser_eliminado() override;
     bool debe_entregar_recompensa() override;
     void notificar_muerte_aliado() override;
-
+    bool atacar(Personaje& objetivo) override;
     bool debe_droppear_oro() override;
     bool debe_droppear_plata() override;
 
     // Para saber si debe disparar una llama en este tick
-    bool debe_disparar(float& velocidad_llama, uint16_t& danio_llama);
+    bool debe_disparar(float& velocidad_llama, uint16_t& danio_llama, TipoLlama& llama) override;
 };
 
 #endif

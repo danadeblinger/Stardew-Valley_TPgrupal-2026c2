@@ -39,6 +39,24 @@ bool Esqueleto::debe_ser_eliminado() { return false; }
 
 void Esqueleto::notificar_muerte_aliado() { return; }
 
+bool Esqueleto::atacar(Personaje& objetivo) {
+    if (!puede_realizar_accion() || !esta_vivo() || esperando_revivir) {
+        return false;
+    }
+
+    // Verifica si está al alcance cuerpo a cuerpo
+    if (!esta_al_alcance(objetivo.get_hitbox())) {
+        return false;
+    }
+
+    // Aplica el daño al objetivo (el jugador)
+    objetivo.recibir_danio(danio_ataque);
+
+    // Reinicia su propio cooldown de ataque
+    reiniciar_cooldown();
+    return true;
+}
+
 bool Esqueleto::debe_entregar_recompensa() {
     // Solo entrega recompensa la primera vez que cae al suelo
     if (esperando_revivir && !recompensa_entregada) {

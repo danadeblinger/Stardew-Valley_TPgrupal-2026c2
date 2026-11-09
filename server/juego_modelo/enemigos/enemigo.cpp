@@ -16,6 +16,7 @@ void Enemigo::actualizar_objetivo(bool hay_objetivo, const Posicion& pos_objetiv
     tiene_objetivo = hay_objetivo;
     if (hay_objetivo) {
         posicion_objetivo = pos_objetivo;
+        orientar_hacia(pos_objetivo);
     }
 }
 
@@ -40,6 +41,12 @@ Posicion Enemigo::calcular_proxima_posicion(float delta_time) {
     return pos_actual.avanzar_hacia(posicion_objetivo, velocidad * delta_time);
 }
 
+uint8_t Enemigo::get_danio() const { return danio_ataque; }
+
 bool Enemigo::recompensa_fue_entregada() const { return recompensa_entregada; }
 
 void Enemigo::recompensa_ya_entregada() { recompensa_entregada = true; }
+
+bool Enemigo::ve_a(const Hitbox& objetivo) const {
+    return hitbox.distancia_a(objetivo) <= rango_vision;
+}

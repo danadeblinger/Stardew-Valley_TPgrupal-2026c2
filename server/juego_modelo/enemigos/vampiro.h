@@ -29,7 +29,7 @@ public:
 
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;
-
+    bool atacar(Personaje& objetivo) override;
     bool esta_esperando_revivir() const override;
     bool debe_ser_eliminado() override;
     bool debe_entregar_recompensa() override;

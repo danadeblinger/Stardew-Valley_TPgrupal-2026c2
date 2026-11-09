@@ -1,5 +1,5 @@
 #ifndef ORCO_H
-
+#define ORCO_H
 #include "enemigo.h"
 
 class Orco: public Enemigo {
@@ -12,7 +12,7 @@ public:
     bool debe_ser_eliminado() override;
     bool debe_entregar_recompensa() override;
     void notificar_muerte_aliado() override;
-
+    bool atacar(Personaje& objetivo) override;
     bool debe_droppear_oro() override;
     bool debe_droppear_plata() override;
 };

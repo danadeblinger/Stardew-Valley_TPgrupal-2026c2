@@ -23,6 +23,20 @@ bool Orco::esta_esperando_revivir() const { return false; }
 
 bool Orco::debe_ser_eliminado() { return !vivo && recompensa_entregada; }
 
+bool Orco::atacar(Personaje& objetivo) {
+    if (!puede_realizar_accion() || !esta_vivo()) {
+        return false;
+    }
+
+    if (!esta_al_alcance(objetivo.get_hitbox())) {
+        return false;
+    }
+    objetivo.recibir_danio(danio_ataque);
+
+    reiniciar_cooldown();
+    return true;
+}
+
 bool Orco::debe_entregar_recompensa() {
     if (!vivo && !recompensa_entregada) {
         recompensa_entregada = true;

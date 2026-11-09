@@ -8,28 +8,23 @@ Calavera::Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama):
 void Calavera::recibir_danio(uint16_t cantidad) { return; }
 
 void Calavera::actualizar(float delta_time) {
-    if (!tiene_objetivo)
-        return;
-
     if (temporizador_disparo > 0) {
         temporizador_disparo -= delta_time;
     }
 }
 
-bool Calavera::debe_disparar(float& velocidad_llama, uint16_t& danio_llama) {
-    if (tiene_objetivo && temporizador_disparo <= 0) {
-        temporizador_disparo = cooldown_accion;
+bool Calavera::atacar(Personaje& objetivo) { return false; }
 
-        if (tipo_llama == TipoLlama::AZUL) {
-            danio_llama = 10;
-            velocidad_llama = 100;
-        } else {  // VERDE
-            danio_llama = 20;
-            velocidad_llama = 50;
-        }
-        return true;
+bool Calavera::debe_disparar(float& velocidad, uint16_t& danio, TipoLlama& llama) {
+    if (!tiene_objetivo || temporizador_disparo > 0) {
+        return false;
     }
-    return false;
+    temporizador_disparo = cooldown_accion;
+    bool azul = (tipo_llama == TipoLlama::AZUL);
+    danio = azul ? 10 : 20;
+    velocidad = azul ? 100 : 50;
+    llama = tipo_llama;
+    return true;
 }
 
 bool Calavera::esta_esperando_revivir() const { return false; }

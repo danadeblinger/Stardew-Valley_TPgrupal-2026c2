@@ -3,10 +3,8 @@
 #include <random>
 
 Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos):
-        Enemigo(id,
-                (genero == GeneroVampiro::VAMPIRA ? TipoEnemigo::VAMPIRA : TipoEnemigo::VAMPIRO),
-                150, (genero == GeneroVampiro::VAMPIRO ? 25 : 15), pos, 14, 20,
-                (genero == GeneroVampiro::VAMPIRA ? 55 : 40.0),  // Vampira más rápida
+        Enemigo(id, TipoEnemigo::VAMPIRO, 150, (genero == GeneroVampiro::VAMPIRO ? 25 : 15), pos,
+                14, 20, (genero == GeneroVampiro::VAMPIRA ? 55 : 40.0),  // Vampira más rápida
                 140, 22, 0.7),
         genero(genero),
         en_frenesi(false),
@@ -27,6 +25,20 @@ void Vampiro::activar_frenesi() {
     } else {
         danio_ataque = danio_base * 2;
     }
+}
+bool Vampiro::atacar(Personaje& objetivo) {
+    if (!puede_realizar_accion() || !esta_vivo() || esperando_revivir_por_sangre) {
+        return false;
+    }
+
+    if (!esta_al_alcance(objetivo.get_hitbox())) {
+        return false;
+    }
+
+    objetivo.recibir_danio(danio_ataque);
+
+    reiniciar_cooldown();
+    return true;
 }
 
 void Vampiro::recibir_danio(uint16_t cantidad) {
