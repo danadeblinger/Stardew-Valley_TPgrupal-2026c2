@@ -10,8 +10,7 @@ private:
     TipoObjeto tipo_recurso;
     uint8_t golpes_actuales;
     uint8_t golpes_totales;
-    bool recolectado;
-    bool listo_para_recolectar;
+    bool roto;
 
 public:
     Mineral(uint32_t id, const Hitbox& hitbox, TipoObjeto tipo_recurso, uint8_t golpes_totales);
@@ -24,7 +23,7 @@ public:
 
     void actualizar(float, MundoMapa&, ResultadoAccionCliente&) override { return; }
 
-    bool debe_ser_eliminado() const override { return recolectado; }
+    bool debe_ser_eliminado() const override { return roto; }
 
     EstadoObjeto get_estado() const;
 };

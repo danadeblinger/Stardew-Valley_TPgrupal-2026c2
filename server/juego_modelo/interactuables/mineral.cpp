@@ -8,66 +8,36 @@ Mineral::Mineral(uint32_t id, const Hitbox& hitbox, TipoObjeto tipo_recurso,
         tipo_recurso(tipo_recurso),
         golpes_actuales(0),
         golpes_totales(golpes_totales),
-        recolectado(false),
-        listo_para_recolectar(false) {}
+        roto(false) {}
 
 EstadoObjeto Mineral::get_estado() const {
-    if (golpes_actuales >= golpes_totales) {
-        return EstadoObjeto::ETAPA_3;  // Última etapa
+    if (golpes_totales == 0) {
+        return EstadoObjeto::ETAPA_0;
     }
-
-    // Mapeamos los golpes actuales a las 3 etapas previas (ETAPA_0, ETAPA_1, ETAPA_2)
-    float progreso = static_cast<float>(golpes_actuales) / static_cast<float>(golpes_totales);
-    uint8_t etapa_mapeada = static_cast<uint8_t>(progreso * 3.0f);
-
-    if (etapa_mapeada > 2) {
-        etapa_mapeada = 2;
+    const float progreso = static_cast<float>(golpes_actuales) / static_cast<float>(golpes_totales);
+    uint8_t etapa = static_cast<uint8_t>(progreso * 3);
+    if (etapa > 2) {
+        etapa = 2;
     }
-
-    return static_cast<EstadoObjeto>(etapa_mapeada);
+    return static_cast<EstadoObjeto>(etapa);
 }
 
 void Mineral::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (recolectado) {
-        return;
-    }
-    if (!listo_para_recolectar) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR",
-                            "Debes picar con el pico (click izquierdo) antes de recogerlo"});
-        return;
-    }
-    if (!jugador.tiene_lugar_para_objeto(tipo_recurso, Calidad::BASE, 1)) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR",
-                            "No tienes espacio en el inventario para guardar este mineral."});
-        return;
-    }
-
-    jugador.guardar_objeto(tipo_recurso, Calidad::BASE, 1);
     resultado.a_jugador(jugador.get_id(),
-                        InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-
-    recolectado = true;
-    resultado.a_mapa(jugador.get_mapa(), ObjetoEliminadoMensaje{id});
+                        MensajeChat{TipoChat::ERROR, "ERROR",
+                                    "Usá el pico (click izquierdo) para picar este mineral."});
 }
 
 bool Mineral::picar(Jugador& jugador, ResultadoAccionCliente& resultado) {
-
-    if (recolectado || listo_para_recolectar) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR",
-                            "El mineral ya está roto. Usa click derecho para recogerlo."});
+    if (roto) {
         return false;
     }
 
     golpes_actuales++;
 
     if (golpes_actuales >= golpes_totales) {
-        listo_para_recolectar = true;
+        roto = true;
+        return true;
     }
 
     resultado.a_mapa(jugador.get_mapa(), ObjetoActualizadoMensaje{id, get_estado()});
