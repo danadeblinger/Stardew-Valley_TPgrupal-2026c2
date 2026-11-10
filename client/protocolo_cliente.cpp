@@ -126,16 +126,18 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
 
 std::vector<EnemigoDTO> ProtocoloCliente::recibir_enemigos() {
     std::vector<EnemigoDTO> enemigos;
-    std::uint16_t cantidad = recibir_uint16();
-
+    const std::uint16_t cantidad = recibir_uint16();
     for (std::uint16_t i = 0; i < cantidad; i++) {
         EnemigoDTO enemigo;
         enemigo.id = recibir_uint32();
+        enemigo.tipo = static_cast<TipoEnemigo>(recibir_uint8());
         enemigo.x = recibir_float();
         enemigo.y = recibir_float();
+        enemigo.dir = static_cast<Direccion>(recibir_uint8());
+        enemigo.esta_moviendose = recibir_bool();
+        enemigo.esta_caido = recibir_bool();
         enemigos.push_back(enemigo);
     }
-
     return enemigos;
 }
 
@@ -150,6 +152,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_snapshot();
         case OpcodeSC::JUGADOR_CREADO:
             return recibir_jugador_creado();
+        case OpcodeSC::INFO_JUGADOR:
+            return recibir_info_jugador();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -159,7 +163,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
-
+    snapshot.proyectiles = recibir_proyectiles();
     return snapshot;
 }
 
@@ -207,4 +211,25 @@ InventarioDTO ProtocoloCliente::recibir_inventario() {
         inventario.casilleros.push_back(casillero);
     }
     return inventario;
+}
+
+std::vector<ProyectilDTO> ProtocoloCliente::recibir_proyectiles() {
+    std::vector<ProyectilDTO> proyectiles;
+    const std::uint16_t cantidad = recibir_uint16();
+    for (std::uint16_t i = 0; i < cantidad; i++) {
+        ProyectilDTO proyectil;
+        proyectil.id = recibir_uint32();
+        proyectil.tipo = static_cast<TipoLlama>(recibir_uint8());
+        proyectil.x = recibir_float();
+        proyectil.y = recibir_float();
+        proyectiles.push_back(proyectil);
+    }
+    return proyectiles;
+}
+
+InfoJugadorMensaje ProtocoloCliente::recibir_info_jugador() {
+    InfoJugadorMensaje mensaje;
+    mensaje.id_jugador = recibir_uint32();
+    mensaje.nombre = recibir_string();
+    return mensaje;
 }

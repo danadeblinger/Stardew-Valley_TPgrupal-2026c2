@@ -204,6 +204,7 @@ void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos)
     enviar_uint16(static_cast<std::uint16_t>(enemigos.size()));
     for (const EnemigoDTO& enemigo: enemigos) {
         enviar_uint32(enemigo.id);
+        enviar_uint8(static_cast<std::uint8_t>(enemigo.tipo));
         enviar_float(enemigo.x);
         enviar_float(enemigo.y);
         enviar_uint8(static_cast<std::uint8_t>(enemigo.dir));

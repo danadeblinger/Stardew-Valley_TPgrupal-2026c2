@@ -1,6 +1,7 @@
 #include "cliente.h"
 
 #include <chrono>
+#include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <thread>
@@ -29,7 +30,8 @@ void Cliente::recibir_mensajes() {
                 en_ejecucion = false;
                 break;
             }
-        } catch (const std::exception&) {
+        } catch (const std::exception& e) {
+            std::cerr << "Receptor: " << e.what() << '\n';
             en_ejecucion = false;
             break;
         }

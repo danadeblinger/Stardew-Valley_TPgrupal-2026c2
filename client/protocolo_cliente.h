@@ -13,6 +13,9 @@ private:
     std::vector<InfoPartida> recibir_lista_partidas();
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
+    std::vector<ProyectilDTO> recibir_proyectiles();
+    
+    InfoJugadorMensaje recibir_info_jugador();
 
     // Recibe un snapshot del servidor
     JuegoSnapshot recibir_snapshot();
