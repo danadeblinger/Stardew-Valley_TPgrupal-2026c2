@@ -115,6 +115,9 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.y = recibir_float();
         jugador.dir = static_cast<Direccion>(recibir_uint8());
         jugador.esta_moviendose = recibir_bool();
+        jugador.vida = recibir_uint16();
+        jugador.energia = recibir_uint16();
+        jugador.oro = recibir_uint32();
         jugadores.push_back(jugador);
     }
 
