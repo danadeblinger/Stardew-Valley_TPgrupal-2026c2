@@ -15,9 +15,14 @@ TipoPantalla PantallaJuego::manejar_evento(const SDL_Event& evento) {
     return TipoPantalla::JUEGO;
 }
 
+void PantallaJuego::actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores, std::uint32_t id_local) {
+    jugadores = nuevos_jugadores;
+    id_jugador_local = id_local;
+}
+
 void PantallaJuego::dibujar() {
 
-    // PARED CIAN: primer cuarto de la pantalla
+    // PARED
     for (int y = 0; y < 128; y += 32) {
         for (int x = 0; x < 800; x += 32) {
             renderizador.Copy(
@@ -25,7 +30,7 @@ void PantallaJuego::dibujar() {
         }
     }
 
-    // PISO DE MADERA: resto de la pantalla
+    // PISO DE MADERA
     for (int y = 128; y < 480; y += 32) {
         for (int x = 0; x < 800; x += 32) {
             renderizador.Copy(
@@ -35,10 +40,10 @@ void PantallaJuego::dibujar() {
             );
         }
     }
-    // PERSONAJE: posición inicial en el centro de la habitación
-    renderizador.Copy(
-    farmer,
-    SDL2pp::Rect(0, 0, 16, 32),
-    SDL2pp::Rect(384, 272, 32, 64)
-);
+    //JUGADORES
+    for (const JugadorDTO& jugador : jugadores) {
+        int x = static_cast<int>(jugador.x);
+        int y = static_cast<int>(jugador.y);
+        renderizador.Copy(farmer, SDL2pp::Rect(0, 0, 16, 32), SDL2pp::Rect(x, y, 32, 64));
+    }
 }

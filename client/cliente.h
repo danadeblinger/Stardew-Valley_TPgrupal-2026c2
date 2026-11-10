@@ -6,6 +6,12 @@
 
 #include <SDL2pp/SDL2pp.hh>
 #include <SDL2/SDL.h>
+#include <cstdint>
+#include <thread>
+#include <mutex>
+#include <queue>
+#include <atomic>
+
 #include "protocolo_cliente.h"
 #include "pantalla.h"
 
@@ -20,13 +26,21 @@ private:
     ProtocoloCliente protocolo;
 
     std::unique_ptr<Pantalla> pantallaActual;
-    bool en_ejecucion;
+    std::queue<MensajeServidor> mensajes_recibidos;
+    std::mutex mutex_mensajes;
+    std::thread hilo_receptor;
+    std::atomic<bool> en_ejecucion;
+    std::uint32_t id_jugador;
+
+    void recibir_mensajes();
+    void procesar_mensajes();
+    std::queue<MensajeServidor> obtener_mensajes();
 public:
     Cliente(const char* hostname, const char* puerto);
     Cliente(const Cliente&) = delete;
     Cliente& operator=(const Cliente&) = delete;
 
-    void ejecutar();
+    void ejecutar(bool unirse_a_partida = false);
 
     void enviar_pedido(const PedidoLobby&);
     void enviar_accion(const AccionCliente&);
