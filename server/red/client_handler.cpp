@@ -5,12 +5,13 @@
 #include <utility>
 
 #include "common/common_constantes.h"
+#include "common/common_liberror.h"
 #include "server/lobby/accion_de_jugador.h"
 
 ClientHandler::ClientHandler(Socket&& socket, MonitorLobby& lobby):
     protocolo(std::move(socket)),
     lobby(lobby),
-    cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_SNAPSHOTS_PENDIENTES)) {}
+    cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_MENSAJES_PENDIENTES)) {}
 
 void ClientHandler::run() {
     try {
@@ -18,13 +19,15 @@ void ClientHandler::run() {
         if (ingreso) {
             jugar(ingreso->sala, ingreso->id_jugador);
         }
+    } catch (const LibError&) {
+        // El cliente se fue por algun corte que no es un
+        // error del servidor, entonces se termina este hilo y el servidor sigue
     } catch (...) {
         protocolo.apagar();
         throw;
     }
     protocolo.apagar();
 }
-
 std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
     while (should_keep_running()) {
         const std::optional<PedidoLobby> pedido = protocolo.recibir_pedido();

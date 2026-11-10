@@ -125,6 +125,7 @@ void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
     }
 }
 
+// Mensaje que no se puede perder
 void Sala::enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje) {
     const auto it = colas_jugadores.find(id);
     if (it == colas_jugadores.end()) {
