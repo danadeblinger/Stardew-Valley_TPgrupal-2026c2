@@ -87,12 +87,13 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCS::CREAR_PARTIDA:
             enviar_string(pedido.nombre_partida);
-            enviar_string("prueba");
+            enviar_string(pedido.nombre_personaje);
             enviar_uint8(pedido.max_jugadores);
             break;
 
         case OpcodeCS::UNIRSE:
             enviar_string(pedido.nombre_partida);
+            enviar_string(pedido.nombre_personaje);
             break;
 
         case OpcodeCS::LISTAR:

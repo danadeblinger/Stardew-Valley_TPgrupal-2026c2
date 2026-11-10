@@ -1,20 +1,21 @@
-#include <thread>
+#include "cliente.h"
+
 #include <chrono>
 #include <memory>
 #include <stdexcept>
+#include <thread>
+#include <utility>
 
 #include "cliente_evento.h"
-#include "cliente.h"
-#include "pantalla_titulo.h"
 #include "pantalla_juego.h"
+#include "pantalla_titulo.h"
 
 Cliente::Cliente(const char* hostname, const char* puerto):
-    sdl(SDL_INIT_VIDEO),
-    protocolo(Socket(hostname, puerto)),
-    pantallaActual(),
-    en_ejecucion(true),
-    id_jugador(0)
-{}
+        sdl(SDL_INIT_VIDEO),
+        protocolo(Socket(hostname, puerto)),
+        pantallaActual(),
+        en_ejecucion(true),
+        id_jugador(0) {}
 
 void Cliente::recibir_mensajes() {
     while (en_ejecucion) {
@@ -47,7 +48,7 @@ void Cliente::procesar_mensajes() {
     while (!mensajes.empty()) {
         MensajeServidor mensaje = std::move(mensajes.front());
         mensajes.pop();
-        if (JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
+        if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
             pantallaActual->actualizar_jugadores(snapshot->jugadores, this->id_jugador);
         }
     }
@@ -55,15 +56,10 @@ void Cliente::procesar_mensajes() {
 
 void Cliente::ejecutar(bool unirse_a_partida) {
 
-    SDL2pp::Window ventana(
-        "Stardew Valley",
-        SDL_WINDOWPOS_UNDEFINED,
-        SDL_WINDOWPOS_UNDEFINED,
-        800, 480,
-        SDL_WINDOW_RESIZABLE);
+    SDL2pp::Window ventana("Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 800,
+                           480, SDL_WINDOW_RESIZABLE);
 
-    SDL2pp::Renderer sdl_renderer(
-        ventana, -1, SDL_RENDERER_SOFTWARE);
+    SDL2pp::Renderer sdl_renderer(ventana, -1, SDL_RENDERER_SOFTWARE);
 
     std::cout << "Prueba de movimiento iniciada.\n";
     std::cout << "Mantene W, A, S o D para moverte.\n";
@@ -78,12 +74,14 @@ void Cliente::ejecutar(bool unirse_a_partida) {
 
     if (unirse_a_partida) {
         // El segundo cliente se une a la partida existente
-        pedido.tipo = OpcodeCliente::UNIRSE;
+        pedido.tipo = OpcodeCS::UNIRSE;
+        pedido.nombre_personaje = "B";
         std::cout << "Intentando unirse a la partida: " << pedido.nombre_partida << '\n';
 
     } else {
         // El primer cliente crea la partida
-        pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
+        pedido.tipo = OpcodeCS::CREAR_PARTIDA;
+        pedido.nombre_personaje = "A";
         pedido.max_jugadores = 4;
         std::cout << "Creando partida: " << pedido.nombre_partida << '\n';
     }
@@ -111,7 +109,8 @@ void Cliente::ejecutar(bool unirse_a_partida) {
         throw std::runtime_error("No se recibio ningun mensaje del servidor");
     }
 
-    const JugadorCreadoMensaje* jugador_creado = std::get_if<JugadorCreadoMensaje>(&mensaje.value());
+    const JugadorCreadoMensaje* jugador_creado =
+            std::get_if<JugadorCreadoMensaje>(&mensaje.value());
 
     if (jugador_creado == nullptr) {
         throw std::runtime_error("El primer mensaje no es JUGADOR_CREADO");
@@ -123,9 +122,9 @@ void Cliente::ejecutar(bool unirse_a_partida) {
 
     this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
     hilo_receptor = std::thread(&Cliente::recibir_mensajes, this);
-    
+
     const Duracion delta =
-        std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
+            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
     Reloj::time_point t_inicio, t_final;
 
     while (this->en_ejecucion) {
@@ -171,13 +170,13 @@ void Cliente::ejecutar(bool unirse_a_partida) {
 
                 default:
                     continue;
-                }
+            }
 
-                if (resultado.tecla_presionada) {
-                    this->enviar_accion(IniciarMovimientoMensaje{direccion});
-                } else {
-                    this->enviar_accion(DetenerMovimientoMensaje{});
-                }
+            if (resultado.tecla_presionada) {
+                this->enviar_accion(IniciarMovimientoMensaje{direccion});
+            } else {
+                this->enviar_accion(DetenerMovimientoMensaje{});
+            }
         }
         sdl_renderer.Clear();
         this->pantallaActual->dibujar();
@@ -195,14 +194,10 @@ void Cliente::ejecutar(bool unirse_a_partida) {
     }
     en_ejecucion = false;
     protocolo.apagar();
-    hilo_receptor.join(); 
+    hilo_receptor.join();
 }
 
 
-void Cliente::enviar_pedido(const PedidoLobby& pedido) {
-    protocolo.enviar_pedido(pedido);
-}
+void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }
 
-void Cliente::enviar_accion(const AccionCliente& accion) {
-    protocolo.enviar_accion(accion);
-}
+void Cliente::enviar_accion(const AccionCliente& accion) { protocolo.enviar_accion(accion); }
