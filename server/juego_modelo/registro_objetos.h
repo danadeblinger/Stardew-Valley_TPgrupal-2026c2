@@ -2,6 +2,7 @@
 #define REGISTRO_OBJETOS_H
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -9,6 +10,8 @@
 #include <toml++/toml.hpp>
 
 #include "common/common_constantes.h"
+
+class Herramienta;
 
 struct InfoObjeto {
     TipoObjeto id = TipoObjeto::NINGUNO;
@@ -32,10 +35,13 @@ private:
     // Indexado por el valor del enum Calidad
     std::unordered_map<Calidad, float> multiplicadores_calidad;
 
+    std::unordered_map<TipoObjeto, std::unique_ptr<Herramienta>> herramientas;
+
     std::vector<InfoObjeto> leer_grupo(const toml::table& config, const std::string& grupo,
                                        CategoriaObjeto categoria) const;
-
     void leer_calidades(const toml::table& config);
+
+    std::unique_ptr<Herramienta> crear_herramienta(TipoObjeto id) const;
 
 public:
     RegistroObjetos();
@@ -48,7 +54,9 @@ public:
     const InfoObjeto& operator[](TipoObjeto id) const;
 
     float get_multiplicador_calidad(Calidad calidad) const;
-    // Para los catalogos de los NPCs
+
+    const Herramienta* get_herramienta(TipoObjeto id) const;
+
     std::vector<const InfoObjeto*> de_categoria(CategoriaObjeto categoria) const;
 
     ~RegistroObjetos();

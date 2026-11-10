@@ -13,9 +13,9 @@ Personaje::Personaje(uint32_t id, uint16_t vida_inicial, uint16_t danio, Posicio
         max_vida(vida_inicial),
         danio_ataque(danio),
         vivo(true),
+        rango_accion(rango_accion),
         cooldown_accion(cooldown_inicial),
-        tiempo_desde_ultima_accion(cooldown_inicial),
-        rango_accion(rango_accion) {}
+        tiempo_desde_ultima_accion(cooldown_inicial) {}
 
 uint32_t Personaje::get_id() const { return id; }
 

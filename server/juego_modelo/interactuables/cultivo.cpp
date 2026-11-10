@@ -144,7 +144,7 @@ bool Cultivo::regar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     return true;
 }
 
-void Cultivo::al_terminar_dia(ResultadoAccionCliente& resultado) {
+void Cultivo::al_terminar_dia(ResultadoAccionCliente& /* resultado*/) {
     if (esta_listo()) {
         dias_listo_sin_cosechar++;
     } else if (riegos_actuales < riegos_por_dia) {

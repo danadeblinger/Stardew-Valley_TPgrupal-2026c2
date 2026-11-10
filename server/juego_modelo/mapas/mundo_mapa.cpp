@@ -206,17 +206,11 @@ void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
 
         if (enemigo->debe_entregar_recompensa()) {
             const Posicion pos = enemigo->get_hitbox().get_posicion();
-            const Hitbox hitbox_item(pos, 10, 10);
-
             if (enemigo->debe_droppear_oro()) {
-                items_en_suelo.emplace(id_item,
-                                       ItemSuelo{id_item, TipoObjeto::ORO, 1, hitbox_item});
-                id_item++;
+                soltar_item(TipoObjeto::MONEDA_ORO, 1, pos, resultado);
             }
             if (enemigo->debe_droppear_plata()) {
-                items_en_suelo.emplace(id_item,
-                                       ItemSuelo{id_item, TipoObjeto::PLATA, 1, hitbox_item});
-                id_item++;
+                soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
             }
             enemigo->recompensa_ya_entregada();
         }
@@ -324,30 +318,36 @@ void MundoMapa::limpiar_eliminados(ResultadoAccionCliente& resultado) {
 void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
                                            ResultadoAccionCliente& resultado) {
     for (auto it = items_en_suelo.begin(); it != items_en_suelo.end();) {
-        auto& item = it->second;
+        const ItemSuelo& item = it->second;
         bool recolectado = false;
 
         for (auto& [id_jugador, jugador]: jugadores) {
-            if (jugador.get_mapa() != mapa.obtener_nombre() ||
+            if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente() ||
                 !jugador.get_hitbox().colisiona_con(item.hitbox)) {
                 continue;
             }
-            if (jugador.guardar_objeto(item.tipo, Calidad::BASE, item.cantidad)) {
-                resultado.a_jugador(jugador.get_id(),
-                                    InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+
+            if (item.tipo == TipoObjeto::MONEDA_ORO) {
+                jugador.agregar_oro(item.cantidad);  
                 recolectado = true;
+            } else if (jugador.guardar_objeto(item.tipo, Calidad::BASE, item.cantidad)) {
+                resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+                recolectado = true;
+            }
+
+            if (recolectado) {
                 break;
             }
         }
 
         if (recolectado) {
+            resultado.a_mapa(mapa.obtener_nombre(), ObjetoEliminadoMensaje{item.id});
             it = items_en_suelo.erase(it);
         } else {
             ++it;
         }
     }
 }
-
 
 bool MundoMapa::atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
     for (auto& [id, enemigo]: enemigos) {

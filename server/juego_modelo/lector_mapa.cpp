@@ -9,7 +9,9 @@ float LectorMapa::leer_numero(const toml::table& tabla, std::string_view clave) 
     return static_cast<float>(tabla[clave].value_or(0.0));
 }
 
-std::vector<TipoTerreno> LectorMapa::leer_terreno(const toml::table& config, std::uint16_t& ancho_tiles,std::uint16_t& alto_tiles) const {
+std::vector<TipoTerreno> LectorMapa::leer_terreno(const toml::table& config,
+                                                  std::uint16_t& ancho_tiles,
+                                                  std::uint16_t& alto_tiles) const {
     const toml::array* filas = config["tilemap"]["data"].as_array();
     const std::size_t ancho = filas->front().as_array()->size();
 
@@ -73,5 +75,6 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<Posicion> apariciones = leer_apariciones(config);
     const std::string nombre = std::filesystem::path(ruta).stem().string();
 
-    return Mapa(nombre, ancho_tiles, alto_tiles, std::move(terreno), std::move(obstaculos),std::move(apariciones));
+    return Mapa(nombre, TipoMapa::PUEBLO, ancho_tiles, alto_tiles, std::move(terreno),
+                std::move(obstaculos), std::move(apariciones));
 }

@@ -31,7 +31,7 @@ void Npc::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     resultado.a_jugador(jugador.get_id(), msj_npc);
 }
 
-void Npc::al_terminar_dia(ResultadoAccionCliente& resultado) {
+void Npc::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
     return;  // aca luego iria actualizar_catalogo en caso que rotee el catalogo
 }
 

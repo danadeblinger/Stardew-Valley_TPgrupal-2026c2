@@ -17,7 +17,7 @@ void Orco::recibir_danio(uint16_t cantidad) {
     }
 }
 
-void Orco::actualizar(float delta_time) { return; }
+void Orco::actualizar(float /*delta_time*/) { return; }
 
 bool Orco::esta_esperando_revivir() const { return false; }
 

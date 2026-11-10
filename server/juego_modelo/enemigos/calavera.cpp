@@ -1,11 +1,11 @@
 #include "calavera.h"
 
 Calavera::Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama):
-        Enemigo(id, TipoEnemigo::CALAVERA, 100000, 0, pos, 14, 14, 0, 215, 2, 2),
+        Enemigo(id, TipoEnemigo::CALAVERA, 30000, 0, pos, 14, 14, 0, 215, 2, 2),
         temporizador_disparo(0),
         tipo_llama(tipo_llama) {}
 
-void Calavera::recibir_danio(uint16_t cantidad) { return; }
+void Calavera::recibir_danio(uint16_t /*cantidad*/) { return; }
 
 void Calavera::actualizar(float delta_time) {
     if (temporizador_disparo > 0) {
@@ -13,7 +13,7 @@ void Calavera::actualizar(float delta_time) {
     }
 }
 
-bool Calavera::atacar(Personaje& objetivo) { return false; }
+bool Calavera::atacar(Personaje& /* objetivo*/) { return false; }
 
 bool Calavera::debe_disparar(float& velocidad, uint16_t& danio, TipoLlama& llama) {
     if (!tiene_objetivo || temporizador_disparo > 0) {

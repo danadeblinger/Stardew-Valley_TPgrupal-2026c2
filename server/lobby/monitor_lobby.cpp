@@ -26,7 +26,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
         return std::nullopt;
     }
     std::unique_lock<std::mutex> lock(mtx);
-    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas);
+    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas, registro_objetos);
     
     if (!resultado.second) {
         return std::nullopt;

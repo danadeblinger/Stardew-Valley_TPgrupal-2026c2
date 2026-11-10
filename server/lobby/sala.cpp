@@ -14,7 +14,8 @@ Sala::Sala(const std::string& nombre, std::uint8_t max_jugadores):
         cola_comandos(MAX_ACCIONES_PENDIENTES) {}
 
 
-std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje,
+                                                   const ColaActualizacionPtr& cola) {
     std::uint32_t id = 0;
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -73,6 +74,25 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         return std::make_shared<ComandoResponderRegalo>(id, respuesta.id_objetivo,
                                                         respuesta.es_aceptado);
     }
+    if (std::holds_alternative<InteractuarMensaje>(accion.accion)) {
+        const auto& interactuar = std::get<InteractuarMensaje>(accion.accion);
+        return std::make_shared<ComandoInteractuar>(id, interactuar.x_tile, interactuar.y_tile);
+    }
+    if (std::holds_alternative<DepositarEnCofreMensaje>(accion.accion)) {
+        const auto& deposito = std::get<DepositarEnCofreMensaje>(accion.accion);
+        return std::make_shared<ComandoDepositarEnCofre>(id, deposito.id_cofre, deposito.casillero,
+                                                         deposito.cantidad);
+    }
+    if (std::holds_alternative<RetirarDeCofreMensaje>(accion.accion)) {
+        const auto& retiro = std::get<RetirarDeCofreMensaje>(accion.accion);
+        return std::make_shared<ComandoRetirarDeCofre>(id, retiro.id_cofre, retiro.casillero,
+                                                       retiro.cantidad);
+    }
+
+    if (std::holds_alternative<UsarObjetoMensaje>(accion.accion)){
+        const auto& usar = std::get<UsarObjetoMensaje>(accion.accion);
+        return std::make_shared<ComandoUsarObjeto>(id, usar.casillero, usar.x_tile, usar.y_tile);
+    }
     throw std::invalid_argument("Accion desconocida");
 }
 
@@ -108,7 +128,7 @@ void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
 void Sala::enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje) {
     const auto it = colas_jugadores.find(id);
     if (it == colas_jugadores.end()) {
-        return; // el jugador se fue
+        return;  // el jugador se fue
     }
     if (!it->second->try_push(mensaje)) {
         it->second->close();
@@ -121,13 +141,11 @@ void Sala::enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje
     std::lock_guard<std::mutex> lock(mtx);
     const auto it = colas_jugadores.find(id);
     if (it != colas_jugadores.end()) {
-        it->second->try_push(mensaje);  
+        it->second->try_push(mensaje);
     }
 }
 
-void Sala::cerrar() { 
-    cola_comandos.close(); 
-}
+void Sala::cerrar() { cola_comandos.close(); }
 
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);
