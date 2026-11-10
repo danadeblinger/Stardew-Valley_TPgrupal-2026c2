@@ -89,7 +89,7 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
                                                        retiro.cantidad);
     }
 
-    if (std::holds_alternative<UsarObjetoMensaje>(accion.accion)){
+    if (std::holds_alternative<UsarObjetoMensaje>(accion.accion)) {
         const auto& usar = std::get<UsarObjetoMensaje>(accion.accion);
         return std::make_shared<ComandoUsarObjeto>(id, usar.casillero, usar.x_tile, usar.y_tile);
     }
