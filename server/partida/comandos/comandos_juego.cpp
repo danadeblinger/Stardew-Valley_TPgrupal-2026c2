@@ -24,8 +24,7 @@ ResultadoAccionCliente ComandoIniciarMovimiento::ejecutar(Juego& juego) {
     return {};
 }
 
-ComandoDetenerMovimiento::ComandoDetenerMovimiento(uint32_t id_jugador):
-        id_jugador(id_jugador) {}
+ComandoDetenerMovimiento::ComandoDetenerMovimiento(uint32_t id_jugador): id_jugador(id_jugador) {}
 
 ResultadoAccionCliente ComandoDetenerMovimiento::ejecutar(Juego& juego) {
     juego.detener_movimiento_jugador(id_jugador);
@@ -47,17 +46,19 @@ ResultadoAccionCliente ComandoChatPrivado::ejecutar(Juego& juego) {
     return juego.chat_privado(id_jugador, destinatario, texto);
 }
 
-ComandoOfrecerRegalo::ComandoOfrecerRegalo(uint32_t id_jugador, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad): 
-    id_jugador(id_jugador),
-    id_destinatario(id_destinatario),
-    casillero(casillero),
-    cantidad(cantidad) {}
+ComandoOfrecerRegalo::ComandoOfrecerRegalo(uint32_t id_jugador, uint32_t id_destinatario,
+                                           uint8_t casillero, uint8_t cantidad):
+        id_jugador(id_jugador),
+        id_destinatario(id_destinatario),
+        casillero(casillero),
+        cantidad(cantidad) {}
 
 ResultadoAccionCliente ComandoOfrecerRegalo::ejecutar(Juego& juego) {
     return juego.ofrecer_regalo(id_jugador, id_destinatario, casillero, cantidad);
 }
 
-ComandoResponderRegalo::ComandoResponderRegalo(uint32_t id_jugador, uint32_t id_emisor, bool es_aceptado):
+ComandoResponderRegalo::ComandoResponderRegalo(uint32_t id_jugador, uint32_t id_emisor,
+                                               bool es_aceptado):
         id_jugador(id_jugador), id_emisor_del_regalo(id_emisor), es_aceptado(es_aceptado) {}
 
 ResultadoAccionCliente ComandoResponderRegalo::ejecutar(Juego& juego) {
@@ -70,7 +71,29 @@ ComandoInteractuar::ComandoInteractuar(uint32_t id_jugador, uint16_t x_tile, uin
 ResultadoAccionCliente ComandoInteractuar::ejecutar(Juego& juego) {
     return juego.interactuar(id_jugador, x_tile, y_tile);
 }
+ComandoDepositarEnCofre::ComandoDepositarEnCofre(uint32_t id_jugador, uint32_t id_cofre,
+                                                 uint8_t casillero, uint8_t cantidad):
+        id_jugador(id_jugador), id_cofre(id_cofre), casillero(casillero), cantidad(cantidad) {}
 
+ResultadoAccionCliente ComandoDepositarEnCofre::ejecutar(Juego& juego) {
+    return juego.depositar_en_cofre(id_jugador, id_cofre, casillero, cantidad);
+}
+
+ComandoRetirarDeCofre::ComandoRetirarDeCofre(uint32_t id_jugador, uint32_t id_cofre,
+                                             uint8_t casillero, uint8_t cantidad):
+        id_jugador(id_jugador), id_cofre(id_cofre), casillero(casillero), cantidad(cantidad) {}
+
+ResultadoAccionCliente ComandoRetirarDeCofre::ejecutar(Juego& juego) {
+    return juego.retirar_de_cofre(id_jugador, id_cofre, casillero, cantidad);
+}
+
+ComandoUsarObjeto::ComandoUsarObjeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
+                                     uint16_t y_tile):
+        id_jugador(id_jugador), casillero(casillero), x_tile(x_tile), y_tile(y_tile) {}
+
+ResultadoAccionCliente ComandoUsarObjeto::ejecutar(Juego& juego) {
+    return juego.usar_objeto(id_jugador, casillero, x_tile, y_tile);
+}
 /*
 ComandoConsultarCatalogo::ComandoConsultarCatalogo(uint32_t id_jugador):
         id_jugador(id_jugador) {}

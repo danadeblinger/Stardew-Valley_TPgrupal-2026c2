@@ -22,7 +22,7 @@ public:
     // Devuelve false si no entra entera.
     bool guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
 
-    // Retira cantidad unidades del casillero índice. 
+    // Retira cantidad unidades del casillero índice.
     // Devuelve true si tuvo éxito y carga los datos en casillero_a_retirar.
     // Devuelve false si el casillero no existe, está vacío o no tiene tantas unidades.
     bool retirar(uint8_t indice, uint8_t cantidad, Casillero& casillero_a_retirar);
@@ -31,6 +31,7 @@ public:
 
     bool tiene_lugar_libre() const;
 
+    const Casillero& operator[](uint8_t indice) const;
     InventarioDTO get_dto() const;
 };
 

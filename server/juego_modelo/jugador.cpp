@@ -1,42 +1,108 @@
 #include "jugador.h"
 
-Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad,  const std::string& nombre):
-        Personaje(id, posicion, 20, 20, velocidad), nombre(nombre),oro(0), inventario(9,50){
+Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
+                 uint32_t oro_inicial):
+        Personaje(id, 100, 10, posicion, 12, 14, velocidad, 0.4, 24),
+        nombre(nombre),
+        oro(oro_inicial),
+        inventario(9, 50),
+        energia(100),
+        max_energia(100) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::REGADERA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::ESPADA, Calidad::BASE, 1);
 }
 
+
 const std::string& Jugador::get_nombre() const { return nombre; }
 
 uint32_t Jugador::get_oro() const { return oro; }
 
+bool Jugador::tiene_poca_energia() const { return energia * 10 <= max_energia; }
+bool Jugador::esta_grave() const { return vida * 5 <= max_vida; }
+bool Jugador::esta_inconsciente() const { return vida == 0 || energia == 0; }
 
-Posicion Jugador::mover(float delta_time) {
-    Posicion posicion_actual = hitbox.get_posicion();
+void Jugador::gastar_energia(uint16_t costo) { energia = (costo >= energia) ? 0 : energia - costo; }
 
-    float distancia = velocidad * delta_time;
+uint8_t Jugador::get_danio() const { return esta_grave() ? danio_ataque / 2 : danio_ataque; }
+void Jugador::recibir_danio(uint16_t cantidad) {
+    if (esta_inconsciente())
+        return;
 
-    return posicion_actual.desplazar_a(direccion, distancia);
+    vida = (cantidad >= vida) ? 0 : vida - cantidad;
+
+    if (esta_inconsciente()) {
+        detener_movimiento();
+    }
 }
-
 bool Jugador::retirar_objeto(uint8_t casillero, uint8_t cantidad, Casillero& casillero_a_retirar) {
     return inventario.retirar(casillero, cantidad, casillero_a_retirar);
-}
-
-bool Jugador::guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
-    return inventario.guardar(objeto, calidad, cantidad);
 }
 
 bool Jugador::tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const {
     return inventario.hay_lugar_para(objeto, calidad, cantidad);
 }
 
-JugadorDTO Jugador::get_jugador_dto() const {
-    Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
+bool Jugador::guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
+    return inventario.guardar(objeto, calidad, cantidad);
 }
 
-InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
+void Jugador::agregar_oro(uint32_t cantidad) { oro += cantidad; }
+Posicion Jugador::calcular_proxima_posicion(float delta_time) {
+    if (!esta_moviendo || esta_inconsciente()) {
+        return hitbox.get_posicion();
+    }
+    const float v = tiene_poca_energia() ? velocidad / 2 : velocidad;
+    return hitbox.get_posicion().trasladar(direccion, v * delta_time);
+}
 
+
+void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, uint16_t tile_y,
+                               MundoMapa& mundo, ResultadoAccionCliente& resultado) {
+    if (esta_inconsciente())
+        return;
+    if (!puede_realizar_accion()) {
+        resultado.a_jugador(id, MensajeChat{TipoChat::ERROR, "ERROR",
+                                            "Tienes que esperar para volver a actuar."});
+        return;
+    }
+
+    uint16_t pos_x = tile_x * TAMANIO_TILE;
+    uint16_t pos_y = tile_y * TAMANIO_TILE;
+    const Hitbox zona(Posicion(pos_x, pos_y), TAMANIO_TILE, TAMANIO_TILE);
+
+    if (!esta_al_alcance(zona)) {
+        resultado.a_jugador(
+                id, MensajeChat{TipoChat::ERROR, "ERROR", "Estás demasiado lejos para actuar."});
+        return;
+    }
+    if (!esta_moviendo) {
+        orientar_hacia(zona.get_centro());
+    }
+
+    if (!herramienta.usar(*this, zona, mundo, resultado)) {
+        return;
+    }
+
+    resultado.a_mapa(mapa_actual, AccionRealizadaMensaje{id, herramienta.accion(), direccion});
+
+    gastar_energia(COSTO_ENERGIA_HERRAMIENTA);
+    if (esta_inconsciente()) {
+        detener_movimiento();
+    }
+    reiniciar_cooldown();
+}
+
+const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
+    const Casillero& slot = inventario[casillero];
+    return slot.esta_vacio() ? nullptr : &slot;
+}
+
+JugadorDTO Jugador::get_jugador_dto() const {
+    Posicion pos = hitbox.get_posicion();
+    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo, vida, energia, oro};
+}
+
+
+InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }

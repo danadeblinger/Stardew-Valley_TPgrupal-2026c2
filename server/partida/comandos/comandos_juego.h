@@ -4,8 +4,9 @@
 #include <cstdint>
 #include <string>
 
-#include "comando.h"
 #include "common/common_direccion.h"
+
+#include "comando.h"
 
 // comandos que los hilos de la red le dejan al game loop
 // ver si no hacer un archivo para cada clase
@@ -105,15 +106,53 @@ public:
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
+class ComandoDepositarEnCofre: public Comando {
+private:
+    const uint32_t id_jugador;
+    const uint32_t id_cofre;
+    const uint8_t casillero;
+    const uint8_t cantidad;
+
+public:
+    ComandoDepositarEnCofre(uint32_t id_jugador, uint32_t id_cofre, uint8_t casillero,
+                            uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoRetirarDeCofre: public Comando {
+private:
+    const uint32_t id_jugador;
+    const uint32_t id_cofre;
+    const uint8_t casillero;
+    const uint8_t cantidad;
+
+public:
+    ComandoRetirarDeCofre(uint32_t id_jugador, uint32_t id_cofre, uint8_t casillero,
+                          uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
 class ComandoConsultarCatalogo: public Comando {
 private:
     const uint32_t id_jugador;
+
 
 public:
     explicit ComandoConsultarCatalogo(uint32_t id_jugador);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
+class ComandoUsarObjeto: public Comando {
+private:
+    const uint32_t id_jugador;
+    const uint8_t casillero;
+    const uint16_t x_tile;
+    const uint16_t y_tile;
+
+public:
+    ComandoUsarObjeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile, uint16_t y_tile);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
 /*
 class ComandoComprar: public Comando {
 private:

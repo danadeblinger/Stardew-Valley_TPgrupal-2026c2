@@ -20,7 +20,8 @@ bool Inventario::guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
             break;
         }
         if (!casillero.esta_vacio() && casillero.objeto == objeto && casillero.calidad == calidad) {
-            uint8_t a_guardar = std::min<uint8_t>(apilamiento_maximo - casillero.cantidad, restante);
+            uint8_t a_guardar =
+                    std::min<uint8_t>(apilamiento_maximo - casillero.cantidad, restante);
             casillero.cantidad += a_guardar;
             restante -= a_guardar;
         }
@@ -74,6 +75,8 @@ bool Inventario::hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cant
     }
     return disponible >= cantidad;
 }
+
+const Casillero& Inventario::operator[](uint8_t indice) const { return casilleros[indice]; }
 
 InventarioDTO Inventario::get_dto() const {
     InventarioDTO dto;
