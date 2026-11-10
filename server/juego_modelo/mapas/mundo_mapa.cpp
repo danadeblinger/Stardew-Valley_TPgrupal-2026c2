@@ -328,10 +328,11 @@ void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
             }
 
             if (item.tipo == TipoObjeto::MONEDA_ORO) {
-                jugador.agregar_oro(item.cantidad);  
+                jugador.agregar_oro(item.cantidad);
                 recolectado = true;
             } else if (jugador.guardar_objeto(item.tipo, Calidad::BASE, item.cantidad)) {
-                resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+                resultado.a_jugador(jugador.get_id(),
+                                    InventarioActualizadoMensaje{jugador.get_inventario_dto()});
                 recolectado = true;
             }
 

@@ -2,13 +2,14 @@
 #define COMMON_DTOS_H
 
 #include <cstdint>
-#include <vector>
 #include <string>
+#include <vector>
+
 #include "common_constantes.h"
 #include "common_direccion.h"
 
 struct ObjetoMapaDTO {
-    std::uint8_t tipo;  
+    TipoObstaculo tipo;
     float x;
     float y;
 };
@@ -17,7 +18,7 @@ struct MapaDatosDTO {
     std::string nombre;
     std::uint16_t ancho_tiles = 0;
     std::uint16_t alto_tiles = 0;
-    std::vector<TipoTerreno> terreno;   // ancho * alto, fila por fila
+    std::vector<TipoTerreno> terreno;  // ancho * alto, fila por fila
     std::vector<ObjetoMapaDTO> objetos;
 };
 
@@ -33,36 +34,40 @@ struct InventarioDTO {
     std::vector<CasilleroDTO> casilleros;
 };
 
+struct CofreDTO {
+    uint32_t id;
+    InventarioDTO inventario;
+};
 struct JugadorDTO {
     uint32_t id;
     float x;
     float y;
     Direccion dir;
     bool esta_moviendose;
+    uint16_t vida;
+    uint16_t energia;
+    uint32_t oro;
 };
 
 struct EnemigoDTO {
     uint32_t id;
+    TipoEnemigo tipo;
     float x;
     float y;
+    Direccion dir;
+    bool esta_moviendose;
+    bool esta_caido;
 };
 
-struct ObjetoDTO {
+struct ProyectilDTO {
     uint32_t id;
-    TipoObjeto tipo;
+    TipoLlama tipo;
     float x;
     float y;
 };
-
-struct JuegoSnapshot {
-    std::vector<JugadorDTO> jugadores;
-    std::vector<EnemigoDTO> enemigos;
-    std::vector<ObjetoDTO> items;
-};
-
 
 struct ObjetoCatalogoComercianteDTO {
-    TipoObjeto id_item; 
+    TipoObjeto id_item;
     std::string nombre;
     uint16_t precio;
 };
