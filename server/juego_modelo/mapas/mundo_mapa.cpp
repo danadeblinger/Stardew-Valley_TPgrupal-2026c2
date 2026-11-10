@@ -1,0 +1,490 @@
+#include "mundo_mapa.h"
+
+#include <algorithm>
+#include <vector>
+
+#include "server/juego_modelo/enemigos/vampiro.h"
+#include "server/juego_modelo/interactuables/cofre.h"
+#include "server/juego_modelo/interactuables/cultivo.h"
+#include "server/juego_modelo/interactuables/mineral.h"
+#include "server/juego_modelo/interactuables/npc.h"
+
+MundoMapa::MundoMapa(const Mapa& mapa):
+        mapa(mapa),
+        id_item(1),
+        id_npc(INICIO_ID_NPC),
+        id_cultivo(INICIO_ID_CULTIVO),
+        id_cofre(INICIO_ID_COFRE),
+        id_enemigo(INICIO_ID_ENEMIGO),
+        id_proyectil(1) {
+
+    // Acá inicializaríamos los enemigos usando los spawns del mapa
+    /*
+   for (const auto& pos : mapa.get_spawns_esqueletos()) {
+        enemigos[id_enemigo] = std::make_unique<Esqueleto>(id_enemigo, pos, ...);
+        id_enemigo++;
+    }
+
+    for (const auto& pos : mapa.get_spawns_cofres()) {
+        auto cofre = std::make_unique<Cofre>(id_cofre, pos);
+        interactuables[id_cofre] = std::move(cofre);
+        id_cofre++;
+    }
+    */
+}
+
+bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox) const {
+    for (const auto& [id, interactuable]: interactuables) {
+        if (interactuable->bloquea() && hitbox.colisiona_con(interactuable->get_hitbox())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MundoMapa::colisiona_con_enemigos(const Hitbox& hitbox,
+                                       const Enemigo* enemigo_a_comparar) const {
+    for (const auto& [id, enemigo]: enemigos) {
+        if (enemigo.get() == enemigo_a_comparar || !enemigo->esta_vivo() ||
+            enemigo->esta_esperando_revivir()) {
+            continue;
+        }
+        if (hitbox.colisiona_con(enemigo->get_hitbox())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
+                                        const Jugadores& jugadores) const {
+    for (const auto& [id, jugador]: jugadores) {
+        if (&jugador == jugador_a_comparar || jugador.get_mapa() != mapa.obtener_nombre()) {
+            continue;
+        }
+        if (hitbox.colisiona_con(jugador.get_hitbox())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
+                                     const Jugadores& jugadores) const {
+    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox) &&
+           !colisiona_con_enemigos(hitbox, nullptr) &&
+           !colisiona_con_jugadores(hitbox, &jugador, jugadores);
+}
+
+bool MundoMapa::enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
+                                     const Jugadores& jugadores) const {
+    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox) &&
+           !colisiona_con_enemigos(hitbox, &enemigo) &&
+           !colisiona_con_jugadores(hitbox, nullptr, jugadores);
+}
+
+void MundoMapa::disparar(const Enemigo& origen, const Jugador& objetivo, float velocidad,
+                         uint16_t danio, TipoLlama tipo) {
+    const Posicion desde = origen.get_hitbox().get_centro();
+    const Vector2D dir = desde.vector_hacia(objetivo.get_hitbox().get_centro());
+    if (dir.x == 0 && dir.y == 0) {
+        return;
+    }
+
+    float TAM_LLAMA = 7;
+    const Hitbox hitbox(Posicion(desde.get_x() - TAM_LLAMA / 2, desde.get_y() - TAM_LLAMA / 2),
+                        TAM_LLAMA, TAM_LLAMA);
+
+    proyectiles.emplace(id_proyectil,
+                        Proyectil{id_proyectil, tipo, dir, velocidad, danio, 4, hitbox});
+    id_proyectil++;
+}
+void MundoMapa::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
+                                       ResultadoAccionCliente& resultado) {
+    for (auto it = proyectiles.begin(); it != proyectiles.end();) {
+        Proyectil& proyectil = it->second;
+        proyectil.tiempo_vida -= delta_time;
+
+        const Posicion pos = proyectil.hitbox.get_posicion();
+        proyectil.hitbox.actualizar_posicion(
+                Posicion(pos.get_x() + proyectil.direccion.x * proyectil.velocidad * delta_time,
+                         pos.get_y() + proyectil.direccion.y * proyectil.velocidad * delta_time));
+
+        bool eliminar = proyectil.tiempo_vida <= 0 || !mapa.puede_ocupar(proyectil.hitbox);
+
+        if (!eliminar) {
+            for (auto& [id, jugador]: jugadores) {
+                if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente()) {
+                    continue;
+                }
+                if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
+                    jugador.recibir_danio(proyectil.danio);
+                    enviar_accion(jugador.get_id(), AccionAnimada::RECIBIR_GOLPE,
+                                  jugador.get_direccion(), resultado);
+                    eliminar = true;
+                    break;
+                }
+            }
+        }
+
+        if (eliminar) {
+            it = proyectiles.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
+                              ResultadoAccionCliente& resultado) {
+    resultado.a_mapa(mapa.obtener_nombre(),
+                     AccionRealizadaMensaje{id_personaje, accion, direccion});
+}
+
+void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
+                            ResultadoAccionCliente& resultado) {
+    const Hitbox hitbox(pos, 10, 10);
+    items_en_suelo.emplace(id_item, ItemSuelo{id_item, tipo, cantidad, hitbox});
+
+
+    EstadoObjeto estado =
+            (tipo == TipoObjeto::MONEDA_ORO) ? EstadoObjeto::ETAPA_0 : EstadoObjeto::ETAPA_3;
+
+    resultado.a_mapa(mapa.obtener_nombre(),
+                     ObjetoAgregadoMensaje{id_item, tipo, pos.get_x(), pos.get_y(), estado});
+    id_item++;
+}
+
+void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
+                           ResultadoAccionCliente& resultado) {
+    actualizar_jugadores(delta_time, jugadores);
+    actualizar_interactuables(delta_time, resultado);
+    actualizar_enemigos(delta_time, jugadores, resultado);
+    actualizar_proyectiles(delta_time, jugadores, resultado);
+    eliminar_enemigos_muertos();
+    procesar_recoleccion_items(jugadores, resultado);
+}
+
+void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
+    for (auto& [id, jugador]: jugadores) {
+        if (jugador.get_mapa() != mapa.obtener_nombre()) {
+            continue;
+        }
+
+        jugador.actualizar_cooldown(delta_time);
+
+        if (!jugador.esta_moviendose()) {
+            continue;
+        }
+
+        const Posicion posicion_futura = jugador.calcular_proxima_posicion(delta_time);
+        Hitbox hitbox_futura = jugador.get_hitbox();
+        hitbox_futura.actualizar_posicion(posicion_futura);
+
+        if (jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
+            jugador.mover_a(posicion_futura);
+        }
+    }
+}
+
+void MundoMapa::actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        interactuable->actualizar(delta_time, *this, resultado);
+    }
+}
+
+void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
+                                    ResultadoAccionCliente& resultado) {
+    for (auto& [id, enemigo]: enemigos) {
+        bool esperaba_revivir = enemigo->esta_esperando_revivir();
+        enemigo->actualizar_cooldown(delta_time);
+        enemigo->actualizar(delta_time);
+
+        if (esperaba_revivir && !enemigo->esta_esperando_revivir()) {
+            enviar_accion(id, AccionAnimada::REVIVIR, enemigo->get_direccion(), resultado);
+        }
+
+        if (enemigo->debe_entregar_recompensa()) {
+            const Posicion pos = enemigo->get_hitbox().get_posicion();
+            if (enemigo->debe_droppear_oro()) {
+                soltar_item(TipoObjeto::MONEDA_ORO, 1, pos, resultado);
+            }
+            if (enemigo->debe_droppear_plata()) {
+                soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
+            }
+            enemigo->recompensa_ya_entregada();
+        }
+
+        if (!enemigo->esta_vivo() || enemigo->esta_esperando_revivir()) {
+            continue;
+        }
+
+        Jugador* objetivo = elegir_objetivo(*enemigo, jugadores);
+        if (objetivo) {
+            enemigo->actualizar_objetivo(true, objetivo->get_hitbox().get_posicion());
+        } else {
+            enemigo->actualizar_objetivo(false, enemigo->get_hitbox().get_posicion());
+        }
+
+        const Posicion posicion_futura = enemigo->calcular_proxima_posicion(delta_time);
+        Hitbox hitbox_futura = enemigo->get_hitbox();
+        hitbox_futura.actualizar_posicion(posicion_futura);
+
+        if (enemigo_puede_ocupar(hitbox_futura, *enemigo, jugadores)) {
+            enemigo->mover_a(posicion_futura);
+        }
+
+        if (objetivo) {
+            float velocidad_llama = 0;
+            uint16_t danio_llama = 0;
+            TipoLlama tipo_llama;
+            if (enemigo->debe_disparar(velocidad_llama, danio_llama, tipo_llama)) {
+                enviar_accion(id, AccionAnimada::DISPARAR, enemigo->get_direccion(), resultado);
+                disparar(*enemigo, *objetivo, velocidad_llama, danio_llama, tipo_llama);
+            } else {
+                atacar_jugador(*enemigo, *objetivo, resultado);
+            }
+        }
+    }
+}
+
+Jugador* MundoMapa::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
+    Jugador* elegido = nullptr;
+    float menor_distancia = 100000;
+
+    for (auto& [id, jugador]: jugadores) {
+        if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente()) {
+            continue;
+        }
+        if (!enemigo.ve_a(jugador.get_hitbox())) {
+            continue;
+        }
+        const float distancia = enemigo.get_hitbox().distancia_a(jugador.get_hitbox());
+        if (!elegido || distancia < menor_distancia) {
+            elegido = &jugador;
+            menor_distancia = distancia;
+        }
+    }
+    return elegido;
+}
+
+void MundoMapa::atacar_jugador(Enemigo& enemigo, Jugador& objetivo,
+                               ResultadoAccionCliente& resultado) {
+    if (!enemigo.atacar(objetivo)) {
+        return;
+    }
+
+    enviar_accion(enemigo.get_id(), AccionAnimada::ATACAR, enemigo.get_direccion(), resultado);
+    enviar_accion(objetivo.get_id(), AccionAnimada::RECIBIR_GOLPE, objetivo.get_direccion(),
+                  resultado);
+
+    if (objetivo.esta_grave()) {
+        for (auto& [id, otro]: enemigos) {
+            if (otro->get_tipo() == TipoEnemigo::VAMPIRO) {
+                notificar_sangre_en_zona(objetivo.get_hitbox(), *otro);
+            }
+        }
+    }
+}
+void MundoMapa::notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro) {
+    const float radio_deteccion = 100;
+
+    if (vampiro.esta_esperando_revivir() &&
+        vampiro.get_hitbox().distancia_a(pos_sangre) <= radio_deteccion) {
+        static_cast<Vampiro&>(vampiro).notificar_sangre_cercana();
+    }
+}
+void MundoMapa::eliminar_enemigos_muertos() {
+    for (auto it = enemigos.begin(); it != enemigos.end();) {
+        if (it->second->debe_ser_eliminado()) {
+            it = enemigos.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void MundoMapa::limpiar_eliminados(ResultadoAccionCliente& resultado) {
+    for (auto it = interactuables.begin(); it != interactuables.end();) {
+        if (it->second->debe_ser_eliminado()) {
+            resultado.a_mapa(mapa.obtener_nombre(), ObjetoEliminadoMensaje{it->second->get_id()});
+            it = interactuables.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
+                                           ResultadoAccionCliente& resultado) {
+    for (auto it = items_en_suelo.begin(); it != items_en_suelo.end();) {
+        const ItemSuelo& item = it->second;
+        bool recolectado = false;
+
+        for (auto& [id_jugador, jugador]: jugadores) {
+            if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente() ||
+                !jugador.get_hitbox().colisiona_con(item.hitbox)) {
+                continue;
+            }
+
+            if (item.tipo == TipoObjeto::MONEDA_ORO) {
+                jugador.agregar_oro(item.cantidad);
+                recolectado = true;
+            } else if (jugador.guardar_objeto(item.tipo, Calidad::BASE, item.cantidad)) {
+                resultado.a_jugador(jugador.get_id(),
+                                    InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+                recolectado = true;
+            }
+
+            if (recolectado) {
+                break;
+            }
+        }
+
+        if (recolectado) {
+            resultado.a_mapa(mapa.obtener_nombre(), ObjetoEliminadoMensaje{item.id});
+            it = items_en_suelo.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+bool MundoMapa::atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    for (auto& [id, enemigo]: enemigos) {
+        if (!enemigo->esta_vivo() || enemigo->esta_esperando_revivir()) {
+            continue;
+        }
+        if (enemigo->get_hitbox().colisiona_con(zona)) {
+            enemigo->recibir_danio(jugador.get_danio());
+
+            AccionAnimada accion =
+                    enemigo->esta_vivo() ? AccionAnimada::RECIBIR_GOLPE : AccionAnimada::MORIR;
+            enviar_accion(id, accion, enemigo->get_direccion(), resultado);
+            return true;
+        }
+    }
+    return false;
+}
+bool MundoMapa::regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    Interactuable* objeto = interactuable_en(zona);
+    if (!objeto || objeto->get_tipo() != TipoInteractuable::CULTIVO) {
+        return false;
+    }
+    Cultivo* cultivo = static_cast<Cultivo*>(objeto);
+    if (!cultivo->necesita_riego()) {
+        return false;
+    }
+    return cultivo->regar(jugador, resultado);
+}
+
+bool MundoMapa::picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    Interactuable* objeto = interactuable_en(zona);
+    if (!objeto || objeto->get_tipo() != TipoInteractuable::MINERAL) {
+        return false;
+    }
+
+    Mineral* mineral = static_cast<Mineral*>(objeto);
+    if (!mineral->picar(jugador, resultado)) {
+        return false;
+    }
+
+    if (mineral->debe_ser_eliminado()) {
+        soltar_item(mineral->get_subtipo(), 1, mineral->get_hitbox().get_posicion(), resultado);
+        limpiar_eliminados(resultado);  // manda OBJETO_ELIMINADO de la veta
+    }
+    return true;
+}
+bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    if (!mapa.es_granja()) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
+                                                          "Solo puedes cavar en la granja."});
+        return false;
+    }
+
+    const Posicion& posicion = zona.get_posicion();
+    uint16_t tile_x = static_cast<uint16_t>(posicion.get_x()) / TAMANIO_TILE;
+    uint16_t tile_y = static_cast<uint16_t>(posicion.get_y()) / TAMANIO_TILE;
+
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+        return false;
+    }
+
+    if (mapa.terreno_en(tile_x, tile_y) != TipoTerreno::TIERRA) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::ERROR, "ERROR", "Este suelo no se puede cavar."});
+        return false;
+    }
+
+    if (mapa.colisiona_con_obstaculo(zona) || interactuable_en(zona)) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::ERROR, "ERROR", "Aquí no se puede cavar."});
+        return false;
+    }
+
+    mapa.establecer_terreno(tile_x, tile_y, TipoTerreno::TIERRA_CULTIVO);
+    resultado.a_mapa(mapa.obtener_nombre(),
+                     TerrenoActualizadoMensaje{TipoTerreno::TIERRA_CULTIVO, tile_x, tile_y});
+    return true;
+}
+void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
+                                ResultadoAccionCliente& resultado) {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
+                      TAMANIO_TILE);
+
+    if (!jugador.esta_al_alcance(zona)) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::ERROR, "ERROR", "Estás demasiado lejos."});
+        return;
+    }
+
+    Interactuable* objeto = interactuable_en(zona);
+    if (!objeto) {
+        return;
+    }
+
+    objeto->interactuar(jugador, resultado);
+    limpiar_eliminados(resultado);
+}
+
+Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
+    for (auto& [id, interactuable]: interactuables) {
+        if (interactuable->get_hitbox().colisiona_con(zona)) {
+            return interactuable.get();
+        }
+    }
+    return nullptr;
+}
+
+Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
+    auto it = interactuables.find(id);
+    if (it != interactuables.end()) {
+        return it->second.get();
+    }
+    return nullptr;
+}
+
+Cofre* MundoMapa::get_cofre(uint32_t id) {
+    Interactuable* objeto = get_interactuable_por_id(id);
+    if (!objeto || objeto->get_tipo() != TipoInteractuable::COFRE) {
+        return nullptr;
+    }
+    return static_cast<Cofre*>(objeto);
+}
+
+Npc* MundoMapa::get_npc(uint32_t id) {
+    Interactuable* objeto = get_interactuable_por_id(id);
+    if (!objeto || objeto->get_tipo() != TipoInteractuable::NPC) {
+        return nullptr;
+    }
+    return static_cast<Npc*>(objeto);
+}
+
+void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        interactuable->al_terminar_dia(resultado);
+    }
+    limpiar_eliminados(resultado);
+}
+
+const std::string& MundoMapa::obtener_nombre() const { return mapa.obtener_nombre(); }

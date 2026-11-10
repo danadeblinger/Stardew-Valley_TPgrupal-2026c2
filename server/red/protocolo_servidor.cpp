@@ -1,9 +1,10 @@
 #include "protocolo_servidor.h"
 
 #include <stdexcept>
-#include <utility>
 #include <type_traits>
+#include <utility>
 #include <variant>
+
 #include "common/common_constantes.h"
 
 ProtocoloServidor::ProtocoloServidor(Socket&& socket): Protocolo(std::move(socket)) {}
@@ -14,34 +15,35 @@ ProtocoloServidor::ProtocoloServidor(Socket&& socket): Protocolo(std::move(socke
 
 PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     PedidoLobby pedido;
-    pedido.tipo = OpcodeCliente::CREAR_PARTIDA;
+    pedido.tipo = OpcodeCS::CREAR_PARTIDA;
     pedido.nombre_partida = recibir_string();
+    pedido.nombre_personaje = recibir_string();
     pedido.max_jugadores = recibir_uint8();
     return pedido;
 }
 
 PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     PedidoLobby pedido;
-    pedido.tipo = OpcodeCliente::UNIRSE;
+    pedido.tipo = OpcodeCS::UNIRSE;
     pedido.nombre_partida = recibir_string();
+    pedido.nombre_personaje = recibir_string();
     return pedido;
 }
 
 std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
-    const std::optional<std::uint8_t> opcode_recibido = intentar_recibir_uint8();
-    if (!opcode_recibido) {
+    const std::optional<OpcodeCS> opcode = intentar_recibir_opcode_cs();
+    if (!opcode) {
         return std::nullopt;
     }
 
-    OpcodeCliente opcode = static_cast<OpcodeCliente>(*opcode_recibido);
-    switch (opcode) {
-        case OpcodeCliente::CREAR_PARTIDA:
+    switch (*opcode) {
+        case OpcodeCS::CREAR_PARTIDA:
             return recibir_pedido_crear();
-        case OpcodeCliente::UNIRSE:
+        case OpcodeCS::UNIRSE:
             return recibir_pedido_unirse();
-        case OpcodeCliente::LISTAR: {
+        case OpcodeCS::LISTAR: {
             PedidoLobby pedido;
-            pedido.tipo = OpcodeCliente::LISTAR;
+            pedido.tipo = OpcodeCS::LISTAR;
             return pedido;
         }
         default:
@@ -50,56 +52,130 @@ std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
 }
 
 // --------------------------------
-// RECEPCIÓN DE ACCIONES DE JUEGO 
+// RECEPCIÓN DE ACCIONES DE JUEGO
 // --------------------------------
 
 std::optional<AccionCliente> ProtocoloServidor::recibir_accion() {
-    const std::optional<std::uint8_t> opcode_recibido = intentar_recibir_uint8();
-    if (!opcode_recibido) {
+    const std::optional<OpcodeCS> opcode = intentar_recibir_opcode_cs();
+    if (!opcode) {
         return std::nullopt;
     }
 
-    switch (static_cast<OpcodeCliente>(*opcode_recibido)) {
-        case OpcodeCliente::INICIAR_MOVIMIENTO:
+    switch (*opcode) {
+        case OpcodeCS::INICIAR_MOVIMIENTO:
             return IniciarMovimientoMensaje{static_cast<Direccion>(recibir_uint8())};
-        
-        case OpcodeCliente::DETENER_MOVIMIENTO:
+
+        case OpcodeCS::DETENER_MOVIMIENTO:
             return DetenerMovimientoMensaje{};
-        
+
+        case OpcodeCS::CHAT_PUBLICO:
+            return ChatPublicoMensaje{recibir_string()};
+
+        case OpcodeCS::CHAT_PRIVADO: {
+            ChatPrivadoMensaje chat;
+            chat.destinatario = recibir_string();
+            chat.texto = recibir_string();
+            return chat;
+        }
+        case OpcodeCS::OFRECER_REGALO: {
+            OfrecerRegaloMensaje regalo;
+            regalo.id_objetivo = recibir_uint32();
+            regalo.casillero = recibir_uint8();
+            regalo.cantidad = recibir_uint8();
+            return regalo;
+        }
+        case OpcodeCS::RESPONDER_REGALO: {
+            ResponderRegaloMensaje respuesta;
+            respuesta.id_objetivo = recibir_uint32();
+            respuesta.es_aceptado = recibir_bool();
+            return respuesta;
+        }
+        case OpcodeCS::INTERACTUAR: {
+            InteractuarMensaje interactuar;
+            interactuar.x_tile = recibir_uint16();
+            interactuar.y_tile = recibir_uint16();
+            return interactuar;
+        }
+        case OpcodeCS::DEPOSITAR_EN_COFRE: {
+            DepositarEnCofreMensaje deposito;
+            deposito.id_cofre = recibir_uint32();
+            deposito.casillero = recibir_uint8();
+            deposito.cantidad = recibir_uint8();
+            return deposito;
+        }
+        case OpcodeCS::RETIRAR_DE_COFRE: {
+            RetirarDeCofreMensaje retiro;
+            retiro.id_cofre = recibir_uint32();
+            retiro.casillero = recibir_uint8();
+            retiro.cantidad = recibir_uint8();
+            return retiro;
+        }
+        case OpcodeCS::USAR_OBJETO: {
+            UsarObjetoMensaje usar;
+            usar.casillero = recibir_uint8();
+            usar.x_tile = recibir_uint16();
+            usar.y_tile = recibir_uint16();
+            return usar;
+        }
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
 }
 
 // -------------------------------
-// ENVIO DE RESPUESTAS Y MENSAJES 
+// ENVIO DE RESPUESTAS Y MENSAJES
 // -------------------------------
 
 void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY));
+    enviar_opcode_sc(OpcodeSC::RESPUESTA_LOBBY);
     enviar_uint8(static_cast<std::uint8_t>(respuesta.tipo));
     enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
-    
+
     // Dependiendo del tipo de pedido, enviamos su payload correspondiente
-    if (respuesta.tipo == OpcodeCliente::CREAR_PARTIDA || respuesta.tipo == OpcodeCliente::UNIRSE) {
+    if (respuesta.tipo == OpcodeCS::CREAR_PARTIDA || respuesta.tipo == OpcodeCS::UNIRSE) {
         if (respuesta.exito) {
             enviar_uint32(respuesta.id_jugador);
         }
-    } else if (respuesta.tipo == OpcodeCliente::LISTAR) {
+    } else if (respuesta.tipo == OpcodeCS::LISTAR) {
         enviar_partidas(respuesta.partidas);
     }
 }
 
 void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
-    if (std::holds_alternative<JuegoSnapshot>(mensaje)) {
-        enviar_snapshot(std::get<JuegoSnapshot>(mensaje));
-    
-    } else if (std::holds_alternative<JugadorCreadoMensaje>(mensaje)) {
-        enviar_jugador_creado(std::get<JugadorCreadoMensaje>(mensaje));
-    
-    } else {
-        throw std::invalid_argument("Mensaje de servidor desconocido");
-    }
+    std::visit(
+            [this](const auto& m) {
+                using T = std::decay_t<decltype(m)>;
+                if constexpr (std::is_same_v<T, JuegoSnapshot>) {
+                    enviar_snapshot(m);
+                } else if constexpr (std::is_same_v<T, JugadorCreadoMensaje>) {
+                    enviar_jugador_creado(m);
+                } else if constexpr (std::is_same_v<T, InventarioActualizadoMensaje>) {
+                    enviar_inventario_actualizado(m);
+                } else if constexpr (std::is_same_v<T, MensajeChat>) {
+                    enviar_mensaje_chat(m);
+                } else if constexpr (std::is_same_v<T, InfoJugadorMensaje>) {
+                    enviar_info_jugador(m);
+                } else if constexpr (std::is_same_v<T, RegaloRecibidoMensaje>) {
+                    enviar_regalo_recibido(m);
+                } else if constexpr (std::is_same_v<T, ResultadoRegaloMensaje>) {
+                    enviar_resultado_regalo(m);
+                } else if constexpr (std::is_same_v<T, CofreAbiertoMensaje>) {
+                    enviar_cofre_abierto(m);
+                } else if constexpr (std::is_same_v<T, ObjetoAgregadoMensaje>) {
+                    enviar_objeto_agregado(m);
+                } else if constexpr (std::is_same_v<T, ObjetoActualizadoMensaje>) {
+                    enviar_objeto_actualizado(m);
+                } else if constexpr (std::is_same_v<T, ObjetoEliminadoMensaje>) {
+                    enviar_objeto_eliminado(m);
+                } else if constexpr (std::is_same_v<T, TerrenoActualizadoMensaje>) {
+                    enviar_terreno_actualizado(m);
+                } else if constexpr (std::is_same_v<T, AccionRealizadaMensaje>) {
+                    enviar_accion_realizada(m);
+                } else if constexpr (std::is_same_v<T, NotificacionMensaje>) {
+                    enviar_notificacion(m);
+                }
+            },
+            mensaje);
 }
 
 void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas) {
@@ -119,40 +195,47 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_float(jugador.y);
         enviar_uint8(static_cast<std::uint8_t>(jugador.dir));
         enviar_bool(jugador.esta_moviendose);
+        enviar_uint16(jugador.vida);
+        enviar_uint16(jugador.energia);
+        enviar_uint32(jugador.oro);
     }
 }
-
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
     enviar_uint16(static_cast<std::uint16_t>(enemigos.size()));
     for (const EnemigoDTO& enemigo: enemigos) {
         enviar_uint32(enemigo.id);
+        enviar_uint8(static_cast<std::uint8_t>(enemigo.tipo));
         enviar_float(enemigo.x);
         enviar_float(enemigo.y);
+        enviar_uint8(static_cast<std::uint8_t>(enemigo.dir));
+        enviar_bool(enemigo.esta_moviendose);
+        enviar_bool(enemigo.esta_caido);
     }
 }
 
-void ProtocoloServidor::enviar_items(const std::vector<ObjetoDTO>& items) {
-    enviar_uint16(static_cast<std::uint16_t>(items.size()));
-    for (const ObjetoDTO& item: items) {
-        enviar_uint32(item.id);
-        enviar_uint8(static_cast<std::uint8_t>(item.tipo));
-        enviar_float(item.x);
-        enviar_float(item.y);
+
+void ProtocoloServidor::enviar_proyectiles(const std::vector<ProyectilDTO>& proyectiles) {
+    enviar_uint16(static_cast<std::uint16_t>(proyectiles.size()));
+    for (const ProyectilDTO& proyectil: proyectiles) {
+        enviar_uint32(proyectil.id);
+        enviar_uint8(static_cast<std::uint8_t>(proyectil.tipo));
+        enviar_float(proyectil.x);
+        enviar_float(proyectil.y);
     }
 }
-
 
 void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::SNAPSHOT));
+    enviar_opcode_sc(OpcodeSC::SNAPSHOT);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
-    enviar_items(snapshot.items);
+    enviar_proyectiles(snapshot.proyectiles);
 }
+
 
 void ProtocoloServidor::enviar_inventario_datos(const InventarioDTO& inventario) {
     enviar_uint8(inventario.capacidad_maxima);
     enviar_uint16(static_cast<std::uint16_t>(inventario.casilleros.size()));
-    for (const auto& casillero : inventario.casilleros) {
+    for (const auto& casillero: inventario.casilleros) {
         enviar_uint8(static_cast<std::uint8_t>(casillero.objeto));
         enviar_uint8(static_cast<std::uint8_t>(casillero.calidad));
         enviar_uint8(casillero.cantidad);
@@ -168,15 +251,93 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     }
     enviar_uint16(static_cast<std::uint16_t>(mapa.objetos.size()));
     for (const ObjetoMapaDTO& objeto: mapa.objetos) {
-        enviar_uint8(objeto.tipo);
+        enviar_uint8(static_cast<std::uint8_t>(objeto.tipo));
         enviar_float(objeto.x);
         enviar_float(objeto.y);
     }
 }
 
 void ProtocoloServidor::enviar_jugador_creado(const JugadorCreadoMensaje& mensaje) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeServidor::JUGADOR_CREADO));
+    enviar_opcode_sc(OpcodeSC::JUGADOR_CREADO);
     enviar_uint32(mensaje.id_jugador);
     enviar_mapa(mensaje.mapa);
     enviar_inventario_datos(mensaje.inventario);
+}
+
+void ProtocoloServidor::enviar_mensaje_chat(const MensajeChat& mensaje) {
+    enviar_opcode_sc(OpcodeSC::MENSAJE_CHAT);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo));
+    enviar_string(mensaje.emisor);
+    enviar_string(mensaje.texto);
+}
+
+void ProtocoloServidor::enviar_regalo_recibido(const RegaloRecibidoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::REGALO_RECIBIDO);
+    enviar_uint32(mensaje.id_origen);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.objeto));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.calidad));
+    enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloServidor::enviar_resultado_regalo(const ResultadoRegaloMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::RESULTADO_REGALO);
+    enviar_bool(mensaje.aceptado);
+    enviar_string(mensaje.nombre_destinatario);
+}
+
+void ProtocoloServidor::enviar_inventario_actualizado(const InventarioActualizadoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::INVENTARIO_ACTUALIZACION);
+    enviar_inventario_datos(mensaje.inventario);
+}
+
+void ProtocoloServidor::enviar_info_jugador(const InfoJugadorMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::INFO_JUGADOR);
+    enviar_uint32(mensaje.id_jugador);
+    enviar_string(mensaje.nombre);
+}
+
+void ProtocoloServidor::enviar_cofre_abierto(const CofreAbiertoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::INVENTARIO_COFRE);
+    enviar_uint32(mensaje.cofre.id);
+    enviar_inventario_datos(mensaje.cofre.inventario);
+}
+
+void ProtocoloServidor::enviar_objeto_agregado(const ObjetoAgregadoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::OBJETO_AGREGADO);
+    enviar_uint32(mensaje.id);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo_objeto));
+    enviar_float(mensaje.x);
+    enviar_float(mensaje.y);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.estado));
+}
+
+void ProtocoloServidor::enviar_objeto_actualizado(const ObjetoActualizadoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::OBJETO_ACTUALIZADO);
+    enviar_uint32(mensaje.id_objeto);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.estado));
+}
+
+void ProtocoloServidor::enviar_objeto_eliminado(const ObjetoEliminadoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::OBJETO_ELIMINADO);
+    enviar_uint32(mensaje.id_objeto);
+}
+
+void ProtocoloServidor::enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::TERRENO_ACTUALIZADO);
+    enviar_uint16(mensaje.tile_x);
+    enviar_uint16(mensaje.tile_y);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo));
+}
+
+void ProtocoloServidor::enviar_accion_realizada(const AccionRealizadaMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::ACCION_REALIZADA);
+    enviar_uint32(mensaje.id);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.direccion));
+}
+
+void ProtocoloServidor::enviar_notificacion(const NotificacionMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::NOTIFICACION);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.notif));
+    enviar_uint32(mensaje.id_objeto);
 }

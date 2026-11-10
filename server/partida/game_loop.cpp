@@ -5,9 +5,9 @@
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa):
+GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa, const RegistroObjetos& registro_objetos):
     sala(sala), 
-    juego(gestor_mapa),
+    juego(gestor_mapa,  registro_objetos),
     proxima_iteracion(0) {}
 
 void GameLoop::run() {
@@ -76,8 +76,8 @@ void GameLoop::publicar_snapshot() {
     }
 }
 
-void GameLoop::despachar(const ResultadoComando& resultado) {
-    for (const EnvioMensaje& envio: resultado.get_envios()) {
+void GameLoop::despachar(const ResultadoAccionCliente& resultado) {
+    for (const EnvioResultado& envio: resultado.get_envios()) {
         std::visit([&](const auto& destino) { enviar(destino, envio.mensaje); }, envio.destino);
     }
 }

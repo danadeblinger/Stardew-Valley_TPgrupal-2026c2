@@ -32,7 +32,7 @@ enum class TipoObjeto : std::uint8_t {
     SEMILLA_PAPA = 0x12,
     SEMILLA_CALABAZA = 0x13,
 
-    CAMA = 0x1F,
+    CAMA = 0x19,
     COFRE = 0x20,
 
     DECO_SILLA = 0x21,
@@ -43,17 +43,22 @@ enum class TipoObjeto : std::uint8_t {
     DECO_CUADRO_1 = 0x26,
     DECO_CUADRO_2 = 0x27,
     DECO_POZO = 0x28,
-    DECO_ESTATUA = 0x29
+    DECO_ESTATUA = 0x29,
+
+    VACA = 0x30,
+    GALLINA = 0x31,
+
+    MONEDA_ORO = 0x0F,
 };
 
-enum Enemigo : std::uint8_t {
+
+enum class TipoEnemigo : std::uint8_t {
     ESQUELETO = 0x01,
     ORCO = 0x02,
     VAMPIRO = 0x03,
-    VAMPIRA = 0x04,
-    CALAVERA = 0x05,
-    TRAMPA_PINCHES = 0x06,
-    TRAMPA_LANZALLAMAS = 0x07
+    CALAVERA = 0x04,
+    TRAMPA_PINCHES = 0x05,
+    TRAMPA_LANZALLAMAS = 0x06
 };
 
 enum class TipoTerreno : uint8_t {
@@ -61,20 +66,58 @@ enum class TipoTerreno : uint8_t {
     PASTO_2 = 1,
     PISO_ADOQUIN = 2,
     AGUA = 3,
-    TIERRA_1 = 4,
-    TIERRA_2 = 5,
+    TIERRA_CULTIVO = 4,
+    TIERRA = 5,
     PISO_CAVERNA = 6,
     PISO_MADERA = 7,
     PARED_CABANIA = 8,
-    PARED_CAVERNA = 9
+    PARED_CAVERNA = 9,
+    PARED
 };
 
-enum class TipoObstaculo : std::uint8_t { ROCA = 0, ARBOL = 1, CABANIA = 2 };
+enum class CategoriaObjeto : uint8_t {
+    HERRAMIENTA,
+    MINERAL,
+    PRODUCTO_GRANJA,
+    SEMILLA,
+    DECORATIVO,
+    MUEBLE
+};
+
+
+enum class TipoObstaculo : uint8_t { ROCA, ARBOL };
+
+enum class EstadoObjeto : uint8_t {
+    ETAPA_0,
+    ETAPA_1,
+    ETAPA_2,
+    ETAPA_3,
+    ETAPA_4,  // Ya listo para los minerales
+    ETAPA_5,  // Listo para algunos cultivos
+    ETAPA_6
+};
+
+
+enum class AccionAnimada : uint8_t {
+    ATACAR,
+    DISPARAR,
+    PICAR,
+    REGAR,
+    CAVAR,
+    REVIVIR,
+    RECIBIR_GOLPE,
+    MORIR
+};
+
+
+enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LISTA };
+
+enum class TipoLlama : uint8_t { AZUL, VERDE };
 
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
 constexpr int ARGC_CLIENTE = 1;
-constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
+constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256;  // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
 constexpr unsigned int MAX_MENSAJES_PENDIENTES = 64;
@@ -83,8 +126,23 @@ constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
 constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
+constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
+constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
+
+constexpr uint32_t INICIO_ID_NPC = 1000;
+constexpr uint32_t INICIO_ID_CULTIVO = 10000;
+constexpr uint32_t INICIO_ID_COFRE = 20000;
+constexpr uint32_t INICIO_ID_ENEMIGO = 30000;
+constexpr uint32_t INICIO_ID_ITEM = 40000;
+
+constexpr uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 
 
+constexpr float SEGUNDOS_POR_DIA = 14 * 60;  // 840 s reales
+constexpr float HORAS_POR_DIA = 20;          // de 6 am a 2 am
+constexpr float HORA_INICIO_DIA = 6;
+
+// float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

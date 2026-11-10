@@ -10,7 +10,7 @@ target_sources(taller_common
     PUBLIC
     # .h files
     common_constantes.h
-    common_comandos.h
+    common_direccion.h
     common_opcodes_protocolo.h
     common_dtos.h
     common_liberror.h

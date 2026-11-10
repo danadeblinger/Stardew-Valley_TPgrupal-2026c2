@@ -24,7 +24,7 @@ private:
 
     std::optional<ResultadoUnion> atender_lobby();
     std::optional<ResultadoUnion> atender_pedido(const PedidoLobby& pedido);
-    std::optional<ResultadoUnion> responder_ingreso(OpcodeCliente tipo,
+    std::optional<ResultadoUnion> responder_ingreso(OpcodeCS tipo,
         const std::optional<ResultadoUnion>& ingreso);
 
     void responder_listado();

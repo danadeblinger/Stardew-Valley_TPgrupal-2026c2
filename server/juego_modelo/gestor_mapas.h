@@ -3,6 +3,7 @@
 
 #include <string>
 #include <unordered_map>
+
 #include "common/common_dtos.h"
 #include "mapas/mapa.h"
 
@@ -19,9 +20,11 @@ public:
 
     GestorMapas(const GestorMapas&) = delete;
     GestorMapas& operator=(const GestorMapas&) = delete;
-    
+
     const Mapa& obtener_mapa(const std::string& nombre) const;
 
+    const std::unordered_map<std::string, Mapa>& get_mapas() const;
 };
+
 
 #endif

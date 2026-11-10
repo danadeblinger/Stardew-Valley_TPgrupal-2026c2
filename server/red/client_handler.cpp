@@ -44,15 +44,12 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
-        case OpcodeCliente::CREAR_PARTIDA:
-            return responder_ingreso(pedido.tipo, lobby.crear_partida(
-                pedido.nombre_partida, pedido.max_jugadores, cola_actualizacion
-            ));
-        case OpcodeCliente::UNIRSE:
-            return responder_ingreso(pedido.tipo, lobby.unirse(
-                pedido.nombre_partida, cola_actualizacion
-            ));
-        case OpcodeCliente::LISTAR:
+        case OpcodeCS::CREAR_PARTIDA:
+            return responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores,
+                cola_actualizacion));
+        case OpcodeCS::UNIRSE:
+            return responder_ingreso(pedido.tipo, lobby.unirse(pedido.nombre_partida, pedido.nombre_personaje, cola_actualizacion));
+        case OpcodeCS::LISTAR:
             responder_listado();
             return std::nullopt;
         default:
@@ -61,7 +58,7 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
 }
 
 std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
-        OpcodeCliente tipo, const std::optional<ResultadoUnion>& ingreso) {
+        OpcodeCS tipo, const std::optional<ResultadoUnion>& ingreso) {
     RespuestaLobby respuesta;
     respuesta.tipo = tipo;
     respuesta.exito = ingreso.has_value();
@@ -81,7 +78,7 @@ std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
 
 void ClientHandler::responder_listado() {
     RespuestaLobby respuesta;
-    respuesta.tipo = OpcodeCliente::LISTAR;
+    respuesta.tipo = OpcodeCS::LISTAR;
     respuesta.exito = true;
     respuesta.partidas = lobby.listar();
     protocolo.enviar_respuesta_lobby(respuesta);

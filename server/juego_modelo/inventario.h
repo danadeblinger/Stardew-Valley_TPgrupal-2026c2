@@ -13,25 +13,26 @@ class Inventario {
 private:
     uint8_t capacidad_maxima;
     uint8_t apilamiento_maximo;
-    std::vector<Casillero> casilleros;  
+    std::vector<Casillero> casilleros;
 
 public:
     Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo);
 
-    // Devuelve la cantidad de unidades que no entraron (0 si se guardo todo correctamente)
-    uint8_t guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
+    // Guarda la cantidad completa o no modifica nada.
+    // Devuelve false si no entra entera.
+    bool guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
 
-    std::optional<Casillero> retirar(uint8_t indice, uint8_t cantidad);
+    // Retira cantidad unidades del casillero índice.
+    // Devuelve true si tuvo éxito y carga los datos en casillero_a_retirar.
+    // Devuelve false si el casillero no existe, está vacío o no tiene tantas unidades.
+    bool retirar(uint8_t indice, uint8_t cantidad, Casillero& casillero_a_retirar);
 
     bool hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
 
-    std::optional<Casillero> operator[](uint8_t indice) const;
+    bool tiene_lugar_libre() const;
 
-    bool tiene_lugar_libre() const;  // hay algun casillero vacio
-
+    const Casillero& operator[](uint8_t indice) const;
     InventarioDTO get_dto() const;
-
-    ~Inventario();
 };
 
 #endif

@@ -16,12 +16,13 @@
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
-    const GestorMapas& gestor_mapas;       
+    const GestorMapas& gestor_mapas;
+    const RegistroObjetos& registro_objetos;     
     std::map<std::string, Partida> partidas;
-    std::optional<ResultadoUnion> unir_a(Sala& sala, const ColaActualizacionPtr& cola);
+    std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
     
 public:
-    explicit MonitorLobby(const GestorMapas& gestor_mapas);
+    explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
 
@@ -29,11 +30,11 @@ public:
     ~MonitorLobby();
 
     // crea la partida, arranca su game loop y agrega al creador
-    std::optional<ResultadoUnion> crear_partida(const std::string& nombre,
+    std::optional<ResultadoUnion> crear_partida(const std::string& nombre, const std::string& nombre_personaje,
         std::uint8_t max_jugadores,
         const ColaActualizacionPtr& cola);
 
-    std::optional<ResultadoUnion> unirse(const std::string& nombre,
+    std::optional<ResultadoUnion> unirse(const std::string& nombre, const std::string& nombre_personaje,
         const ColaActualizacionPtr& cola);
 
     std::vector<InfoPartida> listar() const;

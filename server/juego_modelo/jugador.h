@@ -1,22 +1,50 @@
 #ifndef JUGADOR_H
 #define JUGADOR_H
 
-#include "common/common_dtos.h" 
-#include "personaje.h"
+#include <string>
+
+#include "common/common_dtos.h"
+#include "server/juego_modelo/herramientas/herramientas.h"
+#include "server/juego_modelo/mapas/mundo_mapa.h"
+
 #include "inventario.h"
+#include "personaje.h"
+#include "resultado_accion_cliente.h"
+
 class Jugador: public Personaje {
 private:
+    std::string nombre;
+    uint32_t oro;
     Inventario inventario;
+    uint16_t energia;
+    uint16_t max_energia;
 
 public:
-    Jugador(uint32_t id, Posicion posicion, float velocidad);
+    Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
+            uint32_t oro_inicial);
 
-    Posicion mover(float delta_time) override;
-
+    const std::string& get_nombre() const;
+    uint32_t get_oro() const;
     JugadorDTO get_jugador_dto() const;
-    
     InventarioDTO get_inventario_dto() const;
 
+    void gastar_energia(uint16_t costo);
+    bool tiene_poca_energia() const;
+    bool esta_grave() const;
+    bool esta_inconsciente() const;
+
+    void agregar_oro(uint32_t cantidad);
+    bool retirar_objeto(uint8_t casillero, uint8_t cantidad, Casillero& casillero_a_retirar);
+    bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
+    bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
+    const Casillero* get_objeto_usado(uint8_t casillero) const;
+
+    void usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, uint16_t tile_y,
+                          MundoMapa& mundo, ResultadoAccionCliente& resultado);
+
+    Posicion calcular_proxima_posicion(float delta_time) override;
+    void recibir_danio(uint16_t cantidad) override;
+    uint8_t get_danio() const override;
 };
 
 #endif

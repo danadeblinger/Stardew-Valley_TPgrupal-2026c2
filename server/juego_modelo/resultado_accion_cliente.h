@@ -1,23 +1,23 @@
-#ifndef RESULTADO_COMANDO_H
-#define RESULTADO_COMANDO_H
+#ifndef RESULTADO_ACCION_CLIENTE_H
+#define RESULTADO_ACCION_CLIENTE_H
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
 #include "common/common_mensajes.h"
-#include "envio_mensaje.h"
+#include "envio_resultado.h"
 
-class ResultadoComando {
+class ResultadoAccionCliente {
 private:
-    std::vector<EnvioMensaje> envios;
+    std::vector<EnvioResultado> envios;
 
 public:
     void a_jugador(std::uint32_t id, MensajeServidor mensaje);
     void a_todos(MensajeServidor mensaje);
     void a_mapa(const std::string& nombre_mapa, MensajeServidor mensaje);
 
-    const std::vector<EnvioMensaje>& get_envios() const;
+    const std::vector<EnvioResultado>& get_envios() const;
 };
 
 #endif

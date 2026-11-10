@@ -70,6 +70,31 @@ bool Protocolo::recibir_bool() {
     return (byte_recibido != 0);
 }
 
+std::optional<OpcodeCS> Protocolo::intentar_recibir_opcode_cs() {
+    const std::optional<std::uint8_t> valor = intentar_recibir_uint8();
+    if (!valor) {
+        return std::nullopt;
+    }
+    return static_cast<OpcodeCS>(*valor);
+}
+
+std::optional<OpcodeSC> Protocolo::intentar_recibir_opcode_sc() {
+    const std::optional<std::uint8_t> valor = intentar_recibir_uint8();
+    if (!valor) {
+        return std::nullopt;
+    }
+    return static_cast<OpcodeSC>(*valor);
+}
+
+
+void Protocolo::enviar_opcode_cs(OpcodeCS opcode) {
+    enviar_uint8(static_cast<std::uint8_t>(opcode));
+}
+
+void Protocolo::enviar_opcode_sc(OpcodeSC opcode) {
+    enviar_uint8(static_cast<std::uint8_t>(opcode));
+}
+
 void Protocolo::enviar_uint8(std::uint8_t valor) { 
     enviar_o_lanzar(&valor, sizeof(valor)); 
 }

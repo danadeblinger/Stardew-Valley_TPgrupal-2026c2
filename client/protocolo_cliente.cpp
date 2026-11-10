@@ -1,13 +1,12 @@
 #include "protocolo_cliente.h"
 
-#include <utility>
-#include <stdexcept>
 #include <cstdint>
-#include <vector>
+#include <stdexcept>
+#include <utility>
 #include <variant>
+#include <vector>
 
-ProtocoloCliente::ProtocoloCliente(Socket&& socket)
-    : Protocolo(std::move(socket)){}
+ProtocoloCliente::ProtocoloCliente(Socket&& socket): Protocolo(std::move(socket)) {}
 
 void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
     if (std::holds_alternative<IniciarMovimientoMensaje>(accion)) {
@@ -20,19 +19,19 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
 }
 
 void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje) {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::INICIAR_MOVIMIENTO));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::INICIAR_MOVIMIENTO));
     enviar_uint8(static_cast<std::uint8_t>(mensaje.direccion));
 }
 
 
 void ProtocoloCliente::enviar_detener_movimiento() {
-    enviar_uint8(static_cast<std::uint8_t>(OpcodeCliente::DETENER_MOVIMIENTO));
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::DETENER_MOVIMIENTO));
 }
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
     std::vector<InfoPartida> partidas;
     std::uint16_t cantidad = recibir_uint16();
-    
+
     for (std::uint16_t i = 0; i < cantidad; i++) {
         InfoPartida partida;
         partida.nombre = recibir_string();
@@ -45,11 +44,11 @@ std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
 
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     const std::uint8_t opcode = recibir_uint8();
-    if (opcode != static_cast<std::uint8_t>(OpcodeServidor::RESPUESTA_LOBBY)) {
+    if (opcode != static_cast<std::uint8_t>(OpcodeSC::RESPUESTA_LOBBY)) {
         throw std::runtime_error("Opcode de respuesta de lobby desconocido");
     }
     RespuestaLobby respuesta;
-    respuesta.tipo = static_cast<OpcodeCliente>(recibir_uint8());
+    respuesta.tipo = static_cast<OpcodeCS>(recibir_uint8());
     std::uint8_t resultado = recibir_uint8();
 
     if (resultado == RESPUESTA_EXITO) {
@@ -59,24 +58,24 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     }
 
     switch (respuesta.tipo) {
-    case OpcodeCliente::CREAR_PARTIDA:
-        if (respuesta.exito) {
-            respuesta.id_jugador = recibir_uint32();
-        }
-        break;
+        case OpcodeCS::CREAR_PARTIDA:
+            if (respuesta.exito) {
+                respuesta.id_jugador = recibir_uint32();
+            }
+            break;
 
-    case OpcodeCliente::UNIRSE:
-        if (respuesta.exito) {
-            respuesta.id_jugador = recibir_uint32();
-        }
-        break;
+        case OpcodeCS::UNIRSE:
+            if (respuesta.exito) {
+                respuesta.id_jugador = recibir_uint32();
+            }
+            break;
 
-    case OpcodeCliente::LISTAR:
-        respuesta.partidas = recibir_lista_partidas();
-        break;
+        case OpcodeCS::LISTAR:
+            respuesta.partidas = recibir_lista_partidas();
+            break;
 
-    default:
-        throw std::runtime_error("error: opcode desconocido en la respuesta del lobby");
+        default:
+            throw std::runtime_error("error: opcode desconocido en la respuesta del lobby");
     }
 
     return respuesta;
@@ -86,20 +85,22 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
     enviar_uint8(static_cast<std::uint8_t>(pedido.tipo));
 
     switch (pedido.tipo) {
-    case OpcodeCliente::CREAR_PARTIDA:
-        enviar_string(pedido.nombre_partida);
-        enviar_uint8(pedido.max_jugadores);
-        break;
+        case OpcodeCS::CREAR_PARTIDA:
+            enviar_string(pedido.nombre_partida);
+            enviar_string(pedido.nombre_personaje);
+            enviar_uint8(pedido.max_jugadores);
+            break;
 
-    case OpcodeCliente::UNIRSE:
-        enviar_string(pedido.nombre_partida);
-        break;
+        case OpcodeCS::UNIRSE:
+            enviar_string(pedido.nombre_partida);
+            enviar_string(pedido.nombre_personaje);
+            break;
 
-    case OpcodeCliente::LISTAR:
-        break;
+        case OpcodeCS::LISTAR:
+            break;
 
-    default:
-        throw std::runtime_error("error: opcode desconocido en el envio al lobby");
+        default:
+            throw std::runtime_error("error: opcode desconocido en el envio al lobby");
     }
 }
 
@@ -114,6 +115,9 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.y = recibir_float();
         jugador.dir = static_cast<Direccion>(recibir_uint8());
         jugador.esta_moviendose = recibir_bool();
+        jugador.vida = recibir_uint16();
+        jugador.energia = recibir_uint16();
+        jugador.oro = recibir_uint32();
         jugadores.push_back(jugador);
     }
 
@@ -122,45 +126,34 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
 
 std::vector<EnemigoDTO> ProtocoloCliente::recibir_enemigos() {
     std::vector<EnemigoDTO> enemigos;
-    std::uint16_t cantidad = recibir_uint16();
-
+    const std::uint16_t cantidad = recibir_uint16();
     for (std::uint16_t i = 0; i < cantidad; i++) {
         EnemigoDTO enemigo;
         enemigo.id = recibir_uint32();
+        enemigo.tipo = static_cast<TipoEnemigo>(recibir_uint8());
         enemigo.x = recibir_float();
         enemigo.y = recibir_float();
+        enemigo.dir = static_cast<Direccion>(recibir_uint8());
+        enemigo.esta_moviendose = recibir_bool();
+        enemigo.esta_caido = recibir_bool();
         enemigos.push_back(enemigo);
     }
-
     return enemigos;
 }
 
-std::vector<ObjetoDTO> ProtocoloCliente::recibir_items() {
-    std::vector<ObjetoDTO> items;
-    std::uint16_t cantidad = recibir_uint16();
-
-    for (std::uint16_t i = 0; i < cantidad; i++) {
-        ObjetoDTO item;
-        item.id = recibir_uint32();
-        item.tipo = static_cast<TipoObjeto>(recibir_uint8());
-        item.x = recibir_float();
-        item.y = recibir_float();
-        items.push_back(item);
-    }
-
-    return items;
-}
 
 std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
-    const std::optional<std::uint8_t> opcode = intentar_recibir_uint8();
+    std::optional<OpcodeSC> opcode = intentar_recibir_opcode_sc();
     if (!opcode) {
         return std::nullopt;
     }
-    switch (static_cast<OpcodeServidor>(*opcode)) {
-        case OpcodeServidor::SNAPSHOT:
+    switch (*opcode) {
+        case OpcodeSC::SNAPSHOT:
             return recibir_snapshot();
-        case OpcodeServidor::JUGADOR_CREADO:
+        case OpcodeSC::JUGADOR_CREADO:
             return recibir_jugador_creado();
+        case OpcodeSC::INFO_JUGADOR:
+            return recibir_info_jugador();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -170,8 +163,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
-    snapshot.items = recibir_items();
-
+    snapshot.proyectiles = recibir_proyectiles();
     return snapshot;
 }
 
@@ -197,7 +189,7 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     mapa.objetos.reserve(cantidad_objetos);
     for (std::uint16_t i = 0; i < cantidad_objetos; ++i) {
         ObjetoMapaDTO objeto;
-        objeto.tipo = recibir_uint8();
+        objeto.tipo = static_cast<TipoObstaculo>(recibir_uint8());
         objeto.x = recibir_float();
         objeto.y = recibir_float();
         mapa.objetos.push_back(objeto);
@@ -219,4 +211,25 @@ InventarioDTO ProtocoloCliente::recibir_inventario() {
         inventario.casilleros.push_back(casillero);
     }
     return inventario;
+}
+
+std::vector<ProyectilDTO> ProtocoloCliente::recibir_proyectiles() {
+    std::vector<ProyectilDTO> proyectiles;
+    const std::uint16_t cantidad = recibir_uint16();
+    for (std::uint16_t i = 0; i < cantidad; i++) {
+        ProyectilDTO proyectil;
+        proyectil.id = recibir_uint32();
+        proyectil.tipo = static_cast<TipoLlama>(recibir_uint8());
+        proyectil.x = recibir_float();
+        proyectil.y = recibir_float();
+        proyectiles.push_back(proyectil);
+    }
+    return proyectiles;
+}
+
+InfoJugadorMensaje ProtocoloCliente::recibir_info_jugador() {
+    InfoJugadorMensaje mensaje;
+    mensaje.id_jugador = recibir_uint32();
+    mensaje.nombre = recibir_string();
+    return mensaje;
 }

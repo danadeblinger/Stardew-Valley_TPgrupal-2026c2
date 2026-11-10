@@ -1,19 +1,21 @@
 #ifndef PROTOCOLO_CLIENTE_H
 #define PROTOCOLO_CLIENTE_H
 
-#include "common/common_protocolo.h"
-#include "common/common_mensajes.h"
-#include "common/common_dtos.h"
-
-#include <vector>
 #include <optional>
+#include <vector>
 
-class ProtocoloCliente : public Protocolo {
+#include "common/common_dtos.h"
+#include "common/common_mensajes.h"
+#include "common/common_protocolo.h"
+
+class ProtocoloCliente: public Protocolo {
 private:
     std::vector<InfoPartida> recibir_lista_partidas();
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
-    std::vector<ObjetoDTO> recibir_items();
+    std::vector<ProyectilDTO> recibir_proyectiles();
+    
+    InfoJugadorMensaje recibir_info_jugador();
 
     // Recibe un snapshot del servidor
     JuegoSnapshot recibir_snapshot();
@@ -29,6 +31,7 @@ private:
 
     // Envia el opcode para detener el movimiento, sin datos adicionales
     void enviar_detener_movimiento();
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 
@@ -40,7 +43,6 @@ public:
     void enviar_accion(const AccionCliente& accion);
     // nullopt si el servidor cerro la conexion
     std::optional<MensajeServidor> recibir_mensaje();
-
 };
 
 #endif

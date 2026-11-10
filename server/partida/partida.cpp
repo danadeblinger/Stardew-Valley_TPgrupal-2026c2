@@ -1,9 +1,9 @@
 #include "partida.h"
 
 Partida::Partida(const std::string& nombre, std::uint8_t max_jugadores,
-                 const GestorMapas& gestor_mapas):
+                 const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos):
         sala(nombre, max_jugadores),
-        game_loop(sala, gestor_mapas) {}
+        game_loop(sala, gestor_mapas, registro_objetos) {}
 
 Sala& Partida::obtener_sala() { 
     return sala; 

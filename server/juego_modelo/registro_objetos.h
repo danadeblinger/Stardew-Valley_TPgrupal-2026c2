@@ -2,6 +2,7 @@
 #define REGISTRO_OBJETOS_H
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -10,20 +11,14 @@
 
 #include "common/common_constantes.h"
 
-enum class CategoriaObjeto : uint8_t {
-    HERRAMIENTA,
-    MINERAL,
-    PRODUCTO_GRANJA,
-    SEMILLA,
-    DECORATIVO,
-    MUEBLE
-};
+class Herramienta;
 
 struct InfoObjeto {
     TipoObjeto id = TipoObjeto::NINGUNO;
     std::string nombre;
     CategoriaObjeto categoria = CategoriaObjeto::HERRAMIENTA;
     bool es_colocable = false;
+    bool es_regalable = true;
     uint16_t precio_compra = 0;
     uint16_t precio_venta = 0;
 
@@ -40,10 +35,13 @@ private:
     // Indexado por el valor del enum Calidad
     std::unordered_map<Calidad, float> multiplicadores_calidad;
 
+    std::unordered_map<TipoObjeto, std::unique_ptr<Herramienta>> herramientas;
+
     std::vector<InfoObjeto> leer_grupo(const toml::table& config, const std::string& grupo,
                                        CategoriaObjeto categoria) const;
-
     void leer_calidades(const toml::table& config);
+
+    std::unique_ptr<Herramienta> crear_herramienta(TipoObjeto id) const;
 
 public:
     RegistroObjetos();
@@ -56,7 +54,9 @@ public:
     const InfoObjeto& operator[](TipoObjeto id) const;
 
     float get_multiplicador_calidad(Calidad calidad) const;
-    // Para los catalogos de los NPCs
+
+    const Herramienta* get_herramienta(TipoObjeto id) const;
+
     std::vector<const InfoObjeto*> de_categoria(CategoriaObjeto categoria) const;
 
     ~RegistroObjetos();

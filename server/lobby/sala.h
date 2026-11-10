@@ -30,7 +30,7 @@ private:
 public:
     Sala(const std::string& nombre, std::uint8_t max_jugadores);
 
-    std::optional<std::uint32_t> agregar_jugador(const ColaActualizacionPtr& cola);
+    std::optional<std::uint32_t> agregar_jugador(const std::string& nombre_personaje,const ColaActualizacionPtr& cola);
     
     void quitar_jugador(std::uint32_t id);
     
