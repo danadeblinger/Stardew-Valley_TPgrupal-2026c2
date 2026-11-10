@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "common/common_constantes.h"
+
 #include "lector_mapa.h"
 
 
@@ -21,7 +22,7 @@ void GestorMapas::cargar_mapas(const std::string& directorio) {
             continue;
         }
         Mapa mapa = lector.leer(entrada.path().string());
-        const std::string nombre = mapa.obtener_nombre(); 
+        const std::string nombre = mapa.obtener_nombre();
         mapas.emplace(nombre, std::move(mapa));
     }
 }
@@ -33,3 +34,5 @@ const Mapa& GestorMapas::obtener_mapa(const std::string& nombre) const {
     }
     return it->second;
 }
+
+const std::unordered_map<std::string, Mapa>& GestorMapas::get_mapas() const { return mapas; }
