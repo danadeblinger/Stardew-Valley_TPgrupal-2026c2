@@ -14,12 +14,14 @@
 
 #include "protocolo_cliente.h"
 #include "pantalla.h"
+#include "client/entrada/teclas_movimiento.h"
+#include "client/entrada/traductor_click.h"
 
 class Cliente {
 private:
     using Reloj = std::chrono::steady_clock;
     using Duracion = Reloj::duration;
-
+    
     static constexpr double FPS = 60.0;
 
     SDL2pp::SDL sdl;
@@ -32,8 +34,13 @@ private:
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;
 
+    TeclasMovimiento teclas;
+    TraductorClick traductor;
+
     void recibir_mensajes();
     void procesar_mensajes();
+    void procesar_eventos();
+    void dibujar_frame(SDL2pp::Renderer& renderizador);
     std::queue<MensajeServidor> obtener_mensajes();
 public:
     Cliente(const char* hostname, const char* puerto);

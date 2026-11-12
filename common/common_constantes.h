@@ -85,7 +85,7 @@ enum class CategoriaObjeto : uint8_t {
 };
 
 
-enum class TipoObstaculo : uint8_t { ROCA, ARBOL };
+enum class TipoObstaculo : uint8_t { ROCA, ARBOL, CABANIA };
 
 enum class EstadoObjeto : uint8_t {
     ETAPA_0,
@@ -143,6 +143,14 @@ constexpr uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 constexpr float SEGUNDOS_POR_DIA = 14 * 60;  // 840 s reales
 constexpr float HORAS_POR_DIA = 20;          // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
+
+constexpr int ESCALA_MUNDO = 2;
+constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
+constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
+constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
+
+constexpr std::uint16_t VIDA_INICIAL_JUGADOR = 1000;
+constexpr std::uint16_t ENERGIA_INICIAL_JUGADOR = 100;
 
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

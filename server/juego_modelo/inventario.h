@@ -31,6 +31,8 @@ public:
 
     bool tiene_lugar_libre() const;
 
+    const Casillero* obtener(uint8_t indice) const;
+    
     const Casillero& operator[](uint8_t indice) const;
     InventarioDTO get_dto() const;
 };

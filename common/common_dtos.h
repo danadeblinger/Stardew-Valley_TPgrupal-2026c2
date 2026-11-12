@@ -12,6 +12,8 @@ struct ObjetoMapaDTO {
     TipoObstaculo tipo;
     float x;
     float y;
+    float ancho;
+    float alto;
 };
 
 struct MapaDatosDTO {

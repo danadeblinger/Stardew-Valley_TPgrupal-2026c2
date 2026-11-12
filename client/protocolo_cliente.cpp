@@ -13,9 +13,18 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_inicio_movimiento(std::get<IniciarMovimientoMensaje>(accion));
     } else if (std::holds_alternative<DetenerMovimientoMensaje>(accion)) {
         enviar_detener_movimiento();
+    } else if (std::holds_alternative<UsarObjetoMensaje>(accion)) {
+        enviar_usar_objeto(std::get<UsarObjetoMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
+}
+
+void ProtocoloCliente::enviar_usar_objeto(const UsarObjetoMensaje& mensaje) {
+    enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::USAR_OBJETO));
+    enviar_uint8(mensaje.casillero);
+    enviar_uint16(mensaje.x_tile);
+    enviar_uint16(mensaje.y_tile);
 }
 
 void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje) {
@@ -154,6 +163,28 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_jugador_creado();
         case OpcodeSC::INFO_JUGADOR:
             return recibir_info_jugador();
+        case OpcodeSC::INVENTARIO_ACTUALIZACION:
+            return InventarioActualizadoMensaje{recibir_inventario()};
+        case OpcodeSC::MENSAJE_CHAT:
+            return recibir_mensaje_chat();
+        case OpcodeSC::ACCION_REALIZADA:
+            return recibir_accion_realizada();
+        case OpcodeSC::OBJETO_AGREGADO:
+            return recibir_objeto_agregado();
+        case OpcodeSC::OBJETO_ACTUALIZADO:
+            return recibir_objeto_actualizado();
+        case OpcodeSC::OBJETO_ELIMINADO:
+            return ObjetoEliminadoMensaje{recibir_uint32()};
+        case OpcodeSC::TERRENO_ACTUALIZADO:
+            return recibir_terreno_actualizado();
+        case OpcodeSC::NOTIFICACION:
+            return recibir_notificacion();
+        case OpcodeSC::INVENTARIO_COFRE:
+            return recibir_cofre_abierto();
+        case OpcodeSC::REGALO_RECIBIDO:
+            return recibir_regalo_recibido();
+        case OpcodeSC::RESULTADO_REGALO:
+            return recibir_resultado_regalo();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -192,6 +223,8 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
         objeto.tipo = static_cast<TipoObstaculo>(recibir_uint8());
         objeto.x = recibir_float();
         objeto.y = recibir_float();
+        objeto.ancho = recibir_float();
+        objeto.alto = recibir_float();
         mapa.objetos.push_back(objeto);
     }
     return mapa;
@@ -231,5 +264,76 @@ InfoJugadorMensaje ProtocoloCliente::recibir_info_jugador() {
     InfoJugadorMensaje mensaje;
     mensaje.id_jugador = recibir_uint32();
     mensaje.nombre = recibir_string();
+    return mensaje;
+}
+
+AccionRealizadaMensaje ProtocoloCliente::recibir_accion_realizada() {
+    AccionRealizadaMensaje mensaje;
+    mensaje.id = recibir_uint32();
+    mensaje.accion = static_cast<AccionAnimada>(recibir_uint8());
+    mensaje.direccion = static_cast<Direccion>(recibir_uint8());
+    return mensaje;
+}
+
+ObjetoAgregadoMensaje ProtocoloCliente::recibir_objeto_agregado() {
+    ObjetoAgregadoMensaje mensaje;
+    mensaje.id = recibir_uint32();
+    mensaje.tipo_objeto = static_cast<TipoObjeto>(recibir_uint8());
+    mensaje.x = recibir_float();
+    mensaje.y = recibir_float();
+    mensaje.estado = static_cast<EstadoObjeto>(recibir_uint8());
+    return mensaje;
+}
+
+ObjetoActualizadoMensaje ProtocoloCliente::recibir_objeto_actualizado() {
+    ObjetoActualizadoMensaje mensaje;
+    mensaje.id_objeto = recibir_uint32();
+    mensaje.estado = static_cast<EstadoObjeto>(recibir_uint8());
+    return mensaje;
+}
+
+TerrenoActualizadoMensaje ProtocoloCliente::recibir_terreno_actualizado() {
+    TerrenoActualizadoMensaje mensaje;
+    mensaje.tile_x = recibir_uint16();
+    mensaje.tile_y = recibir_uint16();
+    mensaje.tipo = static_cast<TipoTerreno>(recibir_uint8());
+    return mensaje;
+}
+
+NotificacionMensaje ProtocoloCliente::recibir_notificacion() {
+    NotificacionMensaje mensaje;
+    mensaje.notif = static_cast<TipoNotificacion>(recibir_uint8());
+    mensaje.id_objeto = recibir_uint32();
+    return mensaje;
+}
+
+MensajeChat ProtocoloCliente::recibir_mensaje_chat() {
+    MensajeChat mensaje;
+    mensaje.tipo = static_cast<TipoChat>(recibir_uint8());
+    mensaje.emisor = recibir_string();
+    mensaje.texto = recibir_string();
+    return mensaje;
+}
+
+CofreAbiertoMensaje ProtocoloCliente::recibir_cofre_abierto() {
+    CofreAbiertoMensaje mensaje;
+    mensaje.cofre.id = recibir_uint32();
+    mensaje.cofre.inventario = recibir_inventario();
+    return mensaje;
+}
+
+RegaloRecibidoMensaje ProtocoloCliente::recibir_regalo_recibido() {
+    RegaloRecibidoMensaje mensaje;
+    mensaje.id_origen = recibir_uint32();
+    mensaje.objeto = static_cast<TipoObjeto>(recibir_uint8());
+    mensaje.calidad = static_cast<Calidad>(recibir_uint8());
+    mensaje.cantidad = recibir_uint8();
+    return mensaje;
+}
+
+ResultadoRegaloMensaje ProtocoloCliente::recibir_resultado_regalo() {
+    ResultadoRegaloMensaje mensaje;
+    mensaje.aceptado = recibir_bool();
+    mensaje.nombre_destinatario = recibir_string();
     return mensaje;
 }
