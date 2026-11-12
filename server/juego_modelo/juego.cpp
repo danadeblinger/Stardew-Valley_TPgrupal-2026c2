@@ -285,7 +285,7 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
 }
 
 ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
-    uint16_t y_tile) {
+                                          uint16_t y_tile) {
     ResultadoAccionCliente resultado;
     const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
@@ -301,10 +301,8 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
             slot ? registro_objetos.get_herramienta(slot->objeto) : nullptr;
     if (herramienta == nullptr) {
         // poner las decoraciones y plantar semillas
-        resultado.a_jugador(id_jugador, MensajeChat{
-            TipoChat::ERROR, "ERROR",
-            "Ese objeto no se puede usar acá."
-        });
+        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
+                                                    "Ese objeto no se puede usar acá."});
         return resultado;
     }
     jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
@@ -433,6 +431,7 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     if (it != mundos_activos.end()) {
         snapshot.enemigos = it->second.get_enemigos_dto();
         snapshot.proyectiles = it->second.get_proyectiles_dto();
+        snapshot.animales = it->second.get_animales_dto();
     }
     return snapshot;
 }

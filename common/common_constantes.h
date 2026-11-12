@@ -129,13 +129,20 @@ constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "caverna_1";
+
+
 constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
+constexpr float VELOCIDAD_VACA = 12;
+constexpr float VELOCIDAD_GALLINA = 20;
+constexpr uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
+constexpr uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
 
 constexpr uint32_t INICIO_ID_NPC = 1000;
 constexpr uint32_t INICIO_ID_CULTIVO = 10000;
 constexpr uint32_t INICIO_ID_COFRE = 20000;
 constexpr uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr uint32_t INICIO_ID_ITEM = 40000;
+constexpr uint32_t INICIO_ID_ANIMAL = 60000;
 
 constexpr uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 
@@ -149,5 +156,5 @@ constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
 
-// float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
+
 #endif

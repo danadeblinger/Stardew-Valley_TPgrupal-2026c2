@@ -31,6 +31,7 @@ private:
     void enviar_objeto_eliminado(const ObjetoEliminadoMensaje& mensaje);
     void enviar_objeto_actualizado(const ObjetoActualizadoMensaje& mensaje);
     void enviar_proyectiles(const std::vector<ProyectilDTO>& proyectiles);
+    void enviar_animales(const std::vector<AnimalDTO>& animales);
     void enviar_info_jugador(const InfoJugadorMensaje& mensaje);
     void enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje);
     void enviar_accion_realizada(const AccionRealizadaMensaje& mensaje);

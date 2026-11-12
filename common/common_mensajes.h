@@ -100,6 +100,7 @@ struct JuegoSnapshot {
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
     std::vector<ProyectilDTO> proyectiles;
+    std::vector<AnimalDTO> animales;
 };
 
 

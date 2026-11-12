@@ -68,10 +68,11 @@ struct ProyectilDTO {
     float y;
 };
 
-struct ObjetoCatalogoComercianteDTO {
-    TipoObjeto id_item;
-    std::string nombre;
-    uint16_t precio;
+struct AnimalDTO {
+    uint32_t id;
+    float x;
+    float y;
+    Direccion dir;
+    bool esta_moviendose;
 };
-
 #endif

@@ -223,12 +223,23 @@ void ProtocoloServidor::enviar_proyectiles(const std::vector<ProyectilDTO>& proy
         enviar_float(proyectil.y);
     }
 }
+void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) {
+    enviar_uint16(static_cast<std::uint16_t>(animales.size()));
+    for (const AnimalDTO& animal: animales) {
+        enviar_uint32(animal.id);
+        enviar_float(animal.x);
+        enviar_float(animal.y);
+        enviar_uint8(static_cast<std::uint8_t>(animal.dir));
+        enviar_bool(animal.esta_moviendose);
+    }
+}
 
 void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
     enviar_opcode_sc(OpcodeSC::SNAPSHOT);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
     enviar_proyectiles(snapshot.proyectiles);
+    enviar_animales(snapshot.animales);
 }
 
 

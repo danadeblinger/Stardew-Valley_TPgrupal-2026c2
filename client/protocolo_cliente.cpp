@@ -195,6 +195,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();
+    snapshot.animales = recibir_animales();
     return snapshot;
 }
 
@@ -258,6 +259,21 @@ std::vector<ProyectilDTO> ProtocoloCliente::recibir_proyectiles() {
         proyectiles.push_back(proyectil);
     }
     return proyectiles;
+}
+
+std::vector<AnimalDTO> ProtocoloCliente::recibir_animales() {
+    std::vector<AnimalDTO> animales;
+    const std::uint16_t cantidad = recibir_uint16();
+    for (std::uint16_t i = 0; i < cantidad; i++) {
+        AnimalDTO animal;
+        animal.id = recibir_uint32();
+        animal.x = recibir_float();
+        animal.y = recibir_float();
+        animal.dir = static_cast<Direccion>(recibir_uint8());
+        animal.esta_moviendose = recibir_bool();
+        animales.push_back(animal);
+    }
+    return animales;
 }
 
 InfoJugadorMensaje ProtocoloCliente::recibir_info_jugador() {

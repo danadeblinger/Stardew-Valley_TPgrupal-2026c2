@@ -14,7 +14,8 @@ private:
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
     std::vector<ProyectilDTO> recibir_proyectiles();
-    
+    std::vector<AnimalDTO> recibir_animales();
+
     InfoJugadorMensaje recibir_info_jugador();
 
     // Recibe un snapshot del servidor
@@ -29,21 +30,21 @@ private:
     AccionRealizadaMensaje recibir_accion_realizada();
 
     ObjetoAgregadoMensaje recibir_objeto_agregado();
-    
+
     ObjetoActualizadoMensaje recibir_objeto_actualizado();
-    
+
     TerrenoActualizadoMensaje recibir_terreno_actualizado();
-    
+
     NotificacionMensaje recibir_notificacion();
-    
+
     MensajeChat recibir_mensaje_chat();
-    
+
     CofreAbiertoMensaje recibir_cofre_abierto();
-    
+
     RegaloRecibidoMensaje recibir_regalo_recibido();
-    
+
     ResultadoRegaloMensaje recibir_resultado_regalo();
-    
+
     void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
 
     // Envia el opcode de inicio de movimiento junto con la direccion

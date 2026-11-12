@@ -6,6 +6,7 @@ target_sources(taller_server
     mineral.cpp
     cultivo.cpp
     cofre.cpp
+    animal.cpp
     PUBLIC
     # .h files
     interactuable.h
@@ -13,4 +14,5 @@ target_sources(taller_server
     mineral.h
     cultivo.h
     cofre.h
+    animal.h
 )

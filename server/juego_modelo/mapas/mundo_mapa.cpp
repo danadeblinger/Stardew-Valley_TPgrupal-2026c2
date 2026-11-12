@@ -4,10 +4,11 @@
 #include <stdexcept>
 #include <vector>
 
-#include "server/juego_modelo/enemigos/vampiro.h"
+#include "server/juego_modelo/enemigos/calavera.h"
 #include "server/juego_modelo/enemigos/esqueleto.h"
 #include "server/juego_modelo/enemigos/orco.h"
-#include "server/juego_modelo/enemigos/calavera.h"
+#include "server/juego_modelo/enemigos/vampiro.h"
+#include "server/juego_modelo/interactuables/animal.h"
 #include "server/juego_modelo/interactuables/cofre.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/interactuables/mineral.h"
@@ -49,8 +50,8 @@ void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
             enemigos.emplace(id_enemigo, std::make_unique<Orco>(id_enemigo, spawn.posicion));
             break;
         case TipoEnemigo::CALAVERA:
-            enemigos.emplace(id_enemigo, std::make_unique<Calavera>(id_enemigo, spawn.posicion,
-                                                                    spawn.llama));
+            enemigos.emplace(id_enemigo,
+                             std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama));
             break;
         default:
             throw std::invalid_argument("Tipo de enemigo no soportado en el mapa");
@@ -58,8 +59,9 @@ void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
     const Enemigo& creado = *enemigos.at(id_enemigo);
     if (!mapa.puede_ocupar(creado.get_hitbox()) ||
         colisiona_con_enemigos(creado.get_hitbox(), &creado)) {
-        throw std::invalid_argument("Mapa '" + mapa.obtener_nombre() +
-                                    "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
+        throw std::invalid_argument(
+                "Mapa '" + mapa.obtener_nombre() +
+                "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
     }
     ++id_enemigo;
 }
@@ -67,7 +69,7 @@ void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
 // Intenta mover el enemigo y si no entra prueba solo en x y solo en y
 // Si ninguno entra, el enemigo deja de caminar
 void MundoMapa::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
-        const Jugadores& jugadores) {
+                              const Jugadores& jugadores) {
     const Posicion actual = enemigo.get_hitbox().get_posicion();
     const Posicion candidatas[] = {futura, Posicion(futura.get_x(), actual.get_y()),
                                    Posicion(actual.get_x(), futura.get_y())};
@@ -497,6 +499,10 @@ Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
     return nullptr;
 }
 
+bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal) const {
+    return mapa.puede_ocupar(hitbox_animal) && !colisiona_con_interactuables(hitbox_animal) &&
+           !colisiona_con_enemigos(hitbox_animal, nullptr);
+}
 Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
     auto it = interactuables.find(id);
     if (it != interactuables.end()) {
@@ -545,6 +551,17 @@ std::vector<ProyectilDTO> MundoMapa::get_proyectiles_dto() const {
     for (const auto& [id, proyectil]: proyectiles) {
         const Posicion& pos = proyectil.hitbox.get_posicion();
         dtos.push_back(ProyectilDTO{id, proyectil.tipo, pos.get_x(), pos.get_y()});
+    }
+    return dtos;
+}
+
+std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
+    std::vector<AnimalDTO> dtos;
+    for (const auto& [id, interactuable]: interactuables) {
+        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL) {
+            Animal* animal = static_cast<Animal*>(interactuable.get());
+            dtos.push_back(animal->get_dto());
+        }
     }
     return dtos;
 }

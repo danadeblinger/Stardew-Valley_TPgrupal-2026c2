@@ -37,7 +37,6 @@ struct ConfigEnemigos {
 class Cofre;
 class Cultivo;
 class Npc;
-
 struct ItemSuelo {
     uint32_t id;
     TipoObjeto tipo;
@@ -92,8 +91,6 @@ private:
     void enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
                        ResultadoAccionCliente& resultado);
 
-    void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
-                     ResultadoAccionCliente& resultado);
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en(const Hitbox& zona);
 
@@ -101,7 +98,6 @@ public:
     explicit MundoMapa(const Mapa& mapa);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
-
 
     bool atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
@@ -114,12 +110,19 @@ public:
     Cofre* get_cofre(uint32_t id);
     Npc* get_npc(uint32_t id);
 
+    bool animal_puede_ocupar(const Hitbox& hitbox) const;
+
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 
     const std::string& obtener_nombre() const;
 
+
+    void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
+                     ResultadoAccionCliente& resultado);
+
     std::vector<EnemigoDTO> get_enemigos_dto() const;
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
+    std::vector<AnimalDTO> get_animales_dto() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;
