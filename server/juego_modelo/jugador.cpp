@@ -2,12 +2,12 @@
 
 Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
                  uint32_t oro_inicial):
-        Personaje(id, 1000, 10, posicion, 12, 14, velocidad, 0.4, 24),
+        Personaje(id, VIDA_INICIAL_JUGADOR, 10, posicion, 12, 14, velocidad, 0.4, 24),
         nombre(nombre),
         oro(oro_inicial),
         inventario(9, 50),
-        energia(100),
-        max_energia(100) {
+        energia(ENERGIA_INICIAL_JUGADOR),
+        max_energia(ENERGIA_INICIAL_JUGADOR) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::REGADERA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);

@@ -39,6 +39,8 @@ private:
 
     void recibir_mensajes();
     void procesar_mensajes();
+    void procesar_eventos();
+    void dibujar_frame(SDL2pp::Renderer& renderizador);
     std::queue<MensajeServidor> obtener_mensajes();
 public:
     Cliente(const char* hostname, const char* puerto);

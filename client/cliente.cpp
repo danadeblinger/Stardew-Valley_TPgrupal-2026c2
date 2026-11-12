@@ -57,10 +57,13 @@ void Cliente::procesar_mensajes() {
             pantallaActual->actualizar_proyectiles(snapshot->proyectiles);
         } else if (const AccionRealizadaMensaje* accion = std::get_if<AccionRealizadaMensaje>(&mensaje)) {
             pantallaActual->registrar_accion(*accion);
+        } else if (const InventarioActualizadoMensaje* inventario =
+                std::get_if<InventarioActualizadoMensaje>(&mensaje)) {
+            pantallaActual->actualizar_inventario(inventario->inventario);
         } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
             // temporal hasta que exista el chat
             std::cerr << "[chat] " << chat->emisor << ": " << chat->texto << '\n';
-        }
+        } 
     }
 }
 
@@ -130,65 +133,58 @@ void Cliente::ejecutar(bool unirse_a_partida) {
         throw std::runtime_error("El ID del jugador no coincide");
     }
 
-    this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
+    this->pantallaActual = std::make_unique<PantallaJuego>(sdl_renderer);
     this->pantallaActual->establecer_mapa(jugador_creado->mapa);
-
-    PantallaJuego* pantalla_juego = static_cast<PantallaJuego*>(this->pantallaActual.get());
-    pantalla_juego->actualizar_inventario(jugador_creado->inventario);
+    this->pantallaActual->actualizar_inventario(jugador_creado->inventario);
 
     hilo_receptor = std::thread(&Cliente::recibir_mensajes, this);
 
     const Duracion delta =
-            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
-    Reloj::time_point t_inicio, t_final;
+        std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_FRAME));
 
     while (this->en_ejecucion) {
-        t_inicio = Reloj::now();
+        const Reloj::time_point t_inicio = Reloj::now();
+
         this->procesar_mensajes();
-
-        SDL_Event evento;
-        
-        while (SDL_PollEvent(&evento)) {
-            const EventoMovimiento resultado = procesar_evento(evento);
-            if (resultado.movimiento == Movimiento::SALIR) {
-                en_ejecucion = false;
-                break;
-            }
-            if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
-                this->enviar_accion(*accion);
-            }
-            if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
-                this->enviar_accion(*accion);
-
-            if (resultado.slot_seleccionado != -1) {
-                PantallaJuego* pantalla_juego = dynamic_cast<PantallaJuego*>(pantallaActual.get());
-                if (pantalla_juego != nullptr) {
-                    pantalla_juego->seleccionar_slot(resultado.slot_seleccionado);
-                }
-            }
-            if (resultado.movimiento == Movimiento::NINGUNO) {
-                continue;
-            }
-        }
-
+        this->procesar_eventos();
         this->pantallaActual->actualizar();
-        sdl_renderer.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
-        sdl_renderer.Clear();
-        this->pantallaActual->dibujar();
-        sdl_renderer.Present();
+        this->dibujar_frame(sdl_renderer);
 
-        SDL_Delay(1);
-
-        t_final = Reloj::now();
-        Duracion t_transcurrido = t_final - t_inicio;
+        const Duracion t_transcurrido = Reloj::now() - t_inicio;
         if (t_transcurrido < delta) {
-            std::chrono::steady_clock::duration t_restante = delta - t_transcurrido;
-            std::this_thread::sleep_for(t_restante);
+            std::this_thread::sleep_for(delta - t_transcurrido);
         }
     }
     en_ejecucion = false;
     protocolo.apagar();
     hilo_receptor.join();
+}
+
+void Cliente::procesar_eventos() {
+    SDL_Event evento;
+    while (SDL_PollEvent(&evento)) {
+        const EventoMovimiento resultado = procesar_evento(evento);
+        if (resultado.movimiento == Movimiento::SALIR) {
+            en_ejecucion = false;
+            return;
+        }
+        if (resultado.slot_seleccionado != -1) {
+            this->pantallaActual->seleccionar_slot(resultado.slot_seleccionado);
+        }
+        if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
+            this->enviar_accion(*accion);
+        }
+        if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
+            this->enviar_accion(*accion);
+        }
+    }
+}
+
+void Cliente::dibujar_frame(SDL2pp::Renderer& renderizador) {
+    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
+    renderizador.Clear();
+    this->pantallaActual->dibujar();
+    renderizador.Present();
 }
 
 
