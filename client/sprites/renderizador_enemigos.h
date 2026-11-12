@@ -1,0 +1,29 @@
+#ifndef RENDERIZADOR_ENEMIGOS_H
+#define RENDERIZADOR_ENEMIGOS_H
+
+#include <cstdint>
+#include <map>
+#include <vector>
+
+#include <SDL2pp/SDL2pp.hh>
+
+#include "common/common_dtos.h"
+
+#include "catalogo_sprites_enemigos.h"
+#include "enemigo_visual.h"
+
+class RenderizadorEnemigos {
+private:
+    CatalogoSpritesEnemigos catalogo;
+    std::map<std::uint32_t, EnemigoVisual> visuales;
+    int frames_de(const EnemigoVisual& visual);
+
+public:
+    explicit RenderizadorEnemigos(SDL2pp::Renderer& renderizador);
+    void sincronizar(const std::vector<EnemigoDTO>& enemigos);
+    void reaccionar(std::uint32_t id, AccionAnimada accion);
+    void avanzar(float segundos);
+    void dibujar();
+};
+
+#endif

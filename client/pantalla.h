@@ -7,6 +7,7 @@
 #include <SDL2/SDL.h>
 
 #include "common/common_dtos.h"
+#include "common/common_mensajes.h"
 
 
 enum class TipoPantalla : std::uint8_t {
@@ -32,6 +33,14 @@ public:
     virtual void actualizar() {}
 
     virtual void actualizar_jugadores(const std::vector<JugadorDTO>&, std::uint32_t) {}
+
+    virtual void actualizar_enemigos(const std::vector<EnemigoDTO>&) {}
+
+    virtual void actualizar_proyectiles(const std::vector<ProyectilDTO>&) {}
+
+    virtual void registrar_accion(const AccionRealizadaMensaje&) {}
+
+    virtual void establecer_mapa(const MapaDatosDTO&) {}
 
     virtual void dibujar() = 0;
 
