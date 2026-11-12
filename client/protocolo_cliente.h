@@ -26,6 +26,26 @@ private:
 
     InventarioDTO recibir_inventario();
 
+    AccionRealizadaMensaje recibir_accion_realizada();
+
+    ObjetoAgregadoMensaje recibir_objeto_agregado();
+    
+    ObjetoActualizadoMensaje recibir_objeto_actualizado();
+    
+    TerrenoActualizadoMensaje recibir_terreno_actualizado();
+    
+    NotificacionMensaje recibir_notificacion();
+    
+    MensajeChat recibir_mensaje_chat();
+    
+    CofreAbiertoMensaje recibir_cofre_abierto();
+    
+    RegaloRecibidoMensaje recibir_regalo_recibido();
+    
+    ResultadoRegaloMensaje recibir_resultado_regalo();
+    
+    void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
+
     // Envia el opcode de inicio de movimiento junto con la direccion
     void enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje);
 

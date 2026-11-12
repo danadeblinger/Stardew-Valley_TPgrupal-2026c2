@@ -14,3 +14,6 @@ target_sources(taller_client
     pantalla_juego.h
     protocolo_cliente.h
 )
+
+add_subdirectory(sprites)
+add_subdirectory(entrada)

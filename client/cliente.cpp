@@ -3,6 +3,7 @@
 #include <chrono>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <thread>
 #include <utility>
@@ -52,14 +53,21 @@ void Cliente::procesar_mensajes() {
         mensajes.pop();
         if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
             pantallaActual->actualizar_jugadores(snapshot->jugadores, this->id_jugador);
+            pantallaActual->actualizar_enemigos(snapshot->enemigos);
+            pantallaActual->actualizar_proyectiles(snapshot->proyectiles);
+        } else if (const AccionRealizadaMensaje* accion = std::get_if<AccionRealizadaMensaje>(&mensaje)) {
+            pantallaActual->registrar_accion(*accion);
+        } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
+            // temporal hasta que exista el chat
+            std::cerr << "[chat] " << chat->emisor << ": " << chat->texto << '\n';
         }
     }
 }
 
 void Cliente::ejecutar(bool unirse_a_partida) {
 
-    SDL2pp::Window ventana("Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 800,
-                           480, SDL_WINDOW_RESIZABLE);
+    SDL2pp::Window ventana("Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 768,
+                           512, SDL_WINDOW_RESIZABLE);
 
     SDL2pp::Renderer sdl_renderer(ventana, -1, SDL_RENDERER_SOFTWARE);
 
@@ -123,6 +131,7 @@ void Cliente::ejecutar(bool unirse_a_partida) {
     }
 
     this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
+    this->pantallaActual->establecer_mapa(jugador_creado->mapa);
     hilo_receptor = std::thread(&Cliente::recibir_mensajes, this);
 
     const Duracion delta =
@@ -134,58 +143,28 @@ void Cliente::ejecutar(bool unirse_a_partida) {
         this->procesar_mensajes();
 
         SDL_Event evento;
-
+        
         while (SDL_PollEvent(&evento)) {
-            EventoMovimiento resultado = procesar_evento(evento);
-
+            const EventoMovimiento resultado = procesar_evento(evento);
             if (resultado.movimiento == Movimiento::SALIR) {
                 en_ejecucion = false;
                 break;
             }
-
-            if (resultado.movimiento == Movimiento::NINGUNO) {
-                continue;
+            if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
+                this->enviar_accion(*accion);
             }
-
-            Direccion direccion;
-
-            switch (resultado.movimiento) {
-                case Movimiento::ARRIBA:
-                    std::cout << "tecla w presionada" << '\n';
-                    direccion = Direccion::ARRIBA;
-                    break;
-
-                case Movimiento::ABAJO:
-                    std::cout << "tecla s presionada" << '\n';
-                    direccion = Direccion::ABAJO;
-                    break;
-
-                case Movimiento::IZQUIERDA:
-                    std::cout << "tecla a presionada" << '\n';
-                    direccion = Direccion::IZQUIERDA;
-                    break;
-
-                case Movimiento::DERECHA:
-                    std::cout << "tecla d presionada" << '\n';
-                    direccion = Direccion::DERECHA;
-                    break;
-
-                default:
-                    continue;
-            }
-
-            if (resultado.tecla_presionada) {
-                this->enviar_accion(IniciarMovimientoMensaje{direccion});
-            } else {
-                this->enviar_accion(DetenerMovimientoMensaje{});
+            if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
+                this->enviar_accion(*accion);
             }
         }
+
+        this->pantallaActual->actualizar();
+        sdl_renderer.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
         sdl_renderer.Clear();
         this->pantallaActual->dibujar();
         sdl_renderer.Present();
 
         SDL_Delay(1);
-
 
         t_final = Reloj::now();
         Duracion t_transcurrido = t_final - t_inicio;
