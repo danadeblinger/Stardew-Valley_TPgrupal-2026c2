@@ -4,8 +4,10 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "common/common_constantes.h"
+#include "common/common_dtos.h"
 
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
@@ -68,6 +70,9 @@ private:
     void limpiar_eliminados(ResultadoAccionCliente& resultado);
     void procesar_recoleccion_items(Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
+    void crear_enemigo(const SpawnEnemigo& spawn);
+    void mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores);
+
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
     void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
@@ -113,6 +118,8 @@ public:
 
     const std::string& obtener_nombre() const;
 
+    std::vector<EnemigoDTO> get_enemigos_dto() const;
+    std::vector<ProyectilDTO> get_proyectiles_dto() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;

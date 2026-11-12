@@ -6,15 +6,16 @@
 #include <utility>
 
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-           std::vector<TipoTerreno> terreno, std::vector<Obstaculo> obstaculos,
-           std::vector<Posicion> apariciones):
+    std::vector<TipoTerreno> terreno, std::vector<Obstaculo> obstaculos,
+    std::vector<Posicion> apariciones, std::vector<SpawnEnemigo> spawns_enemigos):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
         alto_tiles(alto_tiles),
         terreno(std::move(terreno)),
         obstaculos(std::move(obstaculos)),
-        apariciones(std::move(apariciones)) {
+        apariciones(std::move(apariciones)),
+        spawns_enemigos(std::move(spawns_enemigos)) {
     if (this->terreno.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre +
                                     "': la cantidad de tiles no coincide con ancho x alto");
@@ -38,6 +39,7 @@ bool Mapa::es_transitable(TipoTerreno terreno) const {
 
 const std::string& Mapa::obtener_nombre() const { return nombre; }
 
+const std::vector<SpawnEnemigo>& Mapa::get_spawns_enemigos() const { return spawns_enemigos; }
 
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
 
@@ -115,7 +117,8 @@ MapaDatosDTO Mapa::get_dto() const {
     dto.objetos.reserve(obstaculos.size());
     for (const Obstaculo& obstaculo: obstaculos) {
         const Posicion& posicion = obstaculo.hitbox.get_posicion();
-        ObjetoMapaDTO objeto_dto{obstaculo.tipo, posicion.get_x(), posicion.get_y()};
+        ObjetoMapaDTO objeto_dto{obstaculo.tipo, posicion.get_x(), posicion.get_y(),
+            obstaculo.hitbox.get_ancho(), obstaculo.hitbox.get_alto()};
         dto.objetos.push_back(objeto_dto);
     }
     return dto;

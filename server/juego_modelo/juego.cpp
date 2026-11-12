@@ -284,48 +284,33 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
     return resultado;
 }
 
-
-ResultadoAccionCliente Juego::usar_objeto(uint32_t /*id_jugador*/, uint8_t /*casillero*/,
-                                          uint16_t /*x_tile*/, uint16_t /*y_tile*/) {
+ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
+    uint16_t y_tile) {
     ResultadoAccionCliente resultado;
-    /*
-        auto it = jugadores.find(id_jugador);
-        if (it == jugadores.end()) {
-            return resultado;
-        }
-        Jugador& jugador = it->second;
-        if (jugador.esta_inconsciente()) {
-            return resultado;
-        }
-
-        auto it_mundo = mundos_activos.find(jugador.get_mapa());
-        if (it_mundo == mundos_activos.end()) {
-            return resultado;
-        }
-        MundoMapa& mundo = it_mundo->second;
-
-        const Casillero* slot = jugador.get_objeto_usado(casillero);
-        if (!slot) {
-            resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                        "El casillero seleccionado está vacío."});
-            return resultado;
-        }
-        const TipoObjeto objeto = slot->objeto;
-        const InfoObjeto& info = registro_objetos[objeto];
-
-        if (const Herramienta* herramienta = registro_objetos.get_herramienta(objeto)) {
-            jugador.usar_herramienta(*herramienta, x_tile, y_tile, mundo, resultado);
-        } else if (info.es_colocable) {
-            colocar_objeto(jugador, mundo, casillero, x_tile, y_tile, resultado);
-        } else if (info.categoria == CategoriaObjeto::SEMILLA) {
-            plantar_semilla(jugador, mundo, casillero, x_tile, y_tile, resultado);
-        } else {
-            resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                        "Ese objeto no se puede usar acá."});
-        }
-    */
+    const auto it = jugadores.find(id_jugador);
+    if (it == jugadores.end()) {
+        return resultado;
+    }
+    Jugador& jugador = it->second;
+    const auto it_mundo = mundos_activos.find(jugador.get_mapa());
+    if (it_mundo == mundos_activos.end() || jugador.esta_inconsciente()) {
+        return resultado;
+    }
+    const Casillero* slot = jugador.get_objeto_usado(casillero);
+    const Herramienta* herramienta =
+            slot ? registro_objetos.get_herramienta(slot->objeto) : nullptr;
+    if (herramienta == nullptr) {
+        // poner las decoraciones y plantar semillas
+        resultado.a_jugador(id_jugador, MensajeChat{
+            TipoChat::ERROR, "ERROR",
+            "Ese objeto no se puede usar acá."
+        });
+        return resultado;
+    }
+    jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
     return resultado;
 }
+
 ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t id_cofre,
                                                  uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
@@ -437,21 +422,28 @@ std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
     return ids;
 }
 
-std::vector<uint32_t> Juego::ids_jugadores() const {
-    std::vector<uint32_t> ids;
-    ids.reserve(jugadores.size());
-    for (const auto& [id, jugador]: jugadores) {
-        ids.push_back(id);
-    }
-    return ids;
-}
-
-JuegoSnapshot Juego::get_snapshot() const {
+JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     JuegoSnapshot snapshot;
     for (const auto& [id, jugador]: jugadores) {
-        snapshot.jugadores.push_back(jugador.get_jugador_dto());
+        if (jugador.get_mapa() == nombre_mapa) {
+            snapshot.jugadores.push_back(jugador.get_jugador_dto());
+        }
+    }
+    const auto it = mundos_activos.find(nombre_mapa);
+    if (it != mundos_activos.end()) {
+        snapshot.enemigos = it->second.get_enemigos_dto();
+        snapshot.proyectiles = it->second.get_proyectiles_dto();
     }
     return snapshot;
+}
+
+std::vector<std::string> Juego::nombres_mapas() const {
+    std::vector<std::string> nombres;
+    nombres.reserve(mundos_activos.size());
+    for (const auto& [nombre, mundo]: mundos_activos) {
+        nombres.push_back(nombre);
+    }
+    return nombres;
 }
 
 

@@ -76,8 +76,8 @@ public:
                                             uint8_t casillero, uint8_t cantidad);
 
     std::vector<uint32_t> ids_en_mapa(const std::string& nombre_mapa) const;
-    std::vector<uint32_t> ids_jugadores() const;
-    JuegoSnapshot get_snapshot() const;
+    std::vector<std::string> nombres_mapas() const;
+    JuegoSnapshot get_snapshot(const std::string& nombre_mapa) const;
 
     ResultadoAccionCliente actualizar(float delta_time);
 

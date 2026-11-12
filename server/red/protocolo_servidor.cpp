@@ -254,6 +254,8 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
         enviar_uint8(static_cast<std::uint8_t>(objeto.tipo));
         enviar_float(objeto.x);
         enviar_float(objeto.y);
+        enviar_float(objeto.ancho);
+        enviar_float(objeto.alto);
     }
 }
 

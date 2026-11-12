@@ -33,3 +33,4 @@ bool Calavera::debe_entregar_recompensa() { return false; }
 void Calavera::notificar_muerte_aliado() { return; }
 bool Calavera::debe_droppear_oro() { return false; }
 bool Calavera::debe_droppear_plata() { return false; }
+bool Calavera::es_atacable() const { return false; }

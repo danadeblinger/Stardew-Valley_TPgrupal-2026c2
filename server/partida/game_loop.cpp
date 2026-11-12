@@ -70,9 +70,15 @@ void GameLoop::avanzar_juego(std::uint64_t iteracion) {
     proxima_iteracion = iteracion + 1;
 }
 void GameLoop::publicar_snapshot() {
-    const MensajeServidor snapshot = juego.get_snapshot();
-    for (const std::uint32_t id: juego.ids_jugadores()) {
-        sala.enviar_descartable_a(id, snapshot);
+    for (const std::string& nombre: juego.nombres_mapas()) {
+        const std::vector<std::uint32_t> ids = juego.ids_en_mapa(nombre);
+        if (ids.empty()) {
+            continue;  // asi no armamos snapshot de un mapa vacio
+        }
+        const MensajeServidor snapshot = juego.get_snapshot(nombre);
+        for (const std::uint32_t id: ids) {
+            sala.enviar_descartable_a(id, snapshot);
+        }
     }
 }
 

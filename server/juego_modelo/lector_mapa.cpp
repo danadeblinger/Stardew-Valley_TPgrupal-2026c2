@@ -1,6 +1,8 @@
 #include "lector_mapa.h"
 
 #include <filesystem>
+#include <stdexcept>
+#include <string>
 #include <utility>
 
 #include "common/common_constantes.h"
@@ -67,14 +69,56 @@ std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) co
 
 Mapa LectorMapa::leer(const std::string& ruta) const {
     const toml::table config = toml::parse_file(ruta);
-
     std::uint16_t ancho_tiles = 0;
     std::uint16_t alto_tiles = 0;
     std::vector<TipoTerreno> terreno = leer_terreno(config, ancho_tiles, alto_tiles);
     std::vector<Obstaculo> obstaculos = leer_obstaculos(config);
     std::vector<Posicion> apariciones = leer_apariciones(config);
+    std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);   // <-- NUEVA
     const std::string nombre = std::filesystem::path(ruta).stem().string();
-
+    
     return Mapa(nombre, TipoMapa::PUEBLO, ancho_tiles, alto_tiles, std::move(terreno),
-                std::move(obstaculos), std::move(apariciones));
+        std::move(obstaculos), std::move(apariciones),
+        std::move(spawns));                                    // <-- NUEVO argumento
+}
+
+TipoEnemigo LectorMapa::leer_tipo_enemigo(const std::string& nombre) const {
+    if (nombre == "esqueleto") {
+        return TipoEnemigo::ESQUELETO;
+    }
+    if (nombre == "orco") {
+        return TipoEnemigo::ORCO;
+    }
+    if (nombre == "calavera") {
+        return TipoEnemigo::CALAVERA;
+    }
+    throw std::invalid_argument("Tipo de enemigo desconocido en el mapa: " + nombre);
+}
+
+TipoLlama LectorMapa::leer_tipo_llama(const std::string& nombre) const {
+    if (nombre == "azul") {
+        return TipoLlama::AZUL;
+    }
+    if (nombre == "verde") {
+        return TipoLlama::VERDE;
+    }
+    throw std::invalid_argument("Tipo de llama desconocido en el mapa: " + nombre);
+}
+
+std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& config) const {
+    std::vector<SpawnEnemigo> spawns;
+    const toml::array* lista = config["enemigo"].as_array();
+    if (lista == nullptr) {
+        return spawns; 
+    }
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const std::string tipo = tabla["tipo"].value_or(std::string());
+        const std::string llama = tabla["llama"].value_or(std::string("azul"));
+        const float x = leer_numero(tabla, "x");
+        const float y = leer_numero(tabla, "y");
+        spawns.push_back(SpawnEnemigo{leer_tipo_enemigo(tipo), leer_tipo_llama(llama),
+                                      Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE)});
+    }
+    return spawns;
 }

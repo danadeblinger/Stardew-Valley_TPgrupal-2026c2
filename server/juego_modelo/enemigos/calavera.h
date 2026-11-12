@@ -21,6 +21,7 @@ public:
     bool atacar(Personaje& objetivo) override;
     bool debe_droppear_oro() override;
     bool debe_droppear_plata() override;
+    bool es_atacable() const override;
 
     // Para saber si debe disparar una llama en este tick
     bool debe_disparar(float& velocidad_llama, uint16_t& danio_llama, TipoLlama& llama) override;

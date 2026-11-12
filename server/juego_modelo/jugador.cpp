@@ -2,7 +2,7 @@
 
 Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
                  uint32_t oro_inicial):
-        Personaje(id, 100, 10, posicion, 12, 14, velocidad, 0.4, 24),
+        Personaje(id, 1000, 10, posicion, 12, 14, velocidad, 0.4, 24),
         nombre(nombre),
         oro(oro_inicial),
         inventario(9, 50),
@@ -95,8 +95,7 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
 }
 
 const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
-    const Casillero& slot = inventario[casillero];
-    return slot.esta_vacio() ? nullptr : &slot;
+    return inventario.obtener(casillero);
 }
 
 JugadorDTO Jugador::get_jugador_dto() const {

@@ -2,6 +2,7 @@
 #define ENEMIGO_H
 
 #include "common/common_constantes.h"
+#include "common/common_dtos.h"
 #include "common/posicion.h"
 #include "server/juego_modelo/personaje.h"
 
@@ -30,12 +31,16 @@ public:
     virtual bool debe_droppear_oro() = 0;
     virtual bool debe_droppear_plata() = 0;
     virtual bool debe_disparar(float&, uint16_t&, TipoLlama&) { return false; }
+    virtual bool es_atacable() const;
+
+    EnemigoDTO get_dto() const;
 
     void actualizar_objetivo(bool hay_objetivo, const Posicion& pos_objetivo);
     TipoEnemigo get_tipo() const;
     bool recompensa_fue_entregada() const;
     void recompensa_ya_entregada();
     bool ve_a(const Hitbox& objetivo) const;
+    bool esta_caido() const;
 };
 
 

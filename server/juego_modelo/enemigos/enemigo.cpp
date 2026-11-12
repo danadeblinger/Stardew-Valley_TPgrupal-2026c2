@@ -50,3 +50,13 @@ void Enemigo::recompensa_ya_entregada() { recompensa_entregada = true; }
 bool Enemigo::ve_a(const Hitbox& objetivo) const {
     return hitbox.distancia_a(objetivo) <= rango_vision;
 }
+
+// Caido = muerto o que esperando revivir (esqueleto/vampiro)
+bool Enemigo::esta_caido() const { return !esta_vivo() || esta_esperando_revivir(); }
+
+bool Enemigo::es_atacable() const { return !esta_caido(); }
+
+EnemigoDTO Enemigo::get_dto() const {
+    const Posicion& pos = hitbox.get_posicion();
+    return EnemigoDTO{id, tipo, pos.get_x(), pos.get_y(), direccion, esta_moviendo, esta_caido()};
+}
