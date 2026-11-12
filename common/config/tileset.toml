@@ -1,0 +1,2651 @@
+# Catálogo de Tiles Final (Actualizado con nuevas paredes)
+
+[[tile]]
+id = 1
+imagen = "client/Assets/Tiles/suelo_1/1.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 2
+imagen = "client/Assets/Tiles/suelo_1/2.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 3
+imagen = "client/Assets/Tiles/suelo_1/3.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 4
+imagen = "client/Assets/Tiles/suelo_1/4.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 5
+imagen = "client/Assets/Tiles/suelo_1/5.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 6
+imagen = "client/Assets/Tiles/suelo_1/6.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 7
+imagen = "client/Assets/Tiles/suelo_1/7.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 8
+imagen = "client/Assets/Tiles/suelo_1/8.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 9
+imagen = "client/Assets/Tiles/suelo_1/9.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 10
+imagen = "client/Assets/Tiles/suelo_1/10.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 11
+imagen = "client/Assets/Tiles/suelo_1/11.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 12
+imagen = "client/Assets/Tiles/suelo_1/12.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 13
+imagen = "client/Assets/Tiles/suelo_1/13.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 14
+imagen = "client/Assets/Tiles/suelo_1/14.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 15
+imagen = "client/Assets/Tiles/suelo_1/15.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 16
+imagen = "client/Assets/Tiles/suelo_1/16.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 17
+imagen = "client/Assets/Tiles/suelo_1/17.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 18
+imagen = "client/Assets/Tiles/suelo_1/18.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 19
+imagen = "client/Assets/Tiles/suelo_1/19.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 20
+imagen = "client/Assets/Tiles/suelo_1/20.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 21
+imagen = "client/Assets/Tiles/suelo_1/21.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 22
+imagen = "client/Assets/Tiles/suelo_1/22.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 23
+imagen = "client/Assets/Tiles/suelo_1/23.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 24
+imagen = "client/Assets/Tiles/suelo_1/24.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 25
+imagen = "client/Assets/Tiles/suelo_1/25.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 26
+imagen = "client/Assets/Tiles/suelo_1/26.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 27
+imagen = "client/Assets/Tiles/suelo_1/27.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 28
+imagen = "client/Assets/Tiles/suelo_1/28.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 29
+imagen = "client/Assets/Tiles/suelo_1/29.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 30
+imagen = "client/Assets/Tiles/suelo_1/30.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 31
+imagen = "client/Assets/Tiles/suelo_1/31.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 32
+imagen = "client/Assets/Tiles/suelo_1/32.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 33
+imagen = "client/Assets/Tiles/suelo_1/33.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 34
+imagen = "client/Assets/Tiles/suelo_1/34.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 35
+imagen = "client/Assets/Tiles/suelo_1/35.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 36
+imagen = "client/Assets/Tiles/suelo_1/36.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 37
+imagen = "client/Assets/Tiles/suelo_1/37.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 38
+imagen = "client/Assets/Tiles/suelo_1/38.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 39
+imagen = "client/Assets/Tiles/suelo_1/39.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 40
+imagen = "client/Assets/Tiles/suelo_1/40.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 41
+imagen = "client/Assets/Tiles/suelo_1/41.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 42
+imagen = "client/Assets/Tiles/suelo_1/42.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 43
+imagen = "client/Assets/Tiles/suelo_1/43.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 44
+imagen = "client/Assets/Tiles/suelo_1/44.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 45
+imagen = "client/Assets/Tiles/suelo_1/45.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 46
+imagen = "client/Assets/Tiles/suelo_1/46.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 47
+imagen = "client/Assets/Tiles/suelo_1/47.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 48
+imagen = "client/Assets/Tiles/suelo_1/48.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 49
+imagen = "client/Assets/Tiles/suelo_1/49.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 50
+imagen = "client/Assets/Tiles/suelo_1/50.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 51
+imagen = "client/Assets/Tiles/suelo_1/51.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 52
+imagen = "client/Assets/Tiles/suelo_1/52.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 53
+imagen = "client/Assets/Tiles/suelo_1/53.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 54
+imagen = "client/Assets/Tiles/suelo_1/54.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 55
+imagen = "client/Assets/Tiles/suelo_1/55.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 56
+imagen = "client/Assets/Tiles/suelo_1/56.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 57
+imagen = "client/Assets/Tiles/suelo_1/57.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 58
+imagen = "client/Assets/Tiles/suelo_1/58.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 59
+imagen = "client/Assets/Tiles/suelo_1/59.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 60
+imagen = "client/Assets/Tiles/suelo_1/60.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 61
+imagen = "client/Assets/Tiles/suelo_1/61.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 62
+imagen = "client/Assets/Tiles/suelo_1/62.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 63
+imagen = "client/Assets/Tiles/suelo_1/63.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 64
+imagen = "client/Assets/Tiles/suelo_1/64.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 65
+imagen = "client/Assets/Tiles/suelo_1/65.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 66
+imagen = "client/Assets/Tiles/suelo_1/66.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 67
+imagen = "client/Assets/Tiles/suelo_1/67.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 68
+imagen = "client/Assets/Tiles/suelo_1/68.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 69
+imagen = "client/Assets/Tiles/suelo_1/69.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 70
+imagen = "client/Assets/Tiles/suelo_1/70.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 71
+imagen = "client/Assets/Tiles/suelo_1/71.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 72
+imagen = "client/Assets/Tiles/suelo_1/72.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 73
+imagen = "client/Assets/Tiles/suelo_1/73.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 74
+imagen = "client/Assets/Tiles/suelo_1/74.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 75
+imagen = "client/Assets/Tiles/suelo_1/75.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 76
+imagen = "client/Assets/Tiles/suelo_1/76.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 77
+imagen = "client/Assets/Tiles/suelo_1/77.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 78
+imagen = "client/Assets/Tiles/suelo_1/78.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 79
+imagen = "client/Assets/Tiles/suelo_1/79.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 80
+imagen = "client/Assets/Tiles/suelo_1/80.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 81
+imagen = "client/Assets/Tiles/suelo_1/81.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 82
+imagen = "client/Assets/Tiles/suelo_1/82.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 83
+imagen = "client/Assets/Tiles/suelo_1/83.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 84
+imagen = "client/Assets/Tiles/suelo_1/84.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 85
+imagen = "client/Assets/Tiles/suelo_1/85.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 86
+imagen = "client/Assets/Tiles/suelo_1/86.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 87
+imagen = "client/Assets/Tiles/suelo_1/87.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 88
+imagen = "client/Assets/Tiles/suelo_1/88.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 89
+imagen = "client/Assets/Tiles/suelo_1/89.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 90
+imagen = "client/Assets/Tiles/suelo_1/90.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 91
+imagen = "client/Assets/Tiles/suelo_1/91.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 92
+imagen = "client/Assets/Tiles/suelo_1/92.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 93
+imagen = "client/Assets/Tiles/suelo_1/93.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 94
+imagen = "client/Assets/Tiles/suelo_1/94.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 95
+imagen = "client/Assets/Tiles/suelo_1/95.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 96
+imagen = "client/Assets/Tiles/suelo_1/96.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 97
+imagen = "client/Assets/Tiles/suelo_1/97.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 98
+imagen = "client/Assets/Tiles/suelo_1/98.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 99
+imagen = "client/Assets/Tiles/suelo_1/99.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 100
+imagen = "client/Assets/Tiles/suelo_1/100.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 101
+imagen = "client/Assets/Tiles/suelo_1/101.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 102
+imagen = "client/Assets/Tiles/suelo_1/102.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 103
+imagen = "client/Assets/Tiles/suelo_1/103.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 104
+imagen = "client/Assets/Tiles/suelo_1/104.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 105
+imagen = "client/Assets/Tiles/suelo_1/105.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 106
+imagen = "client/Assets/Tiles/suelo_1/106.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 107
+imagen = "client/Assets/Tiles/suelo_1/107.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 108
+imagen = "client/Assets/Tiles/suelo_1/108.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 109
+imagen = "client/Assets/Tiles/suelo_1/109.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 110
+imagen = "client/Assets/Tiles/suelo_1/110.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 111
+imagen = "client/Assets/Tiles/suelo_1/111.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 112
+imagen = "client/Assets/Tiles/suelo_1/112.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 113
+imagen = "client/Assets/Tiles/suelo_1/113.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 114
+imagen = "client/Assets/Tiles/suelo_1/114.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 115
+imagen = "client/Assets/Tiles/suelo_1/115.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 116
+imagen = "client/Assets/Tiles/suelo_1/116.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 117
+imagen = "client/Assets/Tiles/suelo_1/117.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 118
+imagen = "client/Assets/Tiles/suelo_1/118.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 119
+imagen = "client/Assets/Tiles/suelo_1/119.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 120
+imagen = "client/Assets/Tiles/suelo_1/120.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 121
+imagen = "client/Assets/Tiles/suelo_1/121.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 122
+imagen = "client/Assets/Tiles/suelo_1/122.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 123
+imagen = "client/Assets/Tiles/suelo_1/123.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 124
+imagen = "client/Assets/Tiles/suelo_1/124.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 125
+imagen = "client/Assets/Tiles/suelo_1/125.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 126
+imagen = "client/Assets/Tiles/suelo_1/126.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 127
+imagen = "client/Assets/Tiles/suelo_1/127.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 128
+imagen = "client/Assets/Tiles/suelo_1/128.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 129
+imagen = "client/Assets/Tiles/suelo_1/129.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 130
+imagen = "client/Assets/Tiles/suelo_1/130.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 131
+imagen = "client/Assets/Tiles/suelo_1/131.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 132
+imagen = "client/Assets/Tiles/suelo_1/132.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 133
+imagen = "client/Assets/Tiles/suelo_1/133.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 134
+imagen = "client/Assets/Tiles/suelo_1/134.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 135
+imagen = "client/Assets/Tiles/suelo_1/135.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 136
+imagen = "client/Assets/Tiles/suelo_1/136.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 137
+imagen = "client/Assets/Tiles/suelo_1/137.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 138
+imagen = "client/Assets/Tiles/suelo_1/138.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 139
+imagen = "client/Assets/Tiles/suelo_1/139.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 140
+imagen = "client/Assets/Tiles/suelo_1/140.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 141
+imagen = "client/Assets/Tiles/suelo_1/141.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 142
+imagen = "client/Assets/Tiles/suelo_1/142.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 143
+imagen = "client/Assets/Tiles/suelo_1/143.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 144
+imagen = "client/Assets/Tiles/suelo_1/144.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 145
+imagen = "client/Assets/Tiles/suelo_1/145.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 146
+imagen = "client/Assets/Tiles/suelo_1/146.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 147
+imagen = "client/Assets/Tiles/suelo_1/147.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 148
+imagen = "client/Assets/Tiles/suelo_1/148.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 149
+imagen = "client/Assets/Tiles/suelo_1/149.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 150
+imagen = "client/Assets/Tiles/suelo_1/150.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 151
+imagen = "client/Assets/Tiles/suelo_1/151.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 152
+imagen = "client/Assets/Tiles/suelo_1/152.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 153
+imagen = "client/Assets/Tiles/suelo_1/153.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 154
+imagen = "client/Assets/Tiles/suelo_1/154.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 155
+imagen = "client/Assets/Tiles/suelo_1/155.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 156
+imagen = "client/Assets/Tiles/suelo_1/156.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 157
+imagen = "client/Assets/Tiles/suelo_1/157.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 158
+imagen = "client/Assets/Tiles/suelo_1/158.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 159
+imagen = "client/Assets/Tiles/suelo_1/159.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 160
+imagen = "client/Assets/Tiles/suelo_1/160.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 161
+imagen = "client/Assets/Tiles/suelo_1/161.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 162
+imagen = "client/Assets/Tiles/suelo_1/162.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 163
+imagen = "client/Assets/Tiles/suelo_1/163.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 164
+imagen = "client/Assets/Tiles/suelo_1/164.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 165
+imagen = "client/Assets/Tiles/suelo_1/165.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 166
+imagen = "client/Assets/Tiles/suelo_1/166.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 167
+imagen = "client/Assets/Tiles/suelo_1/167.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 168
+imagen = "client/Assets/Tiles/suelo_1/168.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 169
+imagen = "client/Assets/Tiles/suelo_1/169.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 170
+imagen = "client/Assets/Tiles/suelo_1/170.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 171
+imagen = "client/Assets/Tiles/suelo_1/171.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 172
+imagen = "client/Assets/Tiles/suelo_1/172.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 173
+imagen = "client/Assets/Tiles/suelo_1/173.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 174
+imagen = "client/Assets/Tiles/suelo_1/174.png"
+colisiona = false
+plantable = false
+al_cavar = 175
+
+[[tile]]
+id = 175
+imagen = "client/Assets/Tiles/suelo_1/175.png"
+colisiona = false
+plantable = true
+
+[[tile]]
+id = 176
+imagen = "client/Assets/Tiles/suelo_2/176.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 177
+imagen = "client/Assets/Tiles/suelo_2/177.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 178
+imagen = "client/Assets/Tiles/suelo_2/178.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 179
+imagen = "client/Assets/Tiles/suelo_2/179.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 180
+imagen = "client/Assets/Tiles/suelo_2/180.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 181
+imagen = "client/Assets/Tiles/suelo_2/181.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 182
+imagen = "client/Assets/Tiles/suelo_2/182.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 183
+imagen = "client/Assets/Tiles/suelo_2/183.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 184
+imagen = "client/Assets/Tiles/suelo_2/184.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 185
+imagen = "client/Assets/Tiles/suelo_2/185.png"
+colisiona = false
+plantable = false
+
+[[tile]]
+id = 186
+imagen = "client/Assets/Tiles/paredes/186.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 187
+imagen = "client/Assets/Tiles/paredes/187.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 188
+imagen = "client/Assets/Tiles/paredes/188.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 189
+imagen = "client/Assets/Tiles/paredes/189.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 190
+imagen = "client/Assets/Tiles/paredes/190.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 191
+imagen = "client/Assets/Tiles/paredes/191.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 192
+imagen = "client/Assets/Tiles/paredes/192.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 193
+imagen = "client/Assets/Tiles/paredes/193.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 194
+imagen = "client/Assets/Tiles/paredes/194.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 195
+imagen = "client/Assets/Tiles/paredes/195.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 196
+imagen = "client/Assets/Tiles/paredes/196.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 197
+imagen = "client/Assets/Tiles/paredes/197.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 198
+imagen = "client/Assets/Tiles/paredes/198.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 199
+imagen = "client/Assets/Tiles/paredes/199.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 200
+imagen = "client/Assets/Tiles/paredes/200.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 201
+imagen = "client/Assets/Tiles/paredes/201.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 202
+imagen = "client/Assets/Tiles/paredes/202.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 203
+imagen = "client/Assets/Tiles/paredes/203.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 204
+imagen = "client/Assets/Tiles/paredes/204.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 205
+imagen = "client/Assets/Tiles/paredes/205.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 206
+imagen = "client/Assets/Tiles/paredes/206.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 207
+imagen = "client/Assets/Tiles/paredes/207.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 208
+imagen = "client/Assets/Tiles/paredes/208.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 209
+imagen = "client/Assets/Tiles/paredes/209.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 210
+imagen = "client/Assets/Tiles/paredes/210.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 211
+imagen = "client/Assets/Tiles/paredes/211.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 212
+imagen = "client/Assets/Tiles/paredes/212.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 213
+imagen = "client/Assets/Tiles/paredes/213.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 214
+imagen = "client/Assets/Tiles/paredes/214.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 215
+imagen = "client/Assets/Tiles/paredes/215.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 216
+imagen = "client/Assets/Tiles/paredes/216.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 217
+imagen = "client/Assets/Tiles/paredes/217.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 218
+imagen = "client/Assets/Tiles/paredes/218.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 219
+imagen = "client/Assets/Tiles/paredes/219.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 220
+imagen = "client/Assets/Tiles/paredes/220.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 221
+imagen = "client/Assets/Tiles/paredes/221.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 222
+imagen = "client/Assets/Tiles/paredes/222.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 223
+imagen = "client/Assets/Tiles/paredes/223.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 224
+imagen = "client/Assets/Tiles/paredes/224.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 225
+imagen = "client/Assets/Tiles/paredes/225.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 226
+imagen = "client/Assets/Tiles/paredes/226.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 227
+imagen = "client/Assets/Tiles/paredes/227.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 228
+imagen = "client/Assets/Tiles/paredes/228.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 229
+imagen = "client/Assets/Tiles/paredes/229.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 230
+imagen = "client/Assets/Tiles/paredes/230.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 231
+imagen = "client/Assets/Tiles/paredes/231.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 232
+imagen = "client/Assets/Tiles/paredes/232.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 233
+imagen = "client/Assets/Tiles/paredes/233.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 234
+imagen = "client/Assets/Tiles/paredes/234.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 235
+imagen = "client/Assets/Tiles/paredes/235.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 236
+imagen = "client/Assets/Tiles/paredes/236.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 237
+imagen = "client/Assets/Tiles/paredes/237.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 238
+imagen = "client/Assets/Tiles/paredes/238.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 239
+imagen = "client/Assets/Tiles/paredes/239.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 240
+imagen = "client/Assets/Tiles/paredes/240.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 241
+imagen = "client/Assets/Tiles/paredes/241.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 242
+imagen = "client/Assets/Tiles/paredes/242.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 243
+imagen = "client/Assets/Tiles/paredes/243.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 244
+imagen = "client/Assets/Tiles/paredes/244.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 245
+imagen = "client/Assets/Tiles/paredes/245.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 246
+imagen = "client/Assets/Tiles/paredes/246.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 247
+imagen = "client/Assets/Tiles/paredes/247.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 248
+imagen = "client/Assets/Tiles/paredes/248.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 249
+imagen = "client/Assets/Tiles/paredes/249.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 250
+imagen = "client/Assets/Tiles/paredes/250.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 251
+imagen = "client/Assets/Tiles/paredes/251.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 252
+imagen = "client/Assets/Tiles/paredes/252.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 253
+imagen = "client/Assets/Tiles/paredes/253.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 254
+imagen = "client/Assets/Tiles/paredes/254.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 255
+imagen = "client/Assets/Tiles/paredes/255.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 256
+imagen = "client/Assets/Tiles/paredes/256.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 257
+imagen = "client/Assets/Tiles/paredes/257.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 258
+imagen = "client/Assets/Tiles/paredes/258.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 259
+imagen = "client/Assets/Tiles/paredes/259.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 260
+imagen = "client/Assets/Tiles/paredes/260.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 261
+imagen = "client/Assets/Tiles/paredes/261.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 262
+imagen = "client/Assets/Tiles/paredes/262.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 263
+imagen = "client/Assets/Tiles/paredes/263.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 264
+imagen = "client/Assets/Tiles/paredes/264.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 265
+imagen = "client/Assets/Tiles/paredes/265.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 266
+imagen = "client/Assets/Tiles/paredes/266.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 267
+imagen = "client/Assets/Tiles/paredes/267.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 268
+imagen = "client/Assets/Tiles/paredes/268.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 269
+imagen = "client/Assets/Tiles/paredes/269.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 270
+imagen = "client/Assets/Tiles/paredes/270.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 271
+imagen = "client/Assets/Tiles/paredes/271.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 272
+imagen = "client/Assets/Tiles/paredes/272.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 273
+imagen = "client/Assets/Tiles/paredes/273.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 274
+imagen = "client/Assets/Tiles/paredes/274.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 275
+imagen = "client/Assets/Tiles/paredes/275.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 276
+imagen = "client/Assets/Tiles/paredes/276.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 277
+imagen = "client/Assets/Tiles/paredes/277.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 278
+imagen = "client/Assets/Tiles/paredes/278.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 279
+imagen = "client/Assets/Tiles/paredes/279.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 280
+imagen = "client/Assets/Tiles/paredes/280.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 281
+imagen = "client/Assets/Tiles/paredes/281.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 282
+imagen = "client/Assets/Tiles/paredes/282.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 283
+imagen = "client/Assets/Tiles/paredes/283.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 284
+imagen = "client/Assets/Tiles/paredes/284.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 285
+imagen = "client/Assets/Tiles/paredes/285.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 286
+imagen = "client/Assets/Tiles/paredes/286.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 287
+imagen = "client/Assets/Tiles/paredes/287.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 288
+imagen = "client/Assets/Tiles/paredes/288.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 289
+imagen = "client/Assets/Tiles/paredes/289.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 290
+imagen = "client/Assets/Tiles/paredes/290.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 291
+imagen = "client/Assets/Tiles/paredes/291.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 292
+imagen = "client/Assets/Tiles/paredes/292.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 293
+imagen = "client/Assets/Tiles/paredes/293.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 294
+imagen = "client/Assets/Tiles/paredes/294.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 295
+imagen = "client/Assets/Tiles/paredes/295.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 296
+imagen = "client/Assets/Tiles/paredes/296.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 297
+imagen = "client/Assets/Tiles/paredes/297.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 298
+imagen = "client/Assets/Tiles/paredes/298.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 299
+imagen = "client/Assets/Tiles/paredes/299.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 300
+imagen = "client/Assets/Tiles/paredes/300.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 301
+imagen = "client/Assets/Tiles/paredes/301.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 302
+imagen = "client/Assets/Tiles/paredes/302.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 303
+imagen = "client/Assets/Tiles/paredes/303.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 304
+imagen = "client/Assets/Tiles/paredes/304.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 305
+imagen = "client/Assets/Tiles/paredes/305.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 306
+imagen = "client/Assets/Tiles/paredes/306.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 307
+imagen = "client/Assets/Tiles/paredes/307.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 308
+imagen = "client/Assets/Tiles/paredes/308.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 309
+imagen = "client/Assets/Tiles/paredes/309.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 310
+imagen = "client/Assets/Tiles/paredes/310.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 311
+imagen = "client/Assets/Tiles/paredes/311.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 312
+imagen = "client/Assets/Tiles/paredes/312.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 313
+imagen = "client/Assets/Tiles/paredes/313.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 314
+imagen = "client/Assets/Tiles/paredes/314.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 315
+imagen = "client/Assets/Tiles/paredes/315.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 316
+imagen = "client/Assets/Tiles/paredes/316.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 317
+imagen = "client/Assets/Tiles/paredes/317.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 318
+imagen = "client/Assets/Tiles/paredes/318.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 319
+imagen = "client/Assets/Tiles/paredes/319.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 320
+imagen = "client/Assets/Tiles/paredes/320.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 321
+imagen = "client/Assets/Tiles/paredes/321.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 322
+imagen = "client/Assets/Tiles/paredes/322.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 323
+imagen = "client/Assets/Tiles/paredes/323.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 324
+imagen = "client/Assets/Tiles/paredes/324.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 325
+imagen = "client/Assets/Tiles/paredes/325.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 326
+imagen = "client/Assets/Tiles/paredes/326.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 327
+imagen = "client/Assets/Tiles/paredes/327.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 328
+imagen = "client/Assets/Tiles/paredes/328.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 329
+imagen = "client/Assets/Tiles/paredes/329.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 330
+imagen = "client/Assets/Tiles/paredes/330.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 331
+imagen = "client/Assets/Tiles/paredes/331.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 332
+imagen = "client/Assets/Tiles/paredes/332.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 333
+imagen = "client/Assets/Tiles/paredes/333.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 334
+imagen = "client/Assets/Tiles/paredes/334.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 335
+imagen = "client/Assets/Tiles/paredes/335.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 336
+imagen = "client/Assets/Tiles/paredes/336.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 337
+imagen = "client/Assets/Tiles/paredes/337.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 338
+imagen = "client/Assets/Tiles/paredes/338.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 339
+imagen = "client/Assets/Tiles/paredes/339.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 340
+imagen = "client/Assets/Tiles/paredes/340.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 341
+imagen = "client/Assets/Tiles/paredes/341.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 342
+imagen = "client/Assets/Tiles/paredes/342.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 343
+imagen = "client/Assets/Tiles/paredes/343.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 344
+imagen = "client/Assets/Tiles/paredes/344.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 345
+imagen = "client/Assets/Tiles/paredes/345.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 346
+imagen = "client/Assets/Tiles/paredes/346.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 347
+imagen = "client/Assets/Tiles/paredes/347.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 348
+imagen = "client/Assets/Tiles/paredes/348.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 349
+imagen = "client/Assets/Tiles/paredes/349.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 350
+imagen = "client/Assets/Tiles/paredes/350.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 351
+imagen = "client/Assets/Tiles/paredes/351.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 352
+imagen = "client/Assets/Tiles/paredes/352.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 353
+imagen = "client/Assets/Tiles/paredes/353.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 354
+imagen = "client/Assets/Tiles/paredes/354.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 355
+imagen = "client/Assets/Tiles/paredes/355.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 356
+imagen = "client/Assets/Tiles/paredes/356.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 357
+imagen = "client/Assets/Tiles/paredes/357.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 358
+imagen = "client/Assets/Tiles/paredes/358.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 359
+imagen = "client/Assets/Tiles/paredes/359.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 360
+imagen = "client/Assets/Tiles/paredes/360.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 361
+imagen = "client/Assets/Tiles/paredes/361.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 362
+imagen = "client/Assets/Tiles/paredes/362.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 363
+imagen = "client/Assets/Tiles/paredes/363.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 364
+imagen = "client/Assets/Tiles/paredes/364.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 365
+imagen = "client/Assets/Tiles/paredes/365.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 366
+imagen = "client/Assets/Tiles/paredes/366.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 367
+imagen = "client/Assets/Tiles/paredes/367.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 368
+imagen = "client/Assets/Tiles/paredes/368.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 369
+imagen = "client/Assets/Tiles/paredes/369.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 370
+imagen = "client/Assets/Tiles/paredes/370.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 371
+imagen = "client/Assets/Tiles/paredes/371.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 372
+imagen = "client/Assets/Tiles/paredes/372.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 373
+imagen = "client/Assets/Tiles/paredes/373.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 374
+imagen = "client/Assets/Tiles/paredes/374.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 375
+imagen = "client/Assets/Tiles/paredes/375.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 376
+imagen = "client/Assets/Tiles/paredes/376.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 377
+imagen = "client/Assets/Tiles/paredes/377.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 378
+imagen = "client/Assets/Tiles/paredes/378.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 379
+imagen = "client/Assets/Tiles/paredes/379.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 380
+imagen = "client/Assets/Tiles/paredes/380.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 381
+imagen = "client/Assets/Tiles/paredes/381.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 382
+imagen = "client/Assets/Tiles/paredes/382.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 383
+imagen = "client/Assets/Tiles/paredes/383.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 384
+imagen = "client/Assets/Tiles/paredes/384.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 385
+imagen = "client/Assets/Tiles/paredes/385.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 386
+imagen = "client/Assets/Tiles/paredes/386.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 387
+imagen = "client/Assets/Tiles/paredes/387.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 388
+imagen = "client/Assets/Tiles/paredes/388.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 389
+imagen = "client/Assets/Tiles/paredes/389.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 390
+imagen = "client/Assets/Tiles/paredes/390.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 391
+imagen = "client/Assets/Tiles/paredes/391.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 392
+imagen = "client/Assets/Tiles/paredes/392.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 393
+imagen = "client/Assets/Tiles/paredes/393.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 394
+imagen = "client/Assets/Tiles/paredes/394.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 395
+imagen = "client/Assets/Tiles/paredes/395.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 396
+imagen = "client/Assets/Tiles/paredes/396.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 397
+imagen = "client/Assets/Tiles/paredes/397.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 398
+imagen = "client/Assets/Tiles/paredes/398.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 399
+imagen = "client/Assets/Tiles/paredes/399.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 400
+imagen = "client/Assets/Tiles/paredes/400.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 401
+imagen = "client/Assets/Tiles/paredes/401.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 402
+imagen = "client/Assets/Tiles/paredes/402.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 403
+imagen = "client/Assets/Tiles/paredes/403.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 404
+imagen = "client/Assets/Tiles/paredes/404.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 405
+imagen = "client/Assets/Tiles/paredes/405.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 406
+imagen = "client/Assets/Tiles/paredes/406.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 407
+imagen = "client/Assets/Tiles/paredes/407.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 408
+imagen = "client/Assets/Tiles/paredes/408.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 409
+imagen = "client/Assets/Tiles/paredes/409.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 410
+imagen = "client/Assets/Tiles/paredes/410.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 411
+imagen = "client/Assets/Tiles/paredes/411.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 412
+imagen = "client/Assets/Tiles/paredes/412.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 413
+imagen = "client/Assets/Tiles/paredes/413.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 414
+imagen = "client/Assets/Tiles/paredes/414.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 415
+imagen = "client/Assets/Tiles/paredes/415.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 416
+imagen = "client/Assets/Tiles/paredes/416.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 417
+imagen = "client/Assets/Tiles/paredes/417.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 418
+imagen = "client/Assets/Tiles/paredes/418.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 419
+imagen = "client/Assets/Tiles/paredes/419.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 420
+imagen = "client/Assets/Tiles/paredes/420.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 421
+imagen = "client/Assets/Tiles/paredes/421.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 422
+imagen = "client/Assets/Tiles/paredes/422.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 423
+imagen = "client/Assets/Tiles/paredes/423.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 424
+imagen = "client/Assets/Tiles/paredes/424.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 425
+imagen = "client/Assets/Tiles/paredes/425.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 426
+imagen = "client/Assets/Tiles/paredes/426.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 427
+imagen = "client/Assets/Tiles/paredes/427.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 428
+imagen = "client/Assets/Tiles/paredes/428.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 429
+imagen = "client/Assets/Tiles/paredes/429.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 430
+imagen = "client/Assets/Tiles/paredes/430.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 431
+imagen = "client/Assets/Tiles/paredes/431.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 432
+imagen = "client/Assets/Tiles/paredes/432.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 433
+imagen = "client/Assets/Tiles/paredes/433.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 434
+imagen = "client/Assets/Tiles/paredes/434.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 435
+imagen = "client/Assets/Tiles/paredes/435.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 436
+imagen = "client/Assets/Tiles/paredes/436.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 437
+nombre = "pared_caverna_55"
+imagen = "client/Assets/Tiles/paredes/437.png"
+transitable = false
+
+[[tile]]
+id = 438
+imagen = "client/Assets/Tiles/paredes/438.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 439
+imagen = "client/Assets/Tiles/paredes/439.png"
+colisiona = true
+plantable = false
+
+[[tile]]
+id = 440
+imagen = "client/Assets/Tiles/paredes/440.png"
+colisiona = true
+plantable = false
+
