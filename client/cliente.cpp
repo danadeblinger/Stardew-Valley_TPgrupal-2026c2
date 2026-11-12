@@ -132,6 +132,10 @@ void Cliente::ejecutar(bool unirse_a_partida) {
 
     this->pantallaActual.reset(new PantallaJuego(sdl_renderer));
     this->pantallaActual->establecer_mapa(jugador_creado->mapa);
+
+    PantallaJuego* pantalla_juego = static_cast<PantallaJuego*>(this->pantallaActual.get());
+    pantalla_juego->actualizar_inventario(jugador_creado->inventario);
+
     hilo_receptor = std::thread(&Cliente::recibir_mensajes, this);
 
     const Duracion delta =
@@ -155,6 +159,15 @@ void Cliente::ejecutar(bool unirse_a_partida) {
             }
             if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
                 this->enviar_accion(*accion);
+
+            if (resultado.slot_seleccionado != -1) {
+                PantallaJuego* pantalla_juego = dynamic_cast<PantallaJuego*>(pantallaActual.get());
+                if (pantalla_juego != nullptr) {
+                    pantalla_juego->seleccionar_slot(resultado.slot_seleccionado);
+                }
+            }
+            if (resultado.movimiento == Movimiento::NINGUNO) {
+                continue;
             }
         }
 

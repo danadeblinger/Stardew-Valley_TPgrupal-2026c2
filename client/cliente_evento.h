@@ -15,6 +15,7 @@ enum class Movimiento {
 struct EventoMovimiento {
     Movimiento movimiento;
     bool tecla_presionada;
+    int slot_seleccionado;
 };
 
 EventoMovimiento procesar_evento(const SDL_Event& evento);
