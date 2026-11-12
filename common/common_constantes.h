@@ -128,7 +128,7 @@ constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
-constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
+constexpr const char* NOMBRE_MAPA_INICIAL = "caverna_1";
 constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 
 constexpr uint32_t INICIO_ID_NPC = 1000;
