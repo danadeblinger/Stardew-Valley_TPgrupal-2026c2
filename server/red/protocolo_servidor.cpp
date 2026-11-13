@@ -173,6 +173,8 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
                     enviar_accion_realizada(m);
                 } else if constexpr (std::is_same_v<T, NotificacionMensaje>) {
                     enviar_notificacion(m);
+                } else if constexpr (std::is_same_v<T, FinDiaMensaje>) {
+                    enviar_fin_dia(m);
                 }
             },
             mensaje);
@@ -236,6 +238,8 @@ void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) 
 
 void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
     enviar_opcode_sc(OpcodeSC::SNAPSHOT);
+    enviar_uint32(snapshot.dia_actual);
+    enviar_uint8(snapshot.hora_actual);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
     enviar_proyectiles(snapshot.proyectiles);
@@ -353,4 +357,9 @@ void ProtocoloServidor::enviar_notificacion(const NotificacionMensaje& mensaje) 
     enviar_opcode_sc(OpcodeSC::NOTIFICACION);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.notif));
     enviar_uint32(mensaje.id_objeto);
+}
+
+void ProtocoloServidor::enviar_fin_dia(const FinDiaMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::FIN_DIA);
+    enviar_string(mensaje.motivo);
 }

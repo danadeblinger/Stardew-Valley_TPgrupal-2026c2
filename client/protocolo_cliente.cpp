@@ -185,6 +185,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_regalo_recibido();
         case OpcodeSC::RESULTADO_REGALO:
             return recibir_resultado_regalo();
+        case OpcodeSC::FIN_DIA:
+            return recibir_fin_dia_mensaje();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -192,6 +194,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
 
 JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
+    snapshot.dia_actual = recibir_uint32();
+    snapshot.hora_actual = recibir_uint8();
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();
@@ -351,5 +355,11 @@ ResultadoRegaloMensaje ProtocoloCliente::recibir_resultado_regalo() {
     ResultadoRegaloMensaje mensaje;
     mensaje.aceptado = recibir_bool();
     mensaje.nombre_destinatario = recibir_string();
+    return mensaje;
+}
+
+FinDiaMensaje ProtocoloCliente::recibir_fin_dia_mensaje() {
+    FinDiaMensaje mensaje;
+    mensaje.motivo = recibir_string();
     return mensaje;
 }

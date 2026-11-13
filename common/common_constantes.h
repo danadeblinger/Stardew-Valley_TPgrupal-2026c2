@@ -147,8 +147,8 @@ constexpr uint32_t INICIO_ID_ANIMAL = 60000;
 constexpr uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 
 
-constexpr float SEGUNDOS_POR_DIA = 14 * 60;  // 840 s reales
-constexpr float HORAS_POR_DIA = 20;          // de 6 am a 2 am
+constexpr float SEGUNDOS_POR_MIN = 60;
+constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
 
 constexpr int ESCALA_MUNDO = 2;

@@ -11,6 +11,7 @@
 #include "gestor_mapas.h"
 #include "jugador.h"
 #include "registro_objetos.h"
+#include "reloj.h"
 #include "resultado_accion_cliente.h"
 
 
@@ -26,8 +27,10 @@ class Juego {
 private:
     const GestorMapas& gestor_mapas;
     const RegistroObjetos& registro_objetos;
+    Reloj reloj;
     std::unordered_map<uint32_t, Jugador> jugadores;
-
+    // std::unordered_set<uint32_t> confirmaron_fin_dia; // ids jugadores que dieron ok
+    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
 
     std::unordered_map<std::string, MundoMapa> mundos_activos;
 
@@ -45,6 +48,9 @@ private:
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
     // uint16_t x, uint16_t y, ResultadoAccionCliente&);
+    // void terminar_dia(ResultadoAccionCliente& resultado);
+    bool jugadores_estan_inconscientes() const;
+    // bool todos_confirmaron() const
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos);

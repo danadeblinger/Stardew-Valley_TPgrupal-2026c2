@@ -36,6 +36,7 @@ private:
     void enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje);
     void enviar_accion_realizada(const AccionRealizadaMensaje& mensaje);
     void enviar_notificacion(const NotificacionMensaje& mensaje);
+    void enviar_fin_dia(const FinDiaMensaje& mensaje);
 
 public:
     explicit ProtocoloServidor(Socket&& socket);

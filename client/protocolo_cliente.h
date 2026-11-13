@@ -45,6 +45,8 @@ private:
 
     ResultadoRegaloMensaje recibir_resultado_regalo();
 
+    FinDiaMensaje recibir_fin_dia_mensaje();
+
     void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
 
     // Envia el opcode de inicio de movimiento junto con la direccion

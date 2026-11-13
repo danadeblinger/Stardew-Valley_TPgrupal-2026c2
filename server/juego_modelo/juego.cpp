@@ -76,6 +76,26 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
     }
 }
 
+bool Juego::jugadores_estan_inconscientes() const {
+    if (jugadores.empty()) {
+        return false;
+    }
+    for (const auto& [id, jugador]: jugadores) {
+        if (!jugador.esta_inconsciente()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/*
+bool Juego::todos_confirmaron() const {
+    if (jugadores.empty()) {
+        return false;
+    }
+
+    return confirmaron_fin_dia.size() == jugadores.size();
+}*/
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
     const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
@@ -422,6 +442,8 @@ std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
 
 JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     JuegoSnapshot snapshot;
+    snapshot.dia_actual = reloj.get_dia();
+    snapshot.hora_actual = reloj.get_hora();
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() == nombre_mapa) {
             snapshot.jugadores.push_back(jugador.get_jugador_dto());
@@ -449,8 +471,27 @@ std::vector<std::string> Juego::nombres_mapas() const {
 ResultadoAccionCliente Juego::actualizar(float delta_time) {
     ResultadoAccionCliente resultado;
 
-    for (auto& [nombre_mapa, mundo]: mundos_activos) {
-        mundo.actualizar(delta_time, jugadores, resultado);
+    bool estaba_detenido = reloj.esta_detenido();
+    reloj.actualizar(delta_time);
+
+    // Si antes no estaba detenido y ahora si es porque se llego al fin del dia
+    if (!estaba_detenido && reloj.esta_detenido()) {
+        resultado.a_todos(FinDiaMensaje{
+                "El día terminó. Son las 2:00 AM. Cliquee OK para empezar un nuevo día."});
+        return resultado;
+    }
+
+    if (!reloj.esta_detenido()) {
+        for (auto& [nombre_mapa, mundo]: mundos_activos) {
+            mundo.actualizar(delta_time, jugadores, resultado);
+        }
+
+        if (jugadores_estan_inconscientes()) {
+            reloj.detener();
+            resultado.a_todos(
+                    FinDiaMensaje{"El día terminó porque todos los jugadores están inconscientes. "
+                                  "Cliquee OK para empezar un nuevo día."});
+        }
     }
 
     return resultado;
