@@ -7,12 +7,11 @@
 
 #include "common/common_constantes.h"
 
-LectorMapa::LectorMapa(const CatalogoTiles& catalogo):catalogo(catalogo){}
+LectorMapa::LectorMapa(const CatalogoTiles& catalogo): catalogo(catalogo) {}
 
 float LectorMapa::leer_numero(const toml::table& tabla, std::string_view clave) const {
     return static_cast<float>(tabla[clave].value_or(0.0));
 }
-
 
 
 std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) const {
@@ -55,7 +54,7 @@ std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& co
     std::vector<SpawnEnemigo> spawns;
     const toml::array* lista = config["enemigo"].as_array();
     if (lista == nullptr) {
-        return spawns; 
+        return spawns;
     }
     for (const toml::node& nodo: *lista) {
         const toml::table& tabla = *nodo.as_table();
@@ -72,7 +71,7 @@ std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& co
 std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std::string_view clave,
                                                  std::uint16_t ancho, std::uint16_t alto) const {
     std::vector<std::uint32_t> ids(static_cast<size_t>(ancho) * alto, 0);
-    
+
     const toml::array* filas = config["capas"][clave.data()].as_array();
     if (filas == nullptr) {
         return ids;  // Capa ausente: todo en 0
@@ -85,7 +84,8 @@ std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std:
     for (size_t y = 0; y < alto; ++y) {
         const toml::array* fila = (*filas)[y].as_array();
         if (fila == nullptr || fila->size() != ancho) {
-            throw std::runtime_error("Capa " + std::string(clave) + ", fila " + std::to_string(y) + ": cantidad de columnas incorrecta");
+            throw std::runtime_error("Capa " + std::string(clave) + ", fila " + std::to_string(y) +
+                                     ": cantidad de columnas incorrecta");
         }
         for (size_t x = 0; x < ancho; ++x) {
             ids[y * ancho + x] = static_cast<std::uint32_t>((*fila)[x].value_or(0));
@@ -96,8 +96,8 @@ std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std:
 
 std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
                                           const std::vector<uint32_t>& decoracion,
-                                          const std::vector<uint32_t>& techo,
-                                          uint16_t ancho,  uint16_t alto) const {
+                                          const std::vector<uint32_t>& techo, uint16_t ancho,
+                                          uint16_t alto) const {
     std::vector<Tile> tiles(suelo.size());
 
     for (std::size_t i = 0; i < tiles.size(); ++i) {
@@ -118,7 +118,8 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
         tiles[i].plantable = info_suelo.plantable;
         tiles[i].tile_al_cavar = info_suelo.al_cavar;
 
-        // Si este tile tiene una decoracion con colision, marcamos los tiles que ocupa esa decoracion con true colision
+        // Si este tile tiene una decoracion con colision, marcamos los tiles que ocupa esa
+        // decoracion con true colision
         if (id_d != 0) {
             const auto& info_dec = catalogo.get_decoracion(id_d);
             if (info_dec.colisiona) {
@@ -131,11 +132,13 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
                         int objetivo_y = fila_inicio + desplaz_fila;
 
                         // Validamos límites del mapa antes de marcar
-                        if (objetivo_x >= 0 && objetivo_x < ancho && objetivo_y >= 0 && objetivo_y < alto) {
-                            std::size_t idx_objetivo = static_cast<std::size_t>(objetivo_y) * ancho + objetivo_x;
-                            
+                        if (objetivo_x >= 0 && objetivo_x < ancho && objetivo_y >= 0 &&
+                            objetivo_y < alto) {
+                            std::size_t idx_objetivo =
+                                    static_cast<std::size_t>(objetivo_y) * ancho + objetivo_x;
+
                             tiles[idx_objetivo].colision = true;
-                            tiles[idx_objetivo].plantable = false; 
+                            tiles[idx_objetivo].plantable = false;
                         }
                     }
                 }
@@ -147,7 +150,7 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
 }
 Mapa LectorMapa::leer(const std::string& ruta) const {
     const toml::table config = toml::parse_file(ruta);
-    
+
     const toml::table* tabla_mapa = config["mapa"].as_table();
     std::string nombre = tabla_mapa->at("nombre").value_or("");
     auto ancho = static_cast<std::uint16_t>(tabla_mapa->at("ancho").value_or(0));
@@ -166,6 +169,6 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<Posicion> apariciones = leer_apariciones(config);
     std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);
 
-    return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles),  std::move(apariciones), std::move(spawns));
+    return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
+                std::move(spawns));
 }
-    

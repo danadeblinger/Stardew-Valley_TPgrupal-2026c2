@@ -4,12 +4,11 @@
 #include "common/common_socket.h"
 
 Servidor::Servidor(const std::string& puerto):
-    catalogo_tiles(),
-    gestor_mapas(RUTA_DIRECTORIO_MAPAS, catalogo_tiles),
-    registro_objetos(),
-    lobby(gestor_mapas, registro_objetos), 
-    aceptador(Socket(puerto.c_str()), 
-    lobby) {}
+        catalogo_tiles(),
+        gestor_mapas(RUTA_DIRECTORIO_MAPAS, catalogo_tiles),
+        registro_objetos(),
+        lobby(gestor_mapas, registro_objetos),
+        aceptador(Socket(puerto.c_str()), lobby) {}
 
 void Servidor::ejecutar() {
     aceptador.start();

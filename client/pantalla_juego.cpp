@@ -5,13 +5,14 @@
 #include <stdexcept>
 
 PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
-    Pantalla(renderizador),
-    farmhouse(renderizador, "client/Assets/Farm/Environment/Tilesets_Farmhouse.png"),
-    furniture(renderizador, "client/Assets/Farm/Environment/Tilesets_Furniture.png"),
-    farmer(renderizador, "client/Assets/Characters/StardewValley/StardewValley_Character_Farmer Base.png"),
-    townInteriors(renderizador, "client/Assets/Market/World/StradewValley/Tilesets_Town_Interiors.png"),
-    enemigos(renderizador) {
-}
+        Pantalla(renderizador),
+        farmhouse(renderizador, "client/Assets/Farm/Environment/Tilesets_Farmhouse.png"),
+        furniture(renderizador, "client/Assets/Farm/Environment/Tilesets_Furniture.png"),
+        farmer(renderizador,
+               "client/Assets/Characters/StardewValley/StardewValley_Character_Farmer Base.png"),
+        townInteriors(renderizador,
+                      "client/Assets/Market/World/StradewValley/Tilesets_Town_Interiors.png"),
+        enemigos(renderizador) {}
 
 TipoPantalla PantallaJuego::manejar_evento(const SDL_Event& evento) {
     if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE) {
@@ -20,7 +21,8 @@ TipoPantalla PantallaJuego::manejar_evento(const SDL_Event& evento) {
     return TipoPantalla::JUEGO;
 }
 
-void PantallaJuego::actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores, std::uint32_t id_local) {
+void PantallaJuego::actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores,
+                                         std::uint32_t id_local) {
     jugadores = nuevos_jugadores;
     id_jugador_local = id_local;
 }
@@ -34,7 +36,7 @@ void PantallaJuego::dibujar() {
         }
     }
 
-    // PISO DE MADERA 
+    // PISO DE MADERA
     for (int y = 128; y < 512; y += 32) {
         for (int x = 0; x < 800; x += 32) {
             renderizador.Copy(townInteriors, SDL2pp::Rect(0, 1584, 32, 32),
@@ -43,13 +45,13 @@ void PantallaJuego::dibujar() {
     }
 
     // Otra manera de visualizar la pared y piso que cree para saber donde nos chocamos es
-    // ocultar el codigo de arriba de PARED Y PISO MADERA Y poner 
+    // ocultar el codigo de arriba de PARED Y PISO MADERA Y poner
     // dibujar_terreno()
     // dibujar_obstaculos()
 
     // JUGADORES
     for (const JugadorDTO& jugador: jugadores) {
-        const int x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - 16;  // centro del hitbox
+        const int x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - 16;   // centro del hitbox
         const int y = static_cast<int>((jugador.y + 14) * ESCALA_MUNDO) - 64;  // pies abajo
         renderizador.Copy(farmer, SDL2pp::Rect(0, 0, 16, 32), SDL2pp::Rect(x, y, 32, 64));
     }
@@ -89,11 +91,11 @@ void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuev
 
 void PantallaJuego::dibujar_proyectiles() {
     for (const ProyectilDTO& proyectil: proyectiles) {
-        renderizador.SetDrawColor(proyectil.tipo == TipoLlama::AZUL
-            ? SDL2pp::Color(60, 120, 255, 255)
-            : SDL2pp::Color(60, 220, 90, 255));
+        renderizador.SetDrawColor(proyectil.tipo == TipoLlama::AZUL ?
+                                          SDL2pp::Color(60, 120, 255, 255) :
+                                          SDL2pp::Color(60, 220, 90, 255));
         renderizador.FillRect(SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO),
-            static_cast<int>(proyectil.y * ESCALA_MUNDO), 14, 14));
+                                           static_cast<int>(proyectil.y * ESCALA_MUNDO), 14, 14));
     }
 }
 

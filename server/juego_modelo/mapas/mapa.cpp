@@ -7,8 +7,8 @@
 
 
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-    std::vector<Tile> tiles, std::vector<Posicion> apariciones, 
-    std::vector<SpawnEnemigo> spawns_enemigos):
+           std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+           std::vector<SpawnEnemigo> spawns_enemigos):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
@@ -53,8 +53,10 @@ const Tile& Mapa::get_tile(uint16_t tile_x, uint16_t tile_y) const {
     return tiles[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)];
 }
 
-void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo, bool es_plantable) {
-    Tile& tile = tiles[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)];
+void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                            bool es_plantable) {
+    Tile& tile = tiles[static_cast<std::size_t>(tile_y) * ancho_tiles +
+                       static_cast<std::size_t>(tile_x)];
     tile.id_suelo = nuevo_id_suelo;
     tile.plantable = es_plantable;
 }
@@ -66,10 +68,12 @@ bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
     const uint16_t tile_x_inicial = static_cast<uint16_t>(posicion.get_x() / TAMANIO_TILE);
     const uint16_t tile_y_inicial = static_cast<uint16_t>(posicion.get_y() / TAMANIO_TILE);
 
-    const uint16_t tile_x_final =
-            static_cast<uint16_t>(std::ceil((posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) - 1;
-    const uint16_t tile_y_final =
-            static_cast<uint16_t>(std::ceil((posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) - 1;
+    const uint16_t tile_x_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) -
+                                  1;
+    const uint16_t tile_y_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) -
+                                  1;
 
     for (uint16_t tile_y = tile_y_inicial; tile_y <= tile_y_final; ++tile_y) {
         for (uint16_t tile_x = tile_x_inicial; tile_x <= tile_x_final; ++tile_x) {
@@ -99,7 +103,7 @@ MapaDatosDTO Mapa::get_dto() const {
     dto.decoracion.reserve(tiles.size());
     dto.techo.reserve(tiles.size());
 
-    for (const auto& tile : tiles) {
+    for (const auto& tile: tiles) {
         dto.suelo.push_back(tile.id_suelo);
         dto.decoracion.push_back(tile.id_decoracion);
         dto.techo.push_back(tile.id_techos);

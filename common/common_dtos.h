@@ -12,7 +12,7 @@ struct MapaDatosDTO {
     std::string nombre;
     std::uint16_t ancho_tiles = 0;
     std::uint16_t alto_tiles = 0;
-    std::vector<uint32_t> suelo; //ids
+    std::vector<uint32_t> suelo;  // ids
     std::vector<uint32_t> decoracion;
     std::vector<uint32_t> techo;
 };

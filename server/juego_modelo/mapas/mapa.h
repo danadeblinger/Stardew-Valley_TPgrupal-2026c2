@@ -10,14 +10,14 @@
 #include "server/juego_modelo/hitbox.h"
 #include "server/juego_modelo/mapas/tile.h"
 
-enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANIA};
+enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANIA };
 
 
 // Donde aparece un enemigo al crearse el mundo de este mapa
 struct SpawnEnemigo {
     TipoEnemigo tipo;
-    TipoLlama llama; // solo importa para la calavera
-    Posicion posicion; 
+    TipoLlama llama;  // solo importa para la calavera
+    Posicion posicion;
 };
 
 class Mapa {
@@ -36,26 +36,27 @@ private:
 
 public:
     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-         std::vector<Tile> tiles, std::vector<Posicion> apariciones, 
+         std::vector<Tile> tiles, std::vector<Posicion> apariciones,
          std::vector<SpawnEnemigo> spawns_enemigos);
 
     const std::string& obtener_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;
     bool es_granja() const;
-   
+
     bool esta_dentro_de_los_limites(const Hitbox& hitbox) const;
     bool tile_esta_dentro_de_los_limites(uint16_t tile_x, uint16_t tile_y) const;
-    
+
     // true si la hitbox entra en el mapa y pisa solo tiles transitables
     bool puede_ocupar(const Hitbox& hitbox) const;
-   
+
     // Métodos para interactuar con los tiles (cavar, plantar)
     const Tile& get_tile(uint16_t tile_x, uint16_t tile_y) const;
-    void establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo, bool es_plantable);
-   
+    void establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                          bool es_plantable);
+
     std::size_t cantidad_de_apariciones() const;
     Posicion get_aparicion(std::size_t indice) const;
-   
+
     MapaDatosDTO get_dto() const;
 };
 

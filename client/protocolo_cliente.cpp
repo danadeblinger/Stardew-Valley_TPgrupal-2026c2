@@ -218,14 +218,14 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     mapa.alto_tiles = recibir_uint16();
 
     uint32_t tam_suelo = recibir_uint32();
-    mapa.suelo.reserve(tam_suelo); // Reservamos memoria previa
+    mapa.suelo.reserve(tam_suelo);  
     for (uint32_t i = 0; i < tam_suelo; ++i) {
-        mapa.suelo.push_back(recibir_uint32()); 
+        mapa.suelo.push_back(recibir_uint32());
     }
 
     uint32_t tam_decoracion = recibir_uint32();
     mapa.decoracion.reserve(tam_decoracion);
-    for (uint32_t  i = 0; i < tam_decoracion; ++i) {
+    for (uint32_t i = 0; i < tam_decoracion; ++i) {
         mapa.decoracion.push_back(recibir_uint32());
     }
     uint32_t tam_techo = recibir_uint32();

@@ -1,23 +1,27 @@
 #include "catalogo_tiles.h"
+
 #include <filesystem>
 #include <stdexcept>
+
 #include <toml++/toml.hpp>
 
 CatalogoTiles::CatalogoTiles() {
     suelos = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/tileset.toml", "suelo");
-    decoraciones = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/decoraciones_ambiente.toml", "decoracion_ambiente");
+    decoraciones = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/decoraciones_ambiente.toml",
+                                "decoracion_ambiente");
 }
 
-std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta, const std::string& clave) {
+std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,
+                                                                   const std::string& clave) {
     std::unordered_map<uint32_t, InfoTile> resultado;
-   
- 
+
+
     toml::table config = toml::parse_file(ruta);
     if (const toml::array* lista = config[clave].as_array()) {
-        for (const auto& nodo : *lista) {
+        for (const auto& nodo: *lista) {
             const auto& t = *nodo.as_table();
             InfoTile info_tile;
-            
+
             info_tile.id = static_cast<uint32_t>(t["id"].value_or(0));
             info_tile.nombre = t["nombre"].value_or("");
             info_tile.imagen = t["imagen"].value_or("");

@@ -6,24 +6,29 @@
 #include <string_view>
 #include <vector>
 
-#include <toml++/toml.hpp>  
+#include <toml++/toml.hpp>
 
+#include "common/catalogo_tiles.h"
 #include "mapas/mapa.h"
-#include "common/catalogo_tiles.h" 
 
-// En el archivo las coordenadas y medidas estan en tiles; el Mapa trabaja en pixeles, realizamos la conversion aca.
+// En el archivo las coordenadas y medidas estan en tiles; el Mapa trabaja en pixeles, realizamos la
+// conversion aca.
 
 class LectorMapa {
 private:
-    const CatalogoTiles& catalogo;   
+    const CatalogoTiles& catalogo;
     float leer_numero(const toml::table& tabla, std::string_view clave) const;
-    
-    std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave, uint16_t ancho, uint16_t alto) const; 
-    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& decoracion,const std::vector<uint32_t>& techo, uint16_t ancho, uint16_t alto) const;                    
 
-    
+    std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave,
+                                    uint16_t ancho, uint16_t alto) const;
+    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo,
+                                  const std::vector<uint32_t>& decoracion,
+                                  const std::vector<uint32_t>& techo, uint16_t ancho,
+                                  uint16_t alto) const;
+
+
     std::vector<Posicion> leer_apariciones(const toml::table& config) const;
- 
+
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;
     TipoEnemigo leer_tipo_enemigo(const std::string& nombre) const;
     TipoLlama leer_tipo_llama(const std::string& nombre) const;
@@ -32,5 +37,5 @@ public:
     explicit LectorMapa(const CatalogoTiles& catalogo);
     Mapa leer(const std::string& ruta) const;
 };
- 
+
 #endif

@@ -4,7 +4,7 @@
 #include <cstdint>
 
 struct Tile {
-    uint32_t id_suelo =0;
+    uint32_t id_suelo = 0;
     uint32_t id_decoracion = 0;
     uint32_t id_techos = 0;
 

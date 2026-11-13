@@ -4,10 +4,9 @@
 #include <string>
 #include <unordered_map>
 
+#include "common/catalogo_tiles.h"
 #include "common/common_dtos.h"
 #include "mapas/mapa.h"
-
-#include "common/catalogo_tiles.h"
 // Dueño de los mapas del juego. Se carga una vez al arrancar el servidor
 class GestorMapas {
 private:

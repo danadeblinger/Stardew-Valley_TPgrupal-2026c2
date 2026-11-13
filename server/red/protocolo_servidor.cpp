@@ -261,16 +261,23 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     enviar_string(mapa.nombre);
     enviar_uint16(mapa.ancho_tiles);
     enviar_uint16(mapa.alto_tiles);
-    for (const TipoTerreno tile: mapa.terreno) {
-        enviar_uint8(static_cast<std::uint8_t>(tile));
+    
+    //Enviamos la capa de suelo
+    enviar_uint32(static_cast<std::uint32_t>(mapa.suelo.size()));
+    for (const std::uint32_t id_suelo : mapa.suelo) {
+        enviar_uint32(id_suelo);
     }
-    enviar_uint16(static_cast<std::uint16_t>(mapa.objetos.size()));
-    for (const ObjetoMapaDTO& objeto: mapa.objetos) {
-        enviar_uint8(static_cast<std::uint8_t>(objeto.tipo));
-        enviar_float(objeto.x);
-        enviar_float(objeto.y);
-        enviar_float(objeto.ancho);
-        enviar_float(objeto.alto);
+
+    // Enviamos la capa de decoracion
+    enviar_uint32(static_cast<std::uint32_t>(mapa.decoracion.size()));
+    for (const std::uint32_t id_decoracion : mapa.decoracion) {
+        enviar_uint32(id_decoracion);
+    }
+
+    // Enviamos la capa de techos/copas
+    enviar_uint32(static_cast<std::uint32_t>(mapa.techo.size()));
+    for (const std::uint32_t id_techo : mapa.techo) {
+        enviar_uint32(id_techo);
     }
 }
 
@@ -341,9 +348,10 @@ void ProtocoloServidor::enviar_objeto_eliminado(const ObjetoEliminadoMensaje& me
 
 void ProtocoloServidor::enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::TERRENO_ACTUALIZADO);
+    enviar_uint32(mensaje.nuevo_id_suelo);
     enviar_uint16(mensaje.tile_x);
     enviar_uint16(mensaje.tile_y);
-    enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo));
+    
 }
 
 void ProtocoloServidor::enviar_accion_realizada(const AccionRealizadaMensaje& mensaje) {

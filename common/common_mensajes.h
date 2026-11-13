@@ -198,5 +198,5 @@ using MensajeServidor =
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
                      AccionRealizadaMensaje, FinDiaMensaje>;
-    
+
 #endif
