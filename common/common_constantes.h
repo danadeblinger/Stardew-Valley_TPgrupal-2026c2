@@ -128,9 +128,7 @@ constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
-constexpr const char* NOMBRE_MAPA_INICIAL = "caverna_1";
-
-
+constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
 constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;
@@ -158,5 +156,8 @@ constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
 
+constexpr std::uint16_t VIDA_INICIAL_JUGADOR = 1000;
+constexpr std::uint16_t ENERGIA_INICIAL_JUGADOR = 100;
 
+// float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

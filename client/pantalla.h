@@ -40,6 +40,10 @@ public:
 
     virtual void registrar_accion(const AccionRealizadaMensaje&) {}
 
+    virtual void actualizar_inventario(const InventarioDTO&) {}
+
+    virtual void seleccionar_slot(int) {}
+
     virtual void establecer_mapa(const MapaDatosDTO&) {}
 
     virtual void dibujar() = 0;
