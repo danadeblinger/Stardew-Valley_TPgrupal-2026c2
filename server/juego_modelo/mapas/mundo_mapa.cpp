@@ -444,7 +444,6 @@ bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCl
                                                           "Solo puedes cavar en la granja."});
         return false;
     }
-
     const Posicion& posicion = zona.get_posicion();
     uint16_t tile_x = static_cast<uint16_t>(posicion.get_x()) / TAMANIO_TILE;
     uint16_t tile_y = static_cast<uint16_t>(posicion.get_y()) / TAMANIO_TILE;
@@ -453,21 +452,24 @@ bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCl
         return false;
     }
 
-    if (mapa.terreno_en(tile_x, tile_y) != TipoTerreno::TIERRA) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Este suelo no se puede cavar."});
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
+
+    //Si es cero, no se puede cavar
+    if (tile.tile_al_cavar == 0) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Este suelo no se puede cavar."});
         return false;
     }
 
-    if (mapa.colisiona_con_obstaculo(zona) || interactuable_en(zona)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Aquí no se puede cavar."});
+    if (colisiona_con_interactuables(zona)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "No se puede cavar."});
         return false;
     }
 
-    mapa.establecer_terreno(tile_x, tile_y, TipoTerreno::TIERRA_CULTIVO);
-    resultado.a_mapa(mapa.obtener_nombre(),
-                     TerrenoActualizadoMensaje{TipoTerreno::TIERRA_CULTIVO, tile_x, tile_y});
+    uint32_t nuevo_id_suelo = tile.tile_al_cavar;
+
+    mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, true);
+
+    resultado.a_mapa(mapa.obtener_nombre(),TerrenoActualizadoMensaje{nuevo_id_suelo, tile_x, tile_y});
     return true;
 }
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,

@@ -169,7 +169,7 @@ struct NotificacionMensaje {
 };
 
 struct TerrenoActualizadoMensaje {
-    TipoTerreno tipo;
+    uint32_t nuevo_id_suelo;
     uint16_t tile_x;
     uint16_t tile_y;
 };
@@ -198,4 +198,5 @@ using MensajeServidor =
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
                      AccionRealizadaMensaje, FinDiaMensaje>;
+    
 #endif

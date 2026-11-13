@@ -216,25 +216,26 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     mapa.nombre = recibir_string();
     mapa.ancho_tiles = recibir_uint16();
     mapa.alto_tiles = recibir_uint16();
-    const std::size_t cantidad_tiles = static_cast<std::size_t>(mapa.ancho_tiles) * mapa.alto_tiles;
-    mapa.terreno.reserve(cantidad_tiles);
-    for (std::size_t i = 0; i < cantidad_tiles; ++i) {
-        mapa.terreno.push_back(static_cast<TipoTerreno>(recibir_uint8()));
+
+    uint32_t tam_suelo = recibir_uint32();
+    mapa.suelo.reserve(tam_suelo); // Reservamos memoria previa
+    for (uint32_t i = 0; i < tam_suelo; ++i) {
+        mapa.suelo.push_back(recibir_uint32()); 
     }
-    const std::uint16_t cantidad_objetos = recibir_uint16();
-    mapa.objetos.reserve(cantidad_objetos);
-    for (std::uint16_t i = 0; i < cantidad_objetos; ++i) {
-        ObjetoMapaDTO objeto;
-        objeto.tipo = static_cast<TipoObstaculo>(recibir_uint8());
-        objeto.x = recibir_float();
-        objeto.y = recibir_float();
-        objeto.ancho = recibir_float();
-        objeto.alto = recibir_float();
-        mapa.objetos.push_back(objeto);
+
+    uint32_t tam_decoracion = recibir_uint32();
+    mapa.decoracion.reserve(tam_decoracion);
+    for (uint32_t  i = 0; i < tam_decoracion; ++i) {
+        mapa.decoracion.push_back(recibir_uint32());
     }
+    uint32_t tam_techo = recibir_uint32();
+    mapa.techo.reserve(tam_techo);
+    for (uint32_t i = 0; i < tam_techo; ++i) {
+        mapa.techo.push_back(recibir_uint32());
+    }
+
     return mapa;
 }
-
 InventarioDTO ProtocoloCliente::recibir_inventario() {
     InventarioDTO inventario;
     inventario.capacidad_maxima = recibir_uint8();
@@ -314,9 +315,9 @@ ObjetoActualizadoMensaje ProtocoloCliente::recibir_objeto_actualizado() {
 
 TerrenoActualizadoMensaje ProtocoloCliente::recibir_terreno_actualizado() {
     TerrenoActualizadoMensaje mensaje;
+    mensaje.nuevo_id_suelo = recibir_uint32();
     mensaje.tile_x = recibir_uint16();
     mensaje.tile_y = recibir_uint16();
-    mensaje.tipo = static_cast<TipoTerreno>(recibir_uint8());
     return mensaje;
 }
 

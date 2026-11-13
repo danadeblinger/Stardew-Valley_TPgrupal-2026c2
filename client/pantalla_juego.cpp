@@ -99,6 +99,7 @@ void PantallaJuego::dibujar_proyectiles() {
 
 void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) { mapa = nuevo; }
 
+/*
 // colores hasta usar los sprites del tile set
 SDL2pp::Color PantallaJuego::color_de(TipoTerreno terreno) const {
     switch (terreno) {
@@ -149,4 +150,4 @@ void PantallaJuego::dibujar_obstaculos() {
             static_cast<int>(objeto.ancho * ESCALA_MUNDO),
             static_cast<int>(objeto.alto * ESCALA_MUNDO)));
     }
-}
+}*/

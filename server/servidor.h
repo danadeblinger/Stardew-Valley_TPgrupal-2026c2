@@ -8,9 +8,11 @@
 #include "server/red/aceptador.h"
 #include "server/red/consola_servidor.h"
 #include "server/juego_modelo/registro_objetos.h"
+#include "common/catalogo_tiles.h"
 
 class Servidor {
 private:
+    CatalogoTiles catalogo_tiles;
     GestorMapas gestor_mapas;
     RegistroObjetos registro_objetos;
     MonitorLobby lobby;

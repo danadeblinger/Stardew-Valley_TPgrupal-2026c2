@@ -7,12 +7,18 @@ colisiona = false
 id = 2
 imagen = "client/Assets/Decoraciones_ambiente/arbusto_1.png"
 colisiona = true
-
+ancho_tile = 3
+alto_tile =3
+offset_x = -1
+offset_y = -2
 
 [[decoracion_ambiente]]
 id = 3
 imagen = "client/Assets/Decoraciones_ambiente/arbusto_2.png"
 colisiona = true
+ancho_tile = 2
+alto_tile =2
+offset_y = -1
 
 
 [[decoracion_ambiente]]
@@ -25,6 +31,9 @@ colisiona = false
 id = 5
 imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol.png"
 colisiona = true
+ancho_tile = 2
+alto_tile = 3
+offset_y = -2
 
 [[decoracion_ambiente]]
 id = 6
@@ -33,8 +42,12 @@ colisiona = false
 
 [[decoracion_ambiente]]
 id = 7
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol_1.png"
+imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol_2.png"
 colisiona = true
+ancho_tile = 3
+alto_tile = 3
+offset_x = -1
+offset_y = -2
 
 [[decoracion_ambiente]]
 id = 8
@@ -45,7 +58,9 @@ colisiona = false
 id = 9
 imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol_2.png"
 colisiona = true
-
+ancho_tile = 1
+alto_tile = 2
+offset_y = -1
 
 [[decoracion_ambiente]]
 id = 10
