@@ -20,7 +20,7 @@ std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento) {
     mensaje.casillero = casillero_seleccionado;
     mensaje.x_tile = static_cast<std::uint16_t>(evento.button.x / lado_tile);
     mensaje.y_tile = static_cast<std::uint16_t>(evento.button.y / lado_tile);
-    std::cerr << "click tile (" << mensaje.x_tile << "," << mensaje.y_tile
-        << ") casillero " << static_cast<int>(mensaje.casillero) << '\n';
     return mensaje;
 }
+
+std::uint8_t TraductorClick::get_casillero() const { return casillero_seleccionado; }

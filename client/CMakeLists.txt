@@ -1,14 +1,12 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
-    cliente_evento.cpp
     main.cpp
     pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
     PUBLIC
     cliente.h
-    cliente_evento.h
     pantalla.h
     pantalla_titulo.h
     pantalla_juego.h

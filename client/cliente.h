@@ -42,6 +42,9 @@ private:
     void procesar_eventos();
     void dibujar_frame(SDL2pp::Renderer& renderizador);
     std::queue<MensajeServidor> obtener_mensajes();
+
+    bool es_pedido_de_salida(const SDL_Event& evento) const;
+
 public:
     Cliente(const char* hostname, const char* puerto);
     Cliente(const Cliente&) = delete;
