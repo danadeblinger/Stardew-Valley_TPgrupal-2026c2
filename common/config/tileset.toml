@@ -1,5 +1,3 @@
-# Catálogo de Tiles Final (Actualizado con nuevas paredes)
-
 [[tile]]
 id = 1
 imagen = "client/Assets/Tiles/suelo_1/1.png"
@@ -2627,7 +2625,6 @@ plantable = false
 
 [[tile]]
 id = 437
-nombre = "pared_caverna_55"
 imagen = "client/Assets/Tiles/paredes/437.png"
 transitable = false
 
