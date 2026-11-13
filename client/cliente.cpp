@@ -8,7 +8,6 @@
 #include <thread>
 #include <utility>
 
-#include "cliente_evento.h"
 #include "pantalla_juego.h"
 #include "pantalla_titulo.h"
 
@@ -163,20 +162,17 @@ void Cliente::ejecutar(bool unirse_a_partida) {
 void Cliente::procesar_eventos() {
     SDL_Event evento;
     while (SDL_PollEvent(&evento)) {
-        const EventoMovimiento resultado = procesar_evento(evento);
-        if (resultado.movimiento == Movimiento::SALIR) {
+        if (es_pedido_de_salida(evento)) {
             en_ejecucion = false;
             return;
         }
-        if (resultado.slot_seleccionado != -1) {
-            this->pantallaActual->seleccionar_slot(resultado.slot_seleccionado);
-        }
         if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
-            this->enviar_accion(*accion);
+            enviar_accion(*accion);
         }
         if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
-            this->enviar_accion(*accion);
+            enviar_accion(*accion);
         }
+        pantallaActual->seleccionar_slot(traductor.get_casillero());
     }
 }
 
@@ -191,3 +187,8 @@ void Cliente::dibujar_frame(SDL2pp::Renderer& renderizador) {
 void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }
 
 void Cliente::enviar_accion(const AccionCliente& accion) { protocolo.enviar_accion(accion); }
+
+bool Cliente::es_pedido_de_salida(const SDL_Event& evento) const {
+    return evento.type == SDL_QUIT ||
+        (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE);
+}
