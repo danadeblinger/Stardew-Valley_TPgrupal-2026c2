@@ -8,5 +8,4 @@ target_sources(taller_server
     proyectil.h
     mapa.h
     mundo_mapa.h
-    tile.h
 )

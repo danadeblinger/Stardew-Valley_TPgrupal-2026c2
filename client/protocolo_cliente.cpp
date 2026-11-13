@@ -185,8 +185,6 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_regalo_recibido();
         case OpcodeSC::RESULTADO_REGALO:
             return recibir_resultado_regalo();
-        case OpcodeSC::FIN_DIA:
-            return recibir_fin_dia_mensaje();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -194,12 +192,9 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
 
 JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
-    snapshot.dia_actual = recibir_uint32();
-    snapshot.hora_actual = recibir_uint8();
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();
-    snapshot.animales = recibir_animales();
     return snapshot;
 }
 
@@ -216,26 +211,25 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     mapa.nombre = recibir_string();
     mapa.ancho_tiles = recibir_uint16();
     mapa.alto_tiles = recibir_uint16();
-
-    uint32_t tam_suelo = recibir_uint32();
-    mapa.suelo.reserve(tam_suelo);  
-    for (uint32_t i = 0; i < tam_suelo; ++i) {
-        mapa.suelo.push_back(recibir_uint32());
+    const std::size_t cantidad_tiles = static_cast<std::size_t>(mapa.ancho_tiles) * mapa.alto_tiles;
+    mapa.terreno.reserve(cantidad_tiles);
+    for (std::size_t i = 0; i < cantidad_tiles; ++i) {
+        mapa.terreno.push_back(static_cast<TipoTerreno>(recibir_uint8()));
     }
-
-    uint32_t tam_decoracion = recibir_uint32();
-    mapa.decoracion.reserve(tam_decoracion);
-    for (uint32_t i = 0; i < tam_decoracion; ++i) {
-        mapa.decoracion.push_back(recibir_uint32());
+    const std::uint16_t cantidad_objetos = recibir_uint16();
+    mapa.objetos.reserve(cantidad_objetos);
+    for (std::uint16_t i = 0; i < cantidad_objetos; ++i) {
+        ObjetoMapaDTO objeto;
+        objeto.tipo = static_cast<TipoObstaculo>(recibir_uint8());
+        objeto.x = recibir_float();
+        objeto.y = recibir_float();
+        objeto.ancho = recibir_float();
+        objeto.alto = recibir_float();
+        mapa.objetos.push_back(objeto);
     }
-    uint32_t tam_techo = recibir_uint32();
-    mapa.techo.reserve(tam_techo);
-    for (uint32_t i = 0; i < tam_techo; ++i) {
-        mapa.techo.push_back(recibir_uint32());
-    }
-
     return mapa;
 }
+
 InventarioDTO ProtocoloCliente::recibir_inventario() {
     InventarioDTO inventario;
     inventario.capacidad_maxima = recibir_uint8();
@@ -264,21 +258,6 @@ std::vector<ProyectilDTO> ProtocoloCliente::recibir_proyectiles() {
         proyectiles.push_back(proyectil);
     }
     return proyectiles;
-}
-
-std::vector<AnimalDTO> ProtocoloCliente::recibir_animales() {
-    std::vector<AnimalDTO> animales;
-    const std::uint16_t cantidad = recibir_uint16();
-    for (std::uint16_t i = 0; i < cantidad; i++) {
-        AnimalDTO animal;
-        animal.id = recibir_uint32();
-        animal.x = recibir_float();
-        animal.y = recibir_float();
-        animal.dir = static_cast<Direccion>(recibir_uint8());
-        animal.esta_moviendose = recibir_bool();
-        animales.push_back(animal);
-    }
-    return animales;
 }
 
 InfoJugadorMensaje ProtocoloCliente::recibir_info_jugador() {
@@ -315,9 +294,9 @@ ObjetoActualizadoMensaje ProtocoloCliente::recibir_objeto_actualizado() {
 
 TerrenoActualizadoMensaje ProtocoloCliente::recibir_terreno_actualizado() {
     TerrenoActualizadoMensaje mensaje;
-    mensaje.nuevo_id_suelo = recibir_uint32();
     mensaje.tile_x = recibir_uint16();
     mensaje.tile_y = recibir_uint16();
+    mensaje.tipo = static_cast<TipoTerreno>(recibir_uint8());
     return mensaje;
 }
 
@@ -356,11 +335,5 @@ ResultadoRegaloMensaje ProtocoloCliente::recibir_resultado_regalo() {
     ResultadoRegaloMensaje mensaje;
     mensaje.aceptado = recibir_bool();
     mensaje.nombre_destinatario = recibir_string();
-    return mensaje;
-}
-
-FinDiaMensaje ProtocoloCliente::recibir_fin_dia_mensaje() {
-    FinDiaMensaje mensaje;
-    mensaje.motivo = recibir_string();
     return mensaje;
 }

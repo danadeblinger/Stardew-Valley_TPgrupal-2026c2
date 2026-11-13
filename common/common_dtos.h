@@ -8,13 +8,20 @@
 #include "common_constantes.h"
 #include "common_direccion.h"
 
+struct ObjetoMapaDTO {
+    TipoObstaculo tipo;
+    float x;
+    float y;
+    float ancho;
+    float alto;
+};
+
 struct MapaDatosDTO {
     std::string nombre;
     std::uint16_t ancho_tiles = 0;
     std::uint16_t alto_tiles = 0;
-    std::vector<uint32_t> suelo;  // ids
-    std::vector<uint32_t> decoracion;
-    std::vector<uint32_t> techo;
+    std::vector<TipoTerreno> terreno;  // ancho * alto, fila por fila
+    std::vector<ObjetoMapaDTO> objetos;
 };
 
 struct CasilleroDTO {
@@ -61,11 +68,10 @@ struct ProyectilDTO {
     float y;
 };
 
-struct AnimalDTO {
-    uint32_t id;
-    float x;
-    float y;
-    Direccion dir;
-    bool esta_moviendose;
+struct ObjetoCatalogoComercianteDTO {
+    TipoObjeto id_item;
+    std::string nombre;
+    uint16_t precio;
 };
+
 #endif

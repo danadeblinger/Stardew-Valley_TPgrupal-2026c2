@@ -76,26 +76,6 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
     }
 }
 
-bool Juego::jugadores_estan_inconscientes() const {
-    if (jugadores.empty()) {
-        return false;
-    }
-    for (const auto& [id, jugador]: jugadores) {
-        if (!jugador.esta_inconsciente()) {
-            return false;
-        }
-    }
-    return true;
-}
-
-/*
-bool Juego::todos_confirmaron() const {
-    if (jugadores.empty()) {
-        return false;
-    }
-
-    return confirmaron_fin_dia.size() == jugadores.size();
-}*/
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
     const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
@@ -305,7 +285,7 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
 }
 
 ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
-                                          uint16_t y_tile) {
+    uint16_t y_tile) {
     ResultadoAccionCliente resultado;
     const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
@@ -321,8 +301,10 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
             slot ? registro_objetos.get_herramienta(slot->objeto) : nullptr;
     if (herramienta == nullptr) {
         // poner las decoraciones y plantar semillas
-        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                    "Ese objeto no se puede usar acá."});
+        resultado.a_jugador(id_jugador, MensajeChat{
+            TipoChat::ERROR, "ERROR",
+            "Ese objeto no se puede usar acá."
+        });
         return resultado;
     }
     jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
@@ -442,8 +424,6 @@ std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
 
 JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     JuegoSnapshot snapshot;
-    snapshot.dia_actual = reloj.get_dia();
-    snapshot.hora_actual = reloj.get_hora();
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() == nombre_mapa) {
             snapshot.jugadores.push_back(jugador.get_jugador_dto());
@@ -453,7 +433,6 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     if (it != mundos_activos.end()) {
         snapshot.enemigos = it->second.get_enemigos_dto();
         snapshot.proyectiles = it->second.get_proyectiles_dto();
-        snapshot.animales = it->second.get_animales_dto();
     }
     return snapshot;
 }
@@ -471,27 +450,8 @@ std::vector<std::string> Juego::nombres_mapas() const {
 ResultadoAccionCliente Juego::actualizar(float delta_time) {
     ResultadoAccionCliente resultado;
 
-    bool estaba_detenido = reloj.esta_detenido();
-    reloj.actualizar(delta_time);
-
-    // Si antes no estaba detenido y ahora si es porque se llego al fin del dia
-    if (!estaba_detenido && reloj.esta_detenido()) {
-        resultado.a_todos(FinDiaMensaje{
-                "El día terminó. Son las 2:00 AM. Cliquee OK para empezar un nuevo día."});
-        return resultado;
-    }
-
-    if (!reloj.esta_detenido()) {
-        for (auto& [nombre_mapa, mundo]: mundos_activos) {
-            mundo.actualizar(delta_time, jugadores, resultado);
-        }
-
-        if (jugadores_estan_inconscientes()) {
-            reloj.detener();
-            resultado.a_todos(
-                    FinDiaMensaje{"El día terminó porque todos los jugadores están inconscientes. "
-                                  "Cliquee OK para empezar un nuevo día."});
-        }
+    for (auto& [nombre_mapa, mundo]: mundos_activos) {
+        mundo.actualizar(delta_time, jugadores, resultado);
     }
 
     return resultado;
