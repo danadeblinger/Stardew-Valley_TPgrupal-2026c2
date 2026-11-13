@@ -5,6 +5,7 @@
 Mineral::Mineral(uint32_t id, const Hitbox& hitbox, TipoObjeto tipo_recurso,
                  uint8_t golpes_totales):
         Interactuable(id, TipoInteractuable::MINERAL, tipo_recurso, false, hitbox),
+        tipo_recurso(tipo_recurso),
         golpes_actuales(0),
         golpes_totales(golpes_totales),
         roto(false) {}

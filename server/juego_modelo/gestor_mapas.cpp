@@ -9,26 +9,23 @@
 #include "lector_mapa.h"
 
 
-GestorMapas::GestorMapas(const std::string& directorio, const CatalogoTiles& catalogo):
-        mapas(), catalogo(catalogo) {
-    cargar_mapas(directorio);
-}
+GestorMapas::GestorMapas(const std::string& directorio) { cargar_mapas(directorio); }
 
 void GestorMapas::cargar_mapas(const std::string& directorio) {
-    std::filesystem::path ruta_caverna = std::filesystem::path(directorio) / "caverna.toml";
-
-    if (!std::filesystem::exists(ruta_caverna)) {
-        throw std::runtime_error("No se encontró el archivo de la caverna en: " +
-                                 ruta_caverna.string());
+    if (!std::filesystem::is_directory(directorio)) {
+        throw std::runtime_error("No existe el directorio de mapas: " + directorio);
     }
 
-    const LectorMapa lector(catalogo);
-    Mapa mapa = lector.leer(ruta_caverna.string());
-
-    const std::string nombre = mapa.obtener_nombre();
-    mapas.emplace(nombre, std::move(mapa));
+    const LectorMapa lector;
+    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
+        if (!entrada.is_regular_file() || entrada.path().extension() != ".toml") {
+            continue;
+        }
+        Mapa mapa = lector.leer(entrada.path().string());
+        const std::string nombre = mapa.obtener_nombre();
+        mapas.emplace(nombre, std::move(mapa));
+    }
 }
-
 
 const Mapa& GestorMapas::obtener_mapa(const std::string& nombre) const {
     const auto it = mapas.find(nombre);

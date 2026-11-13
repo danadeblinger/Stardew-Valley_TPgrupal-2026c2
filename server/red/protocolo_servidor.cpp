@@ -173,8 +173,6 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
                     enviar_accion_realizada(m);
                 } else if constexpr (std::is_same_v<T, NotificacionMensaje>) {
                     enviar_notificacion(m);
-                } else if constexpr (std::is_same_v<T, FinDiaMensaje>) {
-                    enviar_fin_dia(m);
                 }
             },
             mensaje);
@@ -225,25 +223,12 @@ void ProtocoloServidor::enviar_proyectiles(const std::vector<ProyectilDTO>& proy
         enviar_float(proyectil.y);
     }
 }
-void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) {
-    enviar_uint16(static_cast<std::uint16_t>(animales.size()));
-    for (const AnimalDTO& animal: animales) {
-        enviar_uint32(animal.id);
-        enviar_float(animal.x);
-        enviar_float(animal.y);
-        enviar_uint8(static_cast<std::uint8_t>(animal.dir));
-        enviar_bool(animal.esta_moviendose);
-    }
-}
 
 void ProtocoloServidor::enviar_snapshot(const JuegoSnapshot& snapshot) {
     enviar_opcode_sc(OpcodeSC::SNAPSHOT);
-    enviar_uint32(snapshot.dia_actual);
-    enviar_uint8(snapshot.hora_actual);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
     enviar_proyectiles(snapshot.proyectiles);
-    enviar_animales(snapshot.animales);
 }
 
 
@@ -261,23 +246,16 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     enviar_string(mapa.nombre);
     enviar_uint16(mapa.ancho_tiles);
     enviar_uint16(mapa.alto_tiles);
-    
-    //Enviamos la capa de suelo
-    enviar_uint32(static_cast<std::uint32_t>(mapa.suelo.size()));
-    for (const std::uint32_t id_suelo : mapa.suelo) {
-        enviar_uint32(id_suelo);
+    for (const TipoTerreno tile: mapa.terreno) {
+        enviar_uint8(static_cast<std::uint8_t>(tile));
     }
-
-    // Enviamos la capa de decoracion
-    enviar_uint32(static_cast<std::uint32_t>(mapa.decoracion.size()));
-    for (const std::uint32_t id_decoracion : mapa.decoracion) {
-        enviar_uint32(id_decoracion);
-    }
-
-    // Enviamos la capa de techos/copas
-    enviar_uint32(static_cast<std::uint32_t>(mapa.techo.size()));
-    for (const std::uint32_t id_techo : mapa.techo) {
-        enviar_uint32(id_techo);
+    enviar_uint16(static_cast<std::uint16_t>(mapa.objetos.size()));
+    for (const ObjetoMapaDTO& objeto: mapa.objetos) {
+        enviar_uint8(static_cast<std::uint8_t>(objeto.tipo));
+        enviar_float(objeto.x);
+        enviar_float(objeto.y);
+        enviar_float(objeto.ancho);
+        enviar_float(objeto.alto);
     }
 }
 
@@ -348,10 +326,9 @@ void ProtocoloServidor::enviar_objeto_eliminado(const ObjetoEliminadoMensaje& me
 
 void ProtocoloServidor::enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::TERRENO_ACTUALIZADO);
-    enviar_uint32(mensaje.nuevo_id_suelo);
     enviar_uint16(mensaje.tile_x);
     enviar_uint16(mensaje.tile_y);
-    
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo));
 }
 
 void ProtocoloServidor::enviar_accion_realizada(const AccionRealizadaMensaje& mensaje) {
@@ -365,9 +342,4 @@ void ProtocoloServidor::enviar_notificacion(const NotificacionMensaje& mensaje) 
     enviar_opcode_sc(OpcodeSC::NOTIFICACION);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.notif));
     enviar_uint32(mensaje.id_objeto);
-}
-
-void ProtocoloServidor::enviar_fin_dia(const FinDiaMensaje& mensaje) {
-    enviar_opcode_sc(OpcodeSC::FIN_DIA);
-    enviar_string(mensaje.motivo);
 }

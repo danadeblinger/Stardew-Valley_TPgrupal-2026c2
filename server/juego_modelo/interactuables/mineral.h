@@ -7,6 +7,7 @@
 
 class Mineral: public Interactuable {
 private:
+    TipoObjeto tipo_recurso;
     uint8_t golpes_actuales;
     uint8_t golpes_totales;
     bool roto;

@@ -24,8 +24,7 @@ class Interactuable {
 protected:
     uint32_t id;
     TipoInteractuable tipo;
-    TipoObjeto subtipo;  // NINGUNO si no corresponde. Para los cultivos, subtipo refiere al objeto
-                         // que se obtiene al cosecharlo
+    TipoObjeto subtipo;  // NINGUNO si no corresponde
     bool bloquea_paso;
 
     Hitbox hitbox;
