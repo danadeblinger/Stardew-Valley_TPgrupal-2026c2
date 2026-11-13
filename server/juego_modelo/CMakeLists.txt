@@ -11,6 +11,7 @@ target_sources(taller_server
     registro_objetos.cpp
     resultado_accion_cliente.cpp
     RNG.cpp
+    reloj.cpp
     PUBLIC
     # .h files
     casillero.h
@@ -25,6 +26,7 @@ target_sources(taller_server
     registro_objetos.h
     resultado_accion_cliente.h
     RNG.h
+    reloj.h
 )
 add_subdirectory(herramientas)
 add_subdirectory(interactuables)

@@ -95,9 +95,7 @@ void Protocolo::enviar_opcode_sc(OpcodeSC opcode) {
     enviar_uint8(static_cast<std::uint8_t>(opcode));
 }
 
-void Protocolo::enviar_uint8(std::uint8_t valor) { 
-    enviar_o_lanzar(&valor, sizeof(valor)); 
-}
+void Protocolo::enviar_uint8(std::uint8_t valor) { enviar_o_lanzar(&valor, sizeof(valor)); }
 
 void Protocolo::enviar_uint16(std::uint16_t valor) {
     const std::uint16_t valor_red = htons(valor);

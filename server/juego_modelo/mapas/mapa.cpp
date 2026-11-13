@@ -5,18 +5,18 @@
 #include <stdexcept>
 #include <utility>
 
+
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-    std::vector<TipoTerreno> terreno, std::vector<Obstaculo> obstaculos,
-    std::vector<Posicion> apariciones, std::vector<SpawnEnemigo> spawns_enemigos):
+           std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+           std::vector<SpawnEnemigo> spawns_enemigos):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
         alto_tiles(alto_tiles),
-        terreno(std::move(terreno)),
-        obstaculos(std::move(obstaculos)),
+        tiles(std::move(tiles)),
         apariciones(std::move(apariciones)),
         spawns_enemigos(std::move(spawns_enemigos)) {
-    if (this->terreno.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
+    if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre +
                                     "': la cantidad de tiles no coincide con ancho x alto");
     }
@@ -26,16 +26,6 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
     }
 }
 
-bool Mapa::es_transitable(TipoTerreno terreno) const {
-    switch (terreno) {
-        case TipoTerreno::AGUA:
-        case TipoTerreno::PARED_CABANIA:
-        case TipoTerreno::PARED_CAVERNA:
-            return false;
-        default:
-            return true;
-    }
-}
 
 const std::string& Mapa::obtener_nombre() const { return nombre; }
 
@@ -58,34 +48,36 @@ bool Mapa::esta_dentro_de_los_limites(const Hitbox& hitbox) const {
 bool Mapa::tile_esta_dentro_de_los_limites(uint16_t tile_x, uint16_t tile_y) const {
     return tile_x < ancho_tiles && tile_y < alto_tiles;
 }
-TipoTerreno Mapa::terreno_en(uint16_t tile_x, uint16_t tile_y) const {
-    return terreno[static_cast<std::size_t>(tile_y) * ancho_tiles +
-                   static_cast<std::size_t>(tile_x)];
+
+const Tile& Mapa::get_tile(uint16_t tile_x, uint16_t tile_y) const {
+    return tiles[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)];
 }
 
-void Mapa::establecer_terreno(uint16_t tile_x, uint16_t tile_y, TipoTerreno nuevo_terreno) {
-    terreno[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)] =
-            nuevo_terreno;
+void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                            bool es_plantable) {
+    Tile& tile = tiles[static_cast<std::size_t>(tile_y) * ancho_tiles +
+                       static_cast<std::size_t>(tile_x)];
+    tile.id_suelo = nuevo_id_suelo;
+    tile.plantable = es_plantable;
 }
 
-// Comprueba que todos los tiles que ocupa la hitbox sean transitables.
-// Hay que llamarla despues de esta_dentro_de_los_limites (asi los indices son validos).
+// Comprueba que todos los tiles que ocupa la hitbox no tengan colisión.
 bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
     const Posicion& posicion = hitbox.get_posicion();
 
-    const uint16_t tile_x_inicial = static_cast<int>(posicion.get_x() / TAMANIO_TILE);
-    const uint16_t tile_y_inicial = static_cast<int>(posicion.get_y() / TAMANIO_TILE);
+    const uint16_t tile_x_inicial = static_cast<uint16_t>(posicion.get_x() / TAMANIO_TILE);
+    const uint16_t tile_y_inicial = static_cast<uint16_t>(posicion.get_y() / TAMANIO_TILE);
 
-    // Ultimo tile ocupado. El -1 evita contar el tile siguiente cuando el borde de la hitbox
-    // coincide justo con el comienzo de ese tile.
-    const uint16_t tile_x_final =
-            static_cast<int>(std::ceil((posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) - 1;
-    const uint16_t tile_y_final =
-            static_cast<int>(std::ceil((posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) - 1;
+    const uint16_t tile_x_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) -
+                                  1;
+    const uint16_t tile_y_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) -
+                                  1;
 
     for (uint16_t tile_y = tile_y_inicial; tile_y <= tile_y_final; ++tile_y) {
         for (uint16_t tile_x = tile_x_inicial; tile_x <= tile_x_final; ++tile_x) {
-            if (!es_transitable(terreno_en(tile_x, tile_y))) {
+            if (get_tile(tile_x, tile_y).colision) {
                 return false;
             }
         }
@@ -93,15 +85,8 @@ bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
     return true;
 }
 
-bool Mapa::colisiona_con_obstaculo(const Hitbox& hitbox) const {
-    return std::any_of(obstaculos.begin(), obstaculos.end(), [&hitbox](const Obstaculo& obstaculo) {
-        return hitbox.colisiona_con(obstaculo.hitbox);
-    });
-}
-
 bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
-    return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox) &&
-           !colisiona_con_obstaculo(hitbox);
+    return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox);
 }
 
 std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
@@ -113,13 +98,16 @@ MapaDatosDTO Mapa::get_dto() const {
     dto.nombre = nombre;
     dto.ancho_tiles = ancho_tiles;
     dto.alto_tiles = alto_tiles;
-    dto.terreno = terreno;
-    dto.objetos.reserve(obstaculos.size());
-    for (const Obstaculo& obstaculo: obstaculos) {
-        const Posicion& posicion = obstaculo.hitbox.get_posicion();
-        ObjetoMapaDTO objeto_dto{obstaculo.tipo, posicion.get_x(), posicion.get_y(),
-            obstaculo.hitbox.get_ancho(), obstaculo.hitbox.get_alto()};
-        dto.objetos.push_back(objeto_dto);
+
+    dto.suelo.reserve(tiles.size());
+    dto.decoracion.reserve(tiles.size());
+    dto.techo.reserve(tiles.size());
+
+    for (const auto& tile: tiles) {
+        dto.suelo.push_back(tile.id_suelo);
+        dto.decoracion.push_back(tile.id_decoracion);
+        dto.techo.push_back(tile.id_techos);
     }
+
     return dto;
 }
