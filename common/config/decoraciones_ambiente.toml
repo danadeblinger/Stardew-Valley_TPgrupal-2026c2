@@ -23,13 +23,13 @@ offset_y = -1
 
 [[decoracion_ambiente]]
 id = 4
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/copa_arbol.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol.png"
 colisiona = false
 
 
 [[decoracion_ambiente]]
 id = 5
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol.png"
 colisiona = true
 ancho_tile = 2
 alto_tile = 3
@@ -37,12 +37,12 @@ offset_y = -2
 
 [[decoracion_ambiente]]
 id = 6
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/copa_arbol_1.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_1.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 7
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_2.png"
 colisiona = true
 ancho_tile = 3
 alto_tile = 3
@@ -51,12 +51,12 @@ offset_y = -2
 
 [[decoracion_ambiente]]
 id = 8
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/copa_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_2.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 9
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/tronco_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_2.png"
 colisiona = true
 ancho_tile = 1
 alto_tile = 2
@@ -64,58 +64,58 @@ offset_y = -1
 
 [[decoracion_ambiente]]
 id = 10
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/deco_dungeon.png"
+imagen = "client/Assets/Decoraciones_ambiente/deco_dungeon.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 11
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/deco_dungeon_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/deco_dungeon_2.png"
 colisiona = false
 
 
 [[decoracion_ambiente]]
 id = 12
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/deco_dungeon_3.png"
+imagen = "client/Assets/Decoraciones_ambiente/deco_dungeon_3.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 13
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/deco_dungeon_4.png"
+imagen = "client/Assets/Decoraciones_ambiente/deco_dungeon_4.png"
 colisiona = false
 
 
 [[decoracion_ambiente]]
 id = 14
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/escalera_dungeon.png"
+imagen = "client/Assets/Decoraciones_ambiente/escalera_dungeon.png"
 colisiona = false
 
 
 [[decoracion_ambiente]]
 id = 15
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/flag_4.png"
+imagen = "client/Assets/Decoraciones_ambiente/flag_4.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 16
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/flores_3.png"
+imagen = "client/Assets/Decoraciones_ambiente/flores_3.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 17
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/flores_4.png"
+imagen = "client/Assets/Decoraciones_ambiente/flores_4.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 18
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/side_torch_4.png"
+imagen = "client/Assets/Decoraciones_ambiente/side_torch_4.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 19
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/torch_3.png"
+imagen = "client/Assets/Decoraciones_ambiente/torch_3.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 20
-imagen = "client/Assets/decoracion_ambientes/Decoraciones_ambiente/torch_4.png"
+imagen = "client/Assets/Decoraciones_ambiente/torch_4.png"
 colisiona = false
