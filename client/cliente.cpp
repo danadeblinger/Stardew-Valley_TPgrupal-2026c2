@@ -57,6 +57,7 @@ void Cliente::procesar_mensajes() {
             pantallaActual->actualizar_jugadores(snapshot->jugadores, this->id_jugador);
             pantallaActual->actualizar_enemigos(snapshot->enemigos);
             pantallaActual->actualizar_proyectiles(snapshot->proyectiles);
+            pantallaActual->actualizar_dia(snapshot->dia_actual);
         } else if (const AccionRealizadaMensaje* accion = std::get_if<AccionRealizadaMensaje>(&mensaje)) {
             pantallaActual->registrar_accion(*accion);
         } else if (const InventarioActualizadoMensaje* inventario =
@@ -65,6 +66,15 @@ void Cliente::procesar_mensajes() {
         } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
             // temporal hasta que exista el chat
             std::cerr << "[chat] " << chat->emisor << ": " << chat->texto << '\n';
+        } else if (const ObjetoAgregadoMensaje* agregado = std::get_if<ObjetoAgregadoMensaje>(&mensaje)) {
+            pantallaActual->agregar_objeto(*agregado);
+        } else if (const ObjetoEliminadoMensaje* eliminado = std::get_if<ObjetoEliminadoMensaje>(&mensaje)) {
+            pantallaActual->eliminar_objeto(eliminado->id_objeto);
+        } else if (const FinDiaMensaje* fin = std::get_if<FinDiaMensaje>(&mensaje)) {
+            pantallaActual->mostrar_fin_de_dia(fin->motivo);
+        } else if (const ObjetoActualizadoMensaje* actualizado =
+                    std::get_if<ObjetoActualizadoMensaje>(&mensaje)) {
+            pantallaActual->actualizar_objeto(*actualizado);
         } 
     }
 }
@@ -164,12 +174,22 @@ void Cliente::procesar_eventos() {
             en_ejecucion = false;
             return;
         }
+
+        const SDL2pp::Point camara = pantallaActual->get_camara();
+
         if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
             enviar_accion(*accion);
         }
-        if (const std::optional<AccionCliente> accion = traductor.traducir(evento)) {
+
+        if (const std::optional<AccionCliente> accion = traductor.traducir(evento, camara)) {
             enviar_accion(*accion);
         }
+
+        if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_RETURN &&
+            pantallaActual->esta_en_fin_de_dia()) {
+            enviar_accion(ConfirmarFinDiaMensaje{});
+        }
+
         pantallaActual->seleccionar_slot(traductor.get_casillero());
     }
 }

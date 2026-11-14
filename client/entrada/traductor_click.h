@@ -5,6 +5,7 @@
 #include <optional>
 
 #include <SDL2/SDL.h>
+#include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_mensajes.h"
 
@@ -16,7 +17,7 @@ private:
 
 public:
     TraductorClick();
-    std::optional<AccionCliente> traducir(const SDL_Event& evento);
+    std::optional<AccionCliente> traducir(const SDL_Event& evento, const SDL2pp::Point& camara);
     std::uint8_t get_casillero() const;
 };
 
