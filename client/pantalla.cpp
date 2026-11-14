@@ -1,8 +1,8 @@
 #include "pantalla.h"
 
-Pantalla::Pantalla(SDL2pp::Renderer& renderizador): renderizador(renderizador) {}
+Pantalla::Pantalla() = default;
 
-void Pantalla::actualizar() {}
+Pantalla::~Pantalla() = default;
 
 void Pantalla::actualizar_jugadores(const std::vector<JugadorDTO>&, std::uint32_t) {}
 
@@ -28,6 +28,8 @@ void Pantalla::establecer_mapa(const MapaDatosDTO&) {}
 
 void Pantalla::mostrar_fin_de_dia(const std::string&) {}
 
-bool Pantalla::esta_en_fin_de_dia() const { return false; }
+bool Pantalla::esta_en_fin_de_dia() const {return false;}
 
-SDL2pp::Point Pantalla::get_camara() const { return SDL2pp::Point(0, 0); }
+SDL2pp::Point Pantalla::get_camara() const {return SDL2pp::Point(0, 0);}
+
+std::vector<AccionCliente> Pantalla::tomar_acciones() {return {};}

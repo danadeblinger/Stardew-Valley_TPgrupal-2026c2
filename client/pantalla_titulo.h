@@ -1,32 +1,73 @@
 #ifndef PANTALLA_TITULO_H
 #define PANTALLA_TITULO_H
 
-#include <string>
-#include <vector>
+#include <QPushButton>
+#include <QString>
+#include <QWidget>
+#include <QPixmap>
+#include <QSize>
 
 #include "pantalla.h"
 
+namespace RutasTitulo {
+    static constexpr const char* base = "client/Assets/PantallaLobby/";
 
+    static constexpr const char* fondo = "fondo_pantalla_principal.png";
+
+    static constexpr const char* logo = "Logo.png";
+
+    static constexpr const char* btn_nueva = "btn_nueva_partida";
+    static constexpr const char* btn_cargar = "btn_cargar_partida";
+    static constexpr const char* btn_unirse = "btn_unirse_codigo";
+    static constexpr const char* btn_salir = "btn_salir";
+
+    static constexpr const char* normal = ".png";
+    static constexpr const char* hover = "_hover.png";
+    static constexpr const char* press = "_press.png";
+}
+
+enum class EstadoBoton { NORMAL, HOVER, PRESS };
+
+struct SpritesBoton {
+    QPixmap normal;
+    QPixmap hover;
+    QPixmap press;
+};
+
+struct Boton {
+    QPushButton* widget;
+    SpritesBoton sprites;
+    EstadoBoton estado;
+};
 
 class PantallaTitulo: public Pantalla {
 private:
-    SDL2pp::Texture fondo;
-    //SDL2pp::Texture titulo;
-    //SDL2pp::Texture boton_cargar;
-    //SDL2pp::Texture boton_nueva;
-    //SDL2pp::Texture boton_unirse;
-    //SDL2pp::Texture boton_salir;
+    static constexpr int ancho_inicial_ventana = 800;
+    static constexpr int alto_inicial_ventana = 600;
+    static constexpr int margen = 40;
 
-    static constexpr int margen = 10;
-    static constexpr int logo_ancho = 10;
-    static constexpr int logo_alto = 10;
-    static constexpr int boton_ancho = 10;
-    static constexpr int boton_alto = 10;
+    QWidget ventana;
+    QSize tamanio_ventana;
+    QPixmap imagen_fondo_original;
+
+    QPixmap imagen_logo;
+    Boton boton_nueva;
+    Boton boton_cargar;
+    Boton boton_unirse;
+    Boton boton_salir;
+
+    TipoPantalla siguiente = TipoPantalla::NINGUNA;
+
+    static QPixmap cargar_pixmap(const QString& ruta);
+    Boton crear_boton(const QString& nombre);
+    void actualizar_estado_boton(Boton& boton);
+    void aplicar_fondo();
+    void actualizar_botones();
 
 public:
-    explicit PantallaTitulo(SDL2pp::Renderer& renderizador);
+    PantallaTitulo();
 
-    TipoPantalla manejar_evento(const SDL_Event& evento) override;
+    TipoPantalla actualizar() override;
     void dibujar() override;
 };
 
