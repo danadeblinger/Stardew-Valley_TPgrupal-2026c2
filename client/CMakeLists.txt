@@ -1,12 +1,15 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
+    hud_oro.cpp
     main.cpp
+    pantalla.cpp
     pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
     PUBLIC
     cliente.h
+    hud_oro.h
     pantalla.h
     pantalla_titulo.h
     pantalla_juego.h
