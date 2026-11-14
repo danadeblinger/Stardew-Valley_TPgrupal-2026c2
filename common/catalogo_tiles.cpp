@@ -6,7 +6,7 @@
 #include <toml++/toml.hpp>
 
 CatalogoTiles::CatalogoTiles() {
-    suelos = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/tileset.toml", "suelo");
+    suelos = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/tileset.toml", "tile");
     decoraciones = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/decoraciones_ambiente.toml",
                                 "decoracion_ambiente");
 }
@@ -14,6 +14,7 @@ CatalogoTiles::CatalogoTiles() {
 std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,
                                                                    const std::string& clave) {
     std::unordered_map<uint32_t, InfoTile> resultado;
+
 
 
     toml::table config = toml::parse_file(ruta);
@@ -30,12 +31,12 @@ std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::st
             info_tile.al_cavar = static_cast<uint32_t>(t["al_cavar"].value_or(0));
             info_tile.ancho_tile = static_cast<uint16_t>(t["ancho_tile"].value_or(1));
             info_tile.alto_tile = static_cast<uint16_t>(t["alto_tile"].value_or(1));
-            info_tile.alto_tile = static_cast<int8_t>(t["offset_x"].value_or(0));
-            info_tile.alto_tile = static_cast<int8_t>(t["offset_y"].value_or(0));
+            info_tile.offset_x = static_cast<int8_t>(t["offset_x"].value_or(0));
+            info_tile.offset_y = static_cast<int8_t>(t["offset_y"].value_or(0));
+            
             resultado.emplace(info_tile.id, info_tile);
         }
     }
-
     return resultado;
 }
 

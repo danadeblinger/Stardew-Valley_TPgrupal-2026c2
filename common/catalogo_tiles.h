@@ -27,8 +27,7 @@ private:
     std::unordered_map<uint32_t, InfoTile> suelos;
     std::unordered_map<uint32_t, InfoTile> decoraciones;
 
-    std::unordered_map<uint32_t, InfoTile> cargar_tiles(const std::string& ruta,
-                                                        const std::string& clave);
+    std::unordered_map<uint32_t, InfoTile> cargar_tiles(const std::string& ruta,  const std::string& clave);
 
 public:
     CatalogoTiles();

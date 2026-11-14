@@ -113,11 +113,12 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
         tiles[i].id_techos = id_t;
 
 
-        const auto& info_suelo = catalogo.get_suelo(id_s);
-        tiles[i].colision = info_suelo.colisiona;
-        tiles[i].plantable = info_suelo.plantable;
-        tiles[i].tile_al_cavar = info_suelo.al_cavar;
-
+        if (id_s !=0){
+            const auto& info_suelo = catalogo.get_suelo(id_s);
+            tiles[i].colision = info_suelo.colisiona;
+            tiles[i].plantable = info_suelo.plantable;
+            tiles[i].tile_al_cavar = info_suelo.al_cavar;
+         }
         // Si este tile tiene una decoracion con colision, marcamos los tiles que ocupa esa
         // decoracion con true colision
         if (id_d != 0) {
