@@ -101,8 +101,14 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, elegir_spawn(mapa), 70,
-                                           nombre_personaje, 50);
+    auto insercion = jugadores.try_emplace(
+        id_jugador, 
+        id_jugador, 
+        elegir_spawn(mapa), 
+        70,
+        nombre_personaje, 
+        static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO))
+    );
     Jugador& jugador = insercion.first->second;
     jugador.set_mapa(nombre_mapa);
 

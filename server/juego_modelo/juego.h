@@ -13,6 +13,7 @@
 #include "registro_objetos.h"
 #include "reloj.h"
 #include "resultado_accion_cliente.h"
+#include "RNG.h"
 
 
 // Para los regalos pendientes
@@ -29,6 +30,7 @@ private:
     const RegistroObjetos& registro_objetos;
     Reloj reloj;
     std::unordered_map<uint32_t, Jugador> jugadores;
+    RNG rng;
     // std::unordered_set<uint32_t> confirmaron_fin_dia; // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
 

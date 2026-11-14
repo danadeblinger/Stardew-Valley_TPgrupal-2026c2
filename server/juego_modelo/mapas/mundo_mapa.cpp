@@ -18,7 +18,7 @@
 
 MundoMapa::MundoMapa(const Mapa& mapa):
         mapa(mapa),
-        id_item(1),
+        id_item(INICIO_ID_ITEM),
         id_npc(INICIO_ID_NPC),
         id_cultivo(INICIO_ID_CULTIVO),
         id_cofre(INICIO_ID_COFRE),
@@ -256,7 +256,7 @@ void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
         if (enemigo->debe_entregar_recompensa()) {
             const Posicion pos = enemigo->get_hitbox().get_posicion();
             if (enemigo->debe_droppear_oro()) {
-                soltar_item(TipoObjeto::MONEDA_ORO, 1, pos, resultado);
+                soltar_item(TipoObjeto::MONEDA_ORO, enemigo->sortear_oro(), pos, resultado);
             }
             if (enemigo->debe_droppear_plata()) {
                 soltar_item(TipoObjeto::PLATA, 1, pos, resultado);

@@ -135,3 +135,11 @@ JugadorDTO Jugador::get_jugador_dto() const {
 
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
+
+bool Jugador::gastar_oro(uint32_t cantidad) {
+    if (cantidad > oro) {
+        return false; 
+    }
+    oro -= cantidad;
+    return true;
+}

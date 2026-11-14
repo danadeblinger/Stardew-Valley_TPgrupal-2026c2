@@ -30,6 +30,7 @@ void Esqueleto::actualizar(float delta_time) {
     if (temporizador_resurreccion <= 0) {
         esperando_revivir = false;
         vida = max_vida;
+        recompensa_entregada = false;  // nuevo
     }
 }
 
@@ -66,6 +67,7 @@ bool Esqueleto::debe_entregar_recompensa() {
     return false;
 }
 bool Esqueleto::debe_droppear_plata() { return false; }
-bool Esqueleto::debe_droppear_oro() {
-    return true;  // aca deberiamos ver si cae en un porcentaje porque sino dropearia oro siempre
+
+bool Esqueleto::debe_droppear_oro() { 
+    return rng.evaluar_probabilidad(PROBABILIDAD_ORO_ESQUELETO); 
 }

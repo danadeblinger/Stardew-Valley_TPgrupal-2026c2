@@ -31,6 +31,7 @@ public:
     InventarioDTO get_inventario_dto() const;
 
     void gastar_energia(uint16_t costo);
+    bool gastar_oro(uint32_t cantidad);
     bool tiene_poca_energia() const;
     bool esta_grave() const;
     bool esta_inconsciente() const;
