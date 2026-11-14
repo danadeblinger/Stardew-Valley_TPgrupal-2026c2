@@ -69,6 +69,13 @@ enum class OpcodeCS : std::uint8_t {
     //           cofre         -> INVENTARIO_COFRE
     INTERACTUAR = 0x13,
 
+    // El jugador comienza a defenderse
+    // Se envia: INICIAR_DEFENSA | uint8_t casillero
+    INICIAR_DEFENSA = 0x14,
+
+    // El jugador deja de defenderse
+    DETENER_DEFENSA = 0x16,
+
     // "Ok" al final del día.
     // Se envía: CONFIRMAR_FIN_DIA |
     // Devuelve: ESPERANDO_JUGADORES a todos; cuando están todos: INICIO_DIA

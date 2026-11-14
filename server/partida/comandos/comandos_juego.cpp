@@ -94,6 +94,20 @@ ComandoUsarObjeto::ComandoUsarObjeto(uint32_t id_jugador, uint8_t casillero, uin
 ResultadoAccionCliente ComandoUsarObjeto::ejecutar(Juego& juego) {
     return juego.usar_objeto(id_jugador, casillero, x_tile, y_tile);
 }
+
+ComandoIniciarDefensa::ComandoIniciarDefensa(uint32_t id_jugador, uint8_t casillero):
+        id_jugador(id_jugador), casillero(casillero) {}
+
+ResultadoAccionCliente ComandoIniciarDefensa::ejecutar(Juego& juego) {
+    return juego.iniciar_defensa_jugador(id_jugador, casillero);
+}
+
+ComandoDetenerDefensa::ComandoDetenerDefensa(uint32_t id_jugador):
+        id_jugador(id_jugador) {}
+
+ResultadoAccionCliente ComandoDetenerDefensa::ejecutar(Juego& juego) {
+    return juego.detener_defensa_jugador(id_jugador);
+}
 /*
 ComandoConsultarCatalogo::ComandoConsultarCatalogo(uint32_t id_jugador):
         id_jugador(id_jugador) {}

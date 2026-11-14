@@ -117,6 +117,12 @@ std::optional<AccionCliente> ProtocoloServidor::recibir_accion() {
             usar.y_tile = recibir_uint16();
             return usar;
         }
+        case OpcodeCS::INICIAR_DEFENSA:
+            return IniciarDefensaMensaje{recibir_uint8()};
+        
+        case OpcodeCS::DETENER_DEFENSA:
+            return DetenerDefensaMensaje{};
+            
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }

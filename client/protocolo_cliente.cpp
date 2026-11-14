@@ -15,6 +15,11 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_detener_movimiento();
     } else if (std::holds_alternative<UsarObjetoMensaje>(accion)) {
         enviar_usar_objeto(std::get<UsarObjetoMensaje>(accion));
+    } else if (std::holds_alternative<IniciarDefensaMensaje>(accion)) {
+        enviar_uint8(static_cast<uint8_t>(OpcodeCS::INICIAR_DEFENSA));
+        enviar_uint8(std::get<IniciarDefensaMensaje>(accion).casillero);
+    } else if (std::holds_alternative<DetenerDefensaMensaje>(accion)) {
+        enviar_uint8(static_cast<uint8_t>(OpcodeCS::DETENER_DEFENSA));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }

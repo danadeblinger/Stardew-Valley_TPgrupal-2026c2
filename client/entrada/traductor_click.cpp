@@ -12,6 +12,15 @@ std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento) {
         casillero_seleccionado = static_cast<std::uint8_t>(evento.key.keysym.sym - SDLK_1);
         return std::nullopt;
     }
+
+    if (evento.type == SDL_MOUSEBUTTONDOWN && evento.button.button == SDL_BUTTON_RIGHT) {
+        return IniciarDefensaMensaje{casillero_seleccionado};
+    }
+    
+    if (evento.type == SDL_MOUSEBUTTONUP && evento.button.button == SDL_BUTTON_RIGHT) {
+        return DetenerDefensaMensaje{};
+    }
+
     if (evento.type != SDL_MOUSEBUTTONDOWN || evento.button.button != SDL_BUTTON_LEFT) {
         return std::nullopt;
     }

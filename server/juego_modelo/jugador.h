@@ -18,6 +18,8 @@ private:
     Inventario inventario;
     uint16_t energia;
     uint16_t max_energia;
+    bool esta_defendiendo;
+    float tiempo_acumulado_defensa;
 
 public:
     Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
@@ -45,6 +47,11 @@ public:
     Posicion calcular_proxima_posicion(float delta_time) override;
     void recibir_danio(uint16_t cantidad) override;
     uint8_t get_danio() const override;
+
+    void iniciar_defensa();
+    void detener_defensa();
+    bool get_esta_defendiendo() const;
+    void actualizar_defensa(float tiempo_transcurrido);
 };
 
 #endif

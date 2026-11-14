@@ -141,6 +141,35 @@ void Juego::detener_movimiento_jugador(uint32_t id) {
     }
 }
 
+ResultadoAccionCliente Juego::iniciar_defensa_jugador(uint32_t id_jugador, uint8_t casillero) {
+    ResultadoAccionCliente resultado;
+    auto it = jugadores.find(id_jugador);
+    if (it == jugadores.end()) {
+        return resultado;
+    }
+    Jugador& jugador = it->second;
+    if (jugador.esta_inconsciente()) {
+        return resultado;
+    }
+    const Casillero* objeto = jugador.get_objeto_usado(casillero);
+    if (objeto == nullptr || objeto->objeto != TipoObjeto::ESPADA) {
+        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR", "Necesitas tener la espada seleccionada."});
+        return resultado;
+    }
+    jugador.iniciar_defensa();
+    return resultado;
+}
+
+ResultadoAccionCliente Juego::detener_defensa_jugador(uint32_t id_jugador) {
+    ResultadoAccionCliente resultado;
+    auto it = jugadores.find(id_jugador);
+    if (it == jugadores.end()) {
+        return resultado;
+    }
+    it->second.detener_defensa();
+    return resultado;
+}
+
 ResultadoAccionCliente Juego::chat_publico(uint32_t id_emisor, const std::string& texto) {
     ResultadoAccionCliente resultado;
 

@@ -153,6 +153,25 @@ public:
     ComandoUsarObjeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile, uint16_t y_tile);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
+
+class ComandoIniciarDefensa: public Comando {
+private:
+    const uint32_t id_jugador;
+    const uint8_t casillero;
+
+public:
+    ComandoIniciarDefensa(uint32_t id_jugador, uint8_t casillero);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoDetenerDefensa: public Comando {
+private:
+    const uint32_t id_jugador;
+
+public:
+    explicit ComandoDetenerDefensa(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
 /*
 class ComandoComprar: public Comando {
 private:

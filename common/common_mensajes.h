@@ -70,13 +70,19 @@ struct UsarObjetoMensaje {
     uint16_t y_tile = 0;
 };
 
+struct IniciarDefensaMensaje {
+    uint8_t casillero = 0;
+};
+
+struct DetenerDefensaMensaje {};
+
 
 // struct ConfirmarFinDiaMensaje {};
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
                      ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
                      InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
-                     UsarObjetoMensaje>;
+                     UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje>;
 
 
 //============================================

@@ -7,7 +7,9 @@ Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::str
         oro(oro_inicial),
         inventario(9, 50),
         energia(ENERGIA_INICIAL_JUGADOR),
-        max_energia(ENERGIA_INICIAL_JUGADOR) {
+        max_energia(ENERGIA_INICIAL_JUGADOR),
+        esta_defendiendo(false),
+        tiempo_acumulado_defensa(0.0) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::REGADERA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);
@@ -25,10 +27,38 @@ bool Jugador::esta_inconsciente() const { return vida == 0 || energia == 0; }
 
 void Jugador::gastar_energia(uint16_t costo) { energia = (costo >= energia) ? 0 : energia - costo; }
 
+void Jugador::iniciar_defensa() {
+    esta_defendiendo = true;
+}
+
+void Jugador::detener_defensa() {
+    esta_defendiendo = false;
+    tiempo_acumulado_defensa = 0.0;
+}
+
+bool Jugador::get_esta_defendiendo() const {
+    return esta_defendiendo;
+}
+
+void Jugador::actualizar_defensa(float tiempo_transcurrido) {
+    if (!esta_defendiendo) {
+        return;
+    }
+    tiempo_acumulado_defensa += tiempo_transcurrido;
+    while (tiempo_acumulado_defensa >= 1.0 && esta_defendiendo) { 
+        tiempo_acumulado_defensa -= 1.0;
+        gastar_energia(1);
+        if (energia == 0){
+            detener_defensa();
+        }
+    }
+}
+
 uint8_t Jugador::get_danio() const { return esta_grave() ? danio_ataque / 2 : danio_ataque; }
 void Jugador::recibir_danio(uint16_t cantidad) {
-    if (esta_inconsciente())
+    if (esta_inconsciente() || esta_defendiendo) {
         return;
+    }
 
     vida = (cantidad >= vida) ? 0 : vida - cantidad;
 

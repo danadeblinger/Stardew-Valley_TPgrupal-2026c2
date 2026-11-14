@@ -61,6 +61,9 @@ public:
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);
 
+    ResultadoAccionCliente iniciar_defensa_jugador(uint32_t id_jugador, uint8_t casillero);
+    ResultadoAccionCliente detener_defensa_jugador(uint32_t id_jugador);
+
     ResultadoAccionCliente chat_publico(uint32_t id_emisor, const std::string& texto);
     ResultadoAccionCliente chat_privado(uint32_t id_emisor, const std::string& destinatario,
                                         const std::string& texto);
