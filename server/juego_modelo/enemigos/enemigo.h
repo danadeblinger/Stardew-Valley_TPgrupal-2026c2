@@ -1,10 +1,14 @@
 #ifndef ENEMIGO_H
 #define ENEMIGO_H
 
+#include <cstdint>
+#include <optional>
+
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "common/posicion.h"
 #include "server/juego_modelo/personaje.h"
+#include "server/juego_modelo/RNG.h"
 
 class Enemigo: public Personaje {
 protected:
@@ -13,6 +17,7 @@ protected:
     bool tiene_objetivo;
     Posicion posicion_objetivo;
     bool recompensa_entregada;
+    RNG rng;  // para sortear drops
 
 public:
     Enemigo(uint32_t id, TipoEnemigo tipo, uint16_t vida, uint16_t danio, Posicion posicion,
@@ -41,6 +46,13 @@ public:
     void recompensa_ya_entregada();
     bool ve_a(const Hitbox& objetivo) const;
     bool esta_caido() const;
+
+    // Los enemigos que viven en pareja devuelven el id de la otra
+    virtual std::optional<uint32_t> get_id_pareja() const;
+    
+    // Cantidad de oro que suelta si debe_droppear_oro() dio true
+    uint8_t sortear_oro();
+
 };
 
 

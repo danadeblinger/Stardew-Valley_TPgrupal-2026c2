@@ -94,6 +94,10 @@ private:
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en(const Hitbox& zona);
 
+    void agregar_enemigo(std::unique_ptr<Enemigo> enemigo);
+    void crear_pareja_vampiros(const SpawnEnemigo& spawn);
+    void avisar_muerte_a_pareja(const Enemigo& caido);
+
 public:
     explicit MundoMapa(const Mapa& mapa);
 

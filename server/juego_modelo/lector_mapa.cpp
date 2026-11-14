@@ -37,6 +37,9 @@ TipoEnemigo LectorMapa::leer_tipo_enemigo(const std::string& nombre) const {
     if (nombre == "calavera") {
         return TipoEnemigo::CALAVERA;
     }
+    if (nombre == "vampiro") { 
+        return TipoEnemigo::VAMPIRO;
+    }
     throw std::invalid_argument("Tipo de enemigo desconocido en el mapa: " + nombre);
 }
 
@@ -62,8 +65,15 @@ std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& co
         const std::string llama = tabla["llama"].value_or(std::string("azul"));
         const float x = leer_numero(tabla, "x");
         const float y = leer_numero(tabla, "y");
-        spawns.push_back(SpawnEnemigo{leer_tipo_enemigo(tipo), leer_tipo_llama(llama),
-                                      Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE)});
+        const TipoEnemigo tipo_enemigo = leer_tipo_enemigo(tipo);
+
+        std::optional<Posicion> pareja = std::nullopt;
+        if (tipo_enemigo == TipoEnemigo::VAMPIRO) {
+            pareja = Posicion(leer_numero(tabla, "pareja_x") * TAMANIO_TILE,
+                leer_numero(tabla, "pareja_y") * TAMANIO_TILE);
+        }
+        spawns.push_back(SpawnEnemigo{tipo_enemigo, leer_tipo_llama(llama),
+            Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE), pareja});
     }
     return spawns;
 }

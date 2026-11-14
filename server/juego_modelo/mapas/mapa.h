@@ -2,6 +2,7 @@
 #define MAPA_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -18,6 +19,7 @@ struct SpawnEnemigo {
     TipoEnemigo tipo;
     TipoLlama llama;  // solo importa para la calavera
     Posicion posicion;
+    std::optional<Posicion> posicion_pareja;  // donde nace el vampiro (la vampira nace en posicion)
 };
 
 class Mapa {

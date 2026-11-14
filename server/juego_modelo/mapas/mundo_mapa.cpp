@@ -1,7 +1,9 @@
 #include "mundo_mapa.h"
 
 #include <algorithm>
+#include <optional>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 #include "server/juego_modelo/enemigos/calavera.h"
@@ -44,27 +46,22 @@ MundoMapa::MundoMapa(const Mapa& mapa):
 void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
     switch (spawn.tipo) {
         case TipoEnemigo::ESQUELETO:
-            enemigos.emplace(id_enemigo, std::make_unique<Esqueleto>(id_enemigo, spawn.posicion));
+            agregar_enemigo(std::make_unique<Esqueleto>(id_enemigo, spawn.posicion));
             break;
         case TipoEnemigo::ORCO:
-            enemigos.emplace(id_enemigo, std::make_unique<Orco>(id_enemigo, spawn.posicion));
+            agregar_enemigo(std::make_unique<Orco>(id_enemigo, spawn.posicion));
             break;
         case TipoEnemigo::CALAVERA:
-            enemigos.emplace(id_enemigo,
-                             std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama));
+            agregar_enemigo(std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama));
+            break;
+        case TipoEnemigo::VAMPIRO:
+            crear_pareja_vampiros(spawn);
             break;
         default:
             throw std::invalid_argument("Tipo de enemigo no soportado en el mapa");
     }
-    const Enemigo& creado = *enemigos.at(id_enemigo);
-    if (!mapa.puede_ocupar(creado.get_hitbox()) ||
-        colisiona_con_enemigos(creado.get_hitbox(), &creado)) {
-        throw std::invalid_argument(
-                "Mapa '" + mapa.obtener_nombre() +
-                "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
-    }
-    ++id_enemigo;
 }
+
 
 // Intenta mover el enemigo y si no entra prueba solo en x y solo en y
 // Si ninguno entra, el enemigo deja de caminar
@@ -402,9 +399,12 @@ bool MundoMapa::atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionC
             continue;
         }
         enemigo->recibir_danio(jugador.get_danio());
-        const AccionAnimada accion =
-                enemigo->esta_caido() ? AccionAnimada::MORIR : AccionAnimada::RECIBIR_GOLPE;
+        const bool cayo = enemigo->esta_caido();
+        const AccionAnimada accion = cayo ? AccionAnimada::MORIR : AccionAnimada::RECIBIR_GOLPE;
         enviar_accion(id, accion, enemigo->get_direccion(), resultado);
+        if (cayo) {
+            avisar_muerte_a_pareja(*enemigo);
+        }
         return true;
     }
     return false;
@@ -570,4 +570,40 @@ std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
         }
     }
     return dtos;
+}
+
+void MundoMapa::agregar_enemigo(std::unique_ptr<Enemigo> enemigo) {
+    if (!mapa.puede_ocupar(enemigo->get_hitbox()) ||
+        colisiona_con_enemigos(enemigo->get_hitbox(), nullptr)) {
+        throw std::invalid_argument(
+            "Mapa '" + mapa.obtener_nombre() +
+            "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
+    }
+    enemigos.emplace(id_enemigo, std::move(enemigo));
+    ++id_enemigo;
+}
+
+// Los ids de la pareja son consecutivos y cada uno guarda el del otro
+void MundoMapa::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
+    if (!spawn.posicion_pareja) {
+        throw std::invalid_argument("Mapa '" + mapa.obtener_nombre() +
+            "': un vampiro necesita la posicion de su pareja");
+    }
+    const uint32_t id_vampira = id_enemigo;
+    const uint32_t id_vampiro = id_enemigo + 1;
+    agregar_enemigo(std::make_unique<Vampiro>(id_vampira, GeneroVampiro::VAMPIRA,
+        spawn.posicion, id_vampiro));
+    agregar_enemigo(std::make_unique<Vampiro>(id_vampiro, GeneroVampiro::VAMPIRO,
+        *spawn.posicion_pareja, id_vampira));
+}
+
+void MundoMapa::avisar_muerte_a_pareja(const Enemigo& caido) {
+    const std::optional<uint32_t> id_pareja = caido.get_id_pareja();
+    if (!id_pareja) {
+        return;
+    }
+    const auto it = enemigos.find(*id_pareja);
+    if (it != enemigos.end() && !it->second->esta_caido()) {
+        it->second->notificar_muerte_aliado();
+    }
 }

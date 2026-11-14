@@ -101,3 +101,11 @@ y = 26
 [[aparicion]]
 x = 14
 y = 23
+
+# Enemigos de prueba
+[[enemigo]]
+tipo = "vampiro"
+x = 28
+y = 15
+pareja_x = 31
+pareja_y = 15

@@ -142,5 +142,24 @@ constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada fram
 constexpr std::uint16_t VIDA_INICIAL_JUGADOR = 1000;
 constexpr std::uint16_t ENERGIA_INICIAL_JUGADOR = 100;
 
+// dinero y recompensas 
+constexpr int ORO_INICIAL_MINIMO = 0; 
+constexpr int ORO_INICIAL_MAXIMO = 100;
+constexpr int ORO_DROP_MINIMO = 5;
+constexpr int ORO_DROP_MAXIMO = 20;
+constexpr int PROBABILIDAD_ORO_ESQUELETO = 40;
+constexpr int PROBABILIDAD_ORO_ORCO = 50;
+constexpr int PROBABILIDAD_ORO_VAMPIRO = 70;
+constexpr int PROBABILIDAD_PLATA_ORCO = 20; 
+constexpr float SEGUNDOS_REVIVIR_VAMPIRO = 25;
+
+// sprites 
+constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
+constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
+constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown del jugador
+constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
+constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
+
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif
