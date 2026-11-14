@@ -23,8 +23,12 @@ private:
     using Duracion = Reloj::duration;
     
     static constexpr double FPS = 60.0;
+    static constexpr int ANCHO_VENTANA = 768;
+    static constexpr int ALTO_VENTANA = 512;
 
     SDL2pp::SDL sdl;
+    SDL2pp::Window ventana;
+    SDL2pp::Renderer renderizador;
     ProtocoloCliente protocolo;
 
     std::unique_ptr<Pantalla> pantallaActual;
@@ -40,7 +44,7 @@ private:
     void recibir_mensajes();
     void procesar_mensajes();
     void procesar_eventos();
-    void dibujar_frame(SDL2pp::Renderer& renderizador);
+    void dibujar_frame();
     std::queue<MensajeServidor> obtener_mensajes();
 
     bool es_pedido_de_salida(const SDL_Event& evento) const;
