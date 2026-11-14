@@ -1,18 +1,27 @@
 #include "hoja_sprites.h"
 
 #include <algorithm>
+#include <stdexcept>
 
 #include <SDL2/SDL.h>
 
-HojaSprites::HojaSprites(SDL2pp::Renderer& renderizador, const std::string& ruta):
+HojaSprites::HojaSprites(SDL2pp::Renderer& renderizador, const std::string& ruta,
+    std::optional<int> frames_explicitos):
     renderizador(renderizador),
     textura(renderizador, ruta),
     ancho_frame(0),
     alto_frame(0),
     cantidad_frames(1) {
+    
     const SDL2pp::Point tamanio = textura.GetSize();
+    
     alto_frame = tamanio.y;
-    cantidad_frames = std::max(1, tamanio.x / tamanio.y);
+    cantidad_frames = frames_explicitos.value_or(std::max(1, tamanio.x / tamanio.y));
+    
+    if (cantidad_frames <= 0) {
+        throw std::invalid_argument("La hoja de sprites necesita al menos un frame");
+    }
+    
     ancho_frame = tamanio.x / cantidad_frames;
 }
 

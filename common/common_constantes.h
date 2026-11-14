@@ -161,5 +161,11 @@ constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = c
 constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
 constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
 
+constexpr const char* CAPA_CUERPO = "base";
+constexpr const char* CAPA_HERRAMIENTAS = "tools";
+constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
+
+constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
+
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif
