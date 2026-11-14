@@ -1,0 +1,34 @@
+#ifndef RELOJ_H
+#define RELOJ_H
+
+#include <cstdint>
+
+#include "common/common_constantes.h"
+#define MINUTOS_POR_DIA 14
+
+
+class Reloj {
+private:
+    uint32_t duracion_dia;
+    float tiempo_dia;
+    uint32_t dia;
+    bool detenido;
+
+public:
+    Reloj();
+
+    void actualizar(float delta_time);
+
+    void detener();
+    void empezar_nuevo_dia();
+    uint32_t get_dia() const;
+    uint8_t get_hora() const;
+    bool esta_detenido() const;  // Es fin de dia
+
+    Reloj(const Reloj&) = delete;
+    Reloj& operator=(const Reloj&) = delete;
+
+    ~Reloj() = default;
+};
+
+#endif

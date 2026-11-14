@@ -70,6 +70,8 @@ struct UsarObjetoMensaje {
     uint16_t y_tile = 0;
 };
 
+
+// struct ConfirmarFinDiaMensaje {};
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
                      ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
@@ -97,9 +99,12 @@ struct RespuestaLobby {
 
 // ---- Juego ----
 struct JuegoSnapshot {
+    uint32_t dia_actual;
+    uint8_t hora_actual;
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
     std::vector<ProyectilDTO> proyectiles;
+    std::vector<AnimalDTO> animales;
 };
 
 
@@ -164,7 +169,7 @@ struct NotificacionMensaje {
 };
 
 struct TerrenoActualizadoMensaje {
-    TipoTerreno tipo;
+    uint32_t nuevo_id_suelo;
     uint16_t tile_x;
     uint16_t tile_y;
 };
@@ -174,10 +179,24 @@ struct AccionRealizadaMensaje {
     AccionAnimada accion;  // ATACAR, DISPARAR, RECIBIR_GOLPE, MORIR, etc.
     Direccion direccion;   // hacia dónde mira (en MORIR/REVIVIR el cliente la ignora)
 };
+
+// struct InicioDiaMensaje{}; //Para que el cliente sepa que tiene que poner la pantalla en negro e
+// inicializar todo.
+
+/*
+struct EsperandoJugadoresMensaje {
+    uint8_t confirmados;
+    uint8_t total;
+};
+*/
+struct FinDiaMensaje {
+    std::string motivo;
+};
 using MensajeServidor =
         std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje>;
+                     AccionRealizadaMensaje, FinDiaMensaje>;
+
 #endif
