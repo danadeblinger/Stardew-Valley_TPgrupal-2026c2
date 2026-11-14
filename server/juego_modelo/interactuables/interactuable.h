@@ -17,7 +17,9 @@ enum class TipoInteractuable : std::uint8_t {
     DECORACION,
     CULTIVO,
     ANIMAL,
-    MINERAL
+    MINERAL,
+    TRAMPA,
+    COFRE_MAZMORRA
 };
 
 class Interactuable {
@@ -45,6 +47,7 @@ public:
                             ResultadoAccionCliente& resultado) = 0;
     virtual void al_terminar_dia(ResultadoAccionCliente& resultado) = 0;
     virtual bool debe_ser_eliminado() const = 0;
+    virtual EstadoObjeto get_estado() const;
 
 
     Interactuable(const Interactuable&) = delete;

@@ -78,6 +78,48 @@ std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& co
     return spawns;
 }
 
+TipoObjeto LectorMapa::leer_tipo_trampa(const std::string& nombre) const {
+    if (nombre == "pinches") {
+        return TipoObjeto::TRAMPA_PINCHES;
+    }
+    if (nombre == "lanzallamas") {
+        return TipoObjeto::TRAMPA_LANZALLAMAS;
+    }
+    throw std::invalid_argument("Tipo de trampa desconocido en el mapa: " + nombre);
+}
+
+std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& config) const {
+    std::vector<SpawnTrampa> spawns;
+    const toml::array* lista = config["trampa"].as_array();
+    if (lista == nullptr) {
+        return spawns;
+    }
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const std::string tipo = tabla["tipo"].value_or(std::string());
+        spawns.push_back(SpawnTrampa{
+            leer_tipo_trampa(tipo),
+            Posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
+            leer_numero(tabla, "y") * TAMANIO_TILE)});
+    }
+    return spawns;
+}
+
+std::vector<SpawnCofre> LectorMapa::leer_spawns_cofres(const toml::table& config) const {
+    std::vector<SpawnCofre> spawns;
+    const toml::array* lista = config["cofre_oro"].as_array();
+    if (lista == nullptr) {
+        return spawns;
+    }
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        spawns.push_back(SpawnCofre{
+            Posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
+            leer_numero(tabla, "y") * TAMANIO_TILE)});
+    }
+    return spawns;
+}
+
 std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std::string_view clave,
                                                  std::uint16_t ancho, std::uint16_t alto) const {
     std::vector<std::uint32_t> ids(static_cast<size_t>(ancho) * alto, 0);
@@ -179,7 +221,12 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<Tile> tiles = armar_tiles(suelo, decoracion, techo, ancho, alto);
     std::vector<Posicion> apariciones = leer_apariciones(config);
     std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);
+    std::vector<SpawnTrampa> spawns_trampas = leer_spawns_trampas(config);
+    std::vector<SpawnCofre> spawns_cofres = leer_spawns_cofres(config);
 
-    return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
-                std::move(spawns));
+    return Mapa(nombre, tipo_mapa, ancho, alto, 
+        std::move(tiles), std::move(apariciones),
+        std::move(spawns), std::move(spawns_trampas), 
+        std::move(spawns_cofres)
+    );
 }

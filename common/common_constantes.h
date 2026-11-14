@@ -49,6 +49,10 @@ enum class TipoObjeto : std::uint8_t {
     GALLINA = 0x31,
 
     MONEDA_ORO = 0x0F,
+
+    TRAMPA_PINCHES = 0x50,
+    TRAMPA_LANZALLAMAS = 0x51,
+    COFRE_MAZMORRA = 0x52,
 };
 
 
@@ -57,8 +61,6 @@ enum class TipoEnemigo : std::uint8_t {
     ORCO = 0x02,
     VAMPIRO = 0x03,
     CALAVERA = 0x04,
-    TRAMPA_PINCHES = 0x05,
-    TRAMPA_LANZALLAMAS = 0x06
 };
 
 enum class CategoriaObjeto : uint8_t {
@@ -103,7 +105,7 @@ constexpr int ARGC_CLIENTE = 1;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256;  // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
-constexpr unsigned int MAX_MENSAJES_PENDIENTES = 64;
+constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
 constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
@@ -166,6 +168,8 @@ constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_ju
 
 constexpr uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
 constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
+
+constexpr uint32_t INICIO_ID_TRAMPA = 50000;
 
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

@@ -117,6 +117,15 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
                                                          jugador.get_inventario_dto()});
 
+    const auto it_mundo = mundos_activos.find(nombre_mapa);
+
+    if (it_mundo != mundos_activos.end()) {
+        for (const ObjetoAgregadoMensaje& objeto:
+            it_mundo->second.get_objetos_agregados()) {
+            resultado.a_jugador(id_jugador, objeto);
+        }
+    }
+
     for (const auto& [otro_id_jugador, otro]: jugadores) {
         if (otro_id_jugador == id_jugador) {
             continue;

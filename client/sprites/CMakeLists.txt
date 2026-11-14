@@ -10,6 +10,7 @@ target_sources(taller_client
     renderizador_items.cpp
     renderizador_jugadores.cpp
     renderizador_mapa.cpp
+    renderizador_objetos.cpp
     PUBLIC
     # .h files
     catalogo_sprites_jugador.h
@@ -21,4 +22,5 @@ target_sources(taller_client
     renderizador_items.h
     renderizador_jugadores.h
     renderizador_mapa.h
+    renderizador_objetos.h
 )

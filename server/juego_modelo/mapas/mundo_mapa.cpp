@@ -15,6 +15,9 @@
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/npc.h"
+#include "server/juego_modelo/interactuables/trampa.h"
+#include "server/juego_modelo/interactuables/cofre_mazmorra.h"
+#include "server/juego_modelo/RNG.h"
 
 MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config):
         mapa(mapa),
@@ -24,11 +27,18 @@ MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config):
         id_cultivo(INICIO_ID_CULTIVO),
         id_cofre(INICIO_ID_COFRE),
         id_enemigo(INICIO_ID_ENEMIGO),
-        id_proyectil(1) {
+        id_proyectil(1),
+        id_trampa(INICIO_ID_TRAMPA) {
 
     // Acá inicializaríamos los enemigos usando los spawns del mapa
     for (const SpawnEnemigo& spawn: mapa.get_spawns_enemigos()) {
         crear_enemigo(spawn);
+    }
+    for (const SpawnTrampa& spawn: mapa.get_spawns_trampas()) { 
+        crear_trampa(spawn); 
+    }
+    for (const SpawnCofre& spawn: mapa.get_spawns_cofres()) { 
+        crear_cofre_mazmorra(spawn); 
     }
     /*
    for (const auto& pos : mapa.get_spawns_esqueletos()) {
@@ -212,6 +222,7 @@ void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
                            ResultadoAccionCliente& resultado) {
     actualizar_jugadores(delta_time, jugadores);
     actualizar_interactuables(delta_time, resultado);
+    actualizar_trampas(jugadores, resultado);
     actualizar_enemigos(delta_time, jugadores, resultado);
     actualizar_proyectiles(delta_time, jugadores, resultado);
     eliminar_enemigos_muertos();
@@ -615,4 +626,59 @@ void MundoMapa::avisar_muerte_a_pareja(const Enemigo& caido) {
     if (it != enemigos.end() && !it->second->esta_caido()) {
         it->second->notificar_muerte_aliado();
     }
+}
+
+void MundoMapa::actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        if (interactuable->get_tipo() != TipoInteractuable::TRAMPA) {
+            continue;
+        }
+        Trampa& trampa = static_cast<Trampa&>(*interactuable);
+        if (trampa.esta_activa()) {
+            golpear_jugadores_con(trampa, jugadores, resultado);
+        }
+    }
+}
+
+void MundoMapa::golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
+        ResultadoAccionCliente& resultado) {
+    for (auto& [id, jugador]: jugadores) {
+        const bool esta_en_la_zona = jugador.get_mapa() == mapa.obtener_nombre() &&
+            !jugador.esta_inconsciente() &&
+            jugador.get_hitbox().colisiona_con(trampa.get_hitbox());
+        if (esta_en_la_zona && trampa.registrar_golpe(id)) {
+            jugador.recibir_danio(trampa.get_danio());
+            enviar_accion(id, AccionAnimada::RECIBIR_GOLPE, jugador.get_direccion(), resultado);
+        }
+    }
+}
+
+void MundoMapa::crear_trampa(const SpawnTrampa& spawn) {
+    const ConfigTrampas& cfg = config.get_trampas();
+    const ConfigTrampa& cfg_trampa =
+        (spawn.tipo == TipoObjeto::TRAMPA_PINCHES) ? cfg.pinches : cfg.lanzallamas;
+    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
+    interactuables.emplace(id_trampa,
+        std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa));
+    ++id_trampa;
+}
+
+void MundoMapa::crear_cofre_mazmorra(const SpawnCofre& spawn) {
+    const ConfigCofres& cfg = config.get_cofres();
+    const uint32_t oro = static_cast<uint32_t>(
+        rng.obtener_entre(static_cast<int>(cfg.oro_minimo), static_cast<int>(cfg.oro_maximo)));
+    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
+    interactuables.emplace(id_cofre, std::make_unique<CofreMazmorra>(id_cofre, hitbox, oro));
+    ++id_cofre;
+}
+
+std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
+    std::vector<ObjetoAgregadoMensaje> objetos;
+    for (const auto& [id, interactuable]: interactuables) {
+        const Posicion& pos = interactuable->get_hitbox().get_posicion();
+        objetos.push_back(ObjetoAgregadoMensaje{
+            id, interactuable->get_subtipo(), pos.get_x(),
+            pos.get_y(), interactuable->get_estado()});
+    }
+    return objetos;
 }

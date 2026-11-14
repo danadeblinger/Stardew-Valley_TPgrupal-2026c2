@@ -15,6 +15,7 @@ PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
     items(renderizador),
+    objetos(renderizador),
     hud_oro(renderizador),
     fin_de_dia(false),
     dia_actual(0) {}
@@ -216,12 +217,16 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
     }
 }
 
-void PantallaJuego::agregar_objeto(const ObjetoAgregadoMensaje& mensaje) { 
-    items.agregar(mensaje); 
+void PantallaJuego::agregar_objeto(const ObjetoAgregadoMensaje& mensaje) {
+    items.agregar(mensaje);
+    objetos.agregar(mensaje);
 }
-
-void PantallaJuego::eliminar_objeto(std::uint32_t id) { 
-    items.eliminar(id); 
+void PantallaJuego::actualizar_objeto(const ObjetoActualizadoMensaje& mensaje) {
+    objetos.actualizar(mensaje);
+}
+void PantallaJuego::eliminar_objeto(std::uint32_t id) {
+    items.eliminar(id);
+    objetos.eliminar(id);
 }
 
 
@@ -230,6 +235,7 @@ void PantallaJuego::dibujar() {
     const SDL2pp::Point camara = get_camara();
     renderizador_mapa.dibujar_suelo(camara);
     renderizador_mapa.dibujar_decoracion(camara);
+    objetos.dibujar(camara);
     items.dibujar(camara);
     jugadores_visuales.dibujar(camara);
     enemigos.dibujar(camara);

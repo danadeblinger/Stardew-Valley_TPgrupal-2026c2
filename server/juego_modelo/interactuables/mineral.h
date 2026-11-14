@@ -24,7 +24,7 @@ public:
 
     bool debe_ser_eliminado() const override { return roto; }
 
-    EstadoObjeto get_estado() const;
+    EstadoObjeto get_estado() const override;
 };
 
 #endif

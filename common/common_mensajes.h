@@ -122,8 +122,13 @@ struct JuegoSnapshot {
     std::vector<AnimalDTO> animales;
 };
 
-
-enum class TipoChat : uint8_t { PUBLICO, PRIVADO, NPC, ERROR };
+enum class TipoChat : uint8_t {
+    PUBLICO,
+    PRIVADO,
+    NPC,
+    ERROR,
+    SISTEMA
+};
 
 struct MensajeChat {
     TipoChat tipo = TipoChat::ERROR;

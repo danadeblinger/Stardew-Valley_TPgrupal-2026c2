@@ -17,6 +17,8 @@
 #include "server/juego_modelo/interactuables/interactuable.h"
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
+#include "server/juego_modelo/interactuables/trampa.h"
+#include "server/juego_modelo/RNG.h"
 
 #include "mapa.h"
 /*
@@ -56,6 +58,8 @@ private:
     uint32_t id_cofre;
     uint32_t id_enemigo;
     uint32_t id_proyectil;
+    uint32_t id_trampa;
+    RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
@@ -73,6 +77,15 @@ private:
 
     void crear_enemigo(const SpawnEnemigo& spawn);
     void mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores);
+
+    void actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+
+    void golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
+        ResultadoAccionCliente& resultado);
+
+    void crear_trampa(const SpawnTrampa& spawn);
+
+    void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
@@ -129,6 +142,7 @@ public:
     std::vector<EnemigoDTO> get_enemigos_dto() const;
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
+    std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;

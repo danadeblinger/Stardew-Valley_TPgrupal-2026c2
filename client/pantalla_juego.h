@@ -9,6 +9,7 @@
 #include "client/sprites/renderizador_items.h"
 #include "client/sprites/renderizador_jugadores.h"
 #include "client/sprites/renderizador_mapa.h"
+#include "client/sprites/renderizador_objetos.h"
 #include "common/common_dtos.h"
 
 #include "hud_oro.h"
@@ -25,6 +26,7 @@ private:
     RenderizadorMapa renderizador_mapa;
     RenderizadorJugadores jugadores_visuales;
     RenderizadorItems items;
+    RenderizadorObjetos objetos;
     HudOro hud_oro;
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;
@@ -52,6 +54,7 @@ public:
         std::uint32_t id_jugador_local) override;
     void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) override;
     void actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) override;
+    void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje) override;
     void establecer_mapa(const MapaDatosDTO& nuevo) override;
     void registrar_accion(const AccionRealizadaMensaje& accion) override;
     void actualizar_inventario(const InventarioDTO& inventario) override;

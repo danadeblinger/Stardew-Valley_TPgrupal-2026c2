@@ -13,3 +13,7 @@ TipoObjeto Interactuable::get_subtipo() const { return subtipo; }
 bool Interactuable::bloquea() const { return bloquea_paso; }
 
 const Hitbox& Interactuable::get_hitbox() const { return hitbox; }
+
+EstadoObjeto Interactuable::get_estado() const {
+    return EstadoObjeto::ETAPA_0;
+}
