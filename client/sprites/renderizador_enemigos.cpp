@@ -44,10 +44,12 @@ void RenderizadorEnemigos::avanzar(float segundos) {
     }
 }
 
-void RenderizadorEnemigos::dibujar() {
+void RenderizadorEnemigos::dibujar(const SDL2pp::Point& camara) {
     for (auto& [id, visual]: visuales) {
         HojaSprites& hoja = catalogo.get_hoja(visual.get_tipo(), visual.get_estado());
-        hoja.dibujar(visual.frame(hoja.get_cantidad_frames()), visual.get_centro_pantalla(),
-                     ESCALA_MUNDO, visual.esta_mirando_izquierda());
+        const SDL2pp::Point centro = visual.get_centro_pantalla();
+        hoja.dibujar(visual.frame(hoja.get_cantidad_frames()),
+            SDL2pp::Point(centro.x - camara.x, centro.y - camara.y), ESCALA_MUNDO,
+            visual.esta_mirando_izquierda());
     }
 }
