@@ -11,18 +11,22 @@
 #include "cola_actualizacion.h"
 #include "common/common_mensajes.h"
 #include "resultado_union.h"
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/partida/partida.h"
 
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
     const GestorMapas& gestor_mapas;
-    const RegistroObjetos& registro_objetos;     
+    const RegistroObjetos& registro_objetos;
+    const ConfiguracionJuego& configuracion;
     std::map<std::string, Partida> partidas;
     std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
     
 public:
-    explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos);
+    explicit MonitorLobby(const GestorMapas& gestor_mapas,
+        const RegistroObjetos& registro_objetos,
+        const ConfiguracionJuego& configuracion);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
 

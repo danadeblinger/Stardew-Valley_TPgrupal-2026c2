@@ -122,7 +122,10 @@ std::optional<AccionCliente> ProtocoloServidor::recibir_accion() {
         
         case OpcodeCS::DETENER_DEFENSA:
             return DetenerDefensaMensaje{};
-            
+        
+        case OpcodeCS::CONFIRMAR_FIN_DIA:
+           return ConfirmarFinDiaMensaje{};
+        
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -206,6 +209,8 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint16(jugador.vida);
         enviar_uint16(jugador.energia);
         enviar_uint32(jugador.oro);
+        enviar_uint16(jugador.vida_maxima);
+        enviar_uint16(jugador.energia_maxima);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {

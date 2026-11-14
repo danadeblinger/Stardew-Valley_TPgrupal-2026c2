@@ -12,6 +12,7 @@
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
 
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/enemigos/enemigo.h"
 #include "server/juego_modelo/interactuables/interactuable.h"
 #include "server/juego_modelo/jugador.h"
@@ -48,6 +49,7 @@ class MundoMapa {
 private:
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
     Mapa mapa;
+    const ConfiguracionJuego& config;
     uint32_t id_item;
     uint32_t id_npc;
     uint32_t id_cultivo;
@@ -99,7 +101,7 @@ private:
     void avisar_muerte_a_pareja(const Enemigo& caido);
 
 public:
-    explicit MundoMapa(const Mapa& mapa);
+    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
 

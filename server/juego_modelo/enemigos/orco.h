@@ -4,7 +4,7 @@
 
 class Orco: public Enemigo {
 public:
-    Orco(uint32_t id, Posicion pos);
+    Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config);
 
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;

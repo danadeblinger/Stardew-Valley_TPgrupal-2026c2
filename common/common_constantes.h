@@ -139,9 +139,6 @@ constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
 
-constexpr std::uint16_t VIDA_INICIAL_JUGADOR = 1000;
-constexpr std::uint16_t ENERGIA_INICIAL_JUGADOR = 100;
-
 // dinero y recompensas 
 constexpr int ORO_INICIAL_MINIMO = 0; 
 constexpr int ORO_INICIAL_MAXIMO = 100;
@@ -166,6 +163,9 @@ constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 
 constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
+
+constexpr uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
+constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
 
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

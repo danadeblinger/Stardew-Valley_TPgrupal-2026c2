@@ -1,11 +1,12 @@
 #include "esqueleto.h"
 
-Esqueleto::Esqueleto(uint32_t id, Posicion pos):
-        Enemigo(id, TipoEnemigo::ESQUELETO, 50, 10, pos, 12, 18, 50, 150, 20, 0.5),
-        esperando_revivir(false),
-        temporizador_resurreccion(0),
-        tiempo_espera(60) {}
-
+Esqueleto::Esqueleto(uint32_t id, Posicion pos, const ConfigEnemigo& config):
+    Enemigo(id, TipoEnemigo::ESQUELETO, config.vida, config.danio,
+        pos, 12, 18, config.velocidad, config.rango_vision,
+        config.rango_ataque, config.cooldown),
+    esperando_revivir(false),
+    temporizador_resurreccion(0),
+    tiempo_espera(60) {}
 
 void Esqueleto::recibir_danio(uint16_t cantidad) {
     if (!vivo || esperando_revivir)

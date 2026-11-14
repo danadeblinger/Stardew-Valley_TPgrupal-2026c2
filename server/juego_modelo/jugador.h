@@ -22,8 +22,8 @@ private:
     float tiempo_acumulado_defensa;
 
 public:
-    Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
-            uint32_t oro_inicial);
+    Jugador(uint32_t id, Posicion posicion, const std::string& nombre,
+        uint32_t oro_inicial, const ConfigJugador& config);
 
     const std::string& get_nombre() const;
     uint32_t get_oro() const;
@@ -53,6 +53,8 @@ public:
     void detener_defensa();
     bool get_esta_defendiendo() const;
     void actualizar_defensa(float tiempo_transcurrido);
+
+    void despertar();
 };
 
 #endif

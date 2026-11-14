@@ -1,0 +1,68 @@
+[juego]
+velocidad_dia = "medio" 
+max_jugadores = 4
+
+# Minutos reales que dura un dia de juego (sería de 6 am a 2 am)
+[velocidad_dia]
+lento = 20
+medio = 14
+rapido = 8
+
+[jugador]
+vida_inicial = 1000
+energia_inicial = 100
+danio_espada = 10
+velocidad = 70
+
+[enemigos.esqueleto]
+vida = 50
+danio = 10
+velocidad = 50
+rango_vision = 150
+rango_ataque = 20
+cooldown = 0.5
+
+[enemigos.orco]
+vida = 100
+danio = 15
+velocidad = 40
+rango_vision = 130
+rango_ataque = 22
+cooldown = 0.8
+
+[enemigos.vampiro]
+vida = 150
+danio = 25
+velocidad = 40
+rango_vision = 140
+rango_ataque = 22
+cooldown = 0.7
+
+[enemigos.vampira]
+vida = 150
+danio = 15
+velocidad = 55
+rango_vision = 140
+rango_ataque = 22
+cooldown = 0.7
+
+[enemigos.calavera]  # no se puede matar
+vida = 30000
+danio_llama = 10
+velocidad_llama = 100
+rango_vision = 215
+cooldown = 2
+
+[trampas.pinches]
+danio = 20
+segundos_inactiva = 3
+segundos_activa = 1.5
+
+[trampas.lanzallamas]
+danio = 30
+segundos_inactiva = 4
+segundos_activa = 2
+
+[cofres_mazmorra]
+oro_minimo = 20
+oro_maximo = 100

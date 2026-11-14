@@ -11,13 +11,13 @@ PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
     textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
     textura_misc(renderizador, "client/Assets/Misc/town.png"),
     textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
-    fin_de_dia(false),
-    dia_actual(0),
     enemigos(renderizador),
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
     items(renderizador),
-    hud_oro(renderizador) {}
+    hud_oro(renderizador),
+    fin_de_dia(false),
+    dia_actual(0) {}
 
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
@@ -146,9 +146,13 @@ void PantallaJuego::dibujar_barras() {
         if (jugador.id != id_jugador_local) {
             continue;
         }
-        const int ancho_vida = std::min(ancho_max, jugador.vida * ancho_max / VIDA_INICIAL_JUGADOR);
+    
+        const int ancho_vida =
+            std::min(ancho_max, jugador.vida * ancho_max / jugador.vida_maxima);
+
         const int ancho_energia =
-            std::min(ancho_max, jugador.energia * ancho_max / ENERGIA_INICIAL_JUGADOR);
+            std::min(ancho_max, jugador.energia * ancho_max / jugador.energia_maxima);
+        
         renderizador.SetDrawColor(SDL2pp::Color(200, 30, 30, 255));
         renderizador.FillRect(SDL2pp::Rect(10, 10, ancho_vida, 12));
         renderizador.SetDrawColor(SDL2pp::Color(230, 200, 30, 255));

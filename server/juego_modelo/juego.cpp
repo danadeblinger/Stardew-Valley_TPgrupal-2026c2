@@ -4,11 +4,16 @@
 
 #include "server/juego_modelo/interactuables/cofre.h"
 
-Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos):
-        gestor_mapas(gestor_mapas), registro_objetos(registro_objetos) {
+Juego::Juego(const GestorMapas& gestor_mapas,
+    const RegistroObjetos& registro_objetos,
+    const ConfiguracionJuego& config):
+        gestor_mapas(gestor_mapas),
+        registro_objetos(registro_objetos),
+        config(config),
+        reloj(config.get_minutos_por_dia()) {
 
     for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
-        mundos_activos.try_emplace(nombre_mapa, mapa);
+        mundos_activos.try_emplace(nombre_mapa, mapa, config);
     }
 }
 
@@ -88,26 +93,22 @@ bool Juego::jugadores_estan_inconscientes() const {
     return true;
 }
 
-/*
 bool Juego::todos_confirmaron() const {
-    if (jugadores.empty()) {
-        return false;
-    }
+    return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
+}
 
-    return confirmaron_fin_dia.size() == jugadores.size();
-}*/
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
     const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
     auto insercion = jugadores.try_emplace(
-        id_jugador, 
-        id_jugador, 
-        elegir_spawn(mapa), 
-        70,
-        nombre_personaje, 
-        static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO))
+        id_jugador,
+        id_jugador,
+        elegir_spawn(mapa),
+        nombre_personaje,
+        static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
+        config.get_jugador()
     );
     Jugador& jugador = insercion.first->second;
     jugador.set_mapa(nombre_mapa);
@@ -123,12 +124,24 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
         resultado.a_jugador(id_jugador, InfoJugadorMensaje{otro_id_jugador, otro.get_nombre()});
         resultado.a_jugador(otro_id_jugador, InfoJugadorMensaje{id_jugador, nombre_personaje});
     }
+    if (reloj.esta_detenido()) {
+        resultado.a_jugador(id_jugador,
+            FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
+    }
     return resultado;
 }
 
-void Juego::remover_jugador(uint32_t id) {
+ResultadoAccionCliente Juego::remover_jugador(uint32_t id) {
+    ResultadoAccionCliente resultado;
     manejo_desconexion_jugador_regalo(id);
     jugadores.erase(id);
+    confirmaron_fin_dia.erase(id);
+    // Si el dia estaba terminado y ya no queda nadie sin confirmar, el dia sigue
+    // Y si se fue el ultimo, arranca un dia nuevo para no dejar el mundo congelado
+    if (reloj.esta_detenido() && (jugadores.empty() || todos_confirmaron())) {
+        empezar_nuevo_dia(resultado);
+    }
+    return resultado;
 }
 
 void Juego::iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion) {
@@ -530,4 +543,30 @@ ResultadoAccionCliente Juego::actualizar(float delta_time) {
     }
 
     return resultado;
+}
+
+ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
+    ResultadoAccionCliente resultado;
+    // Solo tiene sentido si el dia termino y el jugador esta conectado
+    if (!reloj.esta_detenido() || jugadores.find(id_jugador) == jugadores.end()) {
+        return resultado;
+    }
+    confirmaron_fin_dia.insert(id_jugador);
+    if (todos_confirmaron()) {
+        empezar_nuevo_dia(resultado);
+    }
+    return resultado;
+}
+
+void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [nombre, mundo]: mundos_activos) {
+        mundo.procesar_fin_de_dia(resultado);
+    }
+    for (auto& [id, jugador]: jugadores) {
+        jugador.despertar();
+        const Mapa& mapa = gestor_mapas.obtener_mapa(jugador.get_mapa());
+        jugador.mover_a(elegir_spawn(mapa));
+    }
+    confirmaron_fin_dia.clear();
+    reloj.empezar_nuevo_dia();
 }

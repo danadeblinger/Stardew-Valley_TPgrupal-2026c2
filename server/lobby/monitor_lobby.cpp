@@ -2,8 +2,11 @@
 
 
 MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas,
-                           const RegistroObjetos& registro_objetos):
-        gestor_mapas(gestor_mapas), registro_objetos(registro_objetos) {}
+    const RegistroObjetos& registro_objetos,
+    const ConfiguracionJuego& configuracion):
+        gestor_mapas(gestor_mapas),
+        registro_objetos(registro_objetos),
+        configuracion(configuracion) {}
 
 MonitorLobby::~MonitorLobby() {
     for (auto& entrada: partidas) {
@@ -22,16 +25,18 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string
 
 // modularizar
 std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,
-                                                          const std::string& nombre_personaje,
-                                                          std::uint8_t max_jugadores,
-                                                          const ColaActualizacionPtr& cola) {
+    const std::string& nombre_personaje,
+    std::uint8_t max_jugadores,
+    const ColaActualizacionPtr& cola) {
 
-    if (max_jugadores == 0) {
+    if (max_jugadores == 0 ||
+        max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
     }
     std::unique_lock<std::mutex> lock(mtx);
     const auto resultado =
-            partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas, registro_objetos);
+        partidas.try_emplace(nombre, nombre, max_jugadores,
+            gestor_mapas, registro_objetos, configuracion);
 
     if (!resultado.second) {
         return std::nullopt;

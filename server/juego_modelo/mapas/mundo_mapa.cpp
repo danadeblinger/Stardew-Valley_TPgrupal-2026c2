@@ -16,8 +16,9 @@
 #include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/npc.h"
 
-MundoMapa::MundoMapa(const Mapa& mapa):
+MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config):
         mapa(mapa),
+        config(config),
         id_item(INICIO_ID_ITEM),
         id_npc(INICIO_ID_NPC),
         id_cultivo(INICIO_ID_CULTIVO),
@@ -46,13 +47,17 @@ MundoMapa::MundoMapa(const Mapa& mapa):
 void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
     switch (spawn.tipo) {
         case TipoEnemigo::ESQUELETO:
-            agregar_enemigo(std::make_unique<Esqueleto>(id_enemigo, spawn.posicion));
+            agregar_enemigo(std::make_unique<Esqueleto>(
+                id_enemigo, spawn.posicion, config.get_enemigos().esqueleto));
             break;
         case TipoEnemigo::ORCO:
-            agregar_enemigo(std::make_unique<Orco>(id_enemigo, spawn.posicion));
+            agregar_enemigo(std::make_unique<Orco>(
+                id_enemigo, spawn.posicion, config.get_enemigos().orco));
             break;
         case TipoEnemigo::CALAVERA:
-            agregar_enemigo(std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama));
+            agregar_enemigo(std::make_unique<Calavera>(
+                id_enemigo, spawn.posicion, spawn.llama,
+                config.get_enemigos().calavera));
             break;
         case TipoEnemigo::VAMPIRO:
             crear_pareja_vampiros(spawn);
@@ -591,10 +596,14 @@ void MundoMapa::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
     }
     const uint32_t id_vampira = id_enemigo;
     const uint32_t id_vampiro = id_enemigo + 1;
-    agregar_enemigo(std::make_unique<Vampiro>(id_vampira, GeneroVampiro::VAMPIRA,
-        spawn.posicion, id_vampiro));
-    agregar_enemigo(std::make_unique<Vampiro>(id_vampiro, GeneroVampiro::VAMPIRO,
-        *spawn.posicion_pareja, id_vampira));
+    
+    agregar_enemigo(std::make_unique<Vampiro>(
+        id_vampira, GeneroVampiro::VAMPIRA, spawn.posicion,
+        id_vampiro, config.get_enemigos().vampira));
+
+    agregar_enemigo(std::make_unique<Vampiro>(
+        id_vampiro, GeneroVampiro::VAMPIRO, *spawn.posicion_pareja,
+        id_vampira, config.get_enemigos().vampiro));
 }
 
 void MundoMapa::avisar_muerte_a_pareja(const Enemigo& caido) {

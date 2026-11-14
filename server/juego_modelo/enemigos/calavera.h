@@ -9,7 +9,8 @@ private:
     TipoLlama tipo_llama;
 
 public:
-    Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama);
+    Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama,
+        const ConfigCalavera& config);
 
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;
@@ -22,6 +23,9 @@ public:
     bool debe_droppear_oro() override;
     bool debe_droppear_plata() override;
     bool es_atacable() const override;
+
+    uint16_t danio_llama;
+    float velocidad_llama;
 
     // Para saber si debe disparar una llama en este tick
     bool debe_disparar(float& velocidad_llama, uint16_t& danio_llama, TipoLlama& llama) override;

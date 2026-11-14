@@ -1,13 +1,14 @@
 #include "jugador.h"
 
-Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
-                 uint32_t oro_inicial):
-        Personaje(id, VIDA_INICIAL_JUGADOR, 10, posicion, 12, 14, velocidad, 0.4, 24),
+Jugador::Jugador(uint32_t id, Posicion posicion, const std::string& nombre,
+            uint32_t oro_inicial, const ConfigJugador& config):
+        Personaje(id, config.vida_inicial, config.danio_espada, posicion,
+            12, 14, config.velocidad, 0.4, 24),
         nombre(nombre),
         oro(oro_inicial),
         inventario(9, 50),
-        energia(ENERGIA_INICIAL_JUGADOR),
-        max_energia(ENERGIA_INICIAL_JUGADOR),
+        energia(config.energia_inicial),
+        max_energia(config.energia_inicial),
         esta_defendiendo(false),
         tiempo_acumulado_defensa(0.0) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
@@ -15,7 +16,6 @@ Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::str
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::ESPADA, Calidad::BASE, 1);
 }
-
 
 const std::string& Jugador::get_nombre() const { return nombre; }
 
@@ -130,7 +130,11 @@ const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
 
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo, vida, energia, oro};
+    return JugadorDTO{
+        id, pos.get_x(), pos.get_y(),
+        direccion, esta_moviendo, vida, 
+        energia, oro,
+        max_vida, max_energia};
 }
 
 
@@ -142,4 +146,15 @@ bool Jugador::gastar_oro(uint32_t cantidad) {
     }
     oro -= cantidad;
     return true;
+}
+
+// Como no tenemos cama por ahora si muere inconsciente despierta con la mitad, si no con todo
+// Cuando exista la cama debería ser la mitad salvo que duerma en la cama
+void Jugador::despertar() {
+    const bool cayo = esta_inconsciente();
+    vida = cayo ? max_vida / 2 : max_vida;
+    energia = cayo ? max_energia / 2 : max_energia;
+    esta_defendiendo = false;
+    tiempo_acumulado_defensa = 0.0;
+    detener_movimiento();
 }

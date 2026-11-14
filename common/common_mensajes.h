@@ -77,12 +77,21 @@ struct IniciarDefensaMensaje {
 struct DetenerDefensaMensaje {};
 
 
-// struct ConfirmarFinDiaMensaje {};
+struct ConfirmarFinDiaMensaje {};
 using AccionCliente =
-        std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
-                     ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
-                     InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
-                     UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje>;
+    std::variant<IniciarMovimientoMensaje, 
+    DetenerMovimientoMensaje, 
+    ChatPublicoMensaje,
+    ChatPrivadoMensaje, 
+    OfrecerRegaloMensaje, 
+    ResponderRegaloMensaje,
+    InteractuarMensaje, 
+    DepositarEnCofreMensaje, 
+    RetirarDeCofreMensaje,
+    UsarObjetoMensaje, 
+    IniciarDefensaMensaje, 
+    DetenerDefensaMensaje,
+    ConfirmarFinDiaMensaje>;
 
 
 //============================================

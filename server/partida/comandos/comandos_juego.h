@@ -172,6 +172,15 @@ public:
     explicit ComandoDetenerDefensa(uint32_t id_jugador);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
+
+class ComandoConfirmarFinDia: public Comando {
+private:
+    const uint32_t id_jugador;
+public:
+    explicit ComandoConfirmarFinDia(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
 /*
 class ComandoComprar: public Comando {
 private:

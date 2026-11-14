@@ -7,6 +7,7 @@
 #include <string>
 
 #include "common/common_thread.h"
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/juego.h"
 #include "server/lobby/sala.h"
 
@@ -42,7 +43,12 @@ private:
     void enviar(const AMapa& destino, const MensajeServidor& mensaje);
 
 public:
-    GameLoop(Sala& sala, const GestorMapas& gestor_map, const RegistroObjetos& registro_objetos);
+    GameLoop(
+        Sala& sala,
+        const GestorMapas& gestor_map,
+        const RegistroObjetos& registro_objetos,
+        const ConfiguracionJuego& configuracion
+    );
 };
 
 #endif

@@ -5,10 +5,14 @@
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa, const RegistroObjetos& registro_objetos):
-    sala(sala), 
-    juego(gestor_mapa,  registro_objetos),
-    proxima_iteracion(0) {}
+GameLoop::GameLoop(
+    Sala& sala,
+    const GestorMapas& gestor_mapa,
+    const RegistroObjetos& registro_objetos,
+    const ConfiguracionJuego& configuracion):
+        sala(sala),
+        juego(gestor_mapa, registro_objetos, configuracion),
+        proxima_iteracion(0) {}
 
 void GameLoop::run() {
     try {

@@ -7,6 +7,7 @@
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "common/posicion.h"
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/personaje.h"
 #include "server/juego_modelo/RNG.h"
 

@@ -1,8 +1,10 @@
 #include "vampiro.h"
 
-Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos, uint32_t id_pareja):
-    Enemigo(id, TipoEnemigo::VAMPIRO, 150, (genero == GeneroVampiro::VAMPIRO ? 25 : 15), pos,
-        14, 20, (genero == GeneroVampiro::VAMPIRA ? 55 : 40.0), 140, 22, 0.7),
+Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos,
+    uint32_t id_pareja, const ConfigEnemigo& config):
+    Enemigo(id, TipoEnemigo::VAMPIRO, config.vida, config.danio,
+        pos, 14, 20, config.velocidad, config.rango_vision,
+        config.rango_ataque, config.cooldown),
     genero(genero),
     en_frenesi(false),
     esperando_revivir_por_sangre(false),

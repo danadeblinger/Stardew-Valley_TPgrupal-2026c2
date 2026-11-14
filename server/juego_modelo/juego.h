@@ -3,10 +3,12 @@
 
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "common/common_dtos.h"
 #include "mapas/mundo_mapa.h"
+#include "server/juego_modelo/configuracion_juego.h"
 
 #include "gestor_mapas.h"
 #include "jugador.h"
@@ -28,12 +30,12 @@ class Juego {
 private:
     const GestorMapas& gestor_mapas;
     const RegistroObjetos& registro_objetos;
+    const ConfiguracionJuego& config;
     Reloj reloj;
     std::unordered_map<uint32_t, Jugador> jugadores;
     RNG rng;
-    // std::unordered_set<uint32_t> confirmaron_fin_dia; // ids jugadores que dieron ok
+    std::unordered_set<uint32_t> confirmaron_fin_dia; // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-
     std::unordered_map<std::string, MundoMapa> mundos_activos;
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
@@ -47,18 +49,21 @@ private:
 
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
 
+    void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
+
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
     // uint16_t x, uint16_t y, ResultadoAccionCliente&);
     // void terminar_dia(ResultadoAccionCliente& resultado);
     bool jugadores_estan_inconscientes() const;
-    // bool todos_confirmaron() const
+    bool todos_confirmaron() const;
 
 public:
-    explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos);
+    explicit Juego(const GestorMapas& gestor_mapas,
+        const RegistroObjetos& registro_objetos,
+        const ConfiguracionJuego& config);
 
     ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
-    void remover_jugador(uint32_t id);
 
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);
@@ -91,6 +96,9 @@ public:
     JuegoSnapshot get_snapshot(const std::string& nombre_mapa) const;
 
     ResultadoAccionCliente actualizar(float delta_time);
+
+    ResultadoAccionCliente remover_jugador(uint32_t id); 
+    ResultadoAccionCliente confirmar_fin_dia(uint32_t id_jugador);
 
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;

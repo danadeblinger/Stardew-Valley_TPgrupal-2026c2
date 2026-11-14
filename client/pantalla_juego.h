@@ -58,9 +58,9 @@ public:
     void seleccionar_slot(int slot) override;
     void agregar_objeto(const ObjetoAgregadoMensaje& mensaje) override;
     void eliminar_objeto(std::uint32_t id) override;
-    void mostrar_fin_de_dia(const std::string& motivo);
-    bool esta_en_fin_de_dia() const;
-    void actualizar_dia(std::uint32_t dia);
+    void mostrar_fin_de_dia(const std::string& motivo) override;
+    bool esta_en_fin_de_dia() const override;
+    void actualizar_dia(std::uint32_t dia) override;
 
 };
 
