@@ -17,7 +17,6 @@ private:
 public:
     TraductorClick();
     std::optional<AccionCliente> traducir(const SDL_Event& evento);
-    std::optional<std::uint8_t> casillero_elegido(const SDL_Event& evento) const;
     std::uint8_t get_casillero() const;
 };
 
