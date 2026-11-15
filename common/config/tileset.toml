@@ -2597,6 +2597,7 @@ plantable = false
 [[tile]]
 id = 437
 imagen = "client/Assets/Tiles/paredes/437.png"
+colisiona = true
 transitable = false
 
 [[tile]]
