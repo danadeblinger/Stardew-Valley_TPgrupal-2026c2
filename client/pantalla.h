@@ -29,9 +29,8 @@ public:
     virtual TipoPantalla actualizar() = 0;
     virtual void dibujar() = 0;
 
-    virtual void actualizar_jugadores(
-        const std::vector<JugadorDTO>& jugadores,
-        std::uint32_t id_jugador_local);
+    virtual void actualizar_jugadores(const std::vector<JugadorDTO>& jugadores,
+                                      std::uint32_t id_jugador_local);
 
     virtual void actualizar_enemigos(const std::vector<EnemigoDTO>& enemigos);
 
@@ -54,6 +53,8 @@ public:
     virtual void establecer_mapa(const MapaDatosDTO& mapa);
 
     virtual void mostrar_fin_de_dia(const std::string& motivo);
+
+    virtual void procesar_evento(const SDL_Event& evento);
 
     virtual bool esta_en_fin_de_dia() const;
 

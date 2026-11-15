@@ -28,8 +28,10 @@ void Pantalla::establecer_mapa(const MapaDatosDTO&) {}
 
 void Pantalla::mostrar_fin_de_dia(const std::string&) {}
 
-bool Pantalla::esta_en_fin_de_dia() const {return false;}
+void Pantalla::procesar_evento(const SDL_Event&) {}
 
-SDL2pp::Point Pantalla::get_camara() const {return SDL2pp::Point(0, 0);}
+bool Pantalla::esta_en_fin_de_dia() const { return false; }
 
-std::vector<AccionCliente> Pantalla::tomar_acciones() {return {};}
+SDL2pp::Point Pantalla::get_camara() const { return SDL2pp::Point(0, 0); }
+
+std::vector<AccionCliente> Pantalla::tomar_acciones() { return {}; }

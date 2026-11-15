@@ -7,17 +7,20 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
-#include "common/common_constantes.h"
-#include "common/common_dtos.h"
+#include "client/entrada/teclas_movimiento.h"
+#include "client/entrada/traductor_click.h"
 #include "client/sprites/renderizador_enemigos.h"
 #include "client/sprites/renderizador_items.h"
 #include "client/sprites/renderizador_jugadores.h"
 #include "client/sprites/renderizador_mapa.h"
 #include "client/sprites/renderizador_objetos.h"
+#include "common/common_constantes.h"
+#include "common/common_dtos.h"
+
 #include "hud_oro.h"
 #include "pantalla.h"
 
-class PantallaJuego : public Pantalla {
+class PantallaJuego: public Pantalla {
 private:
     SDL2pp::Renderer& renderizador;
 
@@ -45,12 +48,14 @@ private:
     bool fin_de_dia;
     std::uint32_t dia_actual;
 
+    TeclasMovimiento teclas;
+    TraductorClick traductor;
+    std::vector<AccionCliente> acciones_pendientes;
+
     void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
     void dibujar_inventario();
-    void dibujar_objeto(
-        TipoObjeto objeto,
-        const SDL2pp::Rect& destino);
+    void dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino);
     void dibujar_fin_de_dia();
 
 public:
@@ -61,9 +66,8 @@ public:
 
     SDL2pp::Point get_camara() const override;
 
-    void actualizar_jugadores(
-        const std::vector<JugadorDTO>& jugadores,
-        std::uint32_t id_jugador_local) override;
+    void actualizar_jugadores(const std::vector<JugadorDTO>& jugadores,
+                              std::uint32_t id_jugador_local) override;
 
     void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) override;
 
@@ -88,6 +92,10 @@ public:
     bool esta_en_fin_de_dia() const override;
 
     void actualizar_dia(std::uint32_t dia) override;
+
+    void procesar_evento(const SDL_Event& evento) override;
+
+    std::vector<AccionCliente> tomar_acciones() override;
 };
 
 #endif
