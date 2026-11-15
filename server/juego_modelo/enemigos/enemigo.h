@@ -7,9 +7,15 @@
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "common/posicion.h"
+#include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/personaje.h"
-#include "server/juego_modelo/RNG.h"
+
+struct DisparoLlama {
+    float velocidad;
+    uint16_t danio;
+    TipoLlama tipo;
+};
 
 class Enemigo: public Personaje {
 protected:
@@ -26,7 +32,7 @@ public:
             float cooldown);
 
     Posicion calcular_proxima_posicion(float delta_time) override;
-    uint8_t get_danio() const override;
+    uint16_t get_danio() const override;
 
     virtual void actualizar(float delta_time) = 0;
     virtual bool esta_esperando_revivir() const = 0;
@@ -36,8 +42,9 @@ public:
     virtual bool atacar(Personaje& objetivo) = 0;
     virtual bool debe_droppear_oro() = 0;
     virtual bool debe_droppear_plata() = 0;
-    virtual bool debe_disparar(float&, uint16_t&, TipoLlama&) { return false; }
+    virtual std::optional<DisparoLlama> debe_disparar();
     virtual bool es_atacable() const;
+    virtual void notificar_sangre_cercana();
 
     EnemigoDTO get_dto() const;
 
@@ -50,10 +57,9 @@ public:
 
     // Los enemigos que viven en pareja devuelven el id de la otra
     virtual std::optional<uint32_t> get_id_pareja() const;
-    
+
     // Cantidad de oro que suelta si debe_droppear_oro() dio true
     uint8_t sortear_oro();
-
 };
 
 
