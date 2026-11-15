@@ -1059,63 +1059,34 @@ plantable = true
 
 [[tile]]
 id = 176
-imagen = "client/Assets/Tiles/suelo_2/176.png"
+imagen = "client/Assets/Tiles/suelo_1/176.png"
 colisiona = false
 plantable = false
 
 [[tile]]
 id = 177
-imagen = "client/Assets/Tiles/suelo_2/177.png"
+imagen = "client/Assets/Tiles/suelo_1/177.png"
 colisiona = false
 plantable = false
 
 [[tile]]
 id = 178
-imagen = "client/Assets/Tiles/suelo_2/178.png"
+imagen = "client/Assets/Tiles/suelo_1/178.png"
 colisiona = false
 plantable = false
 
 [[tile]]
 id = 179
-imagen = "client/Assets/Tiles/suelo_2/179.png"
+imagen = "client/Assets/Tiles/suelo_1/179.png"
 colisiona = false
 plantable = false
 
 [[tile]]
 id = 180
-imagen = "client/Assets/Tiles/suelo_2/180.png"
+imagen = "client/Assets/Tiles/suelo_1/180.png"
 colisiona = false
 plantable = false
 
-[[tile]]
-id = 181
-imagen = "client/Assets/Tiles/suelo_2/181.png"
-colisiona = false
-plantable = false
-
-[[tile]]
-id = 182
-imagen = "client/Assets/Tiles/suelo_2/182.png"
-colisiona = false
-plantable = false
-
-[[tile]]
-id = 183
-imagen = "client/Assets/Tiles/suelo_2/183.png"
-colisiona = false
-plantable = false
-
-[[tile]]
-id = 184
-imagen = "client/Assets/Tiles/suelo_2/184.png"
-colisiona = false
-plantable = false
-
-[[tile]]
-id = 185
-imagen = "client/Assets/Tiles/suelo_2/185.png"
-colisiona = false
-plantable = false
 
 [[tile]]
 id = 186
