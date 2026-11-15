@@ -49,10 +49,9 @@ private:
 
 public:
     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-        std::vector<Tile> tiles, std::vector<Posicion> apariciones,
-        std::vector<SpawnEnemigo> spawns_enemigos,
-        std::vector<SpawnTrampa> spawns_trampas,
-        std::vector<SpawnCofre> spawns_cofres);
+         std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+         std::vector<SpawnEnemigo> spawns_enemigos, std::vector<SpawnTrampa> spawns_trampas,
+         std::vector<SpawnCofre> spawns_cofres);
 
     const std::string& obtener_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;

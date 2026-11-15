@@ -27,7 +27,6 @@ public:
     void reaccionar(std::uint32_t id, AccionAnimada accion, Direccion direccion);
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
-    
 };
 
 #endif

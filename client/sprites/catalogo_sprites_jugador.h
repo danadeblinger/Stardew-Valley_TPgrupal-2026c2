@@ -8,6 +8,7 @@
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_constantes.h"
+
 #include "hoja_sprites.h"
 
 enum class EstadoJugador : std::uint8_t { QUIETO, CAMINANDO, ATACANDO, PICANDO, CAVANDO, REGANDO };
@@ -15,7 +16,7 @@ enum class EstadoJugador : std::uint8_t { QUIETO, CAMINANDO, ATACANDO, PICANDO, 
 class CatalogoSpritesJugador {
 private:
     struct DescriptorSprite {
-        std::string carpeta; 
+        std::string carpeta;
         std::string animacion;
         int frames;
     };

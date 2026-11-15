@@ -27,7 +27,7 @@ private:
     SDL2pp::Renderer& renderizador;
     std::vector<SDL2pp::Texture> frames_moneda;
     std::map<std::uint32_t, ItemVisual> items;
-    
+
     float tiempo;
 
     bool es_item_de_suelo(TipoObjeto tipo) const;
@@ -39,7 +39,6 @@ public:
     void eliminar(std::uint32_t id);
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
-    
 };
 
 #endif

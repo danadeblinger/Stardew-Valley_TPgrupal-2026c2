@@ -18,7 +18,7 @@ public:
     void escribir(const Bytes& bytes);
     void cerrar();
 
-    // Lee todo hasta que el otro extremo cierre. 
+    // Lee todo hasta que el otro extremo cierre.
     // El otro lado se tiene que cerrar antes con apagar(), si no esta func se queda esperando
     Bytes leer_todo();
 };

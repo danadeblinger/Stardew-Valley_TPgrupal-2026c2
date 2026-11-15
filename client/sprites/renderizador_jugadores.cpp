@@ -3,7 +3,7 @@
 #include <iterator>
 
 RenderizadorJugadores::RenderizadorJugadores(SDL2pp::Renderer& renderizador):
-    catalogo(renderizador) {}
+        catalogo(renderizador) {}
 
 int RenderizadorJugadores::frames_de(const JugadorVisual& visual) {
     return catalogo.get_cuerpo(visual.get_estado()).get_cantidad_frames();
@@ -24,7 +24,7 @@ void RenderizadorJugadores::sincronizar(const std::vector<JugadorDTO>& jugadores
 }
 
 void RenderizadorJugadores::reaccionar(std::uint32_t id, AccionAnimada accion,
-    Direccion direccion) {
+                                       Direccion direccion) {
     const auto it = visuales.find(id);
     if (it != visuales.end()) {
         it->second.reaccionar(accion, direccion);

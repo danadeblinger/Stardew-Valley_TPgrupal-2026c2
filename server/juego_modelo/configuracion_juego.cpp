@@ -12,7 +12,7 @@ ConfiguracionJuego::ConfiguracionJuego(const std::string& ruta) {
 }
 
 double ConfiguracionJuego::leer_numero(const toml::table& tabla, std::string_view seccion,
-    std::string_view clave) const {
+                                       std::string_view clave) const {
 
     const std::optional<double> valor = tabla[clave].value<double>();
 
@@ -25,10 +25,10 @@ double ConfiguracionJuego::leer_numero(const toml::table& tabla, std::string_vie
 }
 
 const toml::table& ConfiguracionJuego::leer_tabla(const toml::table& padre,
-    std::string_view nombre) const {
-    
+                                                  std::string_view nombre) const {
+
     const toml::table* tabla = padre[nombre].as_table();
-    
+
     if (tabla == nullptr) {
         throw std::runtime_error("Configuracion invalida: falta la seccion [" +
                                  std::string(nombre) + "]");
@@ -38,7 +38,7 @@ const toml::table& ConfiguracionJuego::leer_tabla(const toml::table& padre,
 }
 
 ConfigEnemigo ConfiguracionJuego::leer_enemigo(const toml::table& tabla,
-    std::string_view nombre) const {
+                                               std::string_view nombre) const {
     ConfigEnemigo cfg;
     cfg.vida = static_cast<uint16_t>(leer_numero(tabla, nombre, "vida"));
     cfg.danio = static_cast<uint16_t>(leer_numero(tabla, nombre, "danio"));
@@ -50,7 +50,7 @@ ConfigEnemigo ConfiguracionJuego::leer_enemigo(const toml::table& tabla,
 }
 
 ConfigTrampa ConfiguracionJuego::leer_trampa(const toml::table& tabla,
-    std::string_view nombre) const {
+                                             std::string_view nombre) const {
     ConfigTrampa cfg;
     cfg.danio = static_cast<uint16_t>(leer_numero(tabla, nombre, "danio"));
     cfg.segundos_inactiva = static_cast<float>(leer_numero(tabla, nombre, "segundos_inactiva"));
@@ -67,12 +67,13 @@ void ConfiguracionJuego::leer_juego(const toml::table& config) {
     }
 
     minutos_por_dia = static_cast<float>(
-        leer_numero(leer_tabla(config, "velocidad_dia"), "velocidad_dia", *velocidad));
+            leer_numero(leer_tabla(config, "velocidad_dia"), "velocidad_dia", *velocidad));
 
     max_jugadores = static_cast<uint8_t>(leer_numero(juego, "juego", "max_jugadores"));
 
     if (minutos_por_dia <= 0 || max_jugadores == 0) {
-        throw std::runtime_error("Configuracion invalida: minutos por dia y jugadores deben ser > 0");
+        throw std::runtime_error(
+                "Configuracion invalida: minutos por dia y jugadores deben ser > 0");
     }
 }
 
@@ -99,11 +100,11 @@ void ConfiguracionJuego::leer_enemigos(const toml::table& config) {
     const toml::table& calavera = leer_tabla(tabla, "calavera");
     enemigos.calavera.vida = static_cast<uint16_t>(leer_numero(calavera, "calavera", "vida"));
     enemigos.calavera.danio_llama =
-        static_cast<uint16_t>(leer_numero(calavera, "calavera", "danio_llama"));
+            static_cast<uint16_t>(leer_numero(calavera, "calavera", "danio_llama"));
     enemigos.calavera.velocidad_llama =
-        static_cast<float>(leer_numero(calavera, "calavera", "velocidad_llama"));
+            static_cast<float>(leer_numero(calavera, "calavera", "velocidad_llama"));
     enemigos.calavera.rango_vision =
-        static_cast<float>(leer_numero(calavera, "calavera", "rango_vision"));
+            static_cast<float>(leer_numero(calavera, "calavera", "rango_vision"));
     enemigos.calavera.cooldown = static_cast<float>(leer_numero(calavera, "calavera", "cooldown"));
 }
 
@@ -114,9 +115,9 @@ void ConfiguracionJuego::leer_trampas_y_cofres(const toml::table& config) {
 
     const toml::table& tabla_cofres = leer_tabla(config, "cofres_mazmorra");
     cofres.oro_minimo =
-        static_cast<uint32_t>(leer_numero(tabla_cofres, "cofres_mazmorra", "oro_minimo"));
+            static_cast<uint32_t>(leer_numero(tabla_cofres, "cofres_mazmorra", "oro_minimo"));
     cofres.oro_maximo =
-        static_cast<uint32_t>(leer_numero(tabla_cofres, "cofres_mazmorra", "oro_maximo"));
+            static_cast<uint32_t>(leer_numero(tabla_cofres, "cofres_mazmorra", "oro_maximo"));
     if (cofres.oro_minimo > cofres.oro_maximo) {
         throw std::runtime_error("Configuracion invalida: oro_minimo > oro_maximo en cofres");
     }

@@ -5,22 +5,19 @@
 #include "common/common_constantes.h"
 
 TraductorClick::TraductorClick():
-    casillero_seleccionado(CASILLERO_INICIAL_ESPADA), 
-    ultimo_mouse(0, 0) {}
+        casillero_seleccionado(CASILLERO_INICIAL_ESPADA), ultimo_mouse(0, 0) {}
 
 std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento,
-    const SDL2pp::Point& camara) {
-        
+                                                      const SDL2pp::Point& camara) {
+
     if (evento.type == SDL_MOUSEMOTION) {
         ultimo_mouse = SDL2pp::Point(evento.motion.x, evento.motion.y);
         return std::nullopt;
     }
 
-    if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_e &&
-        !evento.key.repeat) {
-        return InteractuarMensaje{
-            a_tile(ultimo_mouse.x + camara.x),
-            a_tile(ultimo_mouse.y + camara.y)};
+    if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_e && !evento.key.repeat) {
+        return InteractuarMensaje{a_tile(ultimo_mouse.x + camara.x),
+                                  a_tile(ultimo_mouse.y + camara.y)};
     }
 
     if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym >= SDLK_1 &&

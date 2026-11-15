@@ -3,10 +3,11 @@
 
 #include <list>
 
-#include "client_handler.h"
 #include "common/common_socket.h"
 #include "common/common_thread.h"
 #include "server/lobby/monitor_lobby.h"
+
+#include "client_handler.h"
 
 class Aceptador: public Thread {
 private:

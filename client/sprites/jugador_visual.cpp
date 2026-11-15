@@ -3,14 +3,14 @@
 #include <algorithm>
 
 JugadorVisual::JugadorVisual(const JugadorDTO& dto):
-    x(dto.x),
-    y(dto.y),
-    mirando_izquierda(false),
-    moviendose(false),
-    en_servidor(true),
-    estado(EstadoJugador::QUIETO),
-    tiempo(0) {
-        sincronizar(dto);
+        x(dto.x),
+        y(dto.y),
+        mirando_izquierda(false),
+        moviendose(false),
+        en_servidor(true),
+        estado(EstadoJugador::QUIETO),
+        tiempo(0) {
+    sincronizar(dto);
 }
 
 EstadoJugador JugadorVisual::estado_base() const {
@@ -91,7 +91,7 @@ int JugadorVisual::frame(int frames_del_estado) const {
     if (!es_de_un_solo_disparo()) {
         return transcurridos % frames_del_estado;  // idle y caminar se repiten
     }
-    return std::min(transcurridos, frames_del_estado - 1); 
+    return std::min(transcurridos, frames_del_estado - 1);
 }
 
 bool JugadorVisual::esta_en_servidor() const { return en_servidor; }
@@ -100,5 +100,5 @@ bool JugadorVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point JugadorVisual::get_centro_pantalla() const {
     return SDL2pp::Point(static_cast<int>((x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO),
-        static_cast<int>((y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO));
+                         static_cast<int>((y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO));
 }

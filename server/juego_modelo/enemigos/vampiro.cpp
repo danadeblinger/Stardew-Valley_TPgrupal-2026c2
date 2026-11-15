@@ -1,17 +1,16 @@
 #include "vampiro.h"
 
-Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos,
-    uint32_t id_pareja, const ConfigEnemigo& config):
-    Enemigo(id, TipoEnemigo::VAMPIRO, config.vida, config.danio,
-        pos, 14, 20, config.velocidad, config.rango_vision,
-        config.rango_ataque, config.cooldown),
-    genero(genero),
-    en_frenesi(false),
-    esperando_revivir_por_sangre(false),
-    temporizador_revivir_sangre(0),
-    id_pareja(id_pareja),
-    velocidad_base(velocidad),
-    danio_base(danio_ataque) {}
+Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos, uint32_t id_pareja,
+                 const ConfigEnemigo& config):
+        Enemigo(id, TipoEnemigo::VAMPIRO, config.vida, config.danio, pos, 14, 20, config.velocidad,
+                config.rango_vision, config.rango_ataque, config.cooldown),
+        genero(genero),
+        en_frenesi(false),
+        esperando_revivir_por_sangre(false),
+        temporizador_revivir_sangre(0),
+        id_pareja(id_pareja),
+        velocidad_base(velocidad),
+        danio_base(danio_ataque) {}
 
 void Vampiro::activar_frenesi() {
     if (en_frenesi)

@@ -12,13 +12,13 @@
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
 
+#include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/enemigos/enemigo.h"
 #include "server/juego_modelo/interactuables/interactuable.h"
+#include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
-#include "server/juego_modelo/interactuables/trampa.h"
-#include "server/juego_modelo/RNG.h"
 
 #include "mapa.h"
 /*
@@ -81,7 +81,7 @@ private:
     void actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
     void golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
-        ResultadoAccionCliente& resultado);
+                               ResultadoAccionCliente& resultado);
 
     void crear_trampa(const SpawnTrampa& spawn);
 

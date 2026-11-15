@@ -19,7 +19,7 @@ private:
 
     SDL2pp::Renderer& renderizador;
     CatalogoTiles catalogo;
-    std::map<std::string, SDL2pp::Texture> texturas; // la clave es la ruta de la imagen
+    std::map<std::string, SDL2pp::Texture> texturas;  // la clave es la ruta de la imagen
     MapaDatosDTO mapa;
 
     SDL2pp::Texture& obtener_textura(const std::string& ruta);
@@ -27,7 +27,7 @@ private:
     void precargar_decoraciones(const std::vector<std::uint32_t>& capa);
     void dibujar_tile_suelo(int columna, int fila, const SDL2pp::Point& camara);
     void dibujar_capa_decoracion(const std::vector<std::uint32_t>& capa,
-        const SDL2pp::Point& camara);
+                                 const SDL2pp::Point& camara);
 
 public:
     explicit RenderizadorMapa(SDL2pp::Renderer& renderizador);
@@ -38,7 +38,8 @@ public:
     void establecer_mapa(const MapaDatosDTO& nuevo);
     SDL2pp::Point tamanio_en_pixeles() const;
 
-    // implemento la camara, que sería la esquina superior izquierda de lo que se ve, en pixeles del mundo
+    // implemento la camara, que sería la esquina superior izquierda de lo que se ve, en pixeles del
+    // mundo
     void dibujar_suelo(const SDL2pp::Point& camara);
     void dibujar_decoracion(const SDL2pp::Point& camara);
     void dibujar_techo(const SDL2pp::Point& camara);

@@ -3,15 +3,15 @@
 #include <algorithm>
 
 EnemigoVisual::EnemigoVisual(const EnemigoDTO& dto):
-    tipo(dto.tipo),
-    x(dto.x),
-    y(dto.y),
-    mirando_izquierda(false),
-    moviendose(false),
-    caido(false),
-    en_servidor(true),
-    estado(EstadoVisual::QUIETO),
-    tiempo(0) {
+        tipo(dto.tipo),
+        x(dto.x),
+        y(dto.y),
+        mirando_izquierda(false),
+        moviendose(false),
+        caido(false),
+        en_servidor(true),
+        estado(EstadoVisual::QUIETO),
+        tiempo(0) {
     sincronizar(dto);
 }
 
@@ -68,7 +68,7 @@ void EnemigoVisual::reaccionar(AccionAnimada accion) {
             cambiar_estado(estado_base());
             break;
         default:
-            break; 
+            break;
     }
 }
 
@@ -89,7 +89,7 @@ int EnemigoVisual::frame(int frames_del_estado) const {
 
 bool EnemigoVisual::termino_de_morir(int frames_del_estado) const {
     return estado == EstadoVisual::MURIENDO &&
-        tiempo >= frames_del_estado * DURACION_FRAME_ANIMACION;
+           tiempo >= frames_del_estado * DURACION_FRAME_ANIMACION;
 }
 
 bool EnemigoVisual::esta_en_servidor() const { return en_servidor; }
@@ -99,5 +99,5 @@ bool EnemigoVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point EnemigoVisual::get_centro_pantalla() const {
     return SDL2pp::Point(static_cast<int>((x + 8) * ESCALA_MUNDO),
-        static_cast<int>((y + 10) * ESCALA_MUNDO));
+                         static_cast<int>((y + 10) * ESCALA_MUNDO));
 }

@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QPalette>
 #include <QPixmap>
@@ -10,7 +11,6 @@
 #include <QVBoxLayout>
 #include <stdexcept>
 #include <utility>
-#include <QIcon>
 
 QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) {
     QPixmap pixmap(ruta);
@@ -20,19 +20,14 @@ QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) {
 }
 
 PantallaTitulo::PantallaTitulo():
-   imagen_fondo_original(
-        cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::fondo)),
-    imagen_logo(
-        cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::logo)),
-    boton_nueva(this->crear_boton(RutasTitulo::btn_nueva)),
-    boton_cargar(this->crear_boton(RutasTitulo::btn_cargar)),
-    boton_unirse(this->crear_boton(RutasTitulo::btn_unirse)),
-    boton_salir(this->crear_boton(RutasTitulo::btn_salir))
-{
+        imagen_fondo_original(cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::fondo)),
+        imagen_logo(cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::logo)),
+        boton_nueva(this->crear_boton(RutasTitulo::btn_nueva)),
+        boton_cargar(this->crear_boton(RutasTitulo::btn_cargar)),
+        boton_unirse(this->crear_boton(RutasTitulo::btn_unirse)),
+        boton_salir(this->crear_boton(RutasTitulo::btn_salir)) {
     this->ventana.setWindowTitle("Stardew Valley");
-    this->ventana.resize(
-        this->ancho_inicial_ventana,
-        this->alto_inicial_ventana);
+    this->ventana.resize(this->ancho_inicial_ventana, this->alto_inicial_ventana);
     this->aplicar_fondo();
 
     QLabel* logo = new QLabel(&(this->ventana));
@@ -49,18 +44,17 @@ PantallaTitulo::PantallaTitulo():
     grilla->setAlignment(Qt::AlignHCenter);
 
     QVBoxLayout* layout_principal = new QVBoxLayout(&(this->ventana));
-    layout_principal->setContentsMargins(
-        this->margen, this->margen, this->margen, this->margen);
+    layout_principal->setContentsMargins(this->margen, this->margen, this->margen, this->margen);
     layout_principal->addWidget(logo, 0, Qt::AlignHCenter);
     layout_principal->addStretch(1);
     layout_principal->addLayout(grilla);
 
     QObject::connect(this->boton_nueva.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() { this->siguiente = TipoPantalla::NUEVA_PARTIDA; });
+                     [this]() { this->siguiente = TipoPantalla::NUEVA_PARTIDA; });
     QObject::connect(this->boton_unirse.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() { this->siguiente = TipoPantalla::UNIRSE_PARTIDA; });
+                     [this]() { this->siguiente = TipoPantalla::UNIRSE_PARTIDA; });
     QObject::connect(this->boton_salir.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() { this->siguiente = TipoPantalla::SALIR; });
+                     [this]() { this->siguiente = TipoPantalla::SALIR; });
 
     this->ventana.show();
 }
@@ -68,9 +62,9 @@ PantallaTitulo::PantallaTitulo():
 Boton PantallaTitulo::crear_boton(const QString& nombre) {
     const QString ruta_base = QString(RutasTitulo::base) + nombre;
     SpritesBoton sprites{
-        cargar_pixmap(ruta_base + RutasTitulo::normal),
-        cargar_pixmap(ruta_base + RutasTitulo::hover),
-        cargar_pixmap(ruta_base + RutasTitulo::press),
+            cargar_pixmap(ruta_base + RutasTitulo::normal),
+            cargar_pixmap(ruta_base + RutasTitulo::hover),
+            cargar_pixmap(ruta_base + RutasTitulo::press),
     };
 
     QPushButton* widget = new QPushButton(&(this->ventana));
@@ -79,8 +73,7 @@ Boton PantallaTitulo::crear_boton(const QString& nombre) {
     widget->setIconSize(sprites.normal.size());
     widget->setCursor(Qt::PointingHandCursor);
     widget->setFlat(true);
-    widget->setStyleSheet(
-        "QPushButton { background: transparent; border: none; padding: 0; }");
+    widget->setStyleSheet("QPushButton { background: transparent; border: none; padding: 0; }");
 
     return Boton{widget, std::move(sprites), EstadoBoton::NORMAL};
 }
@@ -91,12 +84,10 @@ void PantallaTitulo::aplicar_fondo() {
         return;
     this->tamanio_ventana = tamanio;
 
-    QPixmap fondo = this->imagen_fondo_original.scaled(
-        tamanio, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-    fondo = fondo.copy(
-        (fondo.width() - tamanio.width()) / 2,
-        (fondo.height() - tamanio.height()) / 2,
-        tamanio.width(), tamanio.height());
+    QPixmap fondo = this->imagen_fondo_original.scaled(tamanio, Qt::KeepAspectRatioByExpanding,
+                                                       Qt::SmoothTransformation);
+    fondo = fondo.copy((fondo.width() - tamanio.width()) / 2,
+                       (fondo.height() - tamanio.height()) / 2, tamanio.width(), tamanio.height());
 
     QPalette paleta;
     paleta.setBrush(QPalette::Window, fondo);

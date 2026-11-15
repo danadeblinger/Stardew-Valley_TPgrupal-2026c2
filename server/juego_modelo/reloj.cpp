@@ -1,8 +1,10 @@
 #include "reloj.h"
 
 Reloj::Reloj(float minutos_por_dia):
-    duracion_dia(static_cast<uint32_t>(minutos_por_dia * SEGUNDOS_POR_MIN)),
-    tiempo_dia(0), dia(1), detenido(false) {}
+        duracion_dia(static_cast<uint32_t>(minutos_por_dia * SEGUNDOS_POR_MIN)),
+        tiempo_dia(0),
+        dia(1),
+        detenido(false) {}
 
 void Reloj::actualizar(float delta_time) {
     if (!detenido) {

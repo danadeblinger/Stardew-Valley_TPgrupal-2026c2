@@ -9,9 +9,9 @@
 #include "server/lobby/accion_de_jugador.h"
 
 ClientHandler::ClientHandler(Socket&& socket, MonitorLobby& lobby):
-    protocolo(std::move(socket)),
-    lobby(lobby),
-    cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_MENSAJES_PENDIENTES)) {}
+        protocolo(std::move(socket)),
+        lobby(lobby),
+        cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_MENSAJES_PENDIENTES)) {}
 
 void ClientHandler::run() {
     try {
@@ -45,10 +45,13 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCS::CREAR_PARTIDA:
-            return responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores,
-                cola_actualizacion));
+            return responder_ingreso(
+                    pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje,
+                                                     pedido.max_jugadores, cola_actualizacion));
         case OpcodeCS::UNIRSE:
-            return responder_ingreso(pedido.tipo, lobby.unirse(pedido.nombre_partida, pedido.nombre_personaje, cola_actualizacion));
+            return responder_ingreso(pedido.tipo,
+                                     lobby.unirse(pedido.nombre_partida, pedido.nombre_personaje,
+                                                  cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado();
             return std::nullopt;
@@ -101,7 +104,7 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
     while (should_keep_running()) {
         const std::optional<AccionCliente> accion = protocolo.recibir_accion();
         if (!accion) {
-            return; 
+            return;
         }
         sala.encolar_accion(AccionDeJugador{id_jugador, *accion});
     }

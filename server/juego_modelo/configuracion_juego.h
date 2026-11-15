@@ -60,7 +60,7 @@ private:
     ConfigCofres cofres{};
 
     double leer_numero(const toml::table& tabla, std::string_view seccion,
-        std::string_view clave) const;
+                       std::string_view clave) const;
     const toml::table& leer_tabla(const toml::table& padre, std::string_view nombre) const;
     ConfigEnemigo leer_enemigo(const toml::table& tabla, std::string_view nombre) const;
     ConfigTrampa leer_trampa(const toml::table& tabla, std::string_view nombre) const;

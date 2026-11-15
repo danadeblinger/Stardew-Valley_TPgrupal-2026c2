@@ -5,8 +5,8 @@
 #include <optional>
 #include <string>
 
-#include "common_socket.h"
 #include "common_opcodes_protocolo.h"
+#include "common_socket.h"
 class Protocolo {
 private:
     Socket socket;
@@ -27,7 +27,7 @@ protected:
     std::string recibir_string();
     bool recibir_bool();
     std::optional<OpcodeCS> intentar_recibir_opcode_cs();
-    std::optional<OpcodeSC> intentar_recibir_opcode_sc();   
+    std::optional<OpcodeSC> intentar_recibir_opcode_sc();
 
     void enviar_opcode_cs(OpcodeCS opcode);
     void enviar_opcode_sc(OpcodeSC opcode);

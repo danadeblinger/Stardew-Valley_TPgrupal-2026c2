@@ -20,7 +20,7 @@ private:
     bool caido;
     bool en_servidor;
     EstadoVisual estado;
-    float tiempo; // segundos desde que empezo el estado actual
+    float tiempo;  // segundos desde que empezo el estado actual
 
     EstadoVisual estado_base() const;
     void cambiar_estado(EstadoVisual nuevo);
