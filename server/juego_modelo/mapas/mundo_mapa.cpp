@@ -607,7 +607,7 @@ void MundoMapa::golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
     for (auto& [id, jugador]: jugadores) {
         const bool esta_en_la_zona = jugador.get_mapa() == mapa.obtener_nombre() &&
                                      !jugador.esta_inconsciente() &&
-                                     jugador.get_hitbox().colisiona_con(trampa.get_hitbox());
+                                    trampa.get_hitbox().contiene(jugador.get_hitbox().get_centro());;
         if (esta_en_la_zona && trampa.registrar_golpe(id)) {
             jugador.recibir_danio(trampa.get_danio());
             enviar_accion(id, AccionAnimada::RECIBIR_GOLPE, jugador.get_direccion(), resultado);

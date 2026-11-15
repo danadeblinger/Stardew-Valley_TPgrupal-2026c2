@@ -22,6 +22,7 @@ public:
     bool colisiona_con(const Hitbox& otra_hitbox) const;
     float distancia_a(const Hitbox& otra) const;
     void actualizar_posicion(const Posicion& nueva_posicion);
+    bool contiene(const Posicion& punto) const;
 };
 
 #endif

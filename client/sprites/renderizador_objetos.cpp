@@ -43,17 +43,15 @@ void RenderizadorObjetos::eliminar(std::uint32_t id) { objetos.erase(id); }
 
 // ETAPA_0 = cofre cerrado / trampa inactiva
 // ETAPA_1 = cofre abierto / trampa activa
-// Se usa el primer frame de cada animacion para el estado de reposo y el ultimo para el
-// estado activo. Si al probar quedan al reves, hay que cambiar front() por back().
 SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto) {
     const bool etapa_1 = (objeto.estado == EstadoObjeto::ETAPA_1);
     switch (objeto.tipo) {
         case TipoObjeto::COFRE_MAZMORRA:
-            return etapa_1 ? cofre_abierto.back() : cofre_cerrado.front();
+            return etapa_1 ? cofre_abierto.front() : cofre_cerrado.back();
         case TipoObjeto::TRAMPA_PINCHES:
-            return etapa_1 ? pinches.back() : pinches.front();
+            return etapa_1 ? pinches.front() : pinches.back();
         case TipoObjeto::TRAMPA_LANZALLAMAS:
-            return etapa_1 ? lanzallamas.back() : lanzallamas.front();
+            return etapa_1 ? lanzallamas.front() : lanzallamas.back();
         default:
             throw std::invalid_argument("Objeto fijo sin sprites");
     }
