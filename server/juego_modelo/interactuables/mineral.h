@@ -16,13 +16,9 @@ public:
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
-    bool picar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool picar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
-    void al_terminar_dia(ResultadoAccionCliente&) override { return; }
-
-    void actualizar(float, MundoMapa&, ResultadoAccionCliente&) override { return; }
-
-    bool debe_ser_eliminado() const override { return roto; }
+    bool debe_ser_eliminado() const override;
 
     EstadoObjeto get_estado() const override;
 };

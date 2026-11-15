@@ -20,9 +20,9 @@ private:
     void activar_frenesi();
 
 public:
-    Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos,
-        uint32_t id_pareja, const ConfigEnemigo& config);
-    
+    Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos, uint32_t id_pareja,
+            const ConfigEnemigo& config);
+
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;
     bool atacar(Personaje& objetivo) override;
@@ -33,7 +33,7 @@ public:
     bool debe_droppear_oro() override;
     bool debe_droppear_plata() override;
     std::optional<uint32_t> get_id_pareja() const override;
-    void notificar_sangre_cercana();
+    void notificar_sangre_cercana() override;
 };
 
 #endif

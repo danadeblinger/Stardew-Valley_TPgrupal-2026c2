@@ -44,9 +44,9 @@ public:
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
-    bool debe_ser_eliminado() const override { return cosechado; }
+    bool debe_ser_eliminado() const override;
 
-    bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool regar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     bool necesita_riego() const;
     bool esta_listo() const;
     EstadoObjeto get_estado() const override;

@@ -37,10 +37,6 @@ public:
     const std::string& get_mensaje_catalogo() const;
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    void al_terminar_dia(ResultadoAccionCliente& resultado) override;
-    void actualizar(float, MundoMapa&, ResultadoAccionCliente&) override { return; };
-    bool debe_ser_eliminado() const override { return false; }
-
     bool vende(TipoObjeto objeto) const;
     bool acepta_comprar(CategoriaObjeto categoria) const;
 };

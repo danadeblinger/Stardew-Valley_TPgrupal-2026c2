@@ -1,6 +1,7 @@
 target_sources(taller_server
     PRIVATE
     # .cpp files
+    casillero.cpp
     configuracion_juego.cpp
     personaje.cpp
     gestor_mapas.cpp

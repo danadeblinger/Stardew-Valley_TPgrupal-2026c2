@@ -43,12 +43,12 @@ public:
     const Hitbox& get_hitbox() const;
 
     virtual void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) = 0;
-    virtual void actualizar(float delta_time, MundoMapa& mundo,
-                            ResultadoAccionCliente& resultado) = 0;
-    virtual void al_terminar_dia(ResultadoAccionCliente& resultado) = 0;
-    virtual bool debe_ser_eliminado() const = 0;
+    virtual void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado);
+    virtual void al_terminar_dia(ResultadoAccionCliente& resultado);
+    virtual bool debe_ser_eliminado() const;
+    virtual bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    virtual bool picar(Jugador& jugador, ResultadoAccionCliente& resultado);
     virtual EstadoObjeto get_estado() const;
-
 
     Interactuable(const Interactuable&) = delete;
     Interactuable& operator=(const Interactuable&) = delete;
