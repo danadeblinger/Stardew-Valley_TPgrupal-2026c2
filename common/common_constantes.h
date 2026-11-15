@@ -61,20 +61,6 @@ enum class TipoEnemigo : std::uint8_t {
     TRAMPA_LANZALLAMAS = 0x06
 };
 
-enum class TipoTerreno : uint8_t {
-    PASTO_1 = 0,
-    PASTO_2 = 1,
-    PISO_ADOQUIN = 2,
-    AGUA = 3,
-    TIERRA_CULTIVO = 4,
-    TIERRA = 5,
-    PISO_CAVERNA = 6,
-    PISO_MADERA = 7,
-    PARED_CABANIA = 8,
-    PARED_CAVERNA = 9,
-    PARED
-};
-
 enum class CategoriaObjeto : uint8_t {
     HERRAMIENTA,
     MINERAL,
@@ -83,9 +69,6 @@ enum class CategoriaObjeto : uint8_t {
     DECORATIVO,
     MUEBLE
 };
-
-
-enum class TipoObstaculo : uint8_t { ROCA, ARBOL, CABANIA };
 
 enum class EstadoObjeto : uint8_t {
     ETAPA_0,
@@ -128,7 +111,7 @@ constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
-constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
+constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
 constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;

@@ -37,13 +37,6 @@ std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::st
     return resultado;
 }
 
+const InfoTile& CatalogoTiles::get_suelo(uint32_t id) const { return suelos.at(id); }
 
-const InfoTile& CatalogoTiles::get_suelo(uint32_t id) const {
-    auto it = suelos.find(id);
-    return it->second;
-}
-
-const InfoTile& CatalogoTiles::get_decoracion(uint32_t id) const {
-    auto it = decoraciones.find(id);
-    return it->second;
-}
+const InfoTile& CatalogoTiles::get_decoracion(uint32_t id) const { return decoraciones.at(id); }

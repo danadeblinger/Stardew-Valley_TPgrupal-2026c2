@@ -11,7 +11,27 @@ PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
         textura_espada(renderizador, "client/Assets/Misc/sword.png"),
         textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
         textura_misc(renderizador, "client/Assets/Misc/town.png"),
-        enemigos(renderizador) {}
+        enemigos(renderizador),
+        renderizador_mapa(renderizador) {}
+
+// La camara centra al jugador local en la ventana sin salirse del mapa
+SDL2pp::Point PantallaJuego::calcular_camara() const {
+    const SDL2pp::Point ventana = renderizador.GetOutputSize();
+    const SDL2pp::Point mundo = renderizador_mapa.tamanio_en_pixeles();
+    SDL2pp::Point camara(0, 0);
+
+    for (const JugadorDTO& jugador: jugadores) {
+        if (jugador.id == id_jugador_local) {
+            // el hitbox del servidor es de 12x14 asi que el centro esta en (x + 6, y + 7)
+            camara.x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - ventana.x / 2;
+            camara.y = static_cast<int>((jugador.y + 7) * ESCALA_MUNDO) - ventana.y / 2;
+        }
+    }
+    camara.x = std::clamp(camara.x, 0, std::max(0, mundo.x - ventana.x));
+    camara.y = std::clamp(camara.y, 0, std::max(0, mundo.y - ventana.y));
+    return camara;
+}
+
 
 TipoPantalla PantallaJuego::manejar_evento(const SDL_Event& evento) {
     if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE) {
@@ -40,7 +60,9 @@ void PantallaJuego::registrar_accion(const AccionRealizadaMensaje& accion) {
     enemigos.reaccionar(accion.id, accion.accion);
 }
 
-void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) { mapa = nuevo; }
+void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
+    renderizador_mapa.establecer_mapa(nuevo);
+}
 
 void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
     inventario_local = inventario;
@@ -52,80 +74,15 @@ void PantallaJuego::seleccionar_slot(int slot) {
     }
 }
 
-// colores hasta usar los sprites del tile set
-SDL2pp::Color PantallaJuego::color_de(TipoTerreno terreno) const {
-    switch (terreno) {
-        case TipoTerreno::PASTO_1:
-            return SDL2pp::Color(96, 170, 80, 255);
-        case TipoTerreno::PASTO_2:
-            return SDL2pp::Color(84, 155, 70, 255);
-        case TipoTerreno::PISO_ADOQUIN:
-            return SDL2pp::Color(150, 150, 150, 255);
-        case TipoTerreno::AGUA:
-            return SDL2pp::Color(60, 110, 200, 255);
-        case TipoTerreno::TIERRA_CULTIVO:
-            return SDL2pp::Color(110, 70, 40, 255);
-        case TipoTerreno::TIERRA:
-            return SDL2pp::Color(160, 120, 80, 255);
-        case TipoTerreno::PISO_CAVERNA:
-            return SDL2pp::Color(90, 90, 100, 255);
-        case TipoTerreno::PISO_MADERA:
-            return SDL2pp::Color(170, 120, 70, 255);
-        case TipoTerreno::PARED_CABANIA:
-            return SDL2pp::Color(120, 80, 50, 255);
-        case TipoTerreno::PARED_CAVERNA:
-            return SDL2pp::Color(60, 60, 70, 255);
-        case TipoTerreno::PARED:
-            return SDL2pp::Color(100, 100, 100, 255);
-        default:
-            throw std::invalid_argument("Terreno desconocido");
-    }
-}
-
-void PantallaJuego::dibujar_terreno() {
-    const int lado = TAMANIO_TILE * ESCALA_MUNDO;
-    for (int ty = 0; ty < mapa.alto_tiles; ++ty) {
-        for (int tx = 0; tx < mapa.ancho_tiles; ++tx) {
-            const TipoTerreno terreno =
-                    mapa.terreno[static_cast<std::size_t>(ty) * mapa.ancho_tiles + tx];
-            renderizador.SetDrawColor(color_de(terreno));
-            renderizador.FillRect(SDL2pp::Rect(tx * lado, ty * lado, lado, lado));
-        }
-    }
-}
-
-void PantallaJuego::dibujar_obstaculos() {
-    for (const ObjetoMapaDTO& objeto: mapa.objetos) {
-        switch (objeto.tipo) {
-            case TipoObstaculo::ROCA:
-                renderizador.SetDrawColor(SDL2pp::Color(130, 130, 130, 255));
-                break;
-            case TipoObstaculo::ARBOL:
-                renderizador.SetDrawColor(SDL2pp::Color(30, 100, 40, 255));
-                break;
-            case TipoObstaculo::CABANIA:
-                renderizador.SetDrawColor(SDL2pp::Color(140, 90, 50, 255));
-                break;
-            default:
-                throw std::invalid_argument("Obstaculo desconocido");
-        }
-        renderizador.FillRect(SDL2pp::Rect(static_cast<int>(objeto.x * ESCALA_MUNDO),
-            static_cast<int>(objeto.y * ESCALA_MUNDO),
-            static_cast<int>(objeto.ancho * ESCALA_MUNDO),
-            static_cast<int>(objeto.alto * ESCALA_MUNDO)));
-    }
-}
-
-void PantallaJuego::dibujar_jugadores() {
+void PantallaJuego::dibujar_jugadores(const SDL2pp::Point& camara) {
     for (const JugadorDTO& jugador: jugadores) {
-        dibujar_jugador(jugador);
+        dibujar_jugador(jugador, camara);
     }
 }
 
-void PantallaJuego::dibujar_jugador(const JugadorDTO& jugador) {
-    // el hitbox del servidor es de 12x14 se centra en x
-    const int x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - 16;
-    const int y = static_cast<int>((jugador.y + 14) * ESCALA_MUNDO) - 64;
+void PantallaJuego::dibujar_jugador(const JugadorDTO& jugador, const SDL2pp::Point& camara) {
+    const int x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - 16 - camara.x;
+    const int y = static_cast<int>((jugador.y + 14) * ESCALA_MUNDO) - 64 - camara.y;
     renderizador.Copy(farmer, SDL2pp::Rect(0, 0, 16, 32), SDL2pp::Rect(x, y, 32, 64));
 
     if (jugador.id != id_jugador_local ||
@@ -138,13 +95,14 @@ void PantallaJuego::dibujar_jugador(const JugadorDTO& jugador) {
     }
 }
 
-void PantallaJuego::dibujar_proyectiles() {
+void PantallaJuego::dibujar_proyectiles(const SDL2pp::Point& camara) {
     for (const ProyectilDTO& proyectil: proyectiles) {
         renderizador.SetDrawColor(proyectil.tipo == TipoLlama::AZUL ?
             SDL2pp::Color(60, 120, 255, 255) :
             SDL2pp::Color(60, 220, 90, 255));
-        renderizador.FillRect(SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO),
-            static_cast<int>(proyectil.y * ESCALA_MUNDO), 14, 14));
+        renderizador.FillRect(SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
+            static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
+            14, 14));
     }
 }
 
@@ -220,12 +178,15 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
     }
 }
 
+// Orden de capas: suelo, decoracion, personajes, techos, interfaz
 void PantallaJuego::dibujar() {
-    dibujar_terreno();
-    dibujar_obstaculos();
-    dibujar_jugadores();
-    enemigos.dibujar();
-    dibujar_proyectiles();
+    const SDL2pp::Point camara = calcular_camara();
+    renderizador_mapa.dibujar_suelo(camara);
+    renderizador_mapa.dibujar_decoracion(camara);
+    dibujar_jugadores(camara);
+    enemigos.dibujar(camara);
+    dibujar_proyectiles(camara);
+    renderizador_mapa.dibujar_techo(camara);
     dibujar_barras();
     dibujar_inventario();
 }

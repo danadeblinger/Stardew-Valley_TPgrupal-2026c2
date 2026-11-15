@@ -3,9 +3,10 @@
 
 #include <vector>
 
+#include "client/sprites/renderizador_enemigos.h"
+#include "client/sprites/renderizador_mapa.h"
 #include "common/common_dtos.h"
 
-#include "client/sprites/renderizador_enemigos.h"
 #include "pantalla.h"
 
 class PantallaJuego: public Pantalla {
@@ -16,29 +17,28 @@ private:
     SDL2pp::Texture textura_pala;
     SDL2pp::Texture textura_misc;
     RenderizadorEnemigos enemigos;
+    RenderizadorMapa renderizador_mapa;
+
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;
-    MapaDatosDTO mapa;
     InventarioDTO inventario_local{};
     std::uint32_t id_jugador_local = 0;
     int slot_seleccionado = CASILLERO_INICIAL_ESPADA;
 
-    SDL2pp::Color color_de(TipoTerreno terreno) const;
-    void dibujar_terreno();
-    void dibujar_obstaculos();
-    void dibujar_jugadores();
-    void dibujar_jugador(const JugadorDTO& jugador);
-    void dibujar_proyectiles();
+    SDL2pp::Point calcular_camara() const;
+    void dibujar_jugadores(const SDL2pp::Point& camara);
+    void dibujar_jugador(const JugadorDTO& jugador, const SDL2pp::Point& camara);
+    void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
     void dibujar_inventario();
     void dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino);
 
 public:
     explicit PantallaJuego(SDL2pp::Renderer& renderizador);
+
     TipoPantalla manejar_evento(const SDL_Event& evento) override;
     void dibujar() override;
     void actualizar() override;
-
     void actualizar_jugadores(const std::vector<JugadorDTO>& jugadores,
         std::uint32_t id_jugador_local) override;
     void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) override;

@@ -223,6 +223,7 @@ void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
         }
 
         jugador.actualizar_cooldown(delta_time);
+        jugador.actualizar_defensa(delta_time);
 
         if (!jugador.esta_moviendose()) {
             continue;

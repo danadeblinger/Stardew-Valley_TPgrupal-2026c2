@@ -93,6 +93,15 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         const auto& usar = std::get<UsarObjetoMensaje>(accion.accion);
         return std::make_shared<ComandoUsarObjeto>(id, usar.casillero, usar.x_tile, usar.y_tile);
     }
+
+    if (std::holds_alternative<IniciarDefensaMensaje>(accion.accion)) {
+        const auto& defensa = std::get<IniciarDefensaMensaje>(accion.accion);
+        return std::make_shared<ComandoIniciarDefensa>(id, defensa.casillero);
+    }
+
+    if (std::holds_alternative<DetenerDefensaMensaje>(accion.accion)) {
+        return std::make_shared<ComandoDetenerDefensa>(id);
+    }
     throw std::invalid_argument("Accion desconocida");
 }
 

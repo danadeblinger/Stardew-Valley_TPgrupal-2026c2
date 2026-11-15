@@ -23,7 +23,7 @@ public:
     void sincronizar(const std::vector<EnemigoDTO>& enemigos);
     void reaccionar(std::uint32_t id, AccionAnimada accion);
     void avanzar(float segundos);
-    void dibujar();
+    void dibujar(const SDL2pp::Point& camara);
 };
 
 #endif

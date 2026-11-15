@@ -12,11 +12,14 @@
 #include "pantalla_titulo.h"
 
 Cliente::Cliente(const char* hostname, const char* puerto):
-        sdl(SDL_INIT_VIDEO),
-        protocolo(Socket(hostname, puerto)),
-        pantallaActual(),
-        en_ejecucion(true),
-        id_jugador(0) {}
+    sdl(SDL_INIT_VIDEO),
+    ventana("Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
+        ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
+    renderizador(ventana, -1, SDL_RENDERER_SOFTWARE),
+    protocolo(Socket(hostname, puerto)),
+    pantallaActual(),
+    en_ejecucion(true),
+    id_jugador(0) {}
 
 void Cliente::recibir_mensajes() {
     while (en_ejecucion) {
@@ -68,17 +71,12 @@ void Cliente::procesar_mensajes() {
 
 void Cliente::ejecutar(bool unirse_a_partida) {
 
-    SDL2pp::Window ventana("Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 768,
-                           512, SDL_WINDOW_RESIZABLE);
-
-    SDL2pp::Renderer sdl_renderer(ventana, -1, SDL_RENDERER_SOFTWARE);
-
     std::cout << "Prueba de movimiento iniciada.\n";
     std::cout << "Mantene W, A, S o D para moverte.\n";
     std::cout << "Solta la tecla para detenerte.\n";
     std::cout << "Presiona Escape para salir.\n" << std::flush;
 
-    this->pantallaActual.reset(new PantallaTitulo(sdl_renderer));
+    this->pantallaActual = std::make_unique<PantallaTitulo>(renderizador);
     // Configurar el pedido de lobby
     PedidoLobby pedido;
 
@@ -132,7 +130,7 @@ void Cliente::ejecutar(bool unirse_a_partida) {
         throw std::runtime_error("El ID del jugador no coincide");
     }
 
-    this->pantallaActual = std::make_unique<PantallaJuego>(sdl_renderer);
+    this->pantallaActual = std::make_unique<PantallaJuego>(renderizador);
     this->pantallaActual->establecer_mapa(jugador_creado->mapa);
     this->pantallaActual->actualizar_inventario(jugador_creado->inventario);
 
@@ -147,7 +145,7 @@ void Cliente::ejecutar(bool unirse_a_partida) {
         this->procesar_mensajes();
         this->procesar_eventos();
         this->pantallaActual->actualizar();
-        this->dibujar_frame(sdl_renderer);
+        this->dibujar_frame();
 
         const Duracion t_transcurrido = Reloj::now() - t_inicio;
         if (t_transcurrido < delta) {
@@ -176,7 +174,7 @@ void Cliente::procesar_eventos() {
     }
 }
 
-void Cliente::dibujar_frame(SDL2pp::Renderer& renderizador) {
+void Cliente::dibujar_frame() {
     renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
     renderizador.Clear();
     this->pantallaActual->dibujar();
