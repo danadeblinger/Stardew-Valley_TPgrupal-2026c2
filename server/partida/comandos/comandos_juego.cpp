@@ -101,8 +101,7 @@ ResultadoAccionCliente ComandoIniciarDefensa::ejecutar(Juego& juego) {
     return juego.iniciar_defensa_jugador(id_jugador, casillero);
 }
 
-ComandoDetenerDefensa::ComandoDetenerDefensa(uint32_t id_jugador):
-        id_jugador(id_jugador) {}
+ComandoDetenerDefensa::ComandoDetenerDefensa(uint32_t id_jugador): id_jugador(id_jugador) {}
 
 ResultadoAccionCliente ComandoDetenerDefensa::ejecutar(Juego& juego) {
     return juego.detener_defensa_jugador(id_jugador);

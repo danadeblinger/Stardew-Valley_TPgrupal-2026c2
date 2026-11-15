@@ -1,12 +1,11 @@
 #include "esqueleto.h"
 
 Esqueleto::Esqueleto(uint32_t id, Posicion pos, const ConfigEnemigo& config):
-    Enemigo(id, TipoEnemigo::ESQUELETO, config.vida, config.danio,
-        pos, 12, 18, config.velocidad, config.rango_vision,
-        config.rango_ataque, config.cooldown),
-    esperando_revivir(false),
-    temporizador_resurreccion(0),
-    tiempo_espera(60) {}
+        Enemigo(id, TipoEnemigo::ESQUELETO, config.vida, config.danio, pos, 12, 18,
+                config.velocidad, config.rango_vision, config.rango_ataque, config.cooldown),
+        esperando_revivir(false),
+        temporizador_resurreccion(0),
+        tiempo_espera(SEGUNDOS_REVIVIR_ESQUELETO) {}
 
 void Esqueleto::recibir_danio(uint16_t cantidad) {
     if (!vivo || esperando_revivir)
@@ -69,6 +68,4 @@ bool Esqueleto::debe_entregar_recompensa() {
 }
 bool Esqueleto::debe_droppear_plata() { return false; }
 
-bool Esqueleto::debe_droppear_oro() { 
-    return rng.evaluar_probabilidad(PROBABILIDAD_ORO_ESQUELETO); 
-}
+bool Esqueleto::debe_droppear_oro() { return rng.evaluar_probabilidad(PROBABILIDAD_ORO_ESQUELETO); }

@@ -132,16 +132,6 @@ public:
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
-class ComandoConsultarCatalogo: public Comando {
-private:
-    const uint32_t id_jugador;
-
-
-public:
-    explicit ComandoConsultarCatalogo(uint32_t id_jugador);
-    ResultadoAccionCliente ejecutar(Juego& juego) override;
-};
-
 class ComandoUsarObjeto: public Comando {
 private:
     const uint32_t id_jugador;
@@ -176,34 +166,10 @@ public:
 class ComandoConfirmarFinDia: public Comando {
 private:
     const uint32_t id_jugador;
+
 public:
     explicit ComandoConfirmarFinDia(uint32_t id_jugador);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
-
-/*
-class ComandoComprar: public Comando {
-private:
-    const uint32_t id_jugador;
-    const TipoObjeto item;
-    const uint8_t cantidad;
-
-public:
-    ComandoComprar(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad);
-    ResultadoAccionCliente ejecutar(Juego& juego) override;
-};
-
-class ComandoVender: public Comando {
-private:
-    const uint32_t id_jugador;
-    const TipoObjeto obj;
-    const uint8_t cantidad;
-
-public:
-    ComandoVender(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad);
-    ResultadoAccionCliente ejecutar(Juego& juego) override;
-};
-
-*/
 
 #endif

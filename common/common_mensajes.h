@@ -79,19 +79,11 @@ struct DetenerDefensaMensaje {};
 
 struct ConfirmarFinDiaMensaje {};
 using AccionCliente =
-    std::variant<IniciarMovimientoMensaje, 
-    DetenerMovimientoMensaje, 
-    ChatPublicoMensaje,
-    ChatPrivadoMensaje, 
-    OfrecerRegaloMensaje, 
-    ResponderRegaloMensaje,
-    InteractuarMensaje, 
-    DepositarEnCofreMensaje, 
-    RetirarDeCofreMensaje,
-    UsarObjetoMensaje, 
-    IniciarDefensaMensaje, 
-    DetenerDefensaMensaje,
-    ConfirmarFinDiaMensaje>;
+        std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
+                     ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
+                     InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
+                     UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
+                     ConfirmarFinDiaMensaje>;
 
 
 //============================================
@@ -122,13 +114,7 @@ struct JuegoSnapshot {
     std::vector<AnimalDTO> animales;
 };
 
-enum class TipoChat : uint8_t {
-    PUBLICO,
-    PRIVADO,
-    NPC,
-    ERROR,
-    SISTEMA
-};
+enum class TipoChat : uint8_t { PUBLICO, PRIVADO, NPC, ERROR, SISTEMA };
 
 struct MensajeChat {
     TipoChat tipo = TipoChat::ERROR;

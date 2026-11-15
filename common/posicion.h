@@ -24,7 +24,6 @@ public:
     Direccion calcular_direccion_hacia(const Posicion& destino) const;
     float distancia_hasta(const Posicion& otra_pos) const;
     Vector2D vector_hacia(const Posicion& destino) const;
-    ~Posicion();
 };
 
 #endif

@@ -10,12 +10,12 @@
 #include "mapas/mundo_mapa.h"
 #include "server/juego_modelo/configuracion_juego.h"
 
+#include "RNG.h"
 #include "gestor_mapas.h"
 #include "jugador.h"
 #include "registro_objetos.h"
 #include "reloj.h"
 #include "resultado_accion_cliente.h"
-#include "RNG.h"
 
 
 // Para los regalos pendientes
@@ -34,7 +34,7 @@ private:
     Reloj reloj;
     std::unordered_map<uint32_t, Jugador> jugadores;
     RNG rng;
-    std::unordered_set<uint32_t> confirmaron_fin_dia; // ids jugadores que dieron ok
+    std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
     std::unordered_map<std::string, MundoMapa> mundos_activos;
 
@@ -59,9 +59,8 @@ private:
     bool todos_confirmaron() const;
 
 public:
-    explicit Juego(const GestorMapas& gestor_mapas,
-        const RegistroObjetos& registro_objetos,
-        const ConfiguracionJuego& config);
+    explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+                   const ConfiguracionJuego& config);
 
     ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
 
@@ -97,7 +96,7 @@ public:
 
     ResultadoAccionCliente actualizar(float delta_time);
 
-    ResultadoAccionCliente remover_jugador(uint32_t id); 
+    ResultadoAccionCliente remover_jugador(uint32_t id);
     ResultadoAccionCliente confirmar_fin_dia(uint32_t id_jugador);
 
     Juego(const Juego&) = delete;
