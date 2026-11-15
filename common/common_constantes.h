@@ -142,7 +142,7 @@ constexpr uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr uint32_t INICIO_ID_ITEM = 40000;
 constexpr uint32_t INICIO_ID_ANIMAL = 60000;
 
-constexpr uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
+constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 
 
 constexpr const char* RUTA_CONFIG_TILES = "common/config";

@@ -174,6 +174,7 @@ struct TerrenoActualizadoMensaje {
     uint16_t tile_y;
 };
 
+struct JugadorInconscienteMensaje{};
 struct AccionRealizadaMensaje {
     uint32_t id;           // id del jugador o del enemigo
     AccionAnimada accion;  // ATACAR, DISPARAR, RECIBIR_GOLPE, MORIR, etc.
@@ -192,11 +193,17 @@ struct EsperandoJugadoresMensaje {
 struct FinDiaMensaje {
     std::string motivo;
 };
+
+struct CambioMapaMensaje {
+    MapaDatosDTO mapa;
+    float x; 
+    float y;
+};
 using MensajeServidor =
         std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje, FinDiaMensaje>;
+                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje>;
 
 #endif

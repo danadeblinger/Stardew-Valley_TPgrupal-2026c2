@@ -25,6 +25,8 @@ private:
 
     MapaDatosDTO recibir_mapa();
 
+    CambioMapaMensaje recibir_cambio_mapa();
+
     InventarioDTO recibir_inventario();
 
     AccionRealizadaMensaje recibir_accion_realizada();
@@ -47,6 +49,8 @@ private:
 
     FinDiaMensaje recibir_fin_dia_mensaje();
 
+    JugadorInconscienteMensaje recibir_jugador_inconsciente_mensaje();
+ 
     void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
 
     // Envia el opcode de inicio de movimiento junto con la direccion

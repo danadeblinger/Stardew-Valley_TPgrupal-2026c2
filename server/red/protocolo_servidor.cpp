@@ -155,6 +155,8 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
                     enviar_mensaje_chat(m);
                 } else if constexpr (std::is_same_v<T, InfoJugadorMensaje>) {
                     enviar_info_jugador(m);
+                } else if constexpr (std::is_same_v<T, InfoJugadorMensaje>) {
+                    enviar_cambio_mapa(m);
                 } else if constexpr (std::is_same_v<T, RegaloRecibidoMensaje>) {
                     enviar_regalo_recibido(m);
                 } else if constexpr (std::is_same_v<T, ResultadoRegaloMensaje>) {
@@ -169,6 +171,8 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
                     enviar_objeto_eliminado(m);
                 } else if constexpr (std::is_same_v<T, TerrenoActualizadoMensaje>) {
                     enviar_terreno_actualizado(m);
+                } else if constexpr (std::is_same_v<T, JugadorInconscienteMensaje>){
+                    enviar_jugador_inconsciente(m);
                 } else if constexpr (std::is_same_v<T, AccionRealizadaMensaje>) {
                     enviar_accion_realizada(m);
                 } else if constexpr (std::is_same_v<T, NotificacionMensaje>) {
@@ -267,7 +271,11 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_suelo : mapa.suelo) {
         enviar_uint32(id_suelo);
     }
-
+    
+    enviar_uint32(static_cast<std::uint32_t>(mapa.suelo_detalles.size()));
+    for (const std::uint32_t id_decoracion : mapa.suelo_detalles) {
+        enviar_uint32(id_decoracion);
+    }
     // Enviamos la capa de decoracion
     enviar_uint32(static_cast<std::uint32_t>(mapa.decoracion.size()));
     for (const std::uint32_t id_decoracion : mapa.decoracion) {
@@ -279,6 +287,8 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_techo : mapa.techo) {
         enviar_uint32(id_techo);
     }
+
+    
 }
 
 void ProtocoloServidor::enviar_jugador_creado(const JugadorCreadoMensaje& mensaje) {
@@ -320,6 +330,12 @@ void ProtocoloServidor::enviar_info_jugador(const InfoJugadorMensaje& mensaje) {
     enviar_string(mensaje.nombre);
 }
 
+void ProtocoloServidor::enviar_cambio_mapa(const CambioMapaMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::CAMBIO_MAPA);
+    enviar_mapa(mensaje.mapa);
+    enviar_float(mensaje.x);
+    enviar_float(mensaje.y);
+}
 void ProtocoloServidor::enviar_cofre_abierto(const CofreAbiertoMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::INVENTARIO_COFRE);
     enviar_uint32(mensaje.cofre.id);
@@ -353,7 +369,10 @@ void ProtocoloServidor::enviar_terreno_actualizado(const TerrenoActualizadoMensa
     enviar_uint16(mensaje.tile_y);
     
 }
-
+void ProtocoloServidor::enviar_jugador_inconsciente(const JugadorInconscienteMensaje&/* mensaje*/) {
+    enviar_opcode_sc(OpcodeSC::JUGADOR_INCONSCIENTE);
+    
+}
 void ProtocoloServidor::enviar_accion_realizada(const AccionRealizadaMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::ACCION_REALIZADA);
     enviar_uint32(mensaje.id);

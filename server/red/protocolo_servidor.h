@@ -19,6 +19,7 @@ private:
     void enviar_jugadores(const std::vector<JugadorDTO>& jugadores);
     void enviar_snapshot(const JuegoSnapshot& snapshot);
     void enviar_mapa(const MapaDatosDTO& mapa);
+    void enviar_cambio_mapa(const CambioMapaMensaje& mensaje);
     void enviar_jugador_creado(const JugadorCreadoMensaje& jugador_creado_mensaje);
     void enviar_enemigos(const std::vector<EnemigoDTO>& enemigos);
     void enviar_mensaje_chat(const MensajeChat& mensaje);
@@ -34,6 +35,7 @@ private:
     void enviar_animales(const std::vector<AnimalDTO>& animales);
     void enviar_info_jugador(const InfoJugadorMensaje& mensaje);
     void enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje);
+    void enviar_jugador_inconsciente(const JugadorInconscienteMensaje& mensaje);
     void enviar_accion_realizada(const AccionRealizadaMensaje& mensaje);
     void enviar_notificacion(const NotificacionMensaje& mensaje);
     void enviar_fin_dia(const FinDiaMensaje& mensaje);
