@@ -5,7 +5,7 @@
 Cofre::Cofre(uint32_t id, const Hitbox& hitbox, const std::string& nombre_nombre_duenio):
         Interactuable(id, TipoInteractuable::COFRE, TipoObjeto::NINGUNO, true, hitbox),
         nombre_duenio(nombre_nombre_duenio),
-        inventario_cofre(30, 50) {}
+        inventario_cofre(INVENTARIO_COFRE_CAPACIDAD, APILAMIENTO_MAXIMO) {}
 
 void Cofre::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
@@ -30,14 +30,13 @@ bool Cofre::guardar(const std::string& nombre_jugador, TipoObjeto objeto, Calida
     return inventario_cofre.guardar(objeto, calidad, cantidad);
 }
 
-bool Cofre::retirar(const std::string& nombre_jugador, uint8_t indice, uint8_t cantidad,
-                    Casillero& casillero_a_retirar) {
+std::optional<Casillero> Cofre::retirar(const std::string& nombre_jugador, uint8_t indice,
+                                        uint8_t cantidad) {
     if (!pertenece_a(nombre_jugador)) {
-        return false;
+        return std::nullopt;
     }
-    return inventario_cofre.retirar(indice, cantidad, casillero_a_retirar);
+    return inventario_cofre.retirar(indice, cantidad);
 }
-
 
 CofreDTO Cofre::get_dto() const {
     CofreDTO dto;

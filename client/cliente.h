@@ -1,63 +1,71 @@
 #ifndef CLIENTE_H
 #define CLIENTE_H
 
-#include <chrono>
-#include <memory>
-
-#include <SDL2pp/SDL2pp.hh>
-#include <SDL2/SDL.h>
-#include <cstdint>
-#include <thread>
-#include <mutex>
-#include <queue>
+#include <QApplication>
 #include <atomic>
+#include <chrono>
+#include <cstdint>
+#include <memory>
+#include <thread>
 
-#include "protocolo_cliente.h"
+#include <SDL2/SDL.h>
+#include <SDL2pp/SDL2pp.hh>
+
+#include "common/common_queue.h"
+
+#include "despachador_mensajes.h"
 #include "pantalla.h"
-#include "client/entrada/teclas_movimiento.h"
-#include "client/entrada/traductor_click.h"
+#include "protocolo_cliente.h"
+#include "receptor.h"
 
 class Cliente {
 private:
-    using Reloj = std::chrono::steady_clock;
-    using Duracion = Reloj::duration;
-    
+    using RelojSistema = std::chrono::steady_clock;
+    using Duracion = RelojSistema::duration;
+
     static constexpr double FPS = 60.0;
     static constexpr int ANCHO_VENTANA = 768;
     static constexpr int ALTO_VENTANA = 512;
 
+    int qt_argc;
+
     SDL2pp::SDL sdl;
-    SDL2pp::Window ventana;
-    SDL2pp::Renderer renderizador;
+    std::unique_ptr<SDL2pp::Window> ventana;
+    std::unique_ptr<SDL2pp::Renderer> renderizador;
+
+    QApplication qt;
+
     ProtocoloCliente protocolo;
 
     std::unique_ptr<Pantalla> pantallaActual;
-    std::queue<MensajeServidor> mensajes_recibidos;
-    std::mutex mutex_mensajes;
-    std::thread hilo_receptor;
+
+    Queue<MensajeServidor> mensajes_recibidos;
+    std::unique_ptr<Receptor> receptor;
+
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;
 
-    TeclasMovimiento teclas;
-    TraductorClick traductor;
+    void entrar_a_partida(bool unirse_a_partida);
+    void cambiar_pantalla(TipoPantalla tipo);
 
-    void recibir_mensajes();
     void procesar_mensajes();
     void procesar_eventos();
     void dibujar_frame();
-    std::queue<MensajeServidor> obtener_mensajes();
+    void cerrar_conexion();
+    void bucle_principal();
 
     bool es_pedido_de_salida(const SDL_Event& evento) const;
 
 public:
-    Cliente(const char* hostname, const char* puerto);
+    Cliente(int argc, char* argv[], const char* hostname, const char* puerto);
+
     Cliente(const Cliente&) = delete;
     Cliente& operator=(const Cliente&) = delete;
 
-    void ejecutar(bool unirse_a_partida = false);
+    void ejecutar();
 
-    void enviar_pedido(const PedidoLobby&);
-    void enviar_accion(const AccionCliente&);
+    void enviar_pedido(const PedidoLobby& pedido);
+    void enviar_accion(const AccionCliente& accion);
 };
 
 #endif

@@ -1,6 +1,7 @@
 #ifndef JUGADOR_H
 #define JUGADOR_H
 
+#include <optional>
 #include <string>
 
 #include "common/common_dtos.h"
@@ -22,8 +23,8 @@ private:
     float tiempo_acumulado_defensa;
 
 public:
-    Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
-            uint32_t oro_inicial);
+    Jugador(uint32_t id, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
+            const ConfigJugador& config);
 
     const std::string& get_nombre() const;
     uint32_t get_oro() const;
@@ -31,12 +32,13 @@ public:
     InventarioDTO get_inventario_dto() const;
 
     void gastar_energia(uint16_t costo);
+    bool gastar_oro(uint32_t cantidad);
     bool tiene_poca_energia() const;
     bool esta_grave() const;
     bool esta_inconsciente() const;
 
     void agregar_oro(uint32_t cantidad);
-    bool retirar_objeto(uint8_t casillero, uint8_t cantidad, Casillero& casillero_a_retirar);
+    std::optional<Casillero> retirar_objeto(uint8_t casillero, uint8_t cantidad);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
     bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
     const Casillero* get_objeto_usado(uint8_t casillero) const;
@@ -46,12 +48,14 @@ public:
 
     Posicion calcular_proxima_posicion(float delta_time) override;
     void recibir_danio(uint16_t cantidad) override;
-    uint8_t get_danio() const override;
+    uint16_t get_danio() const override;
 
     void iniciar_defensa();
     void detener_defensa();
     bool get_esta_defendiendo() const;
     void actualizar_defensa(float tiempo_transcurrido);
+
+    void despertar();
 };
 
 #endif

@@ -119,10 +119,13 @@ std::optional<AccionCliente> ProtocoloServidor::recibir_accion() {
         }
         case OpcodeCS::INICIAR_DEFENSA:
             return IniciarDefensaMensaje{recibir_uint8()};
-        
+
         case OpcodeCS::DETENER_DEFENSA:
             return DetenerDefensaMensaje{};
-            
+
+        case OpcodeCS::CONFIRMAR_FIN_DIA:
+            return ConfirmarFinDiaMensaje{};
+
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -206,6 +209,8 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint16(jugador.vida);
         enviar_uint16(jugador.energia);
         enviar_uint32(jugador.oro);
+        enviar_uint16(jugador.vida_maxima);
+        enviar_uint16(jugador.energia_maxima);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
@@ -267,22 +272,22 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     enviar_string(mapa.nombre);
     enviar_uint16(mapa.ancho_tiles);
     enviar_uint16(mapa.alto_tiles);
-    
-    //Enviamos la capa de suelo
+
+    // Enviamos la capa de suelo
     enviar_uint32(static_cast<std::uint32_t>(mapa.suelo.size()));
-    for (const std::uint32_t id_suelo : mapa.suelo) {
+    for (const std::uint32_t id_suelo: mapa.suelo) {
         enviar_uint32(id_suelo);
     }
 
     // Enviamos la capa de decoracion
     enviar_uint32(static_cast<std::uint32_t>(mapa.decoracion.size()));
-    for (const std::uint32_t id_decoracion : mapa.decoracion) {
+    for (const std::uint32_t id_decoracion: mapa.decoracion) {
         enviar_uint32(id_decoracion);
     }
 
     // Enviamos la capa de techos/copas
     enviar_uint32(static_cast<std::uint32_t>(mapa.techo.size()));
-    for (const std::uint32_t id_techo : mapa.techo) {
+    for (const std::uint32_t id_techo: mapa.techo) {
         enviar_uint32(id_techo);
     }
 }
@@ -357,7 +362,6 @@ void ProtocoloServidor::enviar_terreno_actualizado(const TerrenoActualizadoMensa
     enviar_uint32(mensaje.nuevo_id_suelo);
     enviar_uint16(mensaje.tile_x);
     enviar_uint16(mensaje.tile_y);
-    
 }
 
 void ProtocoloServidor::enviar_accion_realizada(const AccionRealizadaMensaje& mensaje) {

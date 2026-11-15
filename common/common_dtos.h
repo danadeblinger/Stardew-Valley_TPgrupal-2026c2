@@ -42,6 +42,8 @@ struct JugadorDTO {
     uint16_t vida;
     uint16_t energia;
     uint32_t oro;
+    uint16_t vida_maxima;
+    uint16_t energia_maxima;
 };
 
 struct EnemigoDTO {

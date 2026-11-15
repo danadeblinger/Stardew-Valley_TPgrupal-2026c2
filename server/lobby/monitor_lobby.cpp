@@ -1,9 +1,11 @@
 #include "monitor_lobby.h"
 
 
-MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas,
-                           const RegistroObjetos& registro_objetos):
-        gestor_mapas(gestor_mapas), registro_objetos(registro_objetos) {}
+MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+                           const ConfiguracionJuego& configuracion):
+        gestor_mapas(gestor_mapas),
+        registro_objetos(registro_objetos),
+        configuracion(configuracion) {}
 
 MonitorLobby::~MonitorLobby() {
     for (auto& entrada: partidas) {
@@ -26,12 +28,12 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
                                                           std::uint8_t max_jugadores,
                                                           const ColaActualizacionPtr& cola) {
 
-    if (max_jugadores == 0) {
+    if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
     }
     std::unique_lock<std::mutex> lock(mtx);
-    const auto resultado =
-            partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas, registro_objetos);
+    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas,
+                                                registro_objetos, configuracion);
 
     if (!resultado.second) {
         return std::nullopt;

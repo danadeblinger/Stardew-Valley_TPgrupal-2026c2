@@ -25,14 +25,14 @@ public:
     // Retira cantidad unidades del casillero índice.
     // Devuelve true si tuvo éxito y carga los datos en casillero_a_retirar.
     // Devuelve false si el casillero no existe, está vacío o no tiene tantas unidades.
-    bool retirar(uint8_t indice, uint8_t cantidad, Casillero& casillero_a_retirar);
+    std::optional<Casillero> retirar(uint8_t indice, uint8_t cantidad);
 
     bool hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
 
     bool tiene_lugar_libre() const;
 
     const Casillero* obtener(uint8_t indice) const;
-    
+
     const Casillero& operator[](uint8_t indice) const;
     InventarioDTO get_dto() const;
 };

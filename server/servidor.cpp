@@ -7,7 +7,8 @@ Servidor::Servidor(const std::string& puerto):
         catalogo_tiles(),
         gestor_mapas(RUTA_DIRECTORIO_MAPAS, catalogo_tiles),
         registro_objetos(),
-        lobby(gestor_mapas, registro_objetos),
+        configuracion(RUTA_CONFIG_JUEGO),
+        lobby(gestor_mapas, registro_objetos, configuracion),
         aceptador(Socket(puerto.c_str()), lobby) {}
 
 void Servidor::ejecutar() {

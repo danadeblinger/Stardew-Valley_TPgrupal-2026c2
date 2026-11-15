@@ -37,12 +37,12 @@ offset_y = -2
 
 [[decoracion_ambiente]]
 id = 6
-imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_1.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_3.png"
 colisiona = false
 
 [[decoracion_ambiente]]
 id = 7
-imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_3.png"
 colisiona = true
 ancho_tile = 3
 alto_tile = 3
@@ -56,7 +56,7 @@ colisiona = false
 
 [[decoracion_ambiente]]
 id = 9
-imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_3.png"
 colisiona = true
 ancho_tile = 1
 alto_tile = 2

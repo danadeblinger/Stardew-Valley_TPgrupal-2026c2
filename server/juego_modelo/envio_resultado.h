@@ -7,9 +7,13 @@
 
 #include "common/common_mensajes.h"
 
-struct AJugador { std::uint32_t id; };
+struct AJugador {
+    std::uint32_t id;
+};
 struct ATodos {};
-struct AMapa { std::string nombre; };
+struct AMapa {
+    std::string nombre;
+};
 
 using Destino = std::variant<AJugador, ATodos, AMapa>;
 

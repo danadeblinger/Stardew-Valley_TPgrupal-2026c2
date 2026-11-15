@@ -2,15 +2,15 @@
 
 #include <algorithm>
 
-TeclasMovimiento::TeclasMovimiento():teclas{
-    {SDLK_w, Direccion::ARRIBA},
-    {SDLK_s, Direccion::ABAJO},
-    {SDLK_a, Direccion::IZQUIERDA},
-    {SDLK_d, Direccion::DERECHA}} {}
+TeclasMovimiento::TeclasMovimiento():
+        teclas{{SDLK_w, Direccion::ARRIBA},
+               {SDLK_s, Direccion::ABAJO},
+               {SDLK_a, Direccion::IZQUIERDA},
+               {SDLK_d, Direccion::DERECHA}} {}
 
 void TeclasMovimiento::quitar(Direccion direccion) {
     presionadas.erase(std::remove(presionadas.begin(), presionadas.end(), direccion),
-    presionadas.end());
+                      presionadas.end());
 }
 
 std::optional<AccionCliente> TeclasMovimiento::traducir(const SDL_Event& evento) {

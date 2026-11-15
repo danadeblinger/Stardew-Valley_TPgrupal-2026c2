@@ -199,3 +199,5 @@ EstadoObjeto Cultivo::get_estado() const {
 
     return static_cast<EstadoObjeto>(etapa);
 }
+
+bool Cultivo::debe_ser_eliminado() const { return cosechado; }

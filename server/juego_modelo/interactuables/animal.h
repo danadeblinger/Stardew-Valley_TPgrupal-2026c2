@@ -28,7 +28,6 @@ public:
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
-    bool debe_ser_eliminado() const override { return false; }
 
     AnimalDTO get_dto() const;
 };

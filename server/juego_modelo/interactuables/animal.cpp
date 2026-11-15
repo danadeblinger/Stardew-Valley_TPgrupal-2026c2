@@ -2,9 +2,6 @@
 
 #include "server/juego_modelo/jugador.h"
 
-#define TIEMPO_MIN_HASTA_CAMBIAR_ACCION 2
-#define TIEMPO_MAX_HASTA_CAMBIAR_ACCION 5
-
 Animal::Animal(uint32_t id, TipoObjeto especie, const Hitbox& hitbox):
         Interactuable(id, TipoInteractuable::ANIMAL, especie, true, hitbox),
         direccion(Direccion::ABAJO),
@@ -23,7 +20,9 @@ void Animal::caminar(float dt, MundoMapa& mundo) {
     if (tiempo_hasta_cambiar <= 0) {
         esta_moviendo = !esta_moviendo;
         if (esta_moviendo) {
-            direccion = static_cast<Direccion>(rng.obtener_entre(0, 3));
+            const Direccion direcciones[] = {Direccion::ARRIBA, Direccion::ABAJO,
+                                             Direccion::IZQUIERDA, Direccion::DERECHA};
+            direccion = direcciones[rng.obtener_entre(0, 3)];
         }
         tiempo_hasta_cambiar =
                 rng.obtener_entre(TIEMPO_MIN_HASTA_CAMBIAR_ACCION, TIEMPO_MAX_HASTA_CAMBIAR_ACCION);

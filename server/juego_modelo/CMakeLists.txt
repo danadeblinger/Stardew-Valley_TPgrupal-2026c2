@@ -1,6 +1,8 @@
 target_sources(taller_server
     PRIVATE
     # .cpp files
+    casillero.cpp
+    configuracion_juego.cpp
     personaje.cpp
     gestor_mapas.cpp
     hitbox.cpp
@@ -15,6 +17,7 @@ target_sources(taller_server
     PUBLIC
     # .h files
     casillero.h
+    configuracion_juego.h
     personaje.h
     envio_resultado.h
     gestor_mapas.h

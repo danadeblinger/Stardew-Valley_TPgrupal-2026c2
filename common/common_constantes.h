@@ -49,6 +49,10 @@ enum class TipoObjeto : std::uint8_t {
     GALLINA = 0x31,
 
     MONEDA_ORO = 0x0F,
+
+    TRAMPA_PINCHES = 0x50,
+    TRAMPA_LANZALLAMAS = 0x51,
+    COFRE_MAZMORRA = 0x52,
 };
 
 
@@ -57,8 +61,6 @@ enum class TipoEnemigo : std::uint8_t {
     ORCO = 0x02,
     VAMPIRO = 0x03,
     CALAVERA = 0x04,
-    TRAMPA_PINCHES = 0x05,
-    TRAMPA_LANZALLAMAS = 0x06
 };
 
 enum class CategoriaObjeto : uint8_t {
@@ -103,7 +105,7 @@ constexpr int ARGC_CLIENTE = 1;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256;  // limite cola de acciones
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
-constexpr unsigned int MAX_MENSAJES_PENDIENTES = 64;
+constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
 constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
@@ -139,8 +141,52 @@ constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
 
-constexpr std::uint16_t VIDA_INICIAL_JUGADOR = 1000;
-constexpr std::uint16_t ENERGIA_INICIAL_JUGADOR = 100;
+// dinero y recompensas
+constexpr int ORO_INICIAL_MINIMO = 0;
+constexpr int ORO_INICIAL_MAXIMO = 100;
+constexpr int ORO_DROP_MINIMO = 5;
+constexpr int ORO_DROP_MAXIMO = 20;
+constexpr int PROBABILIDAD_ORO_ESQUELETO = 40;
+constexpr int PROBABILIDAD_ORO_ORCO = 50;
+constexpr int PROBABILIDAD_ORO_VAMPIRO = 70;
+constexpr int PROBABILIDAD_PLATA_ORCO = 20;
+constexpr float SEGUNDOS_REVIVIR_VAMPIRO = 25;
+
+// sprites
+constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
+constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
+constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown del jugador
+constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
+constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
+
+constexpr const char* CAPA_CUERPO = "base";
+constexpr const char* CAPA_HERRAMIENTAS = "tools";
+constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
+
+constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
+
+constexpr uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
+constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
+
+constexpr uint32_t INICIO_ID_TRAMPA = 50000;
+
+#define INVENTARIO_JUGADOR_CAPACIDAD 9
+#define INVENTARIO_COFRE_CAPACIDAD 30
+#define APILAMIENTO_MAXIMO 50
+#define COOLDOWN_JUGADOR 0.4F
+#define RANGO_ACCION_JUGADOR 24
+#define ANCHO_HITBOX_JUGADOR 12
+#define ALTO_HITBOX_JUGADOR 14
+#define SEGUNDOS_REVIVIR_ESQUELETO 60
+#define TAMANIO_LLAMA 7.0F
+#define VIDA_LLAMA_SEGUNDOS 4
+#define RADIO_DETECCION_SANGRE 100
+#define LADO_HITBOX_ITEM 10
+#define ANCHO_BARRA_MAXIMA 150
+#define TIEMPO_MIN_HASTA_CAMBIAR_ACCION 2
+#define TIEMPO_MAX_HASTA_CAMBIAR_ACCION 5
+#define CLIENTE_ARGC 3
 
 // float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

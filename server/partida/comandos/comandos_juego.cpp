@@ -12,8 +12,7 @@ ResultadoAccionCliente ComandoCrearJugador::ejecutar(Juego& juego) {
 ComandoRemoverJugador::ComandoRemoverJugador(uint32_t id_jugador): id_jugador(id_jugador) {}
 
 ResultadoAccionCliente ComandoRemoverJugador::ejecutar(Juego& juego) {
-    juego.remover_jugador(id_jugador);
-    return {};
+    return juego.remover_jugador(id_jugador);
 }
 
 ComandoIniciarMovimiento::ComandoIniciarMovimiento(uint32_t id_jugador, Direccion direccion):
@@ -102,12 +101,17 @@ ResultadoAccionCliente ComandoIniciarDefensa::ejecutar(Juego& juego) {
     return juego.iniciar_defensa_jugador(id_jugador, casillero);
 }
 
-ComandoDetenerDefensa::ComandoDetenerDefensa(uint32_t id_jugador):
-        id_jugador(id_jugador) {}
+ComandoDetenerDefensa::ComandoDetenerDefensa(uint32_t id_jugador): id_jugador(id_jugador) {}
 
 ResultadoAccionCliente ComandoDetenerDefensa::ejecutar(Juego& juego) {
     return juego.detener_defensa_jugador(id_jugador);
 }
+
+ComandoConfirmarFinDia::ComandoConfirmarFinDia(uint32_t id_jugador): id_jugador(id_jugador) {}
+ResultadoAccionCliente ComandoConfirmarFinDia::ejecutar(Juego& juego) {
+    return juego.confirmar_fin_dia(id_jugador);
+}
+
 /*
 ComandoConsultarCatalogo::ComandoConsultarCatalogo(uint32_t id_jugador):
         id_jugador(id_jugador) {}

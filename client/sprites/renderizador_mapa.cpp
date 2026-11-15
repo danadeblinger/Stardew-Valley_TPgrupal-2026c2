@@ -4,10 +4,7 @@
 #include <stdexcept>
 
 RenderizadorMapa::RenderizadorMapa(SDL2pp::Renderer& renderizador):
-    renderizador(renderizador), 
-    catalogo(), 
-    texturas(), 
-    mapa() {}
+        renderizador(renderizador), catalogo(), texturas(), mapa() {}
 
 SDL2pp::Texture& RenderizadorMapa::obtener_textura(const std::string& ruta) {
     auto it = texturas.find(ruta);
@@ -58,19 +55,18 @@ void RenderizadorMapa::dibujar_tile_suelo(int columna, int fila, const SDL2pp::P
     }
     SDL2pp::Texture& imagen = obtener_textura(catalogo.get_suelo(id).imagen);
     const SDL2pp::Rect destino(columna * LADO_TILE - camara.x, fila * LADO_TILE - camara.y,
-        LADO_TILE, LADO_TILE);
+                               LADO_TILE, LADO_TILE);
     renderizador.Copy(imagen, SDL2pp::NullOpt, destino);
 }
 
 // Solo se va a recorrer los tiles que entran en la ventana
 void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-    
+
     const int columna_inicial = std::max(0, camara.x / LADO_TILE);
     const int fila_inicial = std::max(0, camara.y / LADO_TILE);
-    const int columna_final = std::min<int>(
-        mapa.ancho_tiles, 
-        (camara.x + ventana.x) / LADO_TILE + 1);
+    const int columna_final =
+            std::min<int>(mapa.ancho_tiles, (camara.x + ventana.x) / LADO_TILE + 1);
     const int fila_final = std::min<int>(mapa.alto_tiles, (camara.y + ventana.y) / LADO_TILE + 1);
 
     for (int fila = fila_inicial; fila < fila_final; ++fila) {
@@ -83,7 +79,7 @@ void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
 // La imagen de una decoracion puede ocupar varios tiles y arrancar desplazada del tile
 // donde esta su id (ancho_tile, alto_tile, offset_x, offset_y) asi marcamos colisiones
 void RenderizadorMapa::dibujar_capa_decoracion(const std::vector<std::uint32_t>& capa,
-    const SDL2pp::Point& camara) {
+                                               const SDL2pp::Point& camara) {
     for (std::size_t i = 0; i < capa.size(); ++i) {
         if (capa[i] == 0) {
             continue;
@@ -92,7 +88,7 @@ void RenderizadorMapa::dibujar_capa_decoracion(const std::vector<std::uint32_t>&
         const int columna = static_cast<int>(i % mapa.ancho_tiles) + info.offset_x;
         const int fila = static_cast<int>(i / mapa.ancho_tiles) + info.offset_y;
         const SDL2pp::Rect destino(columna * LADO_TILE - camara.x, fila * LADO_TILE - camara.y,
-            info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
+                                   info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
         renderizador.Copy(obtener_textura(info.imagen), SDL2pp::NullOpt, destino);
     }
 }

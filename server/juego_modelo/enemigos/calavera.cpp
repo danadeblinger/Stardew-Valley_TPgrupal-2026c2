@@ -1,9 +1,12 @@
 #include "calavera.h"
 
-Calavera::Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama):
-        Enemigo(id, TipoEnemigo::CALAVERA, 30000, 0, pos, 14, 14, 0, 215, 2, 2),
+Calavera::Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama, const ConfigCalavera& config):
+        Enemigo(id, TipoEnemigo::CALAVERA, config.vida, 0, pos, 14, 14, 0, config.rango_vision, 2,
+                config.cooldown),
         temporizador_disparo(0),
-        tipo_llama(tipo_llama) {}
+        tipo_llama(tipo_llama),
+        danio_llama(config.danio_llama),
+        velocidad_llama(config.velocidad_llama) {}
 
 void Calavera::recibir_danio(uint16_t /*cantidad*/) { return; }
 
@@ -15,16 +18,22 @@ void Calavera::actualizar(float delta_time) {
 
 bool Calavera::atacar(Personaje& /* objetivo*/) { return false; }
 
-bool Calavera::debe_disparar(float& velocidad, uint16_t& danio, TipoLlama& llama) {
+std::optional<DisparoLlama> Calavera::debe_disparar() {
     if (!tiene_objetivo || temporizador_disparo > 0) {
-        return false;
+        return std::nullopt;
     }
+
     temporizador_disparo = cooldown_accion;
-    bool azul = (tipo_llama == TipoLlama::AZUL);
-    danio = azul ? 10 : 20;
-    velocidad = azul ? 100 : 50;
-    llama = tipo_llama;
-    return true;
+    const bool azul = (tipo_llama == TipoLlama::AZUL);
+    DisparoLlama disparo;
+
+    disparo.danio = azul ? danio_llama :
+                           static_cast<uint16_t>(danio_llama * MULTIPLICADOR_DANIO_LLAMA_VERDE);
+
+    disparo.velocidad = azul ? velocidad_llama : velocidad_llama / DIVISOR_VELOCIDAD_LLAMA_VERDE;
+
+    disparo.tipo = tipo_llama;
+    return disparo;
 }
 
 bool Calavera::esta_esperando_revivir() const { return false; }

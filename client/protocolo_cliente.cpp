@@ -20,9 +20,19 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_uint8(std::get<IniciarDefensaMensaje>(accion).casillero);
     } else if (std::holds_alternative<DetenerDefensaMensaje>(accion)) {
         enviar_uint8(static_cast<uint8_t>(OpcodeCS::DETENER_DEFENSA));
+    } else if (std::holds_alternative<ConfirmarFinDiaMensaje>(accion)) {
+        enviar_opcode_cs(OpcodeCS::CONFIRMAR_FIN_DIA);
+    } else if (std::holds_alternative<InteractuarMensaje>(accion)) {
+        enviar_interactuar(std::get<InteractuarMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
+}
+
+void ProtocoloCliente::enviar_interactuar(const InteractuarMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::INTERACTUAR);
+    enviar_uint16(mensaje.x_tile);
+    enviar_uint16(mensaje.y_tile);
 }
 
 void ProtocoloCliente::enviar_usar_objeto(const UsarObjetoMensaje& mensaje) {
@@ -132,6 +142,8 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.vida = recibir_uint16();
         jugador.energia = recibir_uint16();
         jugador.oro = recibir_uint32();
+        jugador.vida_maxima = recibir_uint16();
+        jugador.energia_maxima = recibir_uint16();
         jugadores.push_back(jugador);
     }
 
@@ -223,7 +235,7 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     mapa.alto_tiles = recibir_uint16();
 
     uint32_t tam_suelo = recibir_uint32();
-    mapa.suelo.reserve(tam_suelo);  
+    mapa.suelo.reserve(tam_suelo);
     for (uint32_t i = 0; i < tam_suelo; ++i) {
         mapa.suelo.push_back(recibir_uint32());
     }

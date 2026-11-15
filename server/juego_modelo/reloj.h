@@ -4,8 +4,6 @@
 #include <cstdint>
 
 #include "common/common_constantes.h"
-#define MINUTOS_POR_DIA 14
-
 
 class Reloj {
 private:
@@ -15,7 +13,7 @@ private:
     bool detenido;
 
 public:
-    Reloj();
+    explicit Reloj(float minutos_por_dia);
 
     void actualizar(float delta_time);
 

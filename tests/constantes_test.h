@@ -4,7 +4,7 @@
 #define PUERTO_TEST "34567"
 #define TAMANIO_LECTURA 64U
 
-// no usamos los enums del protocolo para que el 
+// no usamos los enums del protocolo para que el
 // test falle si se cambian por error
 #define OP_CREAR 0x01
 #define OP_UNIRSE 0x02

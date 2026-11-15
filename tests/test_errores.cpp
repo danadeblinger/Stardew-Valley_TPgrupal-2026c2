@@ -59,16 +59,14 @@ TEST_F(ClienteYSkt, respuesta_lobby_con_tipo_invalido) {
 
 TEST_F(ClienteYSkt, pedido_que_no_es_de_lobby) {
     // INICIAR_MOVIMIENTO es una accion de juego, no un pedido de lobby
-    EXPECT_THROW(cliente.enviar_pedido({
-        OpcodeCliente::INICIAR_MOVIMIENTO, "", 0}),
-        std::runtime_error);
+    EXPECT_THROW(cliente.enviar_pedido({OpcodeCliente::INICIAR_MOVIMIENTO, "", 0}),
+                 std::runtime_error);
 }
 
 TEST_F(ClienteYServidor, nombre_demasiado_largo) {
     const std::string nombre(LARGO_MAXIMO_STRING + 1, 'x');
-    EXPECT_THROW(cliente.enviar_pedido({
-        OpcodeCliente::CREAR_PARTIDA, nombre, 2}),
-        std::length_error);
+    EXPECT_THROW(cliente.enviar_pedido({OpcodeCliente::CREAR_PARTIDA, nombre, 2}),
+                 std::length_error);
 }
 
 // Mensajes pegados

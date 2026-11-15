@@ -41,7 +41,7 @@ Posicion Enemigo::calcular_proxima_posicion(float delta_time) {
     return pos_actual.avanzar_hacia(posicion_objetivo, velocidad * delta_time);
 }
 
-uint8_t Enemigo::get_danio() const { return danio_ataque; }
+uint16_t Enemigo::get_danio() const { return danio_ataque; }
 
 bool Enemigo::recompensa_fue_entregada() const { return recompensa_entregada; }
 
@@ -60,3 +60,14 @@ EnemigoDTO Enemigo::get_dto() const {
     const Posicion& pos = hitbox.get_posicion();
     return EnemigoDTO{id, tipo, pos.get_x(), pos.get_y(), direccion, esta_moviendo, esta_caido()};
 }
+
+
+std::optional<uint32_t> Enemigo::get_id_pareja() const { return std::nullopt; }
+
+uint8_t Enemigo::sortear_oro() {
+    return static_cast<uint8_t>(rng.obtener_entre(ORO_DROP_MINIMO, ORO_DROP_MAXIMO));
+}
+
+std::optional<DisparoLlama> Enemigo::debe_disparar() { return std::nullopt; }
+
+void Enemigo::notificar_sangre_cercana() {}

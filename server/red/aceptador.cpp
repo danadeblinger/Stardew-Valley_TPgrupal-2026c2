@@ -1,12 +1,13 @@
 #include "aceptador.h"
 
 #include <utility>
+
 #include <sys/socket.h>
 
 #include "common/common_liberror.h"
 
 Aceptador::Aceptador(Socket&& socket_aceptador, MonitorLobby& lobby):
-    socket_aceptador(std::move(socket_aceptador)), lobby(lobby) {}
+        socket_aceptador(std::move(socket_aceptador)), lobby(lobby) {}
 
 Aceptador::~Aceptador() { matar_a_todos(); }
 
@@ -19,7 +20,7 @@ void Aceptador::run() {
             clientes.back().start();
         } catch (const LibError&) {
             if (should_keep_running()) {
-                throw; 
+                throw;
             }
         }
     }

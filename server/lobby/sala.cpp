@@ -102,6 +102,11 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
     if (std::holds_alternative<DetenerDefensaMensaje>(accion.accion)) {
         return std::make_shared<ComandoDetenerDefensa>(id);
     }
+
+    if (std::holds_alternative<ConfirmarFinDiaMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConfirmarFinDia>(id);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 

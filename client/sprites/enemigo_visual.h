@@ -3,9 +3,9 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
+#include "animacion.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
-
 #include "catalogo_sprites_enemigos.h"
 
 // Estado de presentacion de un enemigo
@@ -20,11 +20,12 @@ private:
     bool caido;
     bool en_servidor;
     EstadoVisual estado;
-    float tiempo; // segundos desde que empezo el estado actual
+    Animacion animacion;
 
     EstadoVisual estado_base() const;
     void cambiar_estado(EstadoVisual nuevo);
     bool es_de_un_solo_disparo() const;
+    bool se_repite() const;
 
 public:
     explicit EnemigoVisual(const EnemigoDTO& dto);

@@ -12,8 +12,11 @@
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
 
+#include "server/juego_modelo/RNG.h"
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/enemigos/enemigo.h"
 #include "server/juego_modelo/interactuables/interactuable.h"
+#include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 
@@ -48,12 +51,15 @@ class MundoMapa {
 private:
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
     Mapa mapa;
+    const ConfiguracionJuego& config;
     uint32_t id_item;
     uint32_t id_npc;
     uint32_t id_cultivo;
     uint32_t id_cofre;
     uint32_t id_enemigo;
     uint32_t id_proyectil;
+    uint32_t id_trampa;
+    RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
@@ -71,6 +77,15 @@ private:
 
     void crear_enemigo(const SpawnEnemigo& spawn);
     void mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores);
+
+    void actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+
+    void golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
+                               ResultadoAccionCliente& resultado);
+
+    void crear_trampa(const SpawnTrampa& spawn);
+
+    void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
@@ -94,8 +109,12 @@ private:
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en(const Hitbox& zona);
 
+    void agregar_enemigo(std::unique_ptr<Enemigo> enemigo);
+    void crear_pareja_vampiros(const SpawnEnemigo& spawn);
+    void avisar_muerte_a_pareja(const Enemigo& caido);
+
 public:
-    explicit MundoMapa(const Mapa& mapa);
+    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
@@ -123,6 +142,7 @@ public:
     std::vector<EnemigoDTO> get_enemigos_dto() const;
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
+    std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;

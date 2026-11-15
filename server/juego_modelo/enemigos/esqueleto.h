@@ -10,7 +10,7 @@ private:
     float tiempo_espera;  // en segundos
 
 public:
-    Esqueleto(uint32_t id, Posicion pos);
+    Esqueleto(uint32_t id, Posicion pos, const ConfigEnemigo& config);
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;
     bool esta_esperando_revivir() const override;

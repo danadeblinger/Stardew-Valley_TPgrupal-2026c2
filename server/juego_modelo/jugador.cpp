@@ -1,13 +1,14 @@
 #include "jugador.h"
 
-Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
-                 uint32_t oro_inicial):
-        Personaje(id, VIDA_INICIAL_JUGADOR, 10, posicion, 12, 14, velocidad, 0.4, 24),
+Jugador::Jugador(uint32_t id, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
+                 const ConfigJugador& config):
+        Personaje(id, config.vida_inicial, config.danio_espada, posicion, ANCHO_HITBOX_JUGADOR,
+                  ALTO_HITBOX_JUGADOR, config.velocidad, COOLDOWN_JUGADOR, RANGO_ACCION_JUGADOR),
         nombre(nombre),
         oro(oro_inicial),
-        inventario(9, 50),
-        energia(ENERGIA_INICIAL_JUGADOR),
-        max_energia(ENERGIA_INICIAL_JUGADOR),
+        inventario(INVENTARIO_JUGADOR_CAPACIDAD, APILAMIENTO_MAXIMO),
+        energia(config.energia_inicial),
+        max_energia(config.energia_inicial),
         esta_defendiendo(false),
         tiempo_acumulado_defensa(0.0) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
@@ -15,7 +16,6 @@ Jugador::Jugador(uint32_t id, Posicion posicion, float velocidad, const std::str
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::ESPADA, Calidad::BASE, 1);
 }
-
 
 const std::string& Jugador::get_nombre() const { return nombre; }
 
@@ -27,34 +27,33 @@ bool Jugador::esta_inconsciente() const { return vida == 0 || energia == 0; }
 
 void Jugador::gastar_energia(uint16_t costo) { energia = (costo >= energia) ? 0 : energia - costo; }
 
-void Jugador::iniciar_defensa() {
-    esta_defendiendo = true;
-}
+void Jugador::iniciar_defensa() { esta_defendiendo = true; }
 
 void Jugador::detener_defensa() {
     esta_defendiendo = false;
     tiempo_acumulado_defensa = 0.0;
 }
 
-bool Jugador::get_esta_defendiendo() const {
-    return esta_defendiendo;
-}
+bool Jugador::get_esta_defendiendo() const { return esta_defendiendo; }
 
 void Jugador::actualizar_defensa(float tiempo_transcurrido) {
     if (!esta_defendiendo) {
         return;
     }
     tiempo_acumulado_defensa += tiempo_transcurrido;
-    while (tiempo_acumulado_defensa >= 1.0 && esta_defendiendo) { 
+    while (tiempo_acumulado_defensa >= 1.0 && esta_defendiendo) {
         tiempo_acumulado_defensa -= 1.0;
         gastar_energia(1);
-        if (energia == 0){
+        if (energia == 0) {
             detener_defensa();
         }
     }
 }
 
-uint8_t Jugador::get_danio() const { return esta_grave() ? danio_ataque / 2 : danio_ataque; }
+uint16_t Jugador::get_danio() const {
+    return esta_grave() ? static_cast<uint16_t>(danio_ataque / 2) : danio_ataque;
+}
+
 void Jugador::recibir_danio(uint16_t cantidad) {
     if (esta_inconsciente() || esta_defendiendo) {
         return;
@@ -66,8 +65,8 @@ void Jugador::recibir_danio(uint16_t cantidad) {
         detener_movimiento();
     }
 }
-bool Jugador::retirar_objeto(uint8_t casillero, uint8_t cantidad, Casillero& casillero_a_retirar) {
-    return inventario.retirar(casillero, cantidad, casillero_a_retirar);
+std::optional<Casillero> Jugador::retirar_objeto(uint8_t casillero, uint8_t cantidad) {
+    return inventario.retirar(casillero, cantidad);
 }
 
 bool Jugador::tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const {
@@ -130,8 +129,28 @@ const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
 
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo, vida, energia, oro};
+    return JugadorDTO{id,   pos.get_x(), pos.get_y(), direccion, esta_moviendo,
+                      vida, energia,     oro,         max_vida,  max_energia};
 }
 
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
+
+bool Jugador::gastar_oro(uint32_t cantidad) {
+    if (cantidad > oro) {
+        return false;
+    }
+    oro -= cantidad;
+    return true;
+}
+
+// Como no tenemos cama por ahora si muere inconsciente despierta con la mitad, si no con todo
+// Cuando exista la cama debería ser la mitad salvo que duerma en la cama
+void Jugador::despertar() {
+    const bool cayo = esta_inconsciente();
+    vida = cayo ? max_vida / 2 : max_vida;
+    energia = cayo ? max_energia / 2 : max_energia;
+    esta_defendiendo = false;
+    tiempo_acumulado_defensa = 0.0;
+    detener_movimiento();
+}
