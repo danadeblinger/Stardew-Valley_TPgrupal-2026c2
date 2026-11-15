@@ -29,6 +29,7 @@ void Npc::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
     MensajeChat msj_npc{TipoChat::NPC, nombre, texto_completo};
     resultado.a_jugador(jugador.get_id(), msj_npc);
+    jugador.gastar_energia(COSTO_ENERGIA_POR_ACCION);
 }
 
 void Npc::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {

@@ -44,6 +44,13 @@ struct ItemSuelo {
     Hitbox hitbox;
 };
 
+struct CambioPortalPendiente {
+    uint32_t id_jugador;
+    std::string mapa_origen;
+    std::string mapa_destino;
+    Posicion llegada;
+};
+
 class MundoMapa {
 private:
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
@@ -58,6 +65,7 @@ private:
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
+    std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
     void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
@@ -114,12 +122,13 @@ public:
 
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 
-    const std::string& obtener_nombre() const;
+    const std::string& get_nombre() const;
 
 
     void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
                      ResultadoAccionCliente& resultado);
 
+    std::vector<CambioPortalPendiente> get_cambios_mapa();
     std::vector<EnemigoDTO> get_enemigos_dto() const;
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;

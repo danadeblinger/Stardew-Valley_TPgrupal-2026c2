@@ -14,13 +14,14 @@
 class Jugador: public Personaje {
 private:
     std::string nombre;
+    std::string mapa_actual;
     uint32_t oro;
     Inventario inventario;
     uint16_t energia;
     uint16_t max_energia;
 
 public:
-    Jugador(uint32_t id, Posicion posicion, float velocidad, const std::string& nombre,
+    Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, float velocidad, const std::string& nombre,
             uint32_t oro_inicial);
 
     const std::string& get_nombre() const;
@@ -32,7 +33,7 @@ public:
     bool tiene_poca_energia() const;
     bool esta_grave() const;
     bool esta_inconsciente() const;
-
+    const std::string& get_mapa() const;
     void agregar_oro(uint32_t cantidad);
     bool retirar_objeto(uint8_t casillero, uint8_t cantidad, Casillero& casillero_a_retirar);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
@@ -41,6 +42,8 @@ public:
 
     void usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, uint16_t tile_y,
                           MundoMapa& mundo, ResultadoAccionCliente& resultado);
+
+    void cambiar_mapa(const std::string& nuevo_mapa, const Posicion& nueva_posicion);
 
     Posicion calcular_proxima_posicion(float delta_time) override;
     void recibir_danio(uint16_t cantidad) override;

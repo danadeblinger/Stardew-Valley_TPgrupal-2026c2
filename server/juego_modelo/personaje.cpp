@@ -4,7 +4,6 @@ Personaje::Personaje(uint32_t id, uint16_t vida_inicial, uint16_t danio, Posicio
                      float ancho_hitbox, float alto_hitbox, float velocidad, float cooldown_inicial,
                      float rango_accion):
         id(id),
-        mapa_actual(""),
         hitbox(posicion, ancho_hitbox, alto_hitbox),
         velocidad(velocidad),
         direccion(Direccion::ABAJO),
@@ -23,7 +22,6 @@ const Hitbox& Personaje::get_hitbox() const { return hitbox; }
 
 bool Personaje::esta_moviendose() const { return esta_moviendo; }
 
-const std::string& Personaje::get_mapa() const { return mapa_actual; }
 
 uint16_t Personaje::get_vida() const { return vida; }
 
@@ -35,7 +33,6 @@ bool Personaje::esta_al_alcance(const Hitbox& objetivo) const {
     return hitbox.distancia_a(objetivo) <= rango_accion;
 }
 
-void Personaje::set_mapa(const std::string& nombre_mapa) { mapa_actual = nombre_mapa; }
 Direccion Personaje::get_direccion() const { return direccion; }
 
 void Personaje::iniciar_movimiento(Direccion nueva_direccion) {

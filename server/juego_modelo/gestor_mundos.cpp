@@ -1,0 +1,59 @@
+#include "gestor_mundos.h"
+
+#include "gestor_mundos.h"
+
+GestorMundos::GestorMundos(const GestorMapas& gestor_mapas) : gestor_mapas(gestor_mapas){
+    for (const auto& [nombre_mapa, mapa] : gestor_mapas.get_mapas()) {
+        mapas_activos.try_emplace(nombre_mapa, mapa);
+    }
+}
+
+void GestorMundos::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado){
+    for (auto& [nombre, mapa] : mapas_activos) {
+
+        mapa.actualizar(delta_time, jugadores, resultado);
+        auto cambios_mapa_pendientes = mapa.get_cambios_mapa();
+
+
+       for (const auto& cambio :cambios_mapa_pendientes){
+            auto it = jugadores.find(cambio.id_jugador);
+            if (it == jugadores.end()){ 
+                continue;
+            }
+            Jugador& jugador = it->second;
+
+            jugador.cambiar_mapa(cambio.mapa_destino, cambio.llegada);
+
+            const Mapa& mapa_obj = gestor_mapas.obtener_mapa(cambio.mapa_destino);
+
+            resultado.a_jugador(cambio.id_jugador, MensajeServidor{CambioMapaMensaje{mapa_obj.get_dto(), cambio.llegada.get_x(), cambio.llegada.get_y()}});
+
+          
+        }
+    }
+}
+
+MundoMapa* GestorMundos::get_mundo(const std::string& nombre_mapa) {
+    auto it = mapas_activos.find(nombre_mapa);
+    if (it != mapas_activos.end()) {
+        return &it->second;
+    }
+    return nullptr;
+}
+
+const MundoMapa* GestorMundos::get_mundo(const std::string& nombre_mapa) const {
+    auto it = mapas_activos.find(nombre_mapa);
+    if (it != mapas_activos.end()) {
+        return &it->second;
+    }
+    return nullptr;
+}
+
+std::vector<std::string> GestorMundos::nombres_mapas() const {
+    std::vector<std::string> nombres;
+    nombres.reserve(mapas_activos.size());
+    for (const auto& [nombre, _] : mapas_activos) {
+        nombres.push_back(nombre);
+    }
+    return nombres;
+}

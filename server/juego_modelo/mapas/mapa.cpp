@@ -8,14 +8,15 @@
 
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
            std::vector<Tile> tiles, std::vector<Posicion> apariciones,
-           std::vector<SpawnEnemigo> spawns_enemigos):
+           std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales ):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
         alto_tiles(alto_tiles),
         tiles(std::move(tiles)),
         apariciones(std::move(apariciones)),
-        spawns_enemigos(std::move(spawns_enemigos)) {
+        spawns_enemigos(std::move(spawns_enemigos)) ,
+        portales(std::move(portales)){
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre +
                                     "': la cantidad de tiles no coincide con ancho x alto");
@@ -27,7 +28,7 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
 }
 
 
-const std::string& Mapa::obtener_nombre() const { return nombre; }
+const std::string& Mapa::get_nombre() const { return nombre; }
 
 const std::vector<SpawnEnemigo>& Mapa::get_spawns_enemigos() const { return spawns_enemigos; }
 
@@ -89,6 +90,16 @@ bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
     return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox);
 }
 
+const Portal* Mapa::portal_en(const Hitbox& hitbox) const {
+    for (const Portal& portal: portales) {
+        if (hitbox.colisiona_con(portal.zona)) {
+            return &portal;
+        }
+    }
+    return nullptr;
+}
+
+
 std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
 
 Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
@@ -100,11 +111,13 @@ MapaDatosDTO Mapa::get_dto() const {
     dto.alto_tiles = alto_tiles;
 
     dto.suelo.reserve(tiles.size());
+    dto.suelo_detalles.reserve(tiles.size());
     dto.decoracion.reserve(tiles.size());
     dto.techo.reserve(tiles.size());
 
     for (const auto& tile: tiles) {
         dto.suelo.push_back(tile.id_suelo);
+        dto.suelo_detalles.push_back(tile.id_suelo_detalles);
         dto.decoracion.push_back(tile.id_decoracion);
         dto.techo.push_back(tile.id_techos);
     }
