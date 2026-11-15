@@ -4,9 +4,8 @@
 
 #include "server/juego_modelo/interactuables/cofre.h"
 
-Juego::Juego(const GestorMapas& gestor_mapas,
-    const RegistroObjetos& registro_objetos,
-    const ConfiguracionJuego& config):
+Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+             const ConfiguracionJuego& config):
         gestor_mapas(gestor_mapas),
         registro_objetos(registro_objetos),
         config(config),
@@ -103,13 +102,9 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
     auto insercion = jugadores.try_emplace(
-        id_jugador,
-        id_jugador,
-        elegir_spawn(mapa),
-        nombre_personaje,
-        static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
-        config.get_jugador()
-    );
+            id_jugador, id_jugador, elegir_spawn(mapa), nombre_personaje,
+            static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
+            config.get_jugador());
     Jugador& jugador = insercion.first->second;
     jugador.set_mapa(nombre_mapa);
 
@@ -120,8 +115,7 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     const auto it_mundo = mundos_activos.find(nombre_mapa);
 
     if (it_mundo != mundos_activos.end()) {
-        for (const ObjetoAgregadoMensaje& objeto:
-            it_mundo->second.get_objetos_agregados()) {
+        for (const ObjetoAgregadoMensaje& objeto: it_mundo->second.get_objetos_agregados()) {
             resultado.a_jugador(id_jugador, objeto);
         }
     }
@@ -134,8 +128,9 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
         resultado.a_jugador(otro_id_jugador, InfoJugadorMensaje{id_jugador, nombre_personaje});
     }
     if (reloj.esta_detenido()) {
-        resultado.a_jugador(id_jugador,
-            FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
+        resultado.a_jugador(
+                id_jugador,
+                FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
     }
     return resultado;
 }
@@ -181,7 +176,8 @@ ResultadoAccionCliente Juego::iniciar_defensa_jugador(uint32_t id_jugador, uint8
     }
     const Casillero* objeto = jugador.get_objeto_usado(casillero);
     if (objeto == nullptr || objeto->objeto != TipoObjeto::ESPADA) {
-        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR", "Necesitas tener la espada seleccionada."});
+        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
+                                                    "Necesitas tener la espada seleccionada."});
         return resultado;
     }
     jugador.iniciar_defensa();
@@ -239,56 +235,44 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
 ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario,
                                              uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
-
     if (jugadores.find(id_emisor) == jugadores.end() ||
         jugadores.find(id_destinatario) == jugadores.end()) {
-        MensajeChat msj_error{TipoChat::ERROR, "ERROR", "No se encontró al jugador destino."};
-        resultado.a_jugador(id_emisor, msj_error);
+        resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR",
+                                                   "No se encontró al jugador destino."});
+        return resultado;
+    }
+    if (regalos_pendientes.count(id_destinatario) > 0) {
+        resultado.a_jugador(id_emisor,
+                            MensajeChat{TipoChat::ERROR, "ERROR",
+                                        "Ese jugador ya tiene un regalo pendiente de responder."});
         return resultado;
     }
 
     auto& emisor = jugadores.at(id_emisor);
 
-    // Falta validar cercania entre el emisor y receptor → en un metodo privado
-
-    Casillero casillero_retirado;
-    bool exito = emisor.retirar_objeto(casillero, cantidad, casillero_retirado);
-
-    if (!exito) {
-        MensajeChat msj_error{TipoChat::ERROR, "ERROR",
-                              "El casillero seleccionado está vacío o es inválido."};
-        resultado.a_jugador(id_emisor, msj_error);
+    // Falta validar cercania entre el emisor y receptor
+    const std::optional<Casillero> retirado = emisor.retirar_objeto(casillero, cantidad);
+    if (!retirado) {
+        resultado.a_jugador(id_emisor,
+                            MensajeChat{TipoChat::ERROR, "ERROR",
+                                        "El casillero seleccionado está vacío o es inválido."});
+        return resultado;
+    }
+    if (!registro_objetos.existe(retirado->objeto) ||
+        !registro_objetos[retirado->objeto].es_regalable) {
+        emisor.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
+        resultado.a_jugador(id_emisor,
+                            MensajeChat{TipoChat::ERROR, "ERROR",
+                                        "Las herramientas de trabajo no se pueden regalar."});
         return resultado;
     }
 
-    if (!registro_objetos.existe(casillero_retirado.objeto) ||
-        !registro_objetos[casillero_retirado.objeto].es_regalable) {
-
-        // Si no se puede regalar,  se lo devolvemos inmediatamente al emisor
-        emisor.guardar_objeto(casillero_retirado.objeto, casillero_retirado.calidad,
-                              casillero_retirado.cantidad);
-
-        MensajeChat msj_error{TipoChat::ERROR, "ERROR",
-                              "Las herramientas de trabajo no se pueden regalar."};
-        resultado.a_jugador(id_emisor, msj_error);
-        return resultado;
-    }
-
-    // Registrar el regalo como pendiente a la espera de la respuesta del receptor
     regalos_pendientes[id_destinatario] =
-            RegaloPendiente{id_emisor, casillero_retirado.objeto, casillero_retirado.calidad,
-                            casillero_retirado.cantidad};
-
-
-    // Al receptor le llega la ventana de que tiene un regalo pendiente
-    RegaloRecibidoMensaje regalo_msj{id_emisor, casillero_retirado.objeto,
-                                     casillero_retirado.calidad, casillero_retirado.cantidad};
-    resultado.a_jugador(id_destinatario, regalo_msj);
-
-    // Al emisor se le actualiza su inventario (ya no tiene el objeto)
-    InventarioActualizadoMensaje inv_msj{emisor.get_inventario_dto()};
-    resultado.a_jugador(id_emisor, inv_msj);
-
+            RegaloPendiente{id_emisor, retirado->objeto, retirado->calidad, retirado->cantidad};
+    resultado.a_jugador(id_destinatario,
+                        RegaloRecibidoMensaje{id_emisor, retirado->objeto, retirado->calidad,
+                                              retirado->cantidad});
+    resultado.a_jugador(id_emisor, InventarioActualizadoMensaje{emisor.get_inventario_dto()});
     return resultado;
 }
 
@@ -419,17 +403,16 @@ ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t i
         return resultado;
     }
 
-    Casillero retirado;
-    if (!jugador.retirar_objeto(casillero, cantidad, retirado)) {
+    const std::optional<Casillero> retirado = jugador.retirar_objeto(casillero, cantidad);
+    if (!retirado) {
         resultado.a_jugador(id_jugador,
                             MensajeChat{TipoChat::ERROR, "ERROR",
                                         "El casillero está vacío o no tiene esa cantidad."});
         return resultado;
     }
-
-    if (!cofre->guardar(jugador.get_nombre(), retirado.objeto, retirado.calidad,
-                        retirado.cantidad)) {
-        jugador.guardar_objeto(retirado.objeto, retirado.calidad, retirado.cantidad);
+    if (!cofre->guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad,
+                        retirado->cantidad)) {
+        jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
         resultado.a_jugador(id_jugador,
                             MensajeChat{TipoChat::ERROR, "ERROR", "El cofre está lleno."});
         return resultado;
@@ -450,6 +433,9 @@ ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_
     }
     Jugador& jugador = it->second;
     auto it_mundo = mundos_activos.find(jugador.get_mapa());
+    if (it_mundo == mundos_activos.end()) {
+        return resultado;
+    }
     MundoMapa& mundo = it_mundo->second;
 
     Cofre* cofre = mundo.get_cofre(id_cofre);
@@ -465,8 +451,9 @@ ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_
         return resultado;
     }
 
-    Casillero retirado;
-    if (!cofre->retirar(jugador.get_nombre(), casillero, cantidad, retirado)) {
+    const std::optional<Casillero> retirado =
+            cofre->retirar(jugador.get_nombre(), casillero, cantidad);
+    if (!retirado) {
         resultado.a_jugador(
                 id_jugador,
                 MensajeChat{
@@ -474,9 +461,9 @@ ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_
                         "No se pudo retirar: casillero vacío, cantidad inválida o cofre ajeno."});
         return resultado;
     }
-
-    if (!jugador.guardar_objeto(retirado.objeto, retirado.calidad, retirado.cantidad)) {
-        cofre->guardar(jugador.get_nombre(), retirado.objeto, retirado.calidad, retirado.cantidad);
+    if (!jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad)) {
+        cofre->guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad,
+                       retirado->cantidad);
         resultado.a_jugador(id_jugador,
                             MensajeChat{TipoChat::ERROR, "ERROR", "Tu inventario está lleno."});
         return resultado;

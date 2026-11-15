@@ -12,7 +12,7 @@
 
 class Cofre: public Interactuable {
 private:
-    std::string nombre_duenio;  // "" si es de alguna mazmorra
+    std::string nombre_duenio;
     Inventario inventario_cofre;
 
 public:
@@ -20,16 +20,10 @@ public:
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
-    void actualizar(float /*delta_time*/, MundoMapa& /*mundo*/,
-                    ResultadoAccionCliente& /*resultado*/) override {}
-
-    void al_terminar_dia(ResultadoAccionCliente& /*resultado*/) override { return; }
-    bool debe_ser_eliminado() const override { return false; }
-
     bool guardar(const std::string& nombre_jugador, TipoObjeto objeto, Calidad calidad,
                  uint8_t cantidad);
-    bool retirar(const std::string& nombre_jugador, uint8_t indice, uint8_t cantidad,
-                 Casillero& casillero_a_retirar);
+    std::optional<Casillero> retirar(const std::string& nombre_jugador, uint8_t indice,
+                                     uint8_t cantidad);
     bool pertenece_a(const std::string& nombre_jugador) const;
     CofreDTO get_dto() const;
 };

@@ -7,10 +7,11 @@ class Calavera: public Enemigo {
 private:
     float temporizador_disparo;
     TipoLlama tipo_llama;
+    uint16_t danio_llama;
+    float velocidad_llama;
 
 public:
-    Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama,
-        const ConfigCalavera& config);
+    Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama, const ConfigCalavera& config);
 
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;
@@ -24,11 +25,8 @@ public:
     bool debe_droppear_plata() override;
     bool es_atacable() const override;
 
-    uint16_t danio_llama;
-    float velocidad_llama;
-
     // Para saber si debe disparar una llama en este tick
-    bool debe_disparar(float& velocidad_llama, uint16_t& danio_llama, TipoLlama& llama) override;
+    std::optional<DisparoLlama> debe_disparar() override;
 };
 
 #endif
