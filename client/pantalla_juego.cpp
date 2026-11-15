@@ -5,10 +5,6 @@
 
 PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
         Pantalla(renderizador),
-        farmhouse(renderizador, "client/Assets/Farm/Environment/Tilesets_Farmhouse.png"),
-        furniture(renderizador, "client/Assets/Farm/Environment/Tilesets_Furniture.png"),
-        townInteriors(renderizador,
-                      "client/Assets/Market/World/StradewValley/Tilesets_Town_Interiors.png"),
         farmer(renderizador,
             "client/Assets/Characters/StardewValley/StardewValley_Character_Farmer Base.png"),
         textura_pico(renderizador, "client/Assets/Misc/pickaxe.png"),
@@ -32,54 +28,6 @@ void PantallaJuego::actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_j
     id_jugador_local = id_local;
 }
 
-void PantallaJuego::dibujar() {
-    // PARED
-    for (int y = 0; y < 128; y += 32) {
-        for (int x = 0; x < 800; x += 32) {
-            renderizador.Copy(townInteriors, SDL2pp::Rect(64, 1280, 32, 32),
-                              SDL2pp::Rect(x, y, 32, 32));
-        }
-    }
-
-    // PISO DE MADERA
-    for (int y = 128; y < 512; y += 32) {
-        for (int x = 0; x < 800; x += 32) {
-            renderizador.Copy(townInteriors, SDL2pp::Rect(0, 1584, 32, 32),
-                              SDL2pp::Rect(x, y, 32, 32));
-        }
-    }
-
-    // Otra manera de visualizar la pared y piso que cree para saber donde nos chocamos es
-    // ocultar el codigo de arriba de PARED Y PISO MADERA Y poner
-    // dibujar_terreno()
-    // dibujar_obstaculos()
-
-    // JUGADORES
-    for (const JugadorDTO& jugador: jugadores) {
-        const int x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - 16;   // centro del hitbox
-        const int y = static_cast<int>((jugador.y + 14) * ESCALA_MUNDO) - 64;  // pies abajo
-        renderizador.Copy(farmer, SDL2pp::Rect(0, 0, 16, 32), SDL2pp::Rect(x, y, 32, 64));
-    }
-
-    // BARRAS DE VIDA Y ENERGIA (solo del jugador local)
-    for (const JugadorDTO& jugador: jugadores) {
-        if (jugador.id != id_jugador_local) {
-            continue;
-        }
-        const int ancho_max = 150;
-        // 100 es la vida/energia inicial; la constante va a comun cuando pase al toml
-        const int ancho_vida = std::min(ancho_max, jugador.vida * ancho_max / 100);
-        const int ancho_energia = std::min(ancho_max, jugador.energia * ancho_max / 100);
-        renderizador.SetDrawColor(SDL2pp::Color(200, 30, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 10, ancho_vida, 12));
-        renderizador.SetDrawColor(SDL2pp::Color(230, 200, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 26, ancho_energia, 12));
-    }
-
-    enemigos.dibujar();
-    dibujar_proyectiles();
-}
-
 void PantallaJuego::actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) {
     enemigos.sincronizar(nuevos);
 }
@@ -98,9 +46,6 @@ void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
     inventario_local = inventario;
 }
 
-void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) { mapa = nuevo; }
-
-/*
 void PantallaJuego::seleccionar_slot(int slot) {
     if (slot >= 0 && slot < 9) {
         slot_seleccionado = slot;
@@ -169,7 +114,6 @@ void PantallaJuego::dibujar_obstaculos() {
             static_cast<int>(objeto.ancho * ESCALA_MUNDO),
             static_cast<int>(objeto.alto * ESCALA_MUNDO)));
     }
-}*/
 }
 
 void PantallaJuego::dibujar_jugadores() {
@@ -275,7 +219,7 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
             break;
     }
 }
-/*
+
 void PantallaJuego::dibujar() {
     dibujar_terreno();
     dibujar_obstaculos();
@@ -285,4 +229,3 @@ void PantallaJuego::dibujar() {
     dibujar_barras();
     dibujar_inventario();
 }
-*/
