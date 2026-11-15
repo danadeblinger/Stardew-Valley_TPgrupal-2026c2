@@ -3,13 +3,12 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
+#include "animacion.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
-
 #include "catalogo_sprites_jugador.h"
 
 // Estado de presentación de un jugador
-// MUY PARECIDO A enemigo_visual, después conviene juntarlos de alguna manera
 class JugadorVisual {
 private:
     float x;
@@ -18,7 +17,7 @@ private:
     bool moviendose;
     bool en_servidor;
     EstadoJugador estado;
-    float tiempo;
+    Animacion animacion;
 
     EstadoJugador estado_base() const;
     bool es_de_un_solo_disparo() const;

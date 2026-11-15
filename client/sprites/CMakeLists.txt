@@ -1,6 +1,7 @@
 target_sources(taller_client
     PRIVATE
     # .cpp files
+    animacion.cpp
     catalogo_sprites_jugador.cpp
     catalogo_sprites_enemigos.cpp
     enemigo_visual.cpp
@@ -13,6 +14,7 @@ target_sources(taller_client
     renderizador_objetos.cpp
     PUBLIC
     # .h files
+    animacion.h
     catalogo_sprites_jugador.h
     catalogo_sprites_enemigos.h
     enemigo_visual.h

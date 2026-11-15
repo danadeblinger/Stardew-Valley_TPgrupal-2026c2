@@ -1,16 +1,14 @@
 #include "jugador_visual.h"
 
-#include <algorithm>
-
 JugadorVisual::JugadorVisual(const JugadorDTO& dto):
-        x(dto.x),
-        y(dto.y),
-        mirando_izquierda(false),
-        moviendose(false),
-        en_servidor(true),
-        estado(EstadoJugador::QUIETO),
-        tiempo(0) {
-    sincronizar(dto);
+    x(dto.x),
+    y(dto.y),
+    mirando_izquierda(false),
+    moviendose(false),
+    en_servidor(true),
+    estado(EstadoJugador::QUIETO),
+    animacion() {
+       sincronizar(dto);
 }
 
 EstadoJugador JugadorVisual::estado_base() const {
@@ -37,14 +35,14 @@ void JugadorVisual::mirar_hacia(Direccion direccion) {
 void JugadorVisual::cambiar_estado(EstadoJugador nuevo) {
     if (nuevo != estado) {
         estado = nuevo;
-        tiempo = 0;
+        animacion.reiniciar();
     }
 }
 
 void JugadorVisual::iniciar_accion(EstadoJugador nuevo, Direccion direccion) {
     mirar_hacia(direccion);
     estado = nuevo;
-    tiempo = 0;
+    animacion.reiniciar();
 }
 
 void JugadorVisual::sincronizar(const JugadorDTO& dto) {
@@ -80,18 +78,15 @@ void JugadorVisual::reaccionar(AccionAnimada accion, Direccion direccion) {
 }
 
 void JugadorVisual::avanzar(float segundos, int frames_del_estado) {
-    tiempo += segundos;
-    if (es_de_un_solo_disparo() && tiempo >= frames_del_estado * duracion_frame()) {
+    animacion.avanzar(segundos);
+    if (es_de_un_solo_disparo() && animacion.termino(frames_del_estado, duracion_frame())) {
         cambiar_estado(estado_base());
     }
 }
 
 int JugadorVisual::frame(int frames_del_estado) const {
-    const int transcurridos = static_cast<int>(tiempo / duracion_frame());
-    if (!es_de_un_solo_disparo()) {
-        return transcurridos % frames_del_estado;  // idle y caminar se repiten
-    }
-    return std::min(transcurridos, frames_del_estado - 1);
+    // idle y caminar se repiten, las acciones se quedan en el ultimo frame
+    return animacion.frame(frames_del_estado, duracion_frame(), !es_de_un_solo_disparo());
 }
 
 bool JugadorVisual::esta_en_servidor() const { return en_servidor; }
