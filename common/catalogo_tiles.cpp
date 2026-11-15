@@ -1,8 +1,5 @@
 #include "catalogo_tiles.h"
 
-#include <filesystem>
-#include <stdexcept>
-
 #include <toml++/toml.hpp>
 
 CatalogoTiles::CatalogoTiles() {
@@ -39,6 +36,7 @@ std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::st
     }
     return resultado;
 }
+
 
 const InfoTile& CatalogoTiles::get_suelo(uint32_t id) const {
     auto it = suelos.find(id);

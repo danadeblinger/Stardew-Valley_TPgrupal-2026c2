@@ -21,12 +21,12 @@ private:
 
     std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave,
                                     uint16_t ancho, uint16_t alto) const;
-    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo,
-                                  const std::vector<uint32_t>& decoracion,
+    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& suelo_detalles,
+                                  const std::vector<uint32_t>& decoracion, 
                                   const std::vector<uint32_t>& techo, uint16_t ancho,
                                   uint16_t alto) const;
 
-
+    std::vector<Portal> leer_portales(const toml::table& config) const ;
     std::vector<Posicion> leer_apariciones(const toml::table& config) const;
 
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;

@@ -26,6 +26,37 @@ std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) co
     return apariciones;
 }
 
+std::vector<Portal> LectorMapa::leer_portales(const toml::table& config) const {
+    std::vector<Portal> portales;
+    
+    const toml::array* lista = config["portal"].as_array();
+    if (lista == nullptr) {
+        return portales; 
+    }
+
+    for (const toml::node& nodo : *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        
+        const float x = leer_numero(tabla, "x");
+        const float y = leer_numero(tabla, "y");
+        auto ancho = static_cast<std::uint16_t>(tabla.at("ancho").value_or(0));
+        auto alto = static_cast<std::uint16_t>(tabla.at("alto").value_or(0));  
+
+        const std::string mapa_destino = tabla["destino"].value_or(std::string());
+        
+        const float destino_x = leer_numero(tabla, "destino_x");
+        const float destino_y = leer_numero(tabla, "destino_y");
+
+        Hitbox zona_portal(Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE), 
+                           ancho * TAMANIO_TILE, alto * TAMANIO_TILE);
+                           
+        Posicion posicion_llegada(destino_x * TAMANIO_TILE, destino_y * TAMANIO_TILE);
+
+        portales.push_back(Portal{zona_portal, mapa_destino, posicion_llegada});
+    }
+    
+    return portales;
+}
 
 TipoEnemigo LectorMapa::leer_tipo_enemigo(const std::string& nombre) const {
     if (nombre == "esqueleto") {
@@ -94,7 +125,7 @@ std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std:
     return ids;
 }
 
-std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
+std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& suelo_detalles,
                                           const std::vector<uint32_t>& decoracion,
                                           const std::vector<uint32_t>& techo, uint16_t ancho,
                                           uint16_t alto) const {
@@ -105,10 +136,12 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
         uint16_t y = static_cast<std::uint16_t>(i / ancho);
 
         uint32_t id_s = suelo[i];
+        uint32_t id_sd = suelo_detalles[i];
         uint32_t id_d = decoracion[i];
         uint32_t id_t = techo[i];
 
         tiles[i].id_suelo = id_s;
+        tiles[i].id_suelo_detalles = id_sd;
         tiles[i].id_decoracion = id_d;
         tiles[i].id_techos = id_t;
 
@@ -118,9 +151,17 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
             tiles[i].colision = info_suelo.colisiona;
             tiles[i].plantable = info_suelo.plantable;
             tiles[i].tile_al_cavar = info_suelo.al_cavar;
+        }
+
+        if (id_sd !=0){
+            const auto& info_suelo = catalogo.get_suelo(id_sd);
+            tiles[i].colision = info_suelo.colisiona;
+            tiles[i].plantable = info_suelo.plantable;
+            tiles[i].tile_al_cavar = info_suelo.al_cavar;
          }
+
         // Si este tile tiene una decoracion con colision, marcamos los tiles que ocupa esa
-        // decoracion con true colision
+        // decoracion con colision igual a true
         if (id_d != 0) {
             const auto& info_dec = catalogo.get_decoracion(id_d);
             if (info_dec.colisiona) {
@@ -132,7 +173,7 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo,
                         int objetivo_x = col_inicio + desplaz_col;
                         int objetivo_y = fila_inicio + desplaz_fila;
 
-                        // Validamos límites del mapa antes de marcar
+                        // Validamos limites del mapa antes de marcar
                         if (objetivo_x >= 0 && objetivo_x < ancho && objetivo_y >= 0 &&
                             objetivo_y < alto) {
                             std::size_t idx_objetivo =
@@ -163,13 +204,14 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     TipoMapa tipo_mapa = static_cast<TipoMapa>(tabla_mapa->at("tipo").value_or(0));
 
     auto suelo = leer_capa(config, "suelo", ancho, alto);
+    auto suelo_detalles = leer_capa(config, "suelo_detalles", ancho, alto);
     auto decoracion = leer_capa(config, "decoracion_ambiente", ancho, alto);
     auto techo = leer_capa(config, "techo", ancho, alto);
 
-    std::vector<Tile> tiles = armar_tiles(suelo, decoracion, techo, ancho, alto);
+    std::vector<Tile> tiles = armar_tiles(suelo, suelo_detalles, decoracion, techo, ancho, alto);
     std::vector<Posicion> apariciones = leer_apariciones(config);
     std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);
-
+    std::vector <Portal> portales = leer_portales(config);
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
-                std::move(spawns));
+                std::move(spawns), portales);
 }
