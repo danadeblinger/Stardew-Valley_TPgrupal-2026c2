@@ -390,4 +390,5 @@ CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
     mensaje.mapa = recibir_mapa();
     mensaje.x = recibir_float();
     mensaje.y = recibir_float();
+    return mensaje;
 } 
