@@ -6,6 +6,7 @@
 #include <vector>
 
 #include <SDL2pp/SDL2pp.hh>
+#include <SDL2/SDL.h>
 
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"

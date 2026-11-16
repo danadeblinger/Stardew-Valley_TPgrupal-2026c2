@@ -30,10 +30,15 @@ private:
     std::vector<SDL2pp::Texture> pinches;
     std::vector<SDL2pp::Texture> lanzallamas;
     std::map<std::uint32_t, ObjetoVisual> objetos;
+    SDL2pp::Texture cultivos;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
     bool es_objeto_fijo(TipoObjeto tipo) const;
     SDL2pp::Texture& elegir_textura(const ObjetoVisual& objeto);
+    bool es_cultivo(TipoObjeto tipo) const;
+    int obtener_fila_cultivo(TipoObjeto tipo) const;
+    int obtener_cantidad_etapas(TipoObjeto tipo) const;
+    void dibujar_cultivo(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
 
 public:
     explicit RenderizadorObjetos(SDL2pp::Renderer& renderizador);

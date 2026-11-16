@@ -3,10 +3,10 @@
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/jugador.h"
 
-Cultivo::Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto semilla, TipoObjeto fruto,
+Cultivo::Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
                  uint8_t dias_totales, uint8_t riegos_requeridos, bool tolera_riego,
                  bool recosechable, uint8_t dias_recosecha):
-        Interactuable(id, TipoInteractuable::CULTIVO, semilla, false, hitbox),
+        Interactuable(id, TipoInteractuable::CULTIVO, fruto, false, hitbox),
         tipo_fruto(fruto),
         dias_crecimiento(0),
         dias_totales(dias_totales),
@@ -104,12 +104,16 @@ void Cultivo::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
     if (es_recosechable) {
         dias_crecimiento = dias_totales - dias_recosecha_extra;
+        riegos_actuales = 0;
         dias_listo_sin_cosechar = 0;
         dias_retraso_riego = 0;
+        tiempo_sin_regar = 0;
+        tiempo_listo_sin_cosechar = 0;
+        aviso_riego_enviado = false;
+
         resultado.a_mapa(jugador.get_mapa(), ObjetoActualizadoMensaje{id, get_estado()});
     } else {
         cosechado = true;
-        resultado.a_mapa(jugador.get_mapa(), ObjetoEliminadoMensaje{id});
     }
 }
 
@@ -117,10 +121,18 @@ bool Cultivo::necesita_riego() const { return !esta_listo() && riegos_actuales <
 
 bool Cultivo::esta_listo() const { return dias_crecimiento >= dias_totales; }
 bool Cultivo::regar(Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (!necesita_riego()) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Este cultivo ya tiene todos los riegos de hoy."});
+    if (esta_listo()) {
+        resultado.a_jugador(
+                jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR",
+                            "Este cultivo ya esta listo para cosechar."});
+        return false;
+    }
+    if (riegos_actuales >= riegos_por_dia) {
+        resultado.a_jugador(
+                jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR",
+                            "Este cultivo ya tiene todos los riegos de hoy."});
         return false;
     }
 
@@ -130,17 +142,20 @@ bool Cultivo::regar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
     if (riegos_actuales >= riegos_por_dia) {
         dias_crecimiento++;
-
         if (esta_listo()) {
-            resultado.a_mapa(jugador.get_mapa(),
-                             NotificacionMensaje{TipoNotificacion::CULTIVO_LISTO, id});
+            resultado.a_mapa(
+                    jugador.get_mapa(),
+                    NotificacionMensaje{TipoNotificacion::CULTIVO_LISTO, id});
         }
     } else {
-        resultado.a_mapa(jugador.get_mapa(),
-                         NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
+        resultado.a_mapa(
+                jugador.get_mapa(),
+                NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
     }
+    resultado.a_mapa(
+            jugador.get_mapa(),
+            ObjetoActualizadoMensaje{id, get_estado()});
 
-    resultado.a_mapa(jugador.get_mapa(), ObjetoActualizadoMensaje{id, get_estado()});
     return true;
 }
 
@@ -188,14 +203,19 @@ EstadoObjeto Cultivo::get_estado() const {
     if (esta_listo()) {
         return (tipo_fruto == TipoObjeto::PAPA) ? EstadoObjeto::ETAPA_6 : EstadoObjeto::ETAPA_5;
     }
-
     if (dias_totales == 0) {
         return EstadoObjeto::ETAPA_0;
     }
-
     float progreso = static_cast<float>(dias_crecimiento) / static_cast<float>(dias_totales);
-    float max_etapas_intermedias = (tipo_fruto == TipoObjeto::PAPA) ? 5 : 4;
-    uint8_t etapa = static_cast<uint8_t>(progreso * max_etapas_intermedias);
+    // La papa tiene 7 etapas (0 a 6).
+    // Los otros cultivos tienen 6 etapas (0 a 5).
+    const int ultima_etapa = (tipo_fruto == TipoObjeto::PAPA) ? 6 : 5;
+
+    uint8_t etapa = static_cast<uint8_t>(progreso * ultima_etapa);
+
+    if (etapa >= ultima_etapa) {
+        etapa = ultima_etapa - 1;
+    }
 
     return static_cast<EstadoObjeto>(etapa);
 }

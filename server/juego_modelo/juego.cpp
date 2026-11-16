@@ -345,8 +345,8 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
     return resultado;
 }
 
-ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
-                                          uint16_t y_tile) {
+
+ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile, uint16_t y_tile) {
     ResultadoAccionCliente resultado;
     const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
@@ -358,17 +358,35 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         return resultado;
     }
     const Casillero* slot = jugador.get_objeto_usado(casillero);
-    const Herramienta* herramienta =
-            slot ? registro_objetos.get_herramienta(slot->objeto) : nullptr;
-    if (herramienta == nullptr) {
-        // poner las decoraciones y plantar semillas
-        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                    "Ese objeto no se puede usar acá."});
+    // Si el casillero esta vacio, el clic izquierdo sirve para cosechar.
+    if (slot == nullptr || slot->esta_vacio()) {
+        it_mundo->second.interactuar_con(jugador, x_tile, y_tile, resultado);
         return resultado;
     }
+    const Herramienta* herramienta = registro_objetos.get_herramienta(slot->objeto);
+    if (herramienta == nullptr) {
+        switch (slot->objeto) {
+            case TipoObjeto::SEMILLA_FRUTILLA:
+            case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
+            case TipoObjeto::SEMILLA_PAPA:
+            case TipoObjeto::SEMILLA_CALABAZA:
+                it_mundo->second.plantar_en(
+                        jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
+                return resultado;
+
+            default:
+                resultado.a_jugador(
+                        id_jugador,
+                        MensajeChat{TipoChat::ERROR, "ERROR",
+                                    "Ese objeto no se puede usar aca."});
+                return resultado;
+        }
+    }
     jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
+
     return resultado;
 }
+
 
 ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t id_cofre,
                                                  uint8_t casillero, uint8_t cantidad) {

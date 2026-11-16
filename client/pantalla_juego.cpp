@@ -11,6 +11,7 @@ PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
         textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
         textura_misc(renderizador, "client/Assets/Misc/town.png"),
         textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
+        textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
         enemigos(renderizador),
         renderizador_mapa(renderizador),
         jugadores_visuales(renderizador),
@@ -246,6 +247,22 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
 
         case TipoObjeto::ESPADA:
             renderizador.Copy(textura_espada, SDL2pp::Rect(0, 0, 14, 14), destino);
+            break;
+        
+        case TipoObjeto::SEMILLA_FRUTILLA:
+            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 16, 16, 16), destino);
+            break;
+            
+        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
+            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 48, 16, 16), destino);
+            break;
+            
+        case TipoObjeto::SEMILLA_PAPA:
+            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 80, 16, 16), destino);
+            break;
+            
+        case TipoObjeto::SEMILLA_CALABAZA:
+            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 112, 16, 16), destino);
             break;
 
         default:

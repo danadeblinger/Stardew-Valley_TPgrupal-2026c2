@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#include <cstdint>
 
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/enemigos/calavera.h"
@@ -468,6 +469,81 @@ bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCl
                      TerrenoActualizadoMensaje{nuevo_id_suelo, tile_x, tile_y});
     return true;
 }
+
+static std::optional<DatosCultivo> obtener_datos_cultivo(TipoObjeto semilla) {
+    switch (semilla) {
+        case TipoObjeto::SEMILLA_FRUTILLA:
+            return DatosCultivo{
+                TipoObjeto::FRUTILLA, 4, 2, false, true, 2
+            };
+
+        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
+            return DatosCultivo{
+                TipoObjeto::CEBOLLA_VERDEO, 2, 3, false, false, 0
+            };
+
+        case TipoObjeto::SEMILLA_PAPA:
+            return DatosCultivo{
+                TipoObjeto::PAPA, 3, 2, true, false, 0
+            };
+
+        case TipoObjeto::SEMILLA_CALABAZA:
+            return DatosCultivo{
+                TipoObjeto::CALABAZA, 7, 1, false, false, 0
+            };
+
+        default:
+            return std::nullopt;
+    }
+}
+
+bool MundoMapa::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona, const DatosCultivo& datos, ResultadoAccionCliente& resultado) {
+    auto cultivo = std::make_unique<Cultivo>(id_cultivo, zona, datos.fruto, datos.dias_crecimiento, datos.riegos_requeridos, datos.tolera_riego, datos.recosechable, datos.dias_recosecha);
+    if (!jugador.retirar_objeto(casillero, 1)) {
+        return false;
+    }
+    interactuables.emplace(id_cultivo, std::move(cultivo));
+    resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    resultado.a_mapa(mapa.obtener_nombre(), ObjetoAgregadoMensaje{id_cultivo, datos.fruto, zona.get_posicion().get_x(), zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
+    ++id_cultivo;
+    return true;
+}
+
+bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {
+    // Los cultivos solamente se pueden plantar en la granja.
+    if (!mapa.es_granja()) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Solo puedes plantar en la granja."});
+        return false;
+    }
+    // Validar que el tile exista.
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+        return false;
+    }
+    // Validar que el terreno este preparado para plantar.
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
+    if (!tile.plantable) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Primero tienes que preparar el terreno con la pala."});
+        return false;
+    }
+    // Construir la hitbox del terreno elegido.
+    const Hitbox zona(Posicion(tile_x * TAMANIO_TILE, tile_y * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
+    // Validar distancia.
+    if (!jugador.esta_al_alcance(zona)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Estas demasiado lejos para plantar."});
+        return false;
+    }
+    // Evitar plantar dos cultivos en el mismo tile.
+    if (interactuable_en(zona) != nullptr) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay algo plantado en este lugar."});
+        return false;
+    }
+    auto datos = obtener_datos_cultivo(semilla);
+    if (!datos.has_value()) {
+        return false;
+    }
+    return crear_cultivo(jugador, casillero, zona, *datos, resultado);
+}
+
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                                 ResultadoAccionCliente& resultado) {
     const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,

@@ -29,6 +29,7 @@ private:
     SDL2pp::Texture textura_pala;
     SDL2pp::Texture textura_misc;
     SDL2pp::Texture textura_reloj_arena;
+    SDL2pp::Texture textura_cultivos;
 
     RenderizadorEnemigos enemigos;
     RenderizadorMapa renderizador_mapa;

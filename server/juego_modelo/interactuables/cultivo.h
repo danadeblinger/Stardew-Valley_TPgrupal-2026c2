@@ -36,7 +36,7 @@ private:
     Calidad calcular_calidad_final();
 
 public:
-    Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto semilla, TipoObjeto fruto,
+    Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
             uint8_t dias_totales, uint8_t riegos_requeridos, bool tolera_riego = false,
             bool recosechable = false, uint8_t dias_recosecha = 0);
 

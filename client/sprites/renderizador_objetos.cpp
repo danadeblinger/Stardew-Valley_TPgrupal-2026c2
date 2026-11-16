@@ -1,3 +1,4 @@
+
 #include "renderizador_objetos.h"
 
 #include <stdexcept>
@@ -7,51 +8,150 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador):
         cofre_cerrado(cargar_frames("chest/chest_")),
         cofre_abierto(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
-        lanzallamas(cargar_frames("flamethrower/flamethrower_1_")) {}
+        lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
+        cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png") {}
 
 // Carga prefijo1.png ... prefijoN.png.
-// Ej: "chest/chest_" -> chest_1.png ... chest_4.png
 std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::string& prefijo) {
     std::vector<SDL2pp::Texture> frames;
+
     for (int i = 1; i <= FRAMES_POR_ANIMACION; ++i) {
-        frames.emplace_back(renderizador,
-                            std::string(RUTA_ITEMS) + prefijo + std::to_string(i) + ".png");
+        frames.emplace_back(
+                renderizador,
+                std::string(RUTA_ITEMS) + prefijo + std::to_string(i) + ".png");
     }
+
     return frames;
 }
 
 bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
-    return tipo == TipoObjeto::COFRE_MAZMORRA || tipo == TipoObjeto::TRAMPA_PINCHES ||
+    return tipo == TipoObjeto::COFRE_MAZMORRA ||
+           tipo == TipoObjeto::TRAMPA_PINCHES ||
            tipo == TipoObjeto::TRAMPA_LANZALLAMAS;
 }
 
+bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
+    return tipo == TipoObjeto::FRUTILLA ||
+           tipo == TipoObjeto::CEBOLLA_VERDEO ||
+           tipo == TipoObjeto::PAPA ||
+           tipo == TipoObjeto::CALABAZA;
+}
+
+int RenderizadorObjetos::obtener_fila_cultivo(TipoObjeto tipo) const {
+    switch (tipo) {
+        case TipoObjeto::FRUTILLA:
+            return 0;
+
+        case TipoObjeto::CEBOLLA_VERDEO:
+            return 1;
+
+        case TipoObjeto::PAPA:
+            return 2;
+
+        case TipoObjeto::CALABAZA:
+            return 3;
+
+        default:
+            return -1;
+    }
+}
+
+int RenderizadorObjetos::obtener_cantidad_etapas(TipoObjeto tipo) const {
+    switch (tipo) {
+        case TipoObjeto::FRUTILLA:
+        case TipoObjeto::CEBOLLA_VERDEO:
+        case TipoObjeto::CALABAZA:
+            return 6;
+
+        case TipoObjeto::PAPA:
+            return 7;
+
+        default:
+            return 0;
+    }
+}
+
 void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
-    if (es_objeto_fijo(mensaje.tipo_objeto)) {
-        objetos.insert_or_assign(mensaje.id, ObjetoVisual{mensaje.tipo_objeto, mensaje.x, mensaje.y,
-                                                          mensaje.estado});
+    if (es_objeto_fijo(mensaje.tipo_objeto) || es_cultivo(mensaje.tipo_objeto)) {
+        objetos.insert_or_assign(
+                mensaje.id,
+                ObjetoVisual{
+                        mensaje.tipo_objeto,
+                        mensaje.x,
+                        mensaje.y,
+                        mensaje.estado});
     }
 }
 
 void RenderizadorObjetos::actualizar(const ObjetoActualizadoMensaje& mensaje) {
     const auto it = objetos.find(mensaje.id_objeto);
+
     if (it != objetos.end()) {
         it->second.estado = mensaje.estado;
     }
 }
 
-void RenderizadorObjetos::eliminar(std::uint32_t id) { objetos.erase(id); }
+void RenderizadorObjetos::eliminar(std::uint32_t id) {
+    objetos.erase(id);
+}
+// Dibuja el cultivo usando la fila correspondiente y su etapa de crecimiento.
+void RenderizadorObjetos::dibujar_cultivo(
+        const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
 
-// ETAPA_0 = cofre cerrado / trampa inactiva
-// ETAPA_1 = cofre abierto / trampa activa
+    constexpr int ANCHO_SPRITE = 16;
+    constexpr int ALTO_SPRITE = 32;
+
+    const int fila = obtener_fila_cultivo(objeto.tipo);
+
+    if (fila < 0) {
+        return;
+    }
+
+    int etapa = static_cast<int>(objeto.estado);
+
+    const int cantidad_etapas = obtener_cantidad_etapas(objeto.tipo);
+    if (cantidad_etapas == 0) {
+        return;
+    }
+    if (etapa >= cantidad_etapas) {
+        etapa = cantidad_etapas - 1;
+    }
+    if (etapa < 0) {
+        etapa = 0;
+    }
+    const SDL2pp::Rect origen(
+            etapa * ANCHO_SPRITE,
+            fila * ALTO_SPRITE,
+            ANCHO_SPRITE,
+            ALTO_SPRITE);
+
+    const int ancho_destino = ANCHO_SPRITE * ESCALA_MUNDO;
+    const int alto_destino = ALTO_SPRITE * ESCALA_MUNDO;
+
+    const SDL2pp::Rect destino(
+            static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+            static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - alto_destino / 2,
+            ancho_destino,
+            alto_destino);
+
+    renderizador.Copy(cultivos, origen, destino);
+}
+
+// ETAPA_0 = cofre cerrado / trampa inactiva.
+// ETAPA_1 = cofre abierto / trampa activa.
 SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto) {
     const bool etapa_1 = (objeto.estado == EstadoObjeto::ETAPA_1);
+
     switch (objeto.tipo) {
         case TipoObjeto::COFRE_MAZMORRA:
             return etapa_1 ? cofre_abierto.front() : cofre_cerrado.back();
+
         case TipoObjeto::TRAMPA_PINCHES:
             return etapa_1 ? pinches.front() : pinches.back();
+
         case TipoObjeto::TRAMPA_LANZALLAMAS:
             return etapa_1 ? lanzallamas.front() : lanzallamas.back();
+
         default:
             throw std::invalid_argument("Objeto fijo sin sprites");
     }
@@ -59,9 +159,18 @@ SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto)
 
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, objeto]: objetos) {
-        const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
-                                   static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y, LADO_TILE,
-                                   LADO_TILE);
+
+        if (es_cultivo(objeto.tipo)) {
+            dibujar_cultivo(objeto, camara);
+            continue;
+        }
+
+        const SDL2pp::Rect destino(
+                static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+                static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
+                LADO_TILE,
+                LADO_TILE);
+
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino);
     }
 }

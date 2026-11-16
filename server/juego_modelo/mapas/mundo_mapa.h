@@ -47,6 +47,15 @@ struct ItemSuelo {
     Hitbox hitbox;
 };
 
+struct DatosCultivo {
+    TipoObjeto fruto;
+    uint8_t dias_crecimiento;
+    uint8_t riegos_requeridos;
+    bool tolera_riego;
+    bool recosechable;
+    uint8_t dias_recosecha;
+};
+
 class MundoMapa {
 private:
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
@@ -112,6 +121,7 @@ private:
     void agregar_enemigo(std::unique_ptr<Enemigo> enemigo);
     void crear_pareja_vampiros(const SpawnEnemigo& spawn);
     void avisar_muerte_a_pareja(const Enemigo& caido);
+    bool crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona, const DatosCultivo& datos, ResultadoAccionCliente& resultado);
 
 public:
     MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config);
@@ -122,6 +132,7 @@ public:
     bool regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool cavar_en(const Hitbox& hitbox, Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado);
 
     void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                          ResultadoAccionCliente& resultado);
