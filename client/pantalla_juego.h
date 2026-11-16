@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
 
 #include "client/entrada/teclas_movimiento.h"
@@ -22,7 +23,8 @@
 
 class PantallaJuego: public Pantalla {
 private:
-    SDL2pp::Renderer& renderizador;
+    SDL2pp::Window ventana;
+    SDL2pp::Renderer renderizador;
 
     SDL2pp::Texture textura_pico;
     SDL2pp::Texture textura_espada;
@@ -52,6 +54,28 @@ private:
     TeclasMovimiento teclas;
     TraductorClick traductor;
     std::vector<AccionCliente> acciones_pendientes;
+    TipoPantalla siguiente = TipoPantalla::NINGUNA;
+
+    // Entrada: mensajes del servidor y eventos SDL de la propia ventana
+    void procesar_mensaje(const MensajeServidor& mensaje);
+    void procesar_eventos();
+
+    // Estado visual
+    void actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores);
+    void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos);
+    void actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos);
+    void actualizar_dia(std::uint32_t dia);
+    void agregar_objeto(const ObjetoAgregadoMensaje& mensaje);
+    void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje);
+    void eliminar_objeto(std::uint32_t id);
+    void registrar_accion(const AccionRealizadaMensaje& accion);
+    void establecer_mapa(const MapaDatosDTO& nuevo);
+    void actualizar_inventario(const InventarioDTO& inventario);
+    void mostrar_fin_de_dia(const std::string& motivo);
+    void mostrar_chat(const MensajeChat& chat);
+
+    void seleccionar_slot(int slot);
+    SDL2pp::Point get_camara() const;
 
     void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
@@ -60,43 +84,11 @@ private:
     void dibujar_fin_de_dia();
 
 public:
-    explicit PantallaJuego(SDL2pp::Renderer& renderizador);
+    PantallaJuego();
 
-    TipoPantalla actualizar() override;
+    TipoPantalla pedido_cambio_pantalla() const override;
+    std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;
     void dibujar() override;
-
-    SDL2pp::Point get_camara() const override;
-
-    void actualizar_jugadores(const std::vector<JugadorDTO>& jugadores,
-                              std::uint32_t id_jugador_local) override;
-
-    void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) override;
-
-    void actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) override;
-
-    void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje) override;
-
-    void establecer_mapa(const MapaDatosDTO& nuevo) override;
-
-    void registrar_accion(const AccionRealizadaMensaje& accion) override;
-
-    void actualizar_inventario(const InventarioDTO& inventario) override;
-
-    void seleccionar_slot(int slot) override;
-
-    void agregar_objeto(const ObjetoAgregadoMensaje& mensaje) override;
-
-    void eliminar_objeto(std::uint32_t id) override;
-
-    void mostrar_fin_de_dia(const std::string& motivo) override;
-
-    bool esta_en_fin_de_dia() const override;
-
-    void actualizar_dia(std::uint32_t dia) override;
-
-    void procesar_evento(const SDL_Event& evento) override;
-
-    std::vector<AccionCliente> tomar_acciones() override;
 };
 
 #endif
