@@ -1,43 +1,114 @@
 #include "pantalla_juego.h"
 
+#include <queue>
+#include <utility>
+#include <variant>
 #include <algorithm>
 #include <iostream>
 #include <optional>
 
-PantallaJuego::PantallaJuego(SDL2pp::Renderer& renderizador):
-        renderizador(renderizador),
-        textura_pico(renderizador, "client/Assets/Misc/pickaxe.png"),
-        textura_espada(renderizador, "client/Assets/Misc/sword.png"),
-        textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
-        textura_misc(renderizador, "client/Assets/Misc/town.png"),
-        textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
-        textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
-        enemigos(renderizador),
-        renderizador_mapa(renderizador),
-        jugadores_visuales(renderizador),
-        items(renderizador),
-        objetos(renderizador),
-        hud_oro(renderizador),
-        id_jugador_local(0),
-        slot_seleccionado(CASILLERO_INICIAL_ESPADA),
-        fin_de_dia(false),
-        dia_actual(0) {}
+PantallaJuego::PantallaJuego():
+    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+        ANCHO_VENTANA, ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
+    renderizador(ventana, -1, SDL_RENDERER_SOFTWARE),
+    textura_pico(renderizador, "client/Assets/Misc/pickaxe.png"),
+    textura_espada(renderizador, "client/Assets/Misc/sword.png"),
+    textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
+    textura_misc(renderizador, "client/Assets/Misc/town.png"),
+    textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
+    textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
+    enemigos(renderizador),
+    renderizador_mapa(renderizador),
+    jugadores_visuales(renderizador),
+    items(renderizador),
+    objetos(renderizador),
+    hud_oro(renderizador),
+    id_jugador_local(0),
+    slot_seleccionado(CASILLERO_INICIAL_ESPADA),
+    fin_de_dia(false),
+    dia_actual(0) {}
+
+TipoPantalla PantallaJuego::pedido_cambio_pantalla() const { return siguiente; }
+
+void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
+    if (const JugadorCreadoMensaje* creado = std::get_if<JugadorCreadoMensaje>(&mensaje)) {
+        id_jugador_local = creado->id_jugador;
+        establecer_mapa(creado->mapa);
+        actualizar_inventario(creado->inventario);
+    } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
+        actualizar_jugadores(snapshot->jugadores);
+        actualizar_enemigos(snapshot->enemigos);
+        actualizar_proyectiles(snapshot->proyectiles);
+        actualizar_dia(snapshot->dia_actual);
+    } else if (const AccionRealizadaMensaje* accion =
+                       std::get_if<AccionRealizadaMensaje>(&mensaje)) {
+        registrar_accion(*accion);
+    } else if (const InventarioActualizadoMensaje* inventario =
+                       std::get_if<InventarioActualizadoMensaje>(&mensaje)) {
+        actualizar_inventario(inventario->inventario);
+    } else if (const ObjetoAgregadoMensaje* agregado =
+                       std::get_if<ObjetoAgregadoMensaje>(&mensaje)) {
+        agregar_objeto(*agregado);
+    } else if (const ObjetoActualizadoMensaje* actualizado =
+                       std::get_if<ObjetoActualizadoMensaje>(&mensaje)) {
+        actualizar_objeto(*actualizado);
+    } else if (const ObjetoEliminadoMensaje* eliminado =
+                       std::get_if<ObjetoEliminadoMensaje>(&mensaje)) {
+        eliminar_objeto(eliminado->id_objeto);
+    } else if (const FinDiaMensaje* fin = std::get_if<FinDiaMensaje>(&mensaje)) {
+        mostrar_fin_de_dia(fin->motivo);
+    } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
+        mostrar_chat(*chat);
+    }
+}
+
+void PantallaJuego::procesar_eventos() {
+    SDL_Event evento;
+    while (SDL_PollEvent(&evento)) {
+        if (evento.type == SDL_QUIT ||
+            (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE)) {
+            siguiente = TipoPantalla::SALIR;
+            return;
+        }
+        if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
+            acciones_pendientes.push_back(*accion);
+        }
+        if (const std::optional<AccionCliente> accion = traductor.traducir(evento, get_camara())) {
+            acciones_pendientes.push_back(*accion);
+        }
+        if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_RETURN && fin_de_dia) {
+            acciones_pendientes.push_back(ConfirmarFinDiaMensaje{});
+        }
+        seleccionar_slot(traductor.get_casillero());
+    }
+}
 
 // Actualiza las animaciones y el estado visual de la partida
-TipoPantalla PantallaJuego::actualizar() {
+std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor> mensajes) {
+    while (!mensajes.empty()) {
+        procesar_mensaje(mensajes.front());
+        mensajes.pop();
+    }
+
+    procesar_eventos();
+
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
     items.avanzar(SEGUNDOS_POR_FRAME);
 
-    return TipoPantalla::NINGUNA;
+    std::vector<AccionCliente> acciones;
+    acciones.swap(acciones_pendientes);
+    return acciones;
+}
+
+void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
+    std::cerr << "[chat] " << chat.emisor << ": " << chat.texto << '\n';
 }
 
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
     std::cerr << motivo << '\n';
 }
-
-bool PantallaJuego::esta_en_fin_de_dia() const { return fin_de_dia; }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
     if (dia_actual != 0 && dia > dia_actual) {
@@ -89,11 +160,10 @@ SDL2pp::Point PantallaJuego::get_camara() const {
     return camara;
 }
 
-void PantallaJuego::actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores,
-                                         std::uint32_t id_local) {
+void PantallaJuego::actualizar_jugadores(
+    const std::vector<JugadorDTO>& nuevos_jugadores) {
 
     jugadores = nuevos_jugadores;
-    id_jugador_local = id_local;
 
     jugadores_visuales.sincronizar(nuevos_jugadores);
 }
@@ -273,6 +343,9 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
 
 // Orden de capas: suelo, decoración, objetos, personajes, techos e interfaz
 void PantallaJuego::dibujar() {
+    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
+    renderizador.Clear();
+
     const SDL2pp::Point camara = get_camara();
 
     renderizador_mapa.dibujar_suelo(camara);
@@ -290,23 +363,6 @@ void PantallaJuego::dibujar() {
     dibujar_barras();
     dibujar_inventario();
     dibujar_fin_de_dia();
-}
 
-void PantallaJuego::procesar_evento(const SDL_Event& evento) {
-    if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
-        acciones_pendientes.push_back(*accion);
-    }
-    if (const std::optional<AccionCliente> accion = traductor.traducir(evento, get_camara())) {
-        acciones_pendientes.push_back(*accion);
-    }
-    if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_RETURN && fin_de_dia) {
-        acciones_pendientes.push_back(ConfirmarFinDiaMensaje{});
-    }
-    seleccionar_slot(traductor.get_casillero());
-}
-
-std::vector<AccionCliente> PantallaJuego::tomar_acciones() {
-    std::vector<AccionCliente> acciones;
-    acciones.swap(acciones_pendientes);
-    return acciones;
+    renderizador.Present();
 }

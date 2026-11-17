@@ -1,6 +1,8 @@
 #ifndef PANTALLA_TITULO_H
 #define PANTALLA_TITULO_H
 
+#include <queue>
+#include <vector>
 #include <QPixmap>
 #include <QPushButton>
 #include <QSize>
@@ -67,7 +69,8 @@ private:
 public:
     PantallaTitulo();
 
-    TipoPantalla actualizar() override;
+    TipoPantalla pedido_cambio_pantalla() const override;
+    std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;
     void dibujar() override;
 };
 

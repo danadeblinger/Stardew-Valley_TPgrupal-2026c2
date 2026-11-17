@@ -1,7 +1,7 @@
 #ifndef CLIENTE_H
 #define CLIENTE_H
 
-#include <QApplication>
+#include <queue>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
@@ -10,10 +10,10 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
+#include <QApplication>
 
 #include "common/common_queue.h"
 
-#include "despachador_mensajes.h"
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
@@ -24,14 +24,10 @@ private:
     using Duracion = RelojSistema::duration;
 
     static constexpr double FPS = 60.0;
-    static constexpr int ANCHO_VENTANA = 768;
-    static constexpr int ALTO_VENTANA = 512;
 
     int qt_argc;
 
     SDL2pp::SDL sdl;
-    std::unique_ptr<SDL2pp::Window> ventana;
-    std::unique_ptr<SDL2pp::Renderer> renderizador;
 
     QApplication qt;
 
@@ -47,14 +43,10 @@ private:
 
     void entrar_a_partida(bool unirse_a_partida);
     void cambiar_pantalla(TipoPantalla tipo);
+    std::queue<MensajeServidor> obtener_mensajes();
 
-    void procesar_mensajes();
-    void procesar_eventos();
-    void dibujar_frame();
     void cerrar_conexion();
     void bucle_principal();
-
-    bool es_pedido_de_salida(const SDL_Event& evento) const;
 
 public:
     Cliente(int argc, char* argv[], const char* hostname, const char* puerto);
