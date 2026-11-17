@@ -2,9 +2,9 @@
 
 #include "gestor_mundos.h"
 
-GestorMundos::GestorMundos(const GestorMapas& gestor_mapas) : gestor_mapas(gestor_mapas){
+GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config) : gestor_mapas(gestor_mapas){
     for (const auto& [nombre_mapa, mapa] : gestor_mapas.get_mapas()) {
-        mapas_activos.try_emplace(nombre_mapa, mapa);
+        mapas_activos.try_emplace(nombre_mapa, mapa, config);
     }
 }
 

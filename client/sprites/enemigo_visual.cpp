@@ -1,17 +1,15 @@
 #include "enemigo_visual.h"
 
-#include <algorithm>
-
 EnemigoVisual::EnemigoVisual(const EnemigoDTO& dto):
-    tipo(dto.tipo),
-    x(dto.x),
-    y(dto.y),
-    mirando_izquierda(false),
-    moviendose(false),
-    caido(false),
-    en_servidor(true),
-    estado(EstadoVisual::QUIETO),
-    tiempo(0) {
+        tipo(dto.tipo),
+        x(dto.x),
+        y(dto.y),
+        mirando_izquierda(false),
+        moviendose(false),
+        caido(false),
+        en_servidor(true),
+        estado(EstadoVisual::QUIETO),
+        animacion() {
     sincronizar(dto);
 }
 
@@ -29,7 +27,7 @@ bool EnemigoVisual::es_de_un_solo_disparo() const {
 void EnemigoVisual::cambiar_estado(EstadoVisual nuevo) {
     if (nuevo != estado) {
         estado = nuevo;
-        tiempo = 0;
+        animacion.reiniciar();
     }
 }
 
@@ -68,28 +66,25 @@ void EnemigoVisual::reaccionar(AccionAnimada accion) {
             cambiar_estado(estado_base());
             break;
         default:
-            break; 
+            break;
     }
 }
 
 void EnemigoVisual::avanzar(float segundos, int frames_del_estado) {
-    tiempo += segundos;
-    if (es_de_un_solo_disparo() && tiempo >= frames_del_estado * DURACION_FRAME_ANIMACION) {
+    animacion.avanzar(segundos);
+    if (es_de_un_solo_disparo() &&
+        animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION)) {
         cambiar_estado(estado_base());
     }
 }
 
 int EnemigoVisual::frame(int frames_del_estado) const {
-    const int transcurridos = static_cast<int>(tiempo / DURACION_FRAME_ANIMACION);
-    if (estado == EstadoVisual::QUIETO || estado == EstadoVisual::CAMINANDO) {
-        return transcurridos % frames_del_estado;  // se repite
-    }
-    return std::min(transcurridos, frames_del_estado - 1);  // queda en el ultimo
+    return animacion.frame(frames_del_estado, DURACION_FRAME_ANIMACION, se_repite());
 }
 
 bool EnemigoVisual::termino_de_morir(int frames_del_estado) const {
     return estado == EstadoVisual::MURIENDO &&
-        tiempo >= frames_del_estado * DURACION_FRAME_ANIMACION;
+        animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION);
 }
 
 bool EnemigoVisual::esta_en_servidor() const { return en_servidor; }
@@ -99,5 +94,11 @@ bool EnemigoVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point EnemigoVisual::get_centro_pantalla() const {
     return SDL2pp::Point(static_cast<int>((x + 8) * ESCALA_MUNDO),
-        static_cast<int>((y + 10) * ESCALA_MUNDO));
+                         static_cast<int>((y + 10) * ESCALA_MUNDO));
+}
+
+// CUando esta solo quieto y caminando se repiten, 
+// se quedan en el ultimo frame cuando es atacar, herido y morir 
+bool EnemigoVisual::se_repite() const {
+    return estado == EstadoVisual::QUIETO || estado == EstadoVisual::CAMINANDO;
 }

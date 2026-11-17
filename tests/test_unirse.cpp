@@ -37,7 +37,7 @@ TEST_F(SktYServidor, respuesta_unirse_fallida) {
 TEST_F(ClienteYSkt, respuesta_unirse_fallida) {
     // si el cliente lee de mas, falla en vez de colgarse
     skt.escribir({OP_RESPUESTA_LOBBY, OP_UNIRSE, BYTE_FALLO});
-    skt.cerrar();  
+    skt.cerrar();
     const RespuestaLobby respuesta = cliente.recibir_respuesta_lobby();
     EXPECT_EQ(respuesta.tipo, OpcodeCliente::UNIRSE);
     EXPECT_FALSE(respuesta.exito);

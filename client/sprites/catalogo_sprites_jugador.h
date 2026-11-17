@@ -1,0 +1,37 @@
+#ifndef CATALOGO_SPRITES_JUGADOR_H
+#define CATALOGO_SPRITES_JUGADOR_H
+
+#include <cstdint>
+#include <map>
+#include <string>
+
+#include <SDL2pp/SDL2pp.hh>
+
+#include "common/common_constantes.h"
+
+#include "hoja_sprites.h"
+
+enum class EstadoJugador : std::uint8_t { QUIETO, CAMINANDO, ATACANDO, PICANDO, CAVANDO, REGANDO };
+
+class CatalogoSpritesJugador {
+private:
+    struct DescriptorSprite {
+        std::string carpeta;
+        std::string animacion;
+        int frames;
+    };
+    std::map<EstadoJugador, HojaSprites> cuerpos;
+    std::map<EstadoJugador, HojaSprites> pelos;
+    std::map<EstadoJugador, HojaSprites> herramientas;
+
+    DescriptorSprite describir(EstadoJugador estado) const;
+    std::string ruta_capa(const DescriptorSprite& descriptor, const std::string& capa) const;
+
+public:
+    explicit CatalogoSpritesJugador(SDL2pp::Renderer& renderizador);
+    HojaSprites& get_cuerpo(EstadoJugador estado);
+    HojaSprites& get_pelo(EstadoJugador estado);
+    HojaSprites& get_herramienta(EstadoJugador estado);
+};
+
+#endif

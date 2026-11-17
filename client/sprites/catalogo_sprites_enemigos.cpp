@@ -4,10 +4,10 @@
 
 CatalogoSpritesEnemigos::CatalogoSpritesEnemigos(SDL2pp::Renderer& renderizador) {
     const TipoEnemigo tipos[] = {TipoEnemigo::ESQUELETO, TipoEnemigo::ORCO, TipoEnemigo::VAMPIRO,
-        TipoEnemigo::CALAVERA};
+                                 TipoEnemigo::CALAVERA};
     const EstadoVisual estados[] = {EstadoVisual::QUIETO, EstadoVisual::CAMINANDO,
-        EstadoVisual::ATACANDO, EstadoVisual::HERIDO,
-        EstadoVisual::MURIENDO};
+                                    EstadoVisual::ATACANDO, EstadoVisual::HERIDO,
+                                    EstadoVisual::MURIENDO};
     for (const TipoEnemigo tipo: tipos) {
         for (const EstadoVisual estado: estados) {
             hojas.try_emplace(std::make_pair(tipo, estado), renderizador, ruta(tipo, estado));
@@ -24,7 +24,8 @@ std::string CatalogoSpritesEnemigos::ruta(TipoEnemigo tipo, EstadoVisual estado)
     const int i = static_cast<int>(estado);
     switch (tipo) {
         case TipoEnemigo::ORCO: {
-            const char* nombres[] = {"Orc_Idle", "Orc_Walk", "Orc_Attack01", "Orc_Hurt", "Orc_Death"};
+            const char* nombres[] = {"Orc_Idle", "Orc_Walk", "Orc_Attack01", "Orc_Hurt",
+                                     "Orc_Death"};
             return base + "Orcs/" + nombres[i] + ".png";
         }
         case TipoEnemigo::ESQUELETO: {

@@ -9,6 +9,7 @@
 #include <toml++/toml.hpp>
 
 #include "common/catalogo_tiles.h"
+#include "common/common_constantes.h"
 #include "mapas/mapa.h"
 
 // En el archivo las coordenadas y medidas estan en tiles; el Mapa trabaja en pixeles, realizamos la
@@ -30,6 +31,9 @@ private:
     std::vector<Posicion> leer_apariciones(const toml::table& config) const;
 
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;
+    std::vector<SpawnTrampa> leer_spawns_trampas(const toml::table& config) const;
+    std::vector<SpawnCofre> leer_spawns_cofres(const toml::table& config) const;
+    TipoObjeto leer_tipo_trampa(const std::string& nombre) const;
     TipoEnemigo leer_tipo_enemigo(const std::string& nombre) const;
     TipoLlama leer_tipo_llama(const std::string& nombre) const;
 

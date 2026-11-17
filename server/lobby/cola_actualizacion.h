@@ -3,9 +3,8 @@
 
 #include <memory>
 
-#include "common/common_queue.h"
-
 #include "common/common_mensajes.h"
+#include "common/common_queue.h"
 
 // cola de cada cliente
 using ColaActualizacion = Queue<MensajeServidor>;

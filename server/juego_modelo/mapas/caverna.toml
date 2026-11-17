@@ -84,15 +84,23 @@ decoracion_ambiente = [
 #al jugador a un costado. Pero en si, solo hay un lugar de aparicion, en mapa se busca a los costados un spawn libre si ese lugar ya esta ocupado
 #por ahora marcamos las 4 apariciones aca pero solo deberia haber una.
 
+[[portal]]
+x= 15
+y = 24
+ancho = 1
+alto = 1
+destino = "pueblo"
+destino_x = 18
+destino_y = 10
 
 #  Aparicion de jugadores
 [[aparicion]]
-x = 16
+x = 17
 y = 24
 
 [[aparicion]]
 x = 15
-y = 26
+y = 27
 
 [[aparicion]]
 x = 17
@@ -101,3 +109,25 @@ y = 26
 [[aparicion]]
 x = 14
 y = 23
+
+# Enemigos de prueba
+[[enemigo]]
+tipo = "vampiro"
+x = 28
+y = 15
+pareja_x = 31
+pareja_y = 15
+
+[[trampa]]
+tipo = "pinches"
+x = 20
+y = 16
+
+[[trampa]]
+tipo = "lanzallamas"
+x = 30
+y = 18
+
+[[cofre_oro]]
+x = 40
+y = 16

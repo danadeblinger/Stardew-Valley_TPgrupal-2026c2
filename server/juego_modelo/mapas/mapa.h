@@ -2,6 +2,7 @@
 #define MAPA_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -17,6 +18,16 @@ enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANA };
 struct SpawnEnemigo {
     TipoEnemigo tipo;
     TipoLlama llama;  // solo importa para la calavera
+    Posicion posicion;
+    std::optional<Posicion> posicion_pareja;  // donde nace el vampiro (la vampira nace en posicion)
+};
+
+struct SpawnTrampa {
+    TipoObjeto tipo;
+    Posicion posicion;
+};
+
+struct SpawnCofre {
     Posicion posicion;
 };
 
@@ -37,6 +48,9 @@ private:
     std::vector<Posicion> apariciones;  // en pixeles
     std::vector<SpawnEnemigo> spawns_enemigos;
     std::vector<Portal> portales;
+    std::vector<SpawnTrampa> spawns_trampas;
+    std::vector<SpawnCofre> spawns_cofres;
+
 
     bool es_posicion_valida(const Posicion& posicion, float ancho, float alto) const;
     bool tiles_son_transitables(const Hitbox& hitbox) const;
@@ -44,10 +58,14 @@ private:
 public:
     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
          std::vector<Tile> tiles, std::vector<Posicion> apariciones,
-         std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales = {});
+         std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales, std::vector<SpawnTrampa> spawns_trampas,
+         std::vector<SpawnCofre> spawns_cofres);
 
     const std::string& get_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;
+    const std::vector<SpawnTrampa>& get_spawns_trampas() const;
+    const std::vector<SpawnCofre>& get_spawns_cofres() const;
+
     bool es_granja() const;
 
     // Si es un mapa que es distinto por jugador (granja e interior de la cabaña) da true

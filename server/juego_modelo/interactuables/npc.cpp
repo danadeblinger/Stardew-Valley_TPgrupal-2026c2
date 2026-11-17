@@ -32,9 +32,6 @@ void Npc::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.gastar_energia(COSTO_ENERGIA_POR_ACCION);
 }
 
-void Npc::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
-    return;  // aca luego iria actualizar_catalogo en caso que rotee el catalogo
-}
 
 bool Npc::vende(TipoObjeto objeto) const {
     return std::any_of(catalogo_del_dia.begin(), catalogo_del_dia.end(),

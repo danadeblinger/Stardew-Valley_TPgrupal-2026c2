@@ -60,6 +60,8 @@ target_include_directories(taller_common PUBLIC .)
 # Install libSDL2 and libSDL2pp (for client or editor)
 # HEY!! TODO XXX: add more dependendies (either for client, server or editor)
 if(TALLER_CLIENT OR TALLER_EDITOR)
+    find_package(Qt5 REQUIRED COMPONENTS Widgets)
+
     include(FetchContent)
     FetchContent_Declare(
         SDL2
@@ -133,6 +135,7 @@ if(TALLER_CLIENT)
         taller_common
         SDL2pp::SDL2pp
         Threads::Threads
+        Qt5::Widgets
     )
 endif()
 

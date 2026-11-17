@@ -1,9 +1,9 @@
 #include "posicion.h"
 
 #include <cmath>
+#include <stdexcept>
 
 Posicion::Posicion(float x, float y): x(x), y(y) {}
-
 
 Posicion Posicion::trasladar(Direccion direccion, float distancia) const {
     switch (direccion) {
@@ -16,7 +16,7 @@ Posicion Posicion::trasladar(Direccion direccion, float distancia) const {
         case Direccion::IZQUIERDA:
             return Posicion(x - distancia, y);
         default:
-            return Posicion(x, y);
+            throw std::invalid_argument("Direccion desconocida");
     }
 }
 
@@ -62,4 +62,3 @@ Vector2D Posicion::vector_hacia(const Posicion& destino) const {
 
     return Vector2D{dx / largo, dy / largo};
 }
-Posicion::~Posicion() {}

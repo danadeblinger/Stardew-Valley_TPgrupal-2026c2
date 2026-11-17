@@ -15,7 +15,7 @@ private:
     std::unordered_map<std::string, MundoMapa> mapas_activos;
 
 public:
-    explicit GestorMundos(const GestorMapas& gestor_mapas);
+    GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config);
 
     void actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,  ResultadoAccionCliente& resultado);
     

@@ -1,16 +1,23 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
+    despachador_mensajes.cpp
+    hud_oro.cpp
     main.cpp
+    pantalla.cpp
     pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
+    receptor.cpp
     PUBLIC
     cliente.h
+    despachador_mensajes.h
+    hud_oro.h
     pantalla.h
     pantalla_titulo.h
     pantalla_juego.h
     protocolo_cliente.h
+    receptor.h
 )
 
 add_subdirectory(sprites)

@@ -42,3 +42,5 @@ bool Mineral::picar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     resultado.a_mapa(jugador.get_mapa(), ObjetoActualizadoMensaje{id, get_estado()});
     return true;
 }
+
+bool Mineral::debe_ser_eliminado() const { return roto; }

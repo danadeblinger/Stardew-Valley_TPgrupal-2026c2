@@ -1,8 +1,8 @@
 #include "orco.h"
 
-Orco::Orco(uint32_t id, Posicion pos):
-        Enemigo(id, TipoEnemigo::ORCO, 100, 15, pos, 16, 20, 40.0, 130, 22, 0.8) {}
-
+Orco::Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config):
+        Enemigo(id, TipoEnemigo::ORCO, config.vida, config.danio, pos, 16, 20, config.velocidad,
+                config.rango_vision, config.rango_ataque, config.cooldown) {}
 
 void Orco::recibir_danio(uint16_t cantidad) {
     if (!vivo)
@@ -47,14 +47,6 @@ bool Orco::debe_entregar_recompensa() {
 
 void Orco::notificar_muerte_aliado() { return; }
 
-bool Orco::debe_droppear_oro() {
-    // aca vemos si dio justo en el porcentaje
-    // por ahora devolvemos true
-    return true;
-}
+bool Orco::debe_droppear_oro() { return rng.evaluar_probabilidad(PROBABILIDAD_ORO_ORCO); }
 
-bool Orco::debe_droppear_plata() {
-    // aca vemos si dio justo el 20%
-    // por ahora devolvemos false
-    return false;
-}
+bool Orco::debe_droppear_plata() { return rng.evaluar_probabilidad(PROBABILIDAD_PLATA_ORCO); }

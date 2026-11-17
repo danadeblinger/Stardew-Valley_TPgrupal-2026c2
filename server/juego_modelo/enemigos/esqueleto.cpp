@@ -1,11 +1,11 @@
 #include "esqueleto.h"
 
-Esqueleto::Esqueleto(uint32_t id, Posicion pos):
-        Enemigo(id, TipoEnemigo::ESQUELETO, 50, 10, pos, 12, 18, 50, 150, 20, 0.5),
+Esqueleto::Esqueleto(uint32_t id, Posicion pos, const ConfigEnemigo& config):
+        Enemigo(id, TipoEnemigo::ESQUELETO, config.vida, config.danio, pos, 12, 18,
+                config.velocidad, config.rango_vision, config.rango_ataque, config.cooldown),
         esperando_revivir(false),
         temporizador_resurreccion(0),
-        tiempo_espera(60) {}
-
+        tiempo_espera(SEGUNDOS_REVIVIR_ESQUELETO) {}
 
 void Esqueleto::recibir_danio(uint16_t cantidad) {
     if (!vivo || esperando_revivir)
@@ -30,6 +30,7 @@ void Esqueleto::actualizar(float delta_time) {
     if (temporizador_resurreccion <= 0) {
         esperando_revivir = false;
         vida = max_vida;
+        recompensa_entregada = false;  // nuevo
     }
 }
 
@@ -66,6 +67,5 @@ bool Esqueleto::debe_entregar_recompensa() {
     return false;
 }
 bool Esqueleto::debe_droppear_plata() { return false; }
-bool Esqueleto::debe_droppear_oro() {
-    return true;  // aca deberiamos ver si cae en un porcentaje porque sino dropearia oro siempre
-}
+
+bool Esqueleto::debe_droppear_oro() { return rng.evaluar_probabilidad(PROBABILIDAD_ORO_ESQUELETO); }

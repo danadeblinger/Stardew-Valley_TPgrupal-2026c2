@@ -36,7 +36,7 @@ private:
     Calidad calcular_calidad_final();
 
 public:
-    Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto semilla, TipoObjeto fruto,
+    Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
             uint8_t dias_totales, uint8_t riegos_requeridos, bool tolera_riego = false,
             bool recosechable = false, uint8_t dias_recosecha = 0);
 
@@ -44,12 +44,12 @@ public:
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
-    bool debe_ser_eliminado() const override { return cosechado; }
+    bool debe_ser_eliminado() const override;
 
-    bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    bool regar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     bool necesita_riego() const;
     bool esta_listo() const;
-    EstadoObjeto get_estado() const;
+    EstadoObjeto get_estado() const override;
 };
 
 #endif

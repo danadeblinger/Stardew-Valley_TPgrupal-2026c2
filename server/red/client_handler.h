@@ -7,12 +7,13 @@
 #include "common/common_mensajes.h"
 #include "common/common_socket.h"
 #include "common/common_thread.h"
-#include "emisor.h"
-#include "protocolo_servidor.h"
 #include "server/lobby/cola_actualizacion.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/lobby/resultado_union.h"
 #include "server/lobby/sala.h"
+
+#include "emisor.h"
+#include "protocolo_servidor.h"
 
 class ClientHandler: public Thread {
 private:
@@ -25,7 +26,7 @@ private:
     std::optional<ResultadoUnion> atender_lobby();
     std::optional<ResultadoUnion> atender_pedido(const PedidoLobby& pedido);
     std::optional<ResultadoUnion> responder_ingreso(OpcodeCS tipo,
-        const std::optional<ResultadoUnion>& ingreso);
+                                                    const std::optional<ResultadoUnion>& ingreso);
 
     void responder_listado();
     void jugar(Sala& sala, std::uint32_t id_jugador);

@@ -59,6 +59,8 @@ private:
     // Envia el opcode para detener el movimiento, sin datos adicionales
     void enviar_detener_movimiento();
 
+    void enviar_interactuar(const InteractuarMensaje& mensaje);
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 

@@ -47,7 +47,7 @@ public:
     void orientar_hacia(const Posicion& posicion_objetivo);
     Direccion get_direccion() const;
 
-    virtual uint8_t get_danio() const = 0;
+    virtual uint16_t get_danio() const = 0;
     virtual void recibir_danio(uint16_t cantidad) = 0;
     virtual Posicion calcular_proxima_posicion(float delta_time) = 0;
 

@@ -41,22 +41,23 @@ bool Inventario::guardar(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
     return true;
 }
 
-bool Inventario::retirar(uint8_t indice, uint8_t cantidad, Casillero& casillero_a_retirar) {
+std::optional<Casillero> Inventario::retirar(uint8_t indice, uint8_t cantidad) {
     if (indice >= casilleros.size() || cantidad == 0) {
-        return false;
+        return std::nullopt;
     }
 
     Casillero& casillero = casilleros[indice];
     if (casillero.esta_vacio() || cantidad > casillero.cantidad) {
-        return false;
+        return std::nullopt;
     }
 
-    casillero_a_retirar = Casillero{casillero.objeto, casillero.calidad, cantidad};
+    const Casillero retirado{casillero.objeto, casillero.calidad, cantidad};
     casillero.cantidad -= cantidad;
     if (casillero.cantidad == 0) {
         casillero = Casillero{};
     }
-    return true;
+
+    return retirado;
 }
 
 bool Inventario::tiene_lugar_libre() const {

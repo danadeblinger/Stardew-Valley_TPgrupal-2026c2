@@ -92,7 +92,7 @@ precio_compra = 25
 
 # ---------- Muebles ----------
 [[objetos.muebles]]
-id = 31
+id = 25
 nombre = "Cama"
 ancho = 2
 alto = 2

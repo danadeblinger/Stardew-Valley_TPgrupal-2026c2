@@ -10,7 +10,7 @@ struct Casillero {
     Calidad calidad = Calidad::BASE;
     uint8_t cantidad = 0;
 
-    bool esta_vacio() const { return cantidad == 0; }
+    bool esta_vacio() const;
 };
 
 #endif
