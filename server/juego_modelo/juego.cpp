@@ -356,9 +356,9 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
     const TipoObjeto en_mano = slot ? slot->objeto : TipoObjeto::NINGUNO;
 
     // Si hay un objeto en el tile y lo que tengo en la mano no es lo que lo afecta:
-    const Interactuable* objetivo = mundo.interactuable_en_tile(x_tile, y_tile);
+    const Interactuable* objetivo = mundo->interactuable_en_tile(x_tile, y_tile);
     if (objetivo != nullptr && !objetivo->responde_a_herramienta(en_mano)) {
-        mundo.interactuar_con(jugador, x_tile, y_tile, resultado);
+        mundo->interactuar_con(jugador, x_tile, y_tile, resultado);
         return resultado;
     }
 
@@ -369,7 +369,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
 
     const Herramienta* herramienta = registro_objetos.get_herramienta(slot->objeto);
     if (herramienta != nullptr) {
-        jugador.usar_herramienta(*herramienta, x_tile, y_tile, mundo, resultado);
+        jugador.usar_herramienta(*herramienta, x_tile, y_tile, *mundo, resultado);
         return resultado;
     }
     if (jugador.esta_inconsciente()) {
@@ -380,7 +380,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
         case TipoObjeto::SEMILLA_PAPA:
         case TipoObjeto::SEMILLA_CALABAZA:
-            mundo.plantar_en(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
+            mundo->plantar_en(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
             return resultado;
         default:
             return resultado;  // cualquier otro objeto en la mano no tiene acción
@@ -401,7 +401,7 @@ ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t i
     }
     MundoMapa& mundo = *mundo_p;
 
-    Interactuable* objeto = it_mundo->second.get_interactuable_por_id(id_cofre);
+    Interactuable* objeto = mundo.get_interactuable_por_id(id_cofre);
     if (objeto == nullptr) {
         resultado.a_jugador(id_jugador,
             MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});
@@ -431,7 +431,7 @@ ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_
     }
     MundoMapa& mundo = *mundo_p;
 
-    Interactuable* objeto = it_mundo->second.get_interactuable_por_id(id_cofre);
+    Interactuable* objeto = mundo.get_interactuable_por_id(id_cofre);
     if (objeto == nullptr) {
         resultado.a_jugador(id_jugador,
         MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});

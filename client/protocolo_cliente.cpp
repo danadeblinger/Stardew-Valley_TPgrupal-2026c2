@@ -400,7 +400,7 @@ JugadorInconscienteMensaje ProtocoloCliente::recibir_jugador_inconsciente_mensaj
 CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
     CambioMapaMensaje mensaje;
     mensaje.mapa = recibir_mapa();
-    mensaje.x = recibir_float();
-    mensaje.y = recibir_float();
+    mensaje.x = recibir_coordenada();
+    mensaje.y = recibir_coordenada();
     return mensaje;
 } 

@@ -108,23 +108,6 @@ constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
 constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
-
-// Tiempo
-constexpr unsigned int TICKS_POR_SEGUNDO = 30;
-constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
-constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
-constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
-constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
-constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
-constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
-constexpr float VELOCIDAD_VACA = 12;
-constexpr float VELOCIDAD_GALLINA = 20;
-constexpr uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
-constexpr uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
-constexpr float SEGUNDOS_POR_MIN = 60;
-constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
-constexpr float HORA_INICIO_DIA = 6;
-
 // Rutas
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
@@ -134,7 +117,6 @@ constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
 constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
-constexpr const char* RUTA_CONFIG_TILES = "common/config";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -147,6 +129,18 @@ constexpr std::uint32_t INICIO_ID_COFRE = 20000;
 constexpr std::uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr std::uint32_t INICIO_ID_ITEM = 40000;
 constexpr std::uint32_t INICIO_ID_ANIMAL = 60000;
+
+// Tiempo
+constexpr unsigned int TICKS_POR_SEGUNDO = 30;
+constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
+constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
+constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
+constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
+constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
+constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
+constexpr float SEGUNDOS_POR_MIN = 60;
+constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
+constexpr float HORA_INICIO_DIA = 6;
 
 // Jugador
 constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
@@ -164,7 +158,6 @@ constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 
 // Cultivos y animales
-constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0F;  // 3 minutos
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;
 constexpr std::uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;

@@ -327,10 +327,10 @@ void ProtocoloServidor::enviar(const InfoJugadorMensaje& mensaje) {
 void ProtocoloServidor::enviar(const CambioMapaMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::CAMBIO_MAPA);
     enviar_mapa(mensaje.mapa);
-    enviar_float(mensaje.x);
-    enviar_float(mensaje.y);
+    enviar_coordenada(mensaje.x);
+    enviar_coordenada(mensaje.y);
 }
-void ProtocoloServidor::enviar(const CofreAbiertoMensaje& mensaje)
+void ProtocoloServidor::enviar(const CofreAbiertoMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::INVENTARIO_COFRE);
     enviar_uint32(mensaje.cofre.id);
     enviar_inventario_datos(mensaje.cofre.inventario);
@@ -379,4 +379,8 @@ void ProtocoloServidor::enviar(const NotificacionMensaje& mensaje) {
 void ProtocoloServidor::enviar(const FinDiaMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::FIN_DIA);
     enviar_string(mensaje.motivo);
+}
+
+void ProtocoloServidor::enviar(const JugadorInconscienteMensaje& /*mensaje*/) {
+    enviar_opcode_sc(OpcodeSC::JUGADOR_INCONSCIENTE);
 }

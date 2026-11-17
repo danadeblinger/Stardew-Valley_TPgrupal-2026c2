@@ -685,7 +685,7 @@ void MundoMapa::golpear_jugadores_con(Interactuable& objeto, Jugadores& jugadore
     ResultadoAccionCliente& resultado) {
     for (auto& [id, jugador]: jugadores) {
         const bool esta_en_la_zona =
-            jugador.get_mapa() == mapa.obtener_nombre() && !jugador.esta_inconsciente() &&
+            jugador.get_mapa() == get_nombre() && !jugador.esta_inconsciente() &&
             objeto.get_hitbox().contiene(jugador.get_hitbox().get_centro());
         if (esta_en_la_zona && objeto.registrar_golpe(id)) {
             jugador.recibir_danio(objeto.danio_actual());
