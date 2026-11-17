@@ -164,7 +164,7 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
                     enviar_mensaje_chat(m);
                 } else if constexpr (std::is_same_v<T, InfoJugadorMensaje>) {
                     enviar_info_jugador(m);
-                } else if constexpr (std::is_same_v<T, InfoJugadorMensaje>) {
+                } else if constexpr (std::is_same_v<T, CambioMapaMensaje>) {
                     enviar_cambio_mapa(m);
                 } else if constexpr (std::is_same_v<T, RegaloRecibidoMensaje>) {
                     enviar_regalo_recibido(m);
