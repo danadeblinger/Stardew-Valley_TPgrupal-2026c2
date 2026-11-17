@@ -148,9 +148,9 @@ SDL2pp::Point PantallaJuego::get_camara() const {
         if (jugador.id == id_jugador_local) {
             // El hitbox del servidor es de 12x14.
             // El centro está en (x + 6, y + 7).
-            camara.x = static_cast<int>((jugador.x + 6) * ESCALA_MUNDO) - ventana.x / 2;
+            camara.x = static_cast<int>((jugador.x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO) - ventana.x / 2;
 
-            camara.y = static_cast<int>((jugador.y + 7) * ESCALA_MUNDO) - ventana.y / 2;
+            camara.y = static_cast<int>((jugador.y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO) - ventana.y / 2;
         }
     }
 

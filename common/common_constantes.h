@@ -173,6 +173,7 @@ constexpr int PROBABILIDAD_ORO_ESQUELETO = 40;
 constexpr int PROBABILIDAD_ORO_ORCO = 50;
 constexpr int PROBABILIDAD_ORO_VAMPIRO = 70;
 constexpr int PROBABILIDAD_PLATA_ORCO = 20;
+
 constexpr float SEGUNDOS_REVIVIR_ESQUELETO = 60;
 constexpr float SEGUNDOS_REVIVIR_VAMPIRO = 25;
 constexpr float RADIO_DETECCION_SANGRE = 100;
@@ -180,7 +181,22 @@ constexpr std::uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
 constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
 constexpr float TAMANIO_LLAMA = 7.0F;
 constexpr float VIDA_LLAMA_SEGUNDOS = 4.0F;
+
 constexpr float LADO_HITBOX_ITEM = 10.0F;
+constexpr float ANCHO_HITBOX_ESQUELETO = 12.0F;
+constexpr float ALTO_HITBOX_ESQUELETO = 18.0F;
+constexpr float ANCHO_HITBOX_ORCO = 16.0F;
+constexpr float ALTO_HITBOX_ORCO = 20.0F;
+constexpr float ANCHO_HITBOX_VAMPIRO = 14.0F;
+constexpr float ALTO_HITBOX_VAMPIRO = 20.0F;
+constexpr float ANCHO_HITBOX_CALAVERA = 14.0F;
+constexpr float ALTO_HITBOX_CALAVERA = 14.0F;
+constexpr float VELOCIDAD_CALAVERA = 0.0F;  // no camina
+constexpr float RANGO_ACCION_CALAVERA = 2.0F;
+constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llamas
+constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
+constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
+
 
 // Cliente / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;

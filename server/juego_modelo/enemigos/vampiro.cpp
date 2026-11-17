@@ -2,8 +2,8 @@
 
 Vampiro::Vampiro(uint32_t id, GeneroVampiro genero, Posicion pos, uint32_t id_pareja,
                  const ConfigEnemigo& config):
-        Enemigo(id, TipoEnemigo::VAMPIRO, config.vida, config.danio, pos, 14, 20, config.velocidad,
-                config.rango_vision, config.rango_ataque, config.cooldown),
+        Enemigo(id, TipoEnemigo::VAMPIRO, config.vida, config.danio, pos, ANCHO_HITBOX_VAMPIRO, 
+            ALTO_HITBOX_VAMPIRO, config.velocidad, config.rango_vision, config.rango_ataque, config.cooldown),
         genero(genero),
         en_frenesi(false),
         esperando_revivir_por_sangre(false),

@@ -1,8 +1,9 @@
 #include "orco.h"
 
 Orco::Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config):
-        Enemigo(id, TipoEnemigo::ORCO, config.vida, config.danio, pos, 16, 20, config.velocidad,
-                config.rango_vision, config.rango_ataque, config.cooldown) {}
+        Enemigo(id, TipoEnemigo::ORCO, config.vida, config.danio, pos, 
+            ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO, config.velocidad,
+            config.rango_vision, config.rango_ataque, config.cooldown) {}
 
 void Orco::recibir_danio(uint16_t cantidad) {
     if (!vivo)

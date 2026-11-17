@@ -93,8 +93,8 @@ EstadoVisual EnemigoVisual::get_estado() const { return estado; }
 bool EnemigoVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point EnemigoVisual::get_centro_pantalla() const {
-    return SDL2pp::Point(static_cast<int>((x + 8) * ESCALA_MUNDO),
-                         static_cast<int>((y + 10) * ESCALA_MUNDO));
+    return SDL2pp::Point(static_cast<int>((x + MITAD_ANCHO_SPRITE_ENEMIGO) * ESCALA_MUNDO),
+                         static_cast<int>((y + MITAD_ALTO_SPRITE_ENEMIGO) * ESCALA_MUNDO));
 }
 
 // CUando esta solo quieto y caminando se repiten, 
