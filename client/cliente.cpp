@@ -15,6 +15,7 @@
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
         sdl(SDL_INIT_VIDEO),
+        ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
         pantallaActual(),
