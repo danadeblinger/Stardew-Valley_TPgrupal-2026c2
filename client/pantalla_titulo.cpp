@@ -123,16 +123,18 @@ void PantallaTitulo::actualizar_botones() {
     this->actualizar_estado_boton(this->boton_salir);
 }
 
-TipoPantalla PantallaTitulo::actualizar() {
-    if (this->siguiente != TipoPantalla::NINGUNA) {
-        return this->siguiente;
+TipoPantalla PantallaTitulo::pedido_cambio_pantalla() const { return this->siguiente; }
+
+std::vector<AccionCliente> PantallaTitulo::actualizar(std::queue<MensajeServidor>) {
+    if (this->siguiente == TipoPantalla::NINGUNA) {
+        if (!this->ventana.isVisible()) {
+            this->siguiente = TipoPantalla::SALIR;
+        } else {
+            this->aplicar_fondo();
+            this->actualizar_botones();
+        }
     }
-    if (!this->ventana.isVisible()) {
-        return TipoPantalla::SALIR;
-    }
-    this->aplicar_fondo();
-    this->actualizar_botones();
-    return TipoPantalla::NINGUNA;
+    return {};
 }
 
 void PantallaTitulo::dibujar() {}

@@ -15,40 +15,23 @@
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
         sdl(SDL_INIT_VIDEO),
-        ventana(),
-        renderizador(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
         pantallaActual(),
         en_ejecucion(true),
         id_jugador(0) {}
 
-void Cliente::procesar_mensajes() {
-    if (!pantallaActual) {
-        return;
-    }
-    const DespachadorMensajes despachador(*pantallaActual, id_jugador);
+std::queue<MensajeServidor> Cliente::obtener_mensajes() {
+    std::queue<MensajeServidor> mensajes;
     try {
         MensajeServidor mensaje;
         while (mensajes_recibidos.try_pop(mensaje)) {
-            std::visit(despachador, mensaje);
+            mensajes.push(std::move(mensaje));
         }
     } catch (const ClosedQueue&) {
         en_ejecucion = false;  // si el servidor se cerró, el cliente también
     }
-}
-
-void Cliente::procesar_eventos() {
-    SDL_Event evento;
-    while (SDL_PollEvent(&evento)) {
-        if (es_pedido_de_salida(evento)) {
-            en_ejecucion = false;
-            return;
-        }
-        if (pantallaActual) {
-            pantallaActual->procesar_evento(evento);
-        }
-    }
+    return mensajes;
 }
 
 void Cliente::ejecutar() {
@@ -70,38 +53,32 @@ void Cliente::bucle_principal() {
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();
 
-        procesar_mensajes();
-
         // Eventos de las ventanas y controles Qt
         QCoreApplication::processEvents();
 
-        // Eventos SDL2pp movimiento, acciones y cierre.
-        procesar_eventos();
-
+        std::queue<MensajeServidor> mensajes = obtener_mensajes();
         if (!en_ejecucion) {
             break;
         }
 
-        if (pantallaActual) {
-            const TipoPantalla siguiente = pantallaActual->actualizar();
+        const std::vector<AccionCliente> acciones =
+            pantallaActual->actualizar(std::move(mensajes));
+        for (const AccionCliente& accion: acciones) {
+            enviar_accion(accion);
+        }
 
-            for (const AccionCliente& accion: pantallaActual->tomar_acciones()) {
-                enviar_accion(accion);
-            }
+        const TipoPantalla pedido = pantallaActual->pedido_cambio_pantalla();
+        if (pedido == TipoPantalla::SALIR) {
+            break;
+        }
 
-            if (siguiente == TipoPantalla::SALIR) {
-                break;
-            }
-
-            if (siguiente != TipoPantalla::NINGUNA) {
-                cambiar_pantalla(siguiente);
-            }
-
-            dibujar_frame();
+        if (pedido != TipoPantalla::NINGUNA) {
+            cambiar_pantalla(pedido);
+        } else {
+            pantallaActual->dibujar();
         }
 
         const Duracion t_transcurrido = RelojSistema::now() - t_inicio;
-
         if (t_transcurrido < delta) {
             std::this_thread::sleep_for(delta - t_transcurrido);
         }
@@ -158,17 +135,7 @@ void Cliente::entrar_a_partida(bool unirse_a_partida) {
         throw std::runtime_error("El ID del jugador no coincide");
     }
 
-    ventana = std::make_unique<SDL2pp::Window>("Stardew Valley", SDL_WINDOWPOS_UNDEFINED,
-                                               SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA, ALTO_VENTANA,
-                                               SDL_WINDOW_RESIZABLE);
-
-    renderizador = std::make_unique<SDL2pp::Renderer>(*ventana, -1, SDL_RENDERER_SOFTWARE);
-
-    // Se crea la pantalla de juego y se carga su estado inicial
-    pantallaActual = std::make_unique<PantallaJuego>(*renderizador);
-
-    pantallaActual->establecer_mapa(jugador_creado->mapa);
-    pantallaActual->actualizar_inventario(jugador_creado->inventario);
+    mensajes_recibidos.push(std::move(mensaje.value()));
 
     // A partir de acá, los mensajes siguientes los recibe el hilo receptor
     receptor = std::make_unique<Receptor>(protocolo, mensajes_recibidos);
@@ -177,9 +144,8 @@ void Cliente::entrar_a_partida(bool unirse_a_partida) {
 
 void Cliente::cambiar_pantalla(TipoPantalla tipo) {
     if (tipo == TipoPantalla::NUEVA_PARTIDA || tipo == TipoPantalla::UNIRSE_PARTIDA) {
-
         entrar_a_partida(tipo == TipoPantalla::UNIRSE_PARTIDA);
-        return;
+        tipo = TipoPantalla::JUEGO;
     }
 
     pantallaActual.reset();
@@ -188,46 +154,17 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
         case TipoPantalla::TITULO:
             pantallaActual = std::make_unique<PantallaTitulo>();
             break;
-
         case TipoPantalla::JUEGO:
-            if (!renderizador) {
-                ventana = std::make_unique<SDL2pp::Window>(
-                        "Stardew Valley", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-                        ANCHO_VENTANA, ALTO_VENTANA, SDL_WINDOW_RESIZABLE);
-
-                renderizador =
-                        std::make_unique<SDL2pp::Renderer>(*ventana, -1, SDL_RENDERER_SOFTWARE);
-            }
-
-            pantallaActual = std::make_unique<PantallaJuego>(*renderizador);
+            pantallaActual = std::make_unique<PantallaJuego>();
             break;
-
         default:
             break;
     }
 }
 
-void Cliente::dibujar_frame() {
-    if (!renderizador || dynamic_cast<PantallaJuego*>(pantallaActual.get()) == nullptr) {
-        return;
-    }
-
-    renderizador->SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
-    renderizador->Clear();
-
-    pantallaActual->dibujar();
-
-    renderizador->Present();
-}
-
 void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }
 
 void Cliente::enviar_accion(const AccionCliente& accion) { protocolo.enviar_accion(accion); }
-
-bool Cliente::es_pedido_de_salida(const SDL_Event& evento) const {
-    return evento.type == SDL_QUIT ||
-           (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE);
-}
 
 void Cliente::cerrar_conexion() {
     en_ejecucion = false;
