@@ -467,13 +467,14 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     }
     
     const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
-    if (!mundo) {
+    if (mundo != nullptr) {
         snapshot.enemigos = mundo->get_enemigos_dto();
         snapshot.proyectiles = mundo->get_proyectiles_dto();
         snapshot.animales = mundo->get_animales_dto();
     }
     return snapshot;
 }
+
 std::vector<std::string> Juego::nombres_mapas() const {
     return gestor_mundos.nombres_mapas(); 
 }

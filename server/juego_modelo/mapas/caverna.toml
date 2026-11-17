@@ -118,6 +118,30 @@ y = 15
 pareja_x = 31
 pareja_y = 15
 
+[[enemigo]]
+tipo = "esqueleto"
+x = 8
+y = 14
+
+[[enemigo]]
+tipo = "orco"
+x = 12
+y = 16
+[[enemigo]]
+tipo = "orco"
+x = 14
+y = 16
+[[enemigo]]
+tipo = "orco"
+x = 16
+y = 16
+
+[[enemigo]]
+tipo = "calavera"
+llama = "azul"
+x = 36
+y = 17
+
 [[trampa]]
 tipo = "pinches"
 x = 20
