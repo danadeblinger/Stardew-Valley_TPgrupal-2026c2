@@ -9,7 +9,6 @@ imagen = "client/Assets/Decoraciones_ambiente/arbusto_1.png"
 colisiona = true
 ancho_tile = 3
 alto_tile =3
-offset_x = -1
 offset_y = -2
 
 [[decoracion_ambiente]]
@@ -25,7 +24,8 @@ offset_y = -1
 id = 4
 imagen = "client/Assets/Decoraciones_ambiente/copa_arbol.png"
 colisiona = false
-
+ancho_tile = 6
+alto_tile = 4
 
 [[decoracion_ambiente]]
 id = 5
@@ -37,22 +37,25 @@ offset_y = -2
 
 [[decoracion_ambiente]]
 id = 6
-imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_3.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_2.png"
 colisiona = false
+ancho_tile = 7
+alto_tile = 4
 
 [[decoracion_ambiente]]
 id = 7
-imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_3.png"
+imagen = "client/Assets/Decoraciones_ambiente/tronco_arbol_2.png"
 colisiona = true
 ancho_tile = 3
 alto_tile = 3
-offset_x = -1
 offset_y = -2
 
 [[decoracion_ambiente]]
 id = 8
-imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_2.png"
+imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_3.png"
 colisiona = false
+ancho_tile = 3
+alto_tile = 4
 
 [[decoracion_ambiente]]
 id = 9
@@ -119,3 +122,91 @@ colisiona = false
 id = 20
 imagen = "client/Assets/Decoraciones_ambiente/torch_4.png"
 colisiona = false
+
+[[decoracion_ambiente]]
+id =21
+imagen = "client/Assets/Decoraciones_ambiente/deco_1.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y = -1
+
+[[decoracion_ambiente]]
+id =22
+imagen = "client/Assets/Decoraciones_ambiente/deco_2.png"
+colisiona = false
+
+[[decoracion_ambiente]]
+id = 23
+imagen = "client/Assets/Decoraciones_ambiente/fuente.png"
+colisiona = true
+ancho_tile = 5
+alto_tile = 5
+offset_y =  -4
+
+[[decoracion_ambiente]]
+id = 24
+imagen = "client/Assets/Decoraciones_ambiente/casa_clint_1.png"
+colisiona = true
+ancho_tile = 5
+alto_tile = 7
+offset_y =  -6
+
+[[decoracion_ambiente]]
+id = 25
+imagen = "client/Assets/Decoraciones_ambiente/casa_clint_2.png"
+colisiona = false
+ancho_tile = 5
+
+[[decoracion_ambiente]]
+id = 26
+imagen = "client/Assets/Decoraciones_ambiente/centro_comunitario_1.png"
+colisiona = true
+ancho_tile = 12
+alto_tile = 8
+offset_y =  -7
+
+[[decoracion_ambiente]]
+id = 27
+imagen = "client/Assets/Decoraciones_ambiente/centro_comunitario_2.png"
+colisiona = true
+ancho_tile = 4
+alto_tile = 2
+
+[[decoracion_ambiente]]
+id = 28
+imagen = "client/Assets/Decoraciones_ambiente/marnie_ranch_1.png"
+colisiona = true
+ancho_tile = 19
+alto_tile = 7
+offset_y =  -6
+
+
+[[decoracion_ambiente]]
+id = 29
+imagen = "client/Assets/Decoraciones_ambiente/marnie_ranch_2.png"
+colisiona = false
+ancho_tile = 19
+alto_tile = 3
+
+[[decoracion_ambiente]]
+id = 30
+imagen = "client/Assets/Decoraciones_ambiente/pierre_market_1.png"
+colisiona = false
+ancho_tile = 10
+alto_tile = 9
+offset_y =  -8
+
+[[decoracion_ambiente]]
+id = 31
+imagen = "client/Assets/Decoraciones_ambiente/pierre_market_2.png"
+colisiona = false
+ancho_tile = 7
+
+[[decoracion_ambiente]]
+id = 32
+imagen = "client/Assets/Decoraciones_ambiente/robin_casa.png"
+colisiona = false
+ancho_tile = 10
+alto_tile = 11
+offset_y =  -10

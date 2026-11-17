@@ -192,7 +192,7 @@ void Cultivo::actualizar(float dt, MundoMapa& mapa, ResultadoAccionCliente& resu
     if (necesita_riego()) {
         tiempo_sin_regar += dt;  // Cuánto tarda en ser regada
         if (!aviso_riego_enviado) {
-            resultado.a_mapa(mapa.obtener_nombre(),
+            resultado.a_mapa(mapa.get_nombre(),
                              NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
             aviso_riego_enviado = true;
         }

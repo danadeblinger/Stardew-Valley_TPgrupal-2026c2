@@ -7,7 +7,6 @@
 
 enum class Calidad : std::uint8_t { BASE, BUENO, EXCELENTE, INCREIBLE, PERFECTA };
 
-
 enum class TipoObjeto : std::uint8_t {
     NINGUNO = 0x00,
 
@@ -95,11 +94,9 @@ enum class AccionAnimada : uint8_t {
     MORIR
 };
 
-
 enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LISTA };
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
-
 
 // Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
@@ -118,6 +115,12 @@ constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
 constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
+constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
+constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
+constexpr float VELOCIDAD_VACA = 12;
+constexpr float VELOCIDAD_GALLINA = 20;
+constexpr uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
+constexpr uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
 constexpr float SEGUNDOS_POR_MIN = 60;
 constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
@@ -131,17 +134,19 @@ constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
 constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr const char* RUTA_CONFIG_TILES = "common/config";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;
 constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
+constexpr std::uint32_t INICIO_ID_TRAMPA = 50000;
 constexpr std::uint32_t INICIO_ID_NPC = 1000;
 constexpr std::uint32_t INICIO_ID_CULTIVO = 10000;
 constexpr std::uint32_t INICIO_ID_COFRE = 20000;
 constexpr std::uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr std::uint32_t INICIO_ID_ITEM = 40000;
-constexpr std::uint32_t INICIO_ID_TRAMPA = 50000;
+constexpr std::uint32_t INICIO_ID_ANIMAL = 60000;
 
 // Jugador
 constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
@@ -154,6 +159,7 @@ constexpr float ALTO_HITBOX_JUGADOR = 14.0F;
 constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
 constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
 constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
+constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 

@@ -16,7 +16,7 @@
 #include "registro_objetos.h"
 #include "reloj.h"
 #include "resultado_accion_cliente.h"
-
+#include "gestor_mundos.h"
 
 // Para los regalos pendientes
 struct RegaloPendiente {
@@ -28,7 +28,8 @@ struct RegaloPendiente {
 
 class Juego {
 private:
-    const GestorMapas& gestor_mapas;
+    const GestorMapas& gestor_mapas; 
+    GestorMundos gestor_mundos;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& config;
     Reloj reloj;

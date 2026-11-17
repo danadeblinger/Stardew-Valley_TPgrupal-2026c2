@@ -14,6 +14,7 @@ target_sources(taller_server
     resultado_accion_cliente.cpp
     RNG.cpp
     reloj.cpp
+    gestor_mundos.cpp
     PUBLIC
     # .h files
     casillero.h
@@ -30,6 +31,7 @@ target_sources(taller_server
     resultado_accion_cliente.h
     RNG.h
     reloj.h
+    gestor_mundos.h
 )
 add_subdirectory(herramientas)
 add_subdirectory(interactuables)

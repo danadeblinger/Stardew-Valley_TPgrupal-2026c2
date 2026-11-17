@@ -265,7 +265,11 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_suelo: mapa.suelo) {
         enviar_uint32(id_suelo);
     }
-
+    
+    enviar_uint32(static_cast<std::uint32_t>(mapa.suelo_detalles.size()));
+    for (const std::uint32_t id_decoracion : mapa.suelo_detalles) {
+        enviar_uint32(id_decoracion);
+    }
     // Enviamos la capa de decoracion
     enviar_uint32(static_cast<std::uint32_t>(mapa.decoracion.size()));
     for (const std::uint32_t id_decoracion: mapa.decoracion) {
@@ -277,6 +281,8 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_techo: mapa.techo) {
         enviar_uint32(id_techo);
     }
+
+    
 }
 
 void ProtocoloServidor::enviar(const JugadorCreadoMensaje& mensaje) {
@@ -318,7 +324,13 @@ void ProtocoloServidor::enviar(const InfoJugadorMensaje& mensaje) {
     enviar_string(mensaje.nombre);
 }
 
-void ProtocoloServidor::enviar(const CofreAbiertoMensaje& mensaje) {
+void ProtocoloServidor::enviar(const CambioMapaMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::CAMBIO_MAPA);
+    enviar_mapa(mensaje.mapa);
+    enviar_float(mensaje.x);
+    enviar_float(mensaje.y);
+}
+void ProtocoloServidor::enviar(const CofreAbiertoMensaje& mensaje)
     enviar_opcode_sc(OpcodeSC::INVENTARIO_COFRE);
     enviar_uint32(mensaje.cofre.id);
     enviar_inventario_datos(mensaje.cofre.inventario);

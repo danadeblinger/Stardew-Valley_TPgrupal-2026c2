@@ -15,20 +15,18 @@ GestorMapas::GestorMapas(const std::string& directorio, const CatalogoTiles& cat
 }
 
 void GestorMapas::cargar_mapas(const std::string& directorio) {
-    std::filesystem::path ruta_caverna = std::filesystem::path(directorio) / "caverna.toml";
+    const LectorMapa lector(catalogo);
 
-    if (!std::filesystem::exists(ruta_caverna)) {
-        throw std::runtime_error("No se encontró el archivo de la caverna en: " +
-                                 ruta_caverna.string());
+    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
+        if (entrada.path().extension() != ".toml") {
+            continue;
+        }
+        Mapa mapa = lector.leer(entrada.path().string());
+        const std::string nombre = mapa.get_nombre();
+        mapas.emplace(nombre, std::move(mapa));
     }
 
-    const LectorMapa lector(catalogo);
-    Mapa mapa = lector.leer(ruta_caverna.string());
-
-    const std::string nombre = mapa.obtener_nombre();
-    mapas.emplace(nombre, std::move(mapa));
 }
-
 
 const Mapa& GestorMapas::obtener_mapa(const std::string& nombre) const {
     const auto it = mapas.find(nombre);
