@@ -117,6 +117,7 @@ constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
 constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
