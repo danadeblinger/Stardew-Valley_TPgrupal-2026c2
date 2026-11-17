@@ -32,13 +32,14 @@ void RenderizadorMapa::precargar_decoraciones(const std::vector<std::uint32_t>& 
 
 void RenderizadorMapa::establecer_mapa(const MapaDatosDTO& nuevo) {
     const std::size_t cantidad = static_cast<std::size_t>(nuevo.ancho_tiles) * nuevo.alto_tiles;
-    if (nuevo.suelo.size() != cantidad || nuevo.decoracion.size() != cantidad ||
-        nuevo.techo.size() != cantidad) {
+    if (nuevo.suelo.size() != cantidad || nuevo.suelo_detalles.size() != cantidad ||
+        nuevo.decoracion.size() != cantidad || nuevo.techo.size() != cantidad) {
         throw std::invalid_argument("El mapa recibido tiene capas con tamanio incorrecto");
     }
     mapa = nuevo;
     // Se cargan todas las imagenes y si falta alguna falla al entrar y no en medio del juego
     precargar_suelos(mapa.suelo);
+    precargar_suelos(mapa.suelo_detalles);
     precargar_decoraciones(mapa.decoracion);
     precargar_decoraciones(mapa.techo);
 }
@@ -47,11 +48,12 @@ SDL2pp::Point RenderizadorMapa::tamanio_en_pixeles() const {
     return SDL2pp::Point(mapa.ancho_tiles * LADO_TILE, mapa.alto_tiles * LADO_TILE);
 }
 
-void RenderizadorMapa::dibujar_tile_suelo(int columna, int fila, const SDL2pp::Point& camara) {
+void RenderizadorMapa::dibujar_tile_suelo(const std::vector<std::uint32_t>& capa, int columna,
+    int fila, const SDL2pp::Point& camara) {
     const std::size_t indice = static_cast<std::size_t>(fila) * mapa.ancho_tiles + columna;
-    const std::uint32_t id = mapa.suelo[indice];
+    const std::uint32_t id = capa[indice];
     if (id == 0) {
-        return;  // si es = 0 = sin tile y queda el fondo negro
+        return;  // 0 = sin tile
     }
     SDL2pp::Texture& imagen = obtener_textura(catalogo.get_suelo(id).imagen);
     const SDL2pp::Rect destino(columna * LADO_TILE - camara.x, fila * LADO_TILE - camara.y,
@@ -62,16 +64,15 @@ void RenderizadorMapa::dibujar_tile_suelo(int columna, int fila, const SDL2pp::P
 // Solo se va a recorrer los tiles que entran en la ventana
 void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-
     const int columna_inicial = std::max(0, camara.x / LADO_TILE);
     const int fila_inicial = std::max(0, camara.y / LADO_TILE);
     const int columna_final =
             std::min<int>(mapa.ancho_tiles, (camara.x + ventana.x) / LADO_TILE + 1);
     const int fila_final = std::min<int>(mapa.alto_tiles, (camara.y + ventana.y) / LADO_TILE + 1);
-
     for (int fila = fila_inicial; fila < fila_final; ++fila) {
         for (int columna = columna_inicial; columna < columna_final; ++columna) {
-            dibujar_tile_suelo(columna, fila, camara);
+            dibujar_tile_suelo(mapa.suelo, columna, fila, camara);
+            dibujar_tile_suelo(mapa.suelo_detalles, columna, fila, camara);
         }
     }
 }

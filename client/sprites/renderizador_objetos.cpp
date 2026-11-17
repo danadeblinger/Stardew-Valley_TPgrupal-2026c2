@@ -174,3 +174,5 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino);
     }
 }
+
+void RenderizadorObjetos::limpiar() { objetos.clear(); }

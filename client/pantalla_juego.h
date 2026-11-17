@@ -70,6 +70,7 @@ private:
     void eliminar_objeto(std::uint32_t id);
     void registrar_accion(const AccionRealizadaMensaje& accion);
     void establecer_mapa(const MapaDatosDTO& nuevo);
+    void cambiar_mapa(const CambioMapaMensaje& cambio);
     void actualizar_inventario(const InventarioDTO& inventario);
     void mostrar_fin_de_dia(const std::string& motivo);
     void mostrar_chat(const MensajeChat& chat);

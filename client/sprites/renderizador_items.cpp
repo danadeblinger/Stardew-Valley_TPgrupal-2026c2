@@ -40,3 +40,5 @@ void RenderizadorItems::dibujar(const SDL2pp::Point& camara) {
         }
     }
 }
+
+void RenderizadorItems::limpiar() { items.clear(); }

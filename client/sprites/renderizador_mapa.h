@@ -25,7 +25,7 @@ private:
     SDL2pp::Texture& obtener_textura(const std::string& ruta);
     void precargar_suelos(const std::vector<std::uint32_t>& capa);
     void precargar_decoraciones(const std::vector<std::uint32_t>& capa);
-    void dibujar_tile_suelo(int columna, int fila, const SDL2pp::Point& camara);
+    void dibujar_tile_suelo(const std::vector<std::uint32_t>& capa, int columna, int fila, const SDL2pp::Point& camara);
     void dibujar_capa_decoracion(const std::vector<std::uint32_t>& capa,
                                  const SDL2pp::Point& camara);
 

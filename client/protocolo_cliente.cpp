@@ -245,7 +245,7 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
     }
 
     uint32_t tam_suelo_d = recibir_uint32();
-    mapa.decoracion.reserve(tam_suelo_d);
+    mapa.suelo_detalles.reserve(tam_suelo_d);
     for (uint32_t i = 0; i < tam_suelo_d; ++i) {
         mapa.suelo_detalles.push_back(recibir_uint32());
     }

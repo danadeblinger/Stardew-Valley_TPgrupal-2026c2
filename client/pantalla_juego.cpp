@@ -59,6 +59,8 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         mostrar_fin_de_dia(fin->motivo);
     } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
         mostrar_chat(*chat);
+    } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
+        cambiar_mapa(*cambio);
     }
 }
 
@@ -188,6 +190,13 @@ void PantallaJuego::registrar_accion(const AccionRealizadaMensaje& accion) {
 
 void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
     renderizador_mapa.establecer_mapa(nuevo);
+}
+
+void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
+    establecer_mapa(cambio.mapa);
+    objetos.limpiar();
+    items.limpiar();
+    proyectiles.clear();
 }
 
 void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {

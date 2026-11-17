@@ -13,6 +13,8 @@ class GestorMundos {
 private:
     const GestorMapas& gestor_mapas; 
     std::unordered_map<std::string, MundoMapa> mapas_activos;
+        void aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio,
+            std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
 
 public:
     GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config);

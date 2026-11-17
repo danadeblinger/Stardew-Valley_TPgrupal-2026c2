@@ -49,6 +49,7 @@ public:
     void actualizar(const ObjetoActualizadoMensaje& mensaje);
     void eliminar(std::uint32_t id);
     void dibujar(const SDL2pp::Point& camara);
+    void limpiar();
 };
 
 #endif
