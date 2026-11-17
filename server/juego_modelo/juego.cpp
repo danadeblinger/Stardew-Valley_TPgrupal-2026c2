@@ -4,17 +4,10 @@
 
 #include "server/juego_modelo/interactuables/cofre.h"
 
-Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
-             const ConfiguracionJuego& config):
-        gestor_mapas(gestor_mapas),
-        registro_objetos(registro_objetos),
-        config(config),
-        reloj(config.get_minutos_por_dia()) {
 
-    for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
-        mundos_activos.try_emplace(nombre_mapa, mapa, config);
-    }
-}
+Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
+        gestor_mapas(gestor_mapas), gestor_mundos(gestor_mapas, config), registro_objetos(registro_objetos), config(config),
+        reloj(config.get_minutos_por_dia()) {}
 
 
 bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const {
@@ -34,7 +27,7 @@ bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_m
 Posicion Juego::elegir_spawn(const Mapa& mapa) const {
     for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
         const Posicion candidata = mapa.get_aparicion(i);
-        if (!hay_jugador_cerca(candidata, mapa.obtener_nombre())) {
+        if (!hay_jugador_cerca(candidata, mapa.get_nombre())) {
             return candidata;
         }
     }
@@ -92,6 +85,7 @@ bool Juego::jugadores_estan_inconscientes() const {
     return true;
 }
 
+
 bool Juego::todos_confirmaron() const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
 }
@@ -101,21 +95,19 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
-    auto insercion = jugadores.try_emplace(
-            id_jugador, id_jugador, elegir_spawn(mapa), nombre_personaje,
+    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, elegir_spawn(mapa), nombre_personaje,
             static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
             config.get_jugador());
-    Jugador& jugador = insercion.first->second;
-    jugador.set_mapa(nombre_mapa);
 
+    Jugador& jugador = insercion.first->second;
     ResultadoAccionCliente resultado;
     resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
                                                          jugador.get_inventario_dto()});
 
-    const auto it_mundo = mundos_activos.find(nombre_mapa);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
 
-    if (it_mundo != mundos_activos.end()) {
-        for (const ObjetoAgregadoMensaje& objeto: it_mundo->second.get_objetos_agregados()) {
+    if (mundo != nullptr) {
+        for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
             resultado.a_jugador(id_jugador, objeto);
         }
     }
@@ -335,13 +327,15 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
     }
     Jugador& jugador = it->second;
 
-    auto it_mundo = mundos_activos.find(jugador.get_mapa());
-    if (it_mundo == mundos_activos.end()) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (!mundo) {
         return resultado;
     }
 
-    it_mundo->second.interactuar_con(jugador, x_tile, y_tile, resultado);
-
+    mundo->interactuar_con(jugador, x_tile, y_tile, resultado);
+    if (jugador.esta_inconsciente()) {
+        resultado.a_jugador(jugador.get_id(), JugadorInconscienteMensaje{});    
+    }
     return resultado;
 }
 
@@ -353,16 +347,17 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         return resultado;
     }
     Jugador& jugador = it->second;
-    const auto it_mundo = mundos_activos.find(jugador.get_mapa());
-    if (it_mundo == mundos_activos.end() || jugador.esta_inconsciente()) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (!mundo || jugador.esta_inconsciente()) {
         return resultado;
     }
     const Casillero* slot = jugador.get_objeto_usado(casillero);
     // Si el casillero esta vacio, el clic izquierdo sirve para cosechar.
     if (slot == nullptr || slot->esta_vacio()) {
-        it_mundo->second.interactuar_con(jugador, x_tile, y_tile, resultado);
+        mundo->interactuar_con(jugador, x_tile, y_tile, resultado);
         return resultado;
     }
+
     const Herramienta* herramienta = registro_objetos.get_herramienta(slot->objeto);
     if (herramienta == nullptr) {
         switch (slot->objeto) {
@@ -370,7 +365,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
             case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
             case TipoObjeto::SEMILLA_PAPA:
             case TipoObjeto::SEMILLA_CALABAZA:
-                it_mundo->second.plantar_en(
+                mundo->plantar_en(
                         jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
                 return resultado;
 
@@ -382,7 +377,11 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
                 return resultado;
         }
     }
-    jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
+    jugador.usar_herramienta(*herramienta, x_tile, y_tile, *mundo, resultado);
+
+    if (jugador.esta_inconsciente()) {
+        resultado.a_jugador(jugador.get_id(), JugadorInconscienteMensaje{});    
+    }
 
     return resultado;
 }
@@ -397,11 +396,11 @@ ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t i
         return resultado;
     }
     Jugador& jugador = it->second;
-    auto it_mundo = mundos_activos.find(jugador.get_mapa());
-    if (it_mundo == mundos_activos.end()) {
+    MundoMapa* mundo_p = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (!mundo_p) {
         return resultado;
     }
-    MundoMapa& mundo = it_mundo->second;
+    MundoMapa& mundo = *mundo_p;
 
     Cofre* cofre = mundo.get_cofre(id_cofre);
 
@@ -450,11 +449,12 @@ ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_
         return resultado;
     }
     Jugador& jugador = it->second;
-    auto it_mundo = mundos_activos.find(jugador.get_mapa());
-    if (it_mundo == mundos_activos.end()) {
+
+    MundoMapa* mundo_p = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (!mundo_p) {
         return resultado;
     }
-    MundoMapa& mundo = it_mundo->second;
+    MundoMapa& mundo = *mundo_p;
 
     Cofre* cofre = mundo.get_cofre(id_cofre);
     if (!cofre) {
@@ -511,24 +511,18 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
             snapshot.jugadores.push_back(jugador.get_jugador_dto());
         }
     }
-    const auto it = mundos_activos.find(nombre_mapa);
-    if (it != mundos_activos.end()) {
-        snapshot.enemigos = it->second.get_enemigos_dto();
-        snapshot.proyectiles = it->second.get_proyectiles_dto();
-        snapshot.animales = it->second.get_animales_dto();
+    
+    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
+    if (!mundo) {
+        snapshot.enemigos = mundo->get_enemigos_dto();
+        snapshot.proyectiles = mundo->get_proyectiles_dto();
+        snapshot.animales = mundo->get_animales_dto();
     }
     return snapshot;
 }
-
 std::vector<std::string> Juego::nombres_mapas() const {
-    std::vector<std::string> nombres;
-    nombres.reserve(mundos_activos.size());
-    for (const auto& [nombre, mundo]: mundos_activos) {
-        nombres.push_back(nombre);
-    }
-    return nombres;
+    return gestor_mundos.nombres_mapas(); 
 }
-
 
 ResultadoAccionCliente Juego::actualizar(float delta_time) {
     ResultadoAccionCliente resultado;
@@ -544,9 +538,7 @@ ResultadoAccionCliente Juego::actualizar(float delta_time) {
     }
 
     if (!reloj.esta_detenido()) {
-        for (auto& [nombre_mapa, mundo]: mundos_activos) {
-            mundo.actualizar(delta_time, jugadores, resultado);
-        }
+        gestor_mundos.actualizar(delta_time, jugadores, resultado);
 
         if (jugadores_estan_inconscientes()) {
             reloj.detener();

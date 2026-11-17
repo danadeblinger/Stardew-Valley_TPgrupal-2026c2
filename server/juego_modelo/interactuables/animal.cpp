@@ -55,7 +55,7 @@ void Animal::manejar_producto_listo(MundoMapa& mundo, ResultadoAccionCliente& re
 
     if (aviso_pendiente) {
         aviso_pendiente = false;
-        resultado.a_mapa(mundo.obtener_nombre(),
+        resultado.a_mapa(mundo.get_nombre(),
                          NotificacionMensaje{TipoNotificacion::VACA_LISTA, id});
     }
 }

@@ -110,7 +110,7 @@ bool MundoMapa::colisiona_con_enemigos(const Hitbox& hitbox,
 bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
                                         const Jugadores& jugadores) const {
     for (const auto& [id, jugador]: jugadores) {
-        if (&jugador == jugador_a_comparar || jugador.get_mapa() != mapa.obtener_nombre()) {
+        if (&jugador == jugador_a_comparar || jugador.get_mapa() != mapa.get_nombre()) {
             continue;
         }
         if (hitbox.colisiona_con(jugador.get_hitbox())) {
@@ -165,7 +165,7 @@ void MundoMapa::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
 
         if (!eliminar) {
             for (auto& [id, jugador]: jugadores) {
-                if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente()) {
+                if (jugador.get_mapa() != mapa.get_nombre() || jugador.esta_inconsciente()) {
                     continue;
                 }
                 if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
@@ -188,7 +188,7 @@ void MundoMapa::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
 
 void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
                               ResultadoAccionCliente& resultado) {
-    resultado.a_mapa(mapa.obtener_nombre(),
+    resultado.a_mapa(mapa.get_nombre(),
                      AccionRealizadaMensaje{id_personaje, accion, direccion});
 }
 
@@ -201,7 +201,7 @@ void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& p
     EstadoObjeto estado =
             (tipo == TipoObjeto::MONEDA_ORO) ? EstadoObjeto::ETAPA_0 : EstadoObjeto::ETAPA_3;
 
-    resultado.a_mapa(mapa.obtener_nombre(),
+    resultado.a_mapa(mapa.get_nombre(),
                      ObjetoAgregadoMensaje{id_item, tipo, pos.get_x(), pos.get_y(), estado});
     id_item++;
 }
@@ -219,7 +219,7 @@ void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
 
 void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
     for (auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != mapa.obtener_nombre()) {
+        if (jugador.get_mapa() != mapa.get_nombre()) {
             continue;
         }
 
@@ -235,9 +235,19 @@ void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
         hitbox_futura.actualizar_posicion(posicion_futura);
 
         if (jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
-            jugador.mover_a(posicion_futura);
-        }
+            jugador.mover_a(posicion_futura);    
+            
+            const Portal* portal = mapa.portal_en(hitbox_futura);
+            if (portal != nullptr){
+                cambios_mapa_pendientes.push_back(CambioPortalPendiente{jugador.get_id(), jugador.get_mapa(), portal->mapa_destino, portal->llegada});
+            }
     }
+}
+}
+std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
+    std::vector<CambioPortalPendiente> t_pendientes = std::move(cambios_mapa_pendientes);
+    cambios_mapa_pendientes.clear();
+    return t_pendientes;
 }
 
 void MundoMapa::actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado) {
@@ -298,7 +308,7 @@ Jugador* MundoMapa::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores
     float menor_distancia = 100000;
 
     for (auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente()) {
+        if (jugador.get_mapa() != mapa.get_nombre() || jugador.esta_inconsciente()) {
             continue;
         }
         if (!enemigo.ve_a(jugador.get_hitbox())) {
@@ -352,7 +362,7 @@ void MundoMapa::eliminar_enemigos_muertos() {
 void MundoMapa::limpiar_eliminados(ResultadoAccionCliente& resultado) {
     for (auto it = interactuables.begin(); it != interactuables.end();) {
         if (it->second->debe_ser_eliminado()) {
-            resultado.a_mapa(mapa.obtener_nombre(), ObjetoEliminadoMensaje{it->second->get_id()});
+            resultado.a_mapa(mapa.get_nombre(), ObjetoEliminadoMensaje{it->second->get_id()});
             it = interactuables.erase(it);
         } else {
             ++it;
@@ -367,7 +377,7 @@ void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
         bool recolectado = false;
 
         for (auto& [id_jugador, jugador]: jugadores) {
-            if (jugador.get_mapa() != mapa.obtener_nombre() || jugador.esta_inconsciente() ||
+            if (jugador.get_mapa() != mapa.get_nombre() || jugador.esta_inconsciente() ||
                 !jugador.get_hitbox().colisiona_con(item.hitbox)) {
                 continue;
             }
@@ -387,7 +397,7 @@ void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
         }
 
         if (recolectado) {
-            resultado.a_mapa(mapa.obtener_nombre(), ObjetoEliminadoMensaje{item.id});
+            resultado.a_mapa(mapa.get_nombre(), ObjetoEliminadoMensaje{item.id});
             it = items_en_suelo.erase(it);
         } else {
             ++it;
@@ -465,7 +475,7 @@ bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCl
 
     mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, true);
 
-    resultado.a_mapa(mapa.obtener_nombre(),
+    resultado.a_mapa(mapa.get_nombre(),
                      TerrenoActualizadoMensaje{nuevo_id_suelo, tile_x, tile_y});
     return true;
 }
@@ -504,7 +514,7 @@ bool MundoMapa::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox&
     }
     interactuables.emplace(id_cultivo, std::move(cultivo));
     resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-    resultado.a_mapa(mapa.obtener_nombre(), ObjetoAgregadoMensaje{id_cultivo, datos.fruto, zona.get_posicion().get_x(), zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
+    resultado.a_mapa(mapa.get_nombre(), ObjetoAgregadoMensaje{id_cultivo, datos.fruto, zona.get_posicion().get_x(), zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
     ++id_cultivo;
     return true;
 }
@@ -598,7 +608,7 @@ void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     limpiar_eliminados(resultado);
 }
 
-const std::string& MundoMapa::obtener_nombre() const { return mapa.obtener_nombre(); }
+const std::string& MundoMapa::get_nombre() const { return mapa.get_nombre(); }
 
 std::vector<EnemigoDTO> MundoMapa::get_enemigos_dto() const {
     std::vector<EnemigoDTO> dtos;
@@ -634,7 +644,7 @@ void MundoMapa::agregar_enemigo(std::unique_ptr<Enemigo> enemigo) {
     if (!mapa.puede_ocupar(enemigo->get_hitbox()) ||
         colisiona_con_enemigos(enemigo->get_hitbox(), nullptr)) {
         throw std::invalid_argument(
-                "Mapa '" + mapa.obtener_nombre() +
+                "Mapa '" + mapa.get_nombre() +
                 "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
     }
     enemigos.emplace(id_enemigo, std::move(enemigo));
@@ -644,7 +654,7 @@ void MundoMapa::agregar_enemigo(std::unique_ptr<Enemigo> enemigo) {
 // Los ids de la pareja son consecutivos y cada uno guarda el del otro
 void MundoMapa::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
     if (!spawn.posicion_pareja) {
-        throw std::invalid_argument("Mapa '" + mapa.obtener_nombre() +
+        throw std::invalid_argument("Mapa '" + mapa.get_nombre() +
                                     "': un vampiro necesita la posicion de su pareja");
     }
     const uint32_t id_vampira = id_enemigo;
@@ -681,7 +691,7 @@ void MundoMapa::actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente&
 void MundoMapa::golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
                                       ResultadoAccionCliente& resultado) {
     for (auto& [id, jugador]: jugadores) {
-        const bool esta_en_la_zona = jugador.get_mapa() == mapa.obtener_nombre() &&
+        const bool esta_en_la_zona = jugador.get_mapa() == mapa.get_nombre() &&
                                      !jugador.esta_inconsciente() &&
                                     trampa.get_hitbox().contiene(jugador.get_hitbox().get_centro());;
         if (esta_en_la_zona && trampa.registrar_golpe(id)) {

@@ -238,6 +238,7 @@ enum class OpcodeSC : std::uint8_t {
     // Se envía: TERRENO_ACTUALIZADO | TipoTerreno tipo | uint16_t x_tile | uint16_t y_tile
     TERRENO_ACTUALIZADO = 0x17,
 
+
     // Un personaje (jugador o enemigo) uso una herramienta, atacó, esta esperadno revivir o murió.
     // El cliente
     // anima y suena para todos los del mapa.
@@ -262,6 +263,7 @@ enum class OpcodeSC : std::uint8_t {
     ESPERANDO_JUGADORES = 0x23,
 
 
+    JUGADOR_INCONSCIENTE =0x24,
     // Línea de chat: público, privado, respuesta de NPC o aviso del ERROR
     // (inventario lleno, oro insuficiente, herramienta incorrecta...).
     // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR) | string emisor |string

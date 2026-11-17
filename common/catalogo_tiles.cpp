@@ -1,8 +1,5 @@
 #include "catalogo_tiles.h"
 
-#include <filesystem>
-#include <stdexcept>
-
 #include <toml++/toml.hpp>
 
 CatalogoTiles::CatalogoTiles() {

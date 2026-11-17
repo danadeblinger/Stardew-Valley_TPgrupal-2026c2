@@ -180,6 +180,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_jugador_creado();
         case OpcodeSC::INFO_JUGADOR:
             return recibir_info_jugador();
+        case OpcodeSC::CAMBIO_MAPA:
+            return recibir_cambio_mapa();
         case OpcodeSC::INVENTARIO_ACTUALIZACION:
             return InventarioActualizadoMensaje{recibir_inventario()};
         case OpcodeSC::MENSAJE_CHAT:
@@ -194,6 +196,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return ObjetoEliminadoMensaje{recibir_uint32()};
         case OpcodeSC::TERRENO_ACTUALIZADO:
             return recibir_terreno_actualizado();
+        case OpcodeSC::JUGADOR_INCONSCIENTE:
+            return recibir_jugador_inconsciente_mensaje();
         case OpcodeSC::NOTIFICACION:
             return recibir_notificacion();
         case OpcodeSC::INVENTARIO_COFRE:
@@ -240,12 +244,19 @@ MapaDatosDTO ProtocoloCliente::recibir_mapa() {
         mapa.suelo.push_back(recibir_uint32());
     }
 
+    uint32_t tam_suelo_d = recibir_uint32();
+    mapa.decoracion.reserve(tam_suelo_d);
+    for (uint32_t i = 0; i < tam_suelo_d; ++i) {
+        mapa.suelo_detalles.push_back(recibir_uint32());
+    }
+
     uint32_t tam_decoracion = recibir_uint32();
     mapa.decoracion.reserve(tam_decoracion);
     for (uint32_t i = 0; i < tam_decoracion; ++i) {
         mapa.decoracion.push_back(recibir_uint32());
     }
     uint32_t tam_techo = recibir_uint32();
+
     mapa.techo.reserve(tam_techo);
     for (uint32_t i = 0; i < tam_techo; ++i) {
         mapa.techo.push_back(recibir_uint32());
@@ -381,3 +392,15 @@ FinDiaMensaje ProtocoloCliente::recibir_fin_dia_mensaje() {
     mensaje.motivo = recibir_string();
     return mensaje;
 }
+
+JugadorInconscienteMensaje ProtocoloCliente::recibir_jugador_inconsciente_mensaje(){
+    return JugadorInconscienteMensaje{};
+}
+
+CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
+    CambioMapaMensaje mensaje;
+    mensaje.mapa = recibir_mapa();
+    mensaje.x = recibir_float();
+    mensaje.y = recibir_float();
+    return mensaje;
+} 

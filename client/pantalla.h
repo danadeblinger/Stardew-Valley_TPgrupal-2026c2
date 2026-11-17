@@ -4,6 +4,7 @@
 #include <queue>
 #include <vector>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 #include "common/common_dtos.h"
@@ -17,7 +18,6 @@ enum class TipoPantalla : std::uint8_t {
     NUEVA_PARTIDA = 0x04,
     UNIRSE_PARTIDA = 0x05,
 };
-
 class Pantalla {
 protected:
     //para que todas las ventanas usen el mismo nombre y tamaño inicial

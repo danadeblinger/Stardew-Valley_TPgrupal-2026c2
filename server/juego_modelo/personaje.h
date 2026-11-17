@@ -11,7 +11,6 @@
 class Personaje {
 protected:
     uint32_t id;
-    std::string mapa_actual;
     Hitbox hitbox;
     float velocidad;
     Direccion direccion;
@@ -32,13 +31,11 @@ public:
     uint32_t get_id() const;
     const Hitbox& get_hitbox() const;
     bool esta_moviendose() const;
-    const std::string& get_mapa() const;
     uint16_t get_vida() const;
     uint16_t get_max_vida() const;
     bool esta_vivo() const;
 
     bool esta_al_alcance(const Hitbox& objetivo) const;
-    void set_mapa(const std::string& nombre_mapa);
     void iniciar_movimiento(Direccion nueva_direccion);
     void detener_movimiento();
     void mover_a(const Posicion& nueva_posicion);

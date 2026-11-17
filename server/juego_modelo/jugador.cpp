@@ -1,10 +1,11 @@
 #include "jugador.h"
 
-Jugador::Jugador(uint32_t id, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
+Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
                  const ConfigJugador& config):
         Personaje(id, config.vida_inicial, config.danio_espada, posicion, ANCHO_HITBOX_JUGADOR,
                   ALTO_HITBOX_JUGADOR, config.velocidad, COOLDOWN_JUGADOR, RANGO_ACCION_JUGADOR),
         nombre(nombre),
+        mapa_actual(mapa_inicial),
         oro(oro_inicial),
         inventario(INVENTARIO_JUGADOR_CAPACIDAD, APILAMIENTO_MAXIMO),
         energia(config.energia_inicial),
@@ -29,7 +30,7 @@ uint32_t Jugador::get_oro() const { return oro; }
 bool Jugador::tiene_poca_energia() const { return energia * 10 <= max_energia; }
 bool Jugador::esta_grave() const { return vida * 5 <= max_vida; }
 bool Jugador::esta_inconsciente() const { return vida == 0 || energia == 0; }
-
+const std::string& Jugador::get_mapa() const {return mapa_actual;}
 void Jugador::gastar_energia(uint16_t costo) { energia = (costo >= energia) ? 0 : energia - costo; }
 
 void Jugador::iniciar_defensa() { esta_defendiendo = true; }
@@ -83,6 +84,7 @@ bool Jugador::guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantida
 }
 
 void Jugador::agregar_oro(uint32_t cantidad) { oro += cantidad; }
+
 Posicion Jugador::calcular_proxima_posicion(float delta_time) {
     if (!esta_moviendo || esta_inconsciente()) {
         return hitbox.get_posicion();
@@ -121,13 +123,18 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
 
     resultado.a_mapa(mapa_actual, AccionRealizadaMensaje{id, herramienta.accion(), direccion});
 
-    gastar_energia(COSTO_ENERGIA_HERRAMIENTA);
+    gastar_energia(COSTO_ENERGIA_POR_ACCION);
     if (esta_inconsciente()) {
         detener_movimiento();
     }
     reiniciar_cooldown();
 }
 
+void Jugador::cambiar_mapa(const std::string& nuevo_mapa, const Posicion& nueva_posicion) {
+    mapa_actual = nuevo_mapa;
+    mover_a(nueva_posicion); 
+
+}
 const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
     return inventario.obtener(casillero);
 }

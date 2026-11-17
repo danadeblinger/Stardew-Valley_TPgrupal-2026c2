@@ -27,7 +27,7 @@ void Trampa::actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionClien
     temporizador -= duracion;
     activa = !activa;
     golpeados.clear();
-    resultado.a_mapa(mundo.obtener_nombre(), ObjetoActualizadoMensaje{id, get_estado()});
+    resultado.a_mapa(mundo.get_nombre(), ObjetoActualizadoMensaje{id, get_estado()});
 }
 
 EstadoObjeto Trampa::get_estado() const {
