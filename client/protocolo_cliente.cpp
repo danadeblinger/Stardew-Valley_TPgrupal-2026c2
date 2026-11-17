@@ -135,8 +135,8 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
     for (std::uint16_t i = 0; i < cantidad; i++) {
         JugadorDTO jugador;
         jugador.id = recibir_uint32();
-        jugador.x = recibir_float();
-        jugador.y = recibir_float();
+        jugador.x = recibir_coordenada();
+        jugador.y = recibir_coordenada();
         jugador.dir = static_cast<Direccion>(recibir_uint8());
         jugador.esta_moviendose = recibir_bool();
         jugador.vida = recibir_uint16();
@@ -157,8 +157,8 @@ std::vector<EnemigoDTO> ProtocoloCliente::recibir_enemigos() {
         EnemigoDTO enemigo;
         enemigo.id = recibir_uint32();
         enemigo.tipo = static_cast<TipoEnemigo>(recibir_uint8());
-        enemigo.x = recibir_float();
-        enemigo.y = recibir_float();
+        enemigo.x = recibir_coordenada();
+        enemigo.y = recibir_coordenada();
         enemigo.dir = static_cast<Direccion>(recibir_uint8());
         enemigo.esta_moviendose = recibir_bool();
         enemigo.esta_caido = recibir_bool();
@@ -276,8 +276,8 @@ std::vector<ProyectilDTO> ProtocoloCliente::recibir_proyectiles() {
         ProyectilDTO proyectil;
         proyectil.id = recibir_uint32();
         proyectil.tipo = static_cast<TipoLlama>(recibir_uint8());
-        proyectil.x = recibir_float();
-        proyectil.y = recibir_float();
+        proyectil.x = recibir_coordenada();
+        proyectil.y = recibir_coordenada();
         proyectiles.push_back(proyectil);
     }
     return proyectiles;
@@ -289,8 +289,8 @@ std::vector<AnimalDTO> ProtocoloCliente::recibir_animales() {
     for (std::uint16_t i = 0; i < cantidad; i++) {
         AnimalDTO animal;
         animal.id = recibir_uint32();
-        animal.x = recibir_float();
-        animal.y = recibir_float();
+        animal.x = recibir_coordenada();
+        animal.y = recibir_coordenada();
         animal.dir = static_cast<Direccion>(recibir_uint8());
         animal.esta_moviendose = recibir_bool();
         animales.push_back(animal);
@@ -317,8 +317,8 @@ ObjetoAgregadoMensaje ProtocoloCliente::recibir_objeto_agregado() {
     ObjetoAgregadoMensaje mensaje;
     mensaje.id = recibir_uint32();
     mensaje.tipo_objeto = static_cast<TipoObjeto>(recibir_uint8());
-    mensaje.x = recibir_float();
-    mensaje.y = recibir_float();
+    mensaje.x = recibir_coordenada();
+    mensaje.y = recibir_coordenada();
     mensaje.estado = static_cast<EstadoObjeto>(recibir_uint8());
     return mensaje;
 }

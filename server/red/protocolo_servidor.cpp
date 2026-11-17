@@ -202,8 +202,8 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
     enviar_uint16(static_cast<std::uint16_t>(jugadores.size()));
     for (const JugadorDTO& jugador: jugadores) {
         enviar_uint32(jugador.id);
-        enviar_float(jugador.x);
-        enviar_float(jugador.y);
+        enviar_coordenada(jugador.x);
+        enviar_coordenada(jugador.y);
         enviar_uint8(static_cast<std::uint8_t>(jugador.dir));
         enviar_bool(jugador.esta_moviendose);
         enviar_uint16(jugador.vida);
@@ -218,8 +218,8 @@ void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos)
     for (const EnemigoDTO& enemigo: enemigos) {
         enviar_uint32(enemigo.id);
         enviar_uint8(static_cast<std::uint8_t>(enemigo.tipo));
-        enviar_float(enemigo.x);
-        enviar_float(enemigo.y);
+        enviar_coordenada(enemigo.x);
+        enviar_coordenada(enemigo.y);
         enviar_uint8(static_cast<std::uint8_t>(enemigo.dir));
         enviar_bool(enemigo.esta_moviendose);
         enviar_bool(enemigo.esta_caido);
@@ -232,16 +232,16 @@ void ProtocoloServidor::enviar_proyectiles(const std::vector<ProyectilDTO>& proy
     for (const ProyectilDTO& proyectil: proyectiles) {
         enviar_uint32(proyectil.id);
         enviar_uint8(static_cast<std::uint8_t>(proyectil.tipo));
-        enviar_float(proyectil.x);
-        enviar_float(proyectil.y);
+        enviar_coordenada(proyectil.x);
+        enviar_coordenada(proyectil.y);
     }
 }
 void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) {
     enviar_uint16(static_cast<std::uint16_t>(animales.size()));
     for (const AnimalDTO& animal: animales) {
         enviar_uint32(animal.id);
-        enviar_float(animal.x);
-        enviar_float(animal.y);
+        enviar_coordenada(animal.x);
+        enviar_coordenada(animal.y);
         enviar_uint8(static_cast<std::uint8_t>(animal.dir));
         enviar_bool(animal.esta_moviendose);
     }
@@ -341,8 +341,8 @@ void ProtocoloServidor::enviar_objeto_agregado(const ObjetoAgregadoMensaje& mens
     enviar_opcode_sc(OpcodeSC::OBJETO_AGREGADO);
     enviar_uint32(mensaje.id);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.tipo_objeto));
-    enviar_float(mensaje.x);
-    enviar_float(mensaje.y);
+    enviar_coordenada(mensaje.x);
+    enviar_coordenada(mensaje.y);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.estado));
 }
 

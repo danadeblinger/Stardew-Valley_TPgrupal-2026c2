@@ -1,7 +1,7 @@
 #include "common_protocolo.h"
 
 #include <cerrno>
-#include <cstring>
+#include <cmath>
 #include <limits>
 #include <stdexcept>
 #include <utility>
@@ -10,6 +10,7 @@
 #include <sys/socket.h>
 
 #include "common_liberror.h"
+#include "common_constantes.h"
 
 Protocolo::Protocolo(Socket&& socket): socket(std::move(socket)) {}
 
@@ -51,11 +52,9 @@ std::uint32_t Protocolo::recibir_uint32() {
     return ntohl(valor_red);
 }
 
-float Protocolo::recibir_float() {
-    const std::uint32_t bits = recibir_uint32();
-    float valor = 0.0F;
-    std::memcpy(&valor, &bits, sizeof(valor));
-    return valor;
+float Protocolo::recibir_coordenada() {
+    const std::int32_t entero = static_cast<std::int32_t>(recibir_uint32());
+    return static_cast<float>(entero) / FACTOR_COORDENADA_RED;
 }
 
 std::string Protocolo::recibir_string() {
@@ -107,10 +106,10 @@ void Protocolo::enviar_uint32(std::uint32_t valor) {
     enviar_o_lanzar(&valor_red, sizeof(valor_red));
 }
 
-void Protocolo::enviar_float(float valor) {
-    std::uint32_t bits = 0;
-    std::memcpy(&bits, &valor, sizeof(bits));
-    enviar_uint32(bits);
+void Protocolo::enviar_coordenada(float valor) {
+    const std::int32_t entero =
+        static_cast<std::int32_t>(std::lround(valor * FACTOR_COORDENADA_RED));
+    enviar_uint32(static_cast<std::uint32_t>(entero));
 }
 
 void Protocolo::enviar_string(const std::string& valor) {
