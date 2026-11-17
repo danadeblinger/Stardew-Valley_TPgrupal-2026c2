@@ -2,8 +2,10 @@
 #define INTERACTUABLE_H
 
 #include <cstdint>
+#include <optional>
 
 #include "common/common_constantes.h"
+#include "common/common_dtos.h"
 #include "server/juego_modelo/hitbox.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 
@@ -48,6 +50,14 @@ public:
     virtual bool debe_ser_eliminado() const;
     virtual bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);
     virtual bool picar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    virtual void recibir_deposito(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+        ResultadoAccionCliente& resultado);
+    virtual void entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+        ResultadoAccionCliente& resultado);
+    virtual uint16_t danio_actual() const;
+    // true si es la primera vez que este objeto golpea al jugador
+    virtual bool registrar_golpe(uint32_t id_jugador);
+    virtual std::optional<AnimalDTO> get_animal_dto() const;
     virtual EstadoObjeto get_estado() const;
 
     Interactuable(const Interactuable&) = delete;

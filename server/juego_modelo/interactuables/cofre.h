@@ -20,6 +20,12 @@ public:
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
+    void recibir_deposito(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+        ResultadoAccionCliente& resultado) override;
+
+    void entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+        ResultadoAccionCliente& resultado) override;
+
     bool guardar(const std::string& nombre_jugador, TipoObjeto objeto, Calidad calidad,
                  uint8_t cantidad);
     std::optional<Casillero> retirar(const std::string& nombre_jugador, uint8_t indice,

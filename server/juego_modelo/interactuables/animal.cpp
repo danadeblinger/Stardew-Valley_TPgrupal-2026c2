@@ -109,7 +109,7 @@ void Animal::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
     }
 }
 
-AnimalDTO Animal::get_dto() const {
-    Posicion pos = hitbox.get_posicion();
+std::optional<AnimalDTO> Animal::get_animal_dto() const {
+    const Posicion pos = hitbox.get_posicion();
     return AnimalDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
 }

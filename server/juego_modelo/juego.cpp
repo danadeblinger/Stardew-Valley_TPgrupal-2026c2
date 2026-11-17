@@ -2,8 +2,6 @@
 
 #include <cmath>
 
-#include "server/juego_modelo/interactuables/cofre.h"
-
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
              const ConfiguracionJuego& config):
         gestor_mapas(gestor_mapas),
@@ -389,106 +387,56 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
 
 
 ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t id_cofre,
-                                                 uint8_t casillero, uint8_t cantidad) {
+    uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
-
-    auto it = jugadores.find(id_jugador);
+    const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
         return resultado;
     }
     Jugador& jugador = it->second;
-    auto it_mundo = mundos_activos.find(jugador.get_mapa());
+    const auto it_mundo = mundos_activos.find(jugador.get_mapa());
     if (it_mundo == mundos_activos.end()) {
         return resultado;
     }
-    MundoMapa& mundo = it_mundo->second;
-
-    Cofre* cofre = mundo.get_cofre(id_cofre);
-
-    if (!cofre) {
+    Interactuable* objeto = it_mundo->second.get_interactuable_por_id(id_cofre);
+    if (objeto == nullptr) {
         resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});
+            MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});
         return resultado;
     }
-    if (!jugador.esta_al_alcance(cofre->get_hitbox())) {
+    if (!jugador.esta_al_alcance(objeto->get_hitbox())) {
         resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                    "Estás demasiado lejos del cofre."});
+            "Estás demasiado lejos del cofre."});
         return resultado;
     }
-    if (!cofre->pertenece_a(jugador.get_nombre())) {
-        resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Este cofre no te pertenece."});
-        return resultado;
-    }
-
-    const std::optional<Casillero> retirado = jugador.retirar_objeto(casillero, cantidad);
-    if (!retirado) {
-        resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "El casillero está vacío o no tiene esa cantidad."});
-        return resultado;
-    }
-    if (!cofre->guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad,
-                        retirado->cantidad)) {
-        jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
-        resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR", "El cofre está lleno."});
-        return resultado;
-    }
-
-    resultado.a_jugador(id_jugador, CofreAbiertoMensaje{cofre->get_dto()});
-    resultado.a_jugador(id_jugador, InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    objeto->recibir_deposito(jugador, casillero, cantidad, resultado);
     return resultado;
 }
 
 ResultadoAccionCliente Juego::retirar_de_cofre(uint32_t id_jugador, uint32_t id_cofre,
-                                               uint8_t casillero, uint8_t cantidad) {
+    uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
-
-    auto it = jugadores.find(id_jugador);
+    const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
         return resultado;
     }
     Jugador& jugador = it->second;
-    auto it_mundo = mundos_activos.find(jugador.get_mapa());
+    const auto it_mundo = mundos_activos.find(jugador.get_mapa());
     if (it_mundo == mundos_activos.end()) {
         return resultado;
     }
-    MundoMapa& mundo = it_mundo->second;
-
-    Cofre* cofre = mundo.get_cofre(id_cofre);
-    if (!cofre) {
+    Interactuable* objeto = it_mundo->second.get_interactuable_por_id(id_cofre);
+    if (objeto == nullptr) {
         resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});
+        MensajeChat{TipoChat::ERROR, "ERROR", "El cofre no existe."});
         return resultado;
     }
-
-    if (!jugador.esta_al_alcance(cofre->get_hitbox())) {
+    if (!jugador.esta_al_alcance(objeto->get_hitbox())) {
         resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                    "Estás demasiado lejos del cofre."});
+            "Estás demasiado lejos del cofre."});
         return resultado;
     }
-
-    const std::optional<Casillero> retirado =
-            cofre->retirar(jugador.get_nombre(), casillero, cantidad);
-    if (!retirado) {
-        resultado.a_jugador(
-                id_jugador,
-                MensajeChat{
-                        TipoChat::ERROR, "ERROR",
-                        "No se pudo retirar: casillero vacío, cantidad inválida o cofre ajeno."});
-        return resultado;
-    }
-    if (!jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad)) {
-        cofre->guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad,
-                       retirado->cantidad);
-        resultado.a_jugador(id_jugador,
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Tu inventario está lleno."});
-        return resultado;
-    }
-
-    resultado.a_jugador(id_jugador, CofreAbiertoMensaje{cofre->get_dto()});
-    resultado.a_jugador(id_jugador, InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    objeto->entregar_retiro(jugador, casillero, cantidad, resultado);
     return resultado;
 }
 

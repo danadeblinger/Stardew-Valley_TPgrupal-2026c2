@@ -29,7 +29,7 @@ public:
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
 
-    AnimalDTO get_dto() const;
+    std::optional<AnimalDTO> get_animal_dto() const override;
 };
 
 #endif

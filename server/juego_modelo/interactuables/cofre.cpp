@@ -44,3 +44,50 @@ CofreDTO Cofre::get_dto() const {
     dto.inventario = inventario_cofre.get_dto();
     return dto;
 }
+
+void Cofre::recibir_deposito(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+    ResultadoAccionCliente& resultado) {
+    if (!pertenece_a(jugador.get_nombre())) {
+        resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR", "Este cofre no te pertenece."});
+        return;
+    }
+    const std::optional<Casillero> retirado = jugador.retirar_objeto(casillero, cantidad);
+    if (!retirado) {
+        resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR",
+            "El casillero está vacío o no tiene esa cantidad."});
+        return;
+    }
+    if (!guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad, retirado->cantidad)) {
+        jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
+        resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR", "El cofre está lleno."});
+        return;
+    }
+    resultado.a_jugador(jugador.get_id(), CofreAbiertoMensaje{get_dto()});
+    resultado.a_jugador(jugador.get_id(),
+    InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+}
+
+void Cofre::entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
+    ResultadoAccionCliente& resultado) {
+    const std::optional<Casillero> retirado = retirar(jugador.get_nombre(), casillero, cantidad);
+    if (!retirado) {
+        resultado.a_jugador(
+            jugador.get_id(),
+            MensajeChat{TipoChat::ERROR, "ERROR",
+                "No se pudo retirar: casillero vacío, cantidad inválida o cofre ajeno."});
+        return;
+    }
+    if (!jugador.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad)) {
+        guardar(jugador.get_nombre(), retirado->objeto, retirado->calidad, retirado->cantidad);
+        resultado.a_jugador(jugador.get_id(),
+            MensajeChat{TipoChat::ERROR, "ERROR", "Tu inventario está lleno."});
+        return;
+    }
+    resultado.a_jugador(jugador.get_id(), CofreAbiertoMensaje{get_dto()});
+    resultado.a_jugador(jugador.get_id(),
+    InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+}
+
