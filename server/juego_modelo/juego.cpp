@@ -172,8 +172,8 @@ ResultadoAccionCliente Juego::iniciar_defensa_jugador(uint32_t id_jugador, uint8
     if (jugador.esta_inconsciente()) {
         return resultado;
     }
-    const Casillero* objeto = jugador.get_objeto_usado(casillero);
-    if (objeto == nullptr || objeto->objeto != TipoObjeto::ESPADA) {
+    const std::optional<Casillero> objeto = jugador.get_objeto_usado(casillero);
+        if (!objeto || objeto->objeto != TipoObjeto::ESPADA) {
         resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
                                                     "Necesitas tener la espada seleccionada."});
         return resultado;
@@ -355,9 +355,9 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
     if (it_mundo == mundos_activos.end() || jugador.esta_inconsciente()) {
         return resultado;
     }
-    const Casillero* slot = jugador.get_objeto_usado(casillero);
+    const std::optional<Casillero> slot = jugador.get_objeto_usado(casillero);
     // Si el casillero esta vacio, el clic izquierdo sirve para cosechar.
-    if (slot == nullptr || slot->esta_vacio()) {
+    if (!slot) {
         it_mundo->second.interactuar_con(jugador, x_tile, y_tile, resultado);
         return resultado;
     }

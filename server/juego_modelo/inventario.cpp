@@ -94,9 +94,9 @@ InventarioDTO Inventario::get_dto() const {
     return dto;
 }
 
-const Casillero* Inventario::obtener(uint8_t indice) const {
+std::optional<Casillero> Inventario::obtener(uint8_t indice) const {
     if (indice >= casilleros.size() || casilleros[indice].esta_vacio()) {
-        return nullptr;
+        return std::nullopt;
     }
-    return &casilleros[indice];
+    return casilleros[indice];
 }

@@ -128,7 +128,7 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
     reiniciar_cooldown();
 }
 
-const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
+std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
     return inventario.obtener(casillero);
 }
 
