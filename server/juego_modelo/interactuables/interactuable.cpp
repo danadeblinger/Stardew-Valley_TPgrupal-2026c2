@@ -1,5 +1,7 @@
 #include "interactuable.h"
 
+#include "server/juego_modelo/jugador.h"
+
 Interactuable::Interactuable(uint32_t id, TipoInteractuable tipo, TipoObjeto subtipo,
                              bool bloquea_paso, Hitbox hitbox):
         id(id), tipo(tipo), subtipo(subtipo), bloquea_paso(bloquea_paso), hitbox(hitbox) {}
@@ -25,3 +27,22 @@ bool Interactuable::debe_ser_eliminado() const { return false; }
 bool Interactuable::regar(Jugador&, ResultadoAccionCliente&) { return false; }
 
 bool Interactuable::picar(Jugador&, ResultadoAccionCliente&) { return false; }
+
+void Interactuable::recibir_deposito(Jugador& jugador, uint8_t, uint8_t,
+        ResultadoAccionCliente& resultado) {
+                resultado.a_jugador(jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR", "Eso no es un cofre."});
+}
+void Interactuable::entregar_retiro(Jugador& jugador, uint8_t, uint8_t,
+        ResultadoAccionCliente& resultado) {
+        resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR", "Eso no es un cofre."});
+}
+
+uint16_t Interactuable::danio_actual() const { return 0; }
+
+bool Interactuable::registrar_golpe(uint32_t) { return false; }
+
+std::optional<AnimalDTO> Interactuable::get_animal_dto() const { return std::nullopt; }
+
+bool Interactuable::responde_a_herramienta(TipoObjeto) const { return false; }

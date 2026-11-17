@@ -17,28 +17,39 @@ private:
     // Metodos auxiliares de envio
     void enviar_partidas(const std::vector<InfoPartida>& partidas);
     void enviar_jugadores(const std::vector<JugadorDTO>& jugadores);
-    void enviar_snapshot(const JuegoSnapshot& snapshot);
+    void enviar(const JuegoSnapshot& snapshot);
     void enviar_mapa(const MapaDatosDTO& mapa);
-    void enviar_cambio_mapa(const CambioMapaMensaje& mensaje);
-    void enviar_jugador_creado(const JugadorCreadoMensaje& jugador_creado_mensaje);
+    void enviar(const CambioMapaMensaje& mensaje);
+    void enviar(const JugadorCreadoMensaje& jugador_creado_mensaje);
     void enviar_enemigos(const std::vector<EnemigoDTO>& enemigos);
-    void enviar_mensaje_chat(const MensajeChat& mensaje);
+    void enviar(const MensajeChat& mensaje);
     void enviar_inventario_datos(const InventarioDTO& inventario);
-    void enviar_regalo_recibido(const RegaloRecibidoMensaje& mensaje);
-    void enviar_resultado_regalo(const ResultadoRegaloMensaje& mensaje);
-    void enviar_inventario_actualizado(const InventarioActualizadoMensaje& mensaje);
-    void enviar_cofre_abierto(const CofreAbiertoMensaje& mensaje);
-    void enviar_objeto_agregado(const ObjetoAgregadoMensaje& mensaje);
-    void enviar_objeto_eliminado(const ObjetoEliminadoMensaje& mensaje);
-    void enviar_objeto_actualizado(const ObjetoActualizadoMensaje& mensaje);
+    void enviar(const RegaloRecibidoMensaje& mensaje);
+    void enviar(const ResultadoRegaloMensaje& mensaje);
+    void enviar(const InventarioActualizadoMensaje& mensaje);
+    void enviar(const CofreAbiertoMensaje& mensaje);
+    void enviar(const ObjetoAgregadoMensaje& mensaje);
+    void enviar(const ObjetoEliminadoMensaje& mensaje);
+    void enviar(const ObjetoActualizadoMensaje& mensaje);
     void enviar_proyectiles(const std::vector<ProyectilDTO>& proyectiles);
     void enviar_animales(const std::vector<AnimalDTO>& animales);
-    void enviar_info_jugador(const InfoJugadorMensaje& mensaje);
-    void enviar_terreno_actualizado(const TerrenoActualizadoMensaje& mensaje);
-    void enviar_jugador_inconsciente(const JugadorInconscienteMensaje& mensaje);
-    void enviar_accion_realizada(const AccionRealizadaMensaje& mensaje);
-    void enviar_notificacion(const NotificacionMensaje& mensaje);
-    void enviar_fin_dia(const FinDiaMensaje& mensaje);
+    void enviar(const InfoJugadorMensaje& mensaje);
+    void enviar(const TerrenoActualizadoMensaje& mensaje);
+    void enviar(const JugadorInconscienteMensaje& mensaje);
+    void enviar(const AccionRealizadaMensaje& mensaje);
+    void enviar(const NotificacionMensaje& mensaje);
+    void enviar(const FinDiaMensaje& mensaje);
+
+    // Recibir acciones de juego
+    AccionCliente recibir_cuerpo_accion(OpcodeCS opcode);
+    AccionCliente recibir_iniciar_movimiento();
+    AccionCliente recibir_chat_privado();
+    AccionCliente recibir_ofrecer_regalo();
+    AccionCliente recibir_responder_regalo();
+    AccionCliente recibir_interactuar();
+    AccionCliente recibir_depositar_en_cofre();
+    AccionCliente recibir_retirar_de_cofre();
+    AccionCliente recibir_usar_objeto();
 
 public:
     explicit ProtocoloServidor(Socket&& socket);

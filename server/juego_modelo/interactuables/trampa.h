@@ -23,11 +23,8 @@ public:
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
     EstadoObjeto get_estado() const override;
-    bool esta_activa() const;
-    uint16_t get_danio() const;
-
-    // true si es la primera vez que esta activacion golpea a ese jugador
-    bool registrar_golpe(uint32_t id_jugador);
+    uint16_t danio_actual() const override;
+    bool registrar_golpe(uint32_t id_jugador) override;
 };
 
 #endif

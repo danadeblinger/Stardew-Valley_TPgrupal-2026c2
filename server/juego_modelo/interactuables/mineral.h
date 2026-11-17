@@ -20,6 +20,8 @@ public:
 
     bool debe_ser_eliminado() const override;
 
+    bool responde_a_herramienta(TipoObjeto herramienta) const override;
+
     EstadoObjeto get_estado() const override;
 };
 

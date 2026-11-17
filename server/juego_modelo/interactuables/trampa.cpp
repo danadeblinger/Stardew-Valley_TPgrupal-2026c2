@@ -34,8 +34,11 @@ EstadoObjeto Trampa::get_estado() const {
     return activa ? EstadoObjeto::ETAPA_1 : EstadoObjeto::ETAPA_0;
 }
 
-bool Trampa::esta_activa() const { return activa; }
 
-uint16_t Trampa::get_danio() const { return danio; }
+bool Trampa::registrar_golpe(uint32_t id_jugador) { 
+    return golpeados.insert(id_jugador).second; 
+}
 
-bool Trampa::registrar_golpe(uint32_t id_jugador) { return golpeados.insert(id_jugador).second; }
+uint16_t Trampa::danio_actual() const { 
+    return static_cast<uint16_t>(activa ? danio : 0); 
+}

@@ -221,3 +221,7 @@ EstadoObjeto Cultivo::get_estado() const {
 }
 
 bool Cultivo::debe_ser_eliminado() const { return cosechado; }
+
+bool Cultivo::responde_a_herramienta(TipoObjeto herramienta) const {
+    return herramienta == TipoObjeto::REGADERA && !esta_listo();
+}

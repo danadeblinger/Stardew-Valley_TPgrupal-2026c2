@@ -133,9 +133,9 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
 void Jugador::cambiar_mapa(const std::string& nuevo_mapa, const Posicion& nueva_posicion) {
     mapa_actual = nuevo_mapa;
     mover_a(nueva_posicion); 
-
 }
-const Casillero* Jugador::get_objeto_usado(uint8_t casillero) const {
+
+std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
     return inventario.obtener(casillero);
 }
 

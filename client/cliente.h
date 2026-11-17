@@ -10,6 +10,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
+#include <SDL2pp/SDLTTF.hh>
 #include <QApplication>
 
 #include "common/common_queue.h"
@@ -28,7 +29,7 @@ private:
     int qt_argc;
 
     SDL2pp::SDL sdl;
-
+    SDL2pp::SDLTTF ttf;
     QApplication qt;
 
     ProtocoloCliente protocolo;

@@ -15,8 +15,6 @@ class TraductorClick {
 private:
     std::uint8_t casillero_seleccionado;
 
-    SDL2pp::Point ultimo_mouse;
-
     std::uint16_t a_tile(int pixel_de_mundo) const;
 
 public:

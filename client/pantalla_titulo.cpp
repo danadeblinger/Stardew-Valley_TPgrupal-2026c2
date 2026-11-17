@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <utility>
 
-QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) {
+QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) const {
     QPixmap pixmap(ruta);
     if (pixmap.isNull())
         throw std::runtime_error("No se pudo cargar la imagen: " + ruta.toStdString());

@@ -60,7 +60,7 @@ private:
 
     TipoPantalla siguiente = TipoPantalla::NINGUNA;
 
-    static QPixmap cargar_pixmap(const QString& ruta);
+    QPixmap cargar_pixmap(const QString& ruta) const;
     Boton crear_boton(const QString& nombre);
     void actualizar_estado_boton(Boton& boton);
     void aplicar_fondo();

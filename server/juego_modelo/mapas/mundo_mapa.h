@@ -36,10 +36,6 @@ struct ConfigEnemigos {
 };
 */
 
-
-class Cofre;
-class Cultivo;
-class Npc;
 struct ItemSuelo {
     uint32_t id;
     TipoObjeto tipo;
@@ -94,10 +90,10 @@ private:
     void crear_enemigo(const SpawnEnemigo& spawn);
     void mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores);
 
-    void actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado);
-
-    void golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
-                               ResultadoAccionCliente& resultado);
+    void aplicar_danio_de_objetos(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+    
+    void golpear_jugadores_con(Interactuable& objeto, Jugadores& jugadores,
+        ResultadoAccionCliente& resultado);
 
     void crear_trampa(const SpawnTrampa& spawn);
 
@@ -122,7 +118,6 @@ private:
     void enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
                        ResultadoAccionCliente& resultado);
 
-    Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en(const Hitbox& zona);
 
     void agregar_enemigo(std::unique_ptr<Enemigo> enemigo);
@@ -144,8 +139,8 @@ public:
     void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                          ResultadoAccionCliente& resultado);
 
-    Cofre* get_cofre(uint32_t id);
-    Npc* get_npc(uint32_t id);
+    Interactuable* get_interactuable_por_id(uint32_t id);
+    Interactuable* interactuable_en_tile(uint16_t x_tile, uint16_t y_tile);
 
     bool animal_puede_ocupar(const Hitbox& hitbox) const;
 

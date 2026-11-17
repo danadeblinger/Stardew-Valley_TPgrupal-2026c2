@@ -210,7 +210,7 @@ void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
                            ResultadoAccionCliente& resultado) {
     actualizar_jugadores(delta_time, jugadores);
     actualizar_interactuables(delta_time, resultado);
-    actualizar_trampas(jugadores, resultado);
+    aplicar_danio_de_objetos(jugadores, resultado);
     actualizar_enemigos(delta_time, jugadores, resultado);
     actualizar_proyectiles(delta_time, jugadores, resultado);
     eliminar_enemigos_muertos();
@@ -595,12 +595,6 @@ Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
     return nullptr;
 }
 
-Cofre* MundoMapa::get_cofre(uint32_t id) {
-    return dynamic_cast<Cofre*>(get_interactuable_por_id(id));
-}
-
-Npc* MundoMapa::get_npc(uint32_t id) { return dynamic_cast<Npc*>(get_interactuable_por_id(id)); }
-
 void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
         interactuable->al_terminar_dia(resultado);
@@ -632,9 +626,9 @@ std::vector<ProyectilDTO> MundoMapa::get_proyectiles_dto() const {
 std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
     std::vector<AnimalDTO> dtos;
     for (const auto& [id, interactuable]: interactuables) {
-        const Animal* animal = dynamic_cast<const Animal*>(interactuable.get());
-        if (animal != nullptr) {
-            dtos.push_back(animal->get_dto());
+        const std::optional<AnimalDTO> animal = interactuable->get_animal_dto();
+        if (animal) {
+            dtos.push_back(*animal);
         }
     }
     return dtos;
@@ -679,23 +673,22 @@ void MundoMapa::avisar_muerte_a_pareja(const Enemigo& caido) {
     }
 }
 
-void MundoMapa::actualizar_trampas(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
+void MundoMapa::aplicar_danio_de_objetos(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
-        Trampa* trampa = dynamic_cast<Trampa*>(interactuable.get());
-        if (trampa != nullptr && trampa->esta_activa()) {
-            golpear_jugadores_con(*trampa, jugadores, resultado);
+        if (interactuable->danio_actual() > 0) {
+            golpear_jugadores_con(*interactuable, jugadores, resultado);
         }
     }
 }
 
-void MundoMapa::golpear_jugadores_con(Trampa& trampa, Jugadores& jugadores,
-                                      ResultadoAccionCliente& resultado) {
+void MundoMapa::golpear_jugadores_con(Interactuable& objeto, Jugadores& jugadores,
+    ResultadoAccionCliente& resultado) {
     for (auto& [id, jugador]: jugadores) {
-        const bool esta_en_la_zona = jugador.get_mapa() == mapa.get_nombre() &&
-                                     !jugador.esta_inconsciente() &&
-                                    trampa.get_hitbox().contiene(jugador.get_hitbox().get_centro());;
-        if (esta_en_la_zona && trampa.registrar_golpe(id)) {
-            jugador.recibir_danio(trampa.get_danio());
+        const bool esta_en_la_zona =
+            jugador.get_mapa() == mapa.obtener_nombre() && !jugador.esta_inconsciente() &&
+            objeto.get_hitbox().contiene(jugador.get_hitbox().get_centro());
+        if (esta_en_la_zona && objeto.registrar_golpe(id)) {
+            jugador.recibir_danio(objeto.danio_actual());
             enviar_accion(id, AccionAnimada::RECIBIR_GOLPE, jugador.get_direccion(), resultado);
         }
     }
@@ -728,4 +721,11 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
                                                 pos.get_y(), interactuable->get_estado()});
     }
     return objetos;
+}
+
+Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
+    const Hitbox zona(Posicion
+        (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
+        TAMANIO_TILE, TAMANIO_TILE);
+    return interactuable_en(zona);
 }

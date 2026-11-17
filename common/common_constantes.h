@@ -3,9 +3,9 @@
 
 #include <cstdint>
 
-#define TAMANIO_TILE 16
+// Enums 
 
-enum class Calidad : uint8_t { BASE, BUENO, EXCELENTE, INCREIBLE, PERFECTA };
+enum class Calidad : std::uint8_t { BASE, BUENO, EXCELENTE, INCREIBLE, PERFECTA };
 
 enum class TipoObjeto : std::uint8_t {
     NINGUNO = 0x00,
@@ -26,6 +26,8 @@ enum class TipoObjeto : std::uint8_t {
     CALABAZA = 0x0C,
     LECHE = 0x0D,
     HUEVO = 0x0E,
+
+    MONEDA_ORO = 0x0F,
 
     SEMILLA_FRUTILLA = 0x10,
     SEMILLA_CEBOLLA_VERDEO = 0x11,
@@ -48,8 +50,6 @@ enum class TipoObjeto : std::uint8_t {
     VACA = 0x30,
     GALLINA = 0x31,
 
-    MONEDA_ORO = 0x0F,
-
     TRAMPA_PINCHES = 0x50,
     TRAMPA_LANZALLAMAS = 0x51,
     COFRE_MAZMORRA = 0x52,
@@ -63,7 +63,7 @@ enum class TipoEnemigo : std::uint8_t {
     CALAVERA = 0x04,
 };
 
-enum class CategoriaObjeto : uint8_t {
+enum class CategoriaObjeto : std::uint8_t {
     HERRAMIENTA,
     MINERAL,
     PRODUCTO_GRANJA,
@@ -72,7 +72,7 @@ enum class CategoriaObjeto : uint8_t {
     MUEBLE
 };
 
-enum class EstadoObjeto : uint8_t {
+enum class EstadoObjeto : std::uint8_t {
     ETAPA_0,
     ETAPA_1,
     ETAPA_2,
@@ -94,99 +94,122 @@ enum class AccionAnimada : uint8_t {
     MORIR
 };
 
-
 enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LISTA };
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
 
+// Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
-constexpr int ARGC_CLIENTE = 1;
-constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256;  // limite cola de acciones
+constexpr int CLIENTE_ARGC = 3;
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
+constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
 constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
+constexpr float FACTOR_COORDENADA_RED = 100.0F;
+
+
+// Tiempo
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
 constexpr float SEGUNDOS_POR_TICK = 1.0F / TICKS_POR_SEGUNDO;
 constexpr unsigned int FRAMES_POR_SEGUNDO = 60;
 constexpr float SEGUNDOS_POR_FRAME = 1.0F / FRAMES_POR_SEGUNDO;
 constexpr std::uint64_t MAX_ACTUALIZACIONES_POR_TICK = 5;
 constexpr float DISTANCIA_MAXIMA_REGALO = 2 * TAMANIO_TILE;
-constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
-constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
 constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;
 constexpr uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
 constexpr uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
-
-constexpr uint32_t INICIO_ID_NPC = 1000;
-constexpr uint32_t INICIO_ID_CULTIVO = 10000;
-constexpr uint32_t INICIO_ID_COFRE = 20000;
-constexpr uint32_t INICIO_ID_ENEMIGO = 30000;
-constexpr uint32_t INICIO_ID_ITEM = 40000;
-constexpr uint32_t INICIO_ID_ANIMAL = 60000;
-
-constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
-
-
-constexpr const char* RUTA_CONFIG_TILES = "common/config";
-
 constexpr float SEGUNDOS_POR_MIN = 60;
 constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
 
+// Rutas
+constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
+constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
+constexpr const char* RUTA_CONFIG_TILES = "common/config";
+constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
+constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
+constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
+constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
+constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr const char* RUTA_CONFIG_TILES = "common/config";
+
+// Mundo
+constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;
 constexpr std::uint8_t CASILLERO_INICIAL_ESPADA = 3;
-constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
-constexpr float DURACION_FRAME_ANIMACION = 0.1F;  // segundos que dura cada frame de una animacion
+constexpr std::uint32_t INICIO_ID_TRAMPA = 50000;
+constexpr std::uint32_t INICIO_ID_NPC = 1000;
+constexpr std::uint32_t INICIO_ID_CULTIVO = 10000;
+constexpr std::uint32_t INICIO_ID_COFRE = 20000;
+constexpr std::uint32_t INICIO_ID_ENEMIGO = 30000;
+constexpr std::uint32_t INICIO_ID_ITEM = 40000;
+constexpr std::uint32_t INICIO_ID_ANIMAL = 60000;
 
-// dinero y recompensas
+// Jugador
+constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
+constexpr std::uint8_t INVENTARIO_COFRE_CAPACIDAD = 30;
+constexpr std::uint8_t APILAMIENTO_MAXIMO = 50;
+constexpr float COOLDOWN_JUGADOR = 0.4F;
+constexpr float RANGO_ACCION_JUGADOR = 24.0F;
+constexpr float ANCHO_HITBOX_JUGADOR = 12.0F;
+constexpr float ALTO_HITBOX_JUGADOR = 14.0F;
+constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
+constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
+constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
+constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
+
+// Cultivos y animales
+constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0F;  // 3 minutos
+constexpr float VELOCIDAD_VACA = 12;
+constexpr float VELOCIDAD_GALLINA = 20;
+constexpr std::uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
+constexpr std::uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
+constexpr int TIEMPO_MIN_HASTA_CAMBIAR_ACCION = 2;
+constexpr int TIEMPO_MAX_HASTA_CAMBIAR_ACCION = 5;
+
+// Enemigos y drops
 constexpr int ORO_DROP_MINIMO = 5;
 constexpr int ORO_DROP_MAXIMO = 20;
 constexpr int PROBABILIDAD_ORO_ESQUELETO = 40;
 constexpr int PROBABILIDAD_ORO_ORCO = 50;
 constexpr int PROBABILIDAD_ORO_VAMPIRO = 70;
 constexpr int PROBABILIDAD_PLATA_ORCO = 20;
+
+constexpr float SEGUNDOS_REVIVIR_ESQUELETO = 60;
 constexpr float SEGUNDOS_REVIVIR_VAMPIRO = 25;
+constexpr float RADIO_DETECCION_SANGRE = 100;
+constexpr std::uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
+constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
+constexpr float TAMANIO_LLAMA = 7.0F;
+constexpr float VIDA_LLAMA_SEGUNDOS = 4.0F;
 
-// sprites
-constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
-constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
-constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
-constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown del jugador
-constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
-constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
+constexpr float LADO_HITBOX_ITEM = 10.0F;
+constexpr float ANCHO_HITBOX_ESQUELETO = 12.0F;
+constexpr float ALTO_HITBOX_ESQUELETO = 18.0F;
+constexpr float ANCHO_HITBOX_ORCO = 16.0F;
+constexpr float ALTO_HITBOX_ORCO = 20.0F;
+constexpr float ANCHO_HITBOX_VAMPIRO = 14.0F;
+constexpr float ALTO_HITBOX_VAMPIRO = 20.0F;
+constexpr float ANCHO_HITBOX_CALAVERA = 14.0F;
+constexpr float ALTO_HITBOX_CALAVERA = 14.0F;
+constexpr float VELOCIDAD_CALAVERA = 0.0F;  // no camina
+constexpr float RANGO_ACCION_CALAVERA = 2.0F;
+constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llamas
+constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
+constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
 
+
+// Cliente / sprites
+constexpr float DURACION_FRAME_ANIMACION = 0.1F;
+constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown
 constexpr const char* CAPA_CUERPO = "base";
 constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
+constexpr int ANCHO_BARRA_MAXIMA = 150;
 
-constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
-
-constexpr uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
-constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
-
-constexpr uint32_t INICIO_ID_TRAMPA = 50000;
-
-#define INVENTARIO_JUGADOR_CAPACIDAD 9
-#define INVENTARIO_COFRE_CAPACIDAD 30
-#define APILAMIENTO_MAXIMO 50
-#define COOLDOWN_JUGADOR 0.4F
-#define RANGO_ACCION_JUGADOR 24
-#define ANCHO_HITBOX_JUGADOR 12
-#define ALTO_HITBOX_JUGADOR 14
-#define SEGUNDOS_REVIVIR_ESQUELETO 60
-#define TAMANIO_LLAMA 7.0F
-#define VIDA_LLAMA_SEGUNDOS 4
-#define RADIO_DETECCION_SANGRE 100
-#define LADO_HITBOX_ITEM 10
-#define ANCHO_BARRA_MAXIMA 150
-#define TIEMPO_MIN_HASTA_CAMBIAR_ACCION 2
-#define TIEMPO_MAX_HASTA_CAMBIAR_ACCION 5
-#define CLIENTE_ARGC 3
-
-// float hora = HORA_INICIO_DIA + (tiempo_dia / SEGUNDOS_POR_DIA) * HORAS_POR_DIA;
 #endif

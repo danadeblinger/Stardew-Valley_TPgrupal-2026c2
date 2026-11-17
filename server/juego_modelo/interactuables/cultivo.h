@@ -49,6 +49,7 @@ public:
     bool regar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     bool necesita_riego() const;
     bool esta_listo() const;
+    bool responde_a_herramienta(TipoObjeto herramienta) const override;
     EstadoObjeto get_estado() const override;
 };
 

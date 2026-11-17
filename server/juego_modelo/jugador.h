@@ -42,7 +42,7 @@ public:
     std::optional<Casillero> retirar_objeto(uint8_t casillero, uint8_t cantidad);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
     bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
-    const Casillero* get_objeto_usado(uint8_t casillero) const;
+    std::optional<Casillero> get_objeto_usado(uint8_t casillero) const;
 
     void usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, uint16_t tile_y,
                           MundoMapa& mundo, ResultadoAccionCliente& resultado);
