@@ -55,10 +55,15 @@ public:
     virtual void entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
         ResultadoAccionCliente& resultado);
     virtual uint16_t danio_actual() const;
+    
     // true si es la primera vez que este objeto golpea al jugador
     virtual bool registrar_golpe(uint32_t id_jugador);
     virtual std::optional<AnimalDTO> get_animal_dto() const;
     virtual EstadoObjeto get_estado() const;
+
+    // true si este objeto se ve afectado por la herramienta que el jugador tiene en la mano
+    // y si es false, significa interactuar, es decir, abrir, hablar, cosechar
+    virtual bool responde_a_herramienta(TipoObjeto herramienta) const;
 
     Interactuable(const Interactuable&) = delete;
     Interactuable& operator=(const Interactuable&) = delete;

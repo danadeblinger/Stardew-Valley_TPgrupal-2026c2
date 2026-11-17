@@ -133,6 +133,7 @@ public:
                          ResultadoAccionCliente& resultado);
 
     Interactuable* get_interactuable_por_id(uint32_t id);
+    Interactuable* interactuable_en_tile(uint16_t x_tile, uint16_t y_tile);
 
     bool animal_puede_ocupar(const Hitbox& hitbox) const;
 

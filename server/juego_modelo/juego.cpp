@@ -343,48 +343,54 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
     return resultado;
 }
 
-
-ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile, uint16_t y_tile) {
+// Modularizar
+ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero,
+    uint16_t x_tile, uint16_t y_tile) {
     ResultadoAccionCliente resultado;
     const auto it = jugadores.find(id_jugador);
     if (it == jugadores.end()) {
         return resultado;
     }
+    
     Jugador& jugador = it->second;
     const auto it_mundo = mundos_activos.find(jugador.get_mapa());
     if (it_mundo == mundos_activos.end() || jugador.esta_inconsciente()) {
         return resultado;
     }
+    
+    MundoMapa& mundo = it_mundo->second;
     const std::optional<Casillero> slot = jugador.get_objeto_usado(casillero);
-    // Si el casillero esta vacio, el clic izquierdo sirve para cosechar.
-    if (!slot) {
-        it_mundo->second.interactuar_con(jugador, x_tile, y_tile, resultado);
+    const TipoObjeto en_mano = slot ? slot->objeto : TipoObjeto::NINGUNO;
+
+    // Si hay un objeto en el tile y lo que tengo en la mano no es lo que lo afecta:
+    const Interactuable* objetivo = mundo.interactuable_en_tile(x_tile, y_tile);
+    if (objetivo != nullptr && !objetivo->responde_a_herramienta(en_mano)) {
+        mundo.interactuar_con(jugador, x_tile, y_tile, resultado);
         return resultado;
     }
-    const Herramienta* herramienta = registro_objetos.get_herramienta(slot->objeto);
-    if (herramienta == nullptr) {
-        switch (slot->objeto) {
-            case TipoObjeto::SEMILLA_FRUTILLA:
-            case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            case TipoObjeto::SEMILLA_PAPA:
-            case TipoObjeto::SEMILLA_CALABAZA:
-                it_mundo->second.plantar_en(
-                        jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
-                return resultado;
 
-            default:
-                resultado.a_jugador(
-                        id_jugador,
-                        MensajeChat{TipoChat::ERROR, "ERROR",
-                                    "Ese objeto no se puede usar aca."});
-                return resultado;
-        }
+    // si tengo la mano vacía y nada con qué interactuar no pasa nada
+    if (!slot) {
+        return resultado;
     }
-    jugador.usar_herramienta(*herramienta, x_tile, y_tile, it_mundo->second, resultado);
 
-    return resultado;
+    const Herramienta* herramienta = registro_objetos.get_herramienta(slot->objeto);
+    if (herramienta != nullptr) {
+        jugador.usar_herramienta(*herramienta, x_tile, y_tile, mundo, resultado);
+        return resultado;
+    }
+
+    switch (slot->objeto) {
+        case TipoObjeto::SEMILLA_FRUTILLA:
+        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
+        case TipoObjeto::SEMILLA_PAPA:
+        case TipoObjeto::SEMILLA_CALABAZA:
+            mundo.plantar_en(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
+            return resultado;
+        default:
+            return resultado;  // cualquier otro objeto en la mano no tiene acción
+    }
 }
-
 
 ResultadoAccionCliente Juego::depositar_en_cofre(uint32_t id_jugador, uint32_t id_cofre,
     uint8_t casillero, uint8_t cantidad) {

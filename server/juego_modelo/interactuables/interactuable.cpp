@@ -44,3 +44,5 @@ uint16_t Interactuable::danio_actual() const { return 0; }
 bool Interactuable::registrar_golpe(uint32_t) { return false; }
 
 std::optional<AnimalDTO> Interactuable::get_animal_dto() const { return std::nullopt; }
+
+bool Interactuable::responde_a_herramienta(TipoObjeto) const { return false; }

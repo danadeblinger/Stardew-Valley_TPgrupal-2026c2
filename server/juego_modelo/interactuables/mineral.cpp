@@ -44,3 +44,7 @@ bool Mineral::picar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 }
 
 bool Mineral::debe_ser_eliminado() const { return roto; }
+
+bool Mineral::responde_a_herramienta(TipoObjeto herramienta) const {
+    return herramienta == TipoObjeto::PICO;
+}

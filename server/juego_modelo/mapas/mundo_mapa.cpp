@@ -712,3 +712,10 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
     }
     return objetos;
 }
+
+Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
+    const Hitbox zona(Posicion
+        (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
+        TAMANIO_TILE, TAMANIO_TILE);
+    return interactuable_en(zona);
+}
