@@ -18,6 +18,7 @@
 #include "client/sprites/renderizador_objetos.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
+#include "panel_fin_dia.h"
 
 #include "hud_oro.h"
 #include "pantalla.h"
@@ -42,6 +43,7 @@ private:
 
     HudOro hud_oro;
     PanelChat panel_chat;
+    PanelFinDia panel_fin_dia;
 
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;

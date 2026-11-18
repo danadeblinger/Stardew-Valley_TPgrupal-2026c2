@@ -24,6 +24,7 @@ PantallaJuego::PantallaJuego():
     objetos(renderizador),
     hud_oro(renderizador),
     panel_chat(renderizador),
+    panel_fin_dia(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
     fin_de_dia(false),
@@ -79,14 +80,17 @@ void PantallaJuego::procesar_eventos() {
             siguiente = TipoPantalla::SALIR;
             return;
         }
+        if (fin_de_dia) {
+            if (const std::optional<AccionCliente> accion = panel_fin_dia.procesar_evento(evento)) {
+                acciones_pendientes.push_back(*accion);
+            }
+            continue;
+        }
         if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
             acciones_pendientes.push_back(*accion);
         }
         if (const std::optional<AccionCliente> accion = traductor.traducir(evento, get_camara())) {
             acciones_pendientes.push_back(*accion);
-        }
-        if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_RETURN && fin_de_dia) {
-            acciones_pendientes.push_back(ConfirmarFinDiaMensaje{});
         }
         seleccionar_slot(traductor.get_casillero());
     }
@@ -137,12 +141,14 @@ void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
 
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
-    std::cerr << motivo << '\n';
+    teclas.reiniciar(); 
+    panel_fin_dia.mostrar(motivo);
 }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
     if (dia_actual != 0 && dia > dia_actual) {
         fin_de_dia = false;
+        panel_fin_dia.ocultar();
     }
 
     dia_actual = dia;
@@ -165,6 +171,7 @@ void PantallaJuego::dibujar_fin_de_dia() {
     renderizador.Copy(textura_reloj_arena, SDL2pp::NullOpt,
                       SDL2pp::Rect((ventana.x - icono.x * 2) / 2, (ventana.y - icono.y * 2) / 2,
                                    icono.x * 2, icono.y * 2));
+    panel_fin_dia.dibujar();
 }
 
 // La cámara centra al jugador local en la ventana sin salirse del mapa

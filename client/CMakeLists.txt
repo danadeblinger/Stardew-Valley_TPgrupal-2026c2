@@ -3,6 +3,7 @@ target_sources(taller_client
     cliente.cpp
     hud_oro.cpp
     main.cpp
+    panel_fin_dia.cpp
     pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
@@ -10,6 +11,7 @@ target_sources(taller_client
     PUBLIC
     cliente.h
     hud_oro.h
+    panel_fin_dia.h
     pantalla.h
     pantalla_titulo.h
     pantalla_juego.h
