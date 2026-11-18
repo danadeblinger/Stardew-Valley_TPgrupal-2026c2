@@ -214,3 +214,34 @@ colisiona = true
 ancho_tile = 10
 alto_tile = 11
 offset_y =  -10
+
+[[decoracion_ambiente]]
+id = 33
+imagen = "client/Assets/Decoraciones_ambiente/cama_1.png"
+colisiona = true
+ancho_tile = 2
+alto_tile = 4
+offset_y= -3
+
+[[decoracion_ambiente]]
+id = 34
+imagen = "client/Assets/Decoraciones_ambiente/cama_2.png"
+colisiona = false
+ancho_tile = 2
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 35
+imagen = "client/Assets/Decoraciones_ambiente/cabana_1.png"
+colisiona = true
+ancho_tile = 5
+alto_tile = 6
+offset_y= -5
+
+[[decoracion_ambiente]]
+id = 36
+imagen = "client/Assets/Decoraciones_ambiente/cabana_2.png"
+colisiona = true
+ancho_tile = 5
+alto_tile = 1
