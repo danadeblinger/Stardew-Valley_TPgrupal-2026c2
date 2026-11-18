@@ -1,6 +1,8 @@
 #ifndef COMMON_CONSTANTES_H
 #define COMMON_CONSTANTES_H
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
 
 // Enums 
@@ -104,6 +106,29 @@ enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LIST
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
 
+// Ventana
+constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
+constexpr int ANCHO_VENTANA = 768;
+constexpr int ALTO_VENTANA = 512;
+
+// Transparecia y colores (R, G, B)
+constexpr std::uint8_t ALPHA_FONDO_CHAT = 185;
+constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
+#define COLOR_DORADO 255, 215, 0
+#define COLOR_CHAT_PRIVADO 255, 150, 255
+#define COLOR_CHAT_NPC 255, 220, 100
+#define COLOR_CHAT_ERROR 255, 90, 90
+#define COLOR_CHAT_SISTEMA 130, 200, 255
+#define COLOR_MADERA_OSCURA 105, 65, 35
+#define COLOR_MADERA_CLARA 225, 185, 125
+#define COLOR_CASILLERO 205, 157, 100
+#define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
+#define COLOR_BARRA_VIDA 200, 30, 30
+#define COLOR_BARRA_ENERGIA 230, 200, 30
+#define COLOR_LLAMA_AZUL 60, 120, 255
+#define COLOR_LLAMA_VERDE 60, 220, 90
+#define COLOR_HUEVO 245, 235, 210
+
 // Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
@@ -181,6 +206,17 @@ constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 
+// Pantalla de fin de día
+constexpr int FIN_DIA_TAMANIO_FUENTE = 22;
+constexpr int FIN_DIA_ANCHO_MAXIMO_TEXTO = 600;
+constexpr int FIN_DIA_ANCHO_BOTON = 140;
+constexpr int FIN_DIA_ALTO_BOTON = 48;
+constexpr int FIN_DIA_DISTANCIA_AL_CENTRO = 80;
+constexpr int ESCALA_ICONO_RELOJ_ARENA = 2;
+constexpr const char* FIN_DIA_TEXTO_OK = "OK";
+constexpr const char* FIN_DIA_TEXTO_ESPERA = "Esperando a los demás jugadores...";
+constexpr const char* FIN_DIA_TEXTO_POR_DEFECTO = "El día terminó.";
+
 // Cultivos y animales
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;
@@ -220,14 +256,53 @@ constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llam
 constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
 constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
 
+// HUD
+constexpr int HUD_ORO_POSICION_X = 10;
+constexpr int HUD_ORO_POSICION_Y = 42;
+constexpr int HUD_ORO_LADO_ICONO = 20;
+constexpr int HUD_ORO_SEPARACION = 6;
+constexpr int HUD_ORO_TAMANIO_FUENTE = 20;
+constexpr int BARRA_X = 10;
+constexpr int BARRA_VIDA_Y = 10;
+constexpr int BARRA_ENERGIA_Y = 26;
+constexpr int BARRA_ALTO = 12;
+constexpr int INVENTARIO_TAMANIO_CASILLERO = 48;
+constexpr int INVENTARIO_SEPARACION = 4;
+constexpr int INVENTARIO_MARGEN = 8;
+constexpr int INVENTARIO_RELLENO_ICONO = 8;
+constexpr int INVENTARIO_LADO_ICONO = 32;
+constexpr int LADO_PROYECTIL_PANTALLA = 14;
 
-// Cliente / sprites
+// Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
-constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown
+constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s
 constexpr const char* CAPA_CUERPO = "base";
 constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
+constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO; 
+constexpr int FRAMES_POR_ANIMACION = 4;
+constexpr float DURACION_FRAME_OBJETO = 0.1F;
+constexpr float DURACION_FRAME_DECORACION = 0.15F;
+constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
+constexpr int FRAMES_MONEDA = 3; 
+constexpr float DURACION_FRAME_MONEDA = 0.15F;
+constexpr int LADO_ITEM_PANTALLA = 20; 
+constexpr int ANCHO_SPRITE_NPC = 16; 
+constexpr int ALTO_SPRITE_NPC = 32;
+constexpr int ANCHO_SPRITE_CULTIVO = 16;
+constexpr int ALTO_SPRITE_CULTIVO = 32;
+constexpr int ETAPAS_CULTIVO_COMUN = 6;
+constexpr int ETAPAS_PAPA = 7;
+constexpr int GEMA_X = 97;
+constexpr int GEMA_LADO = 10;
+constexpr int GEMA_Y_PLATA = 27;
+constexpr int GEMA_Y_CARBON = 54;
+constexpr int GEMA_Y_LAPISLAZULI = 81;
+constexpr int GEMA_Y_ORO = 108;
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_COFRE{1, 0, 3, 2};
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_PINCHES{2, 3, 1, 0};
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_LANZALLAMAS{0, 1, 2, 3};
 
 // Chat
 constexpr char PREFIJO_COMANDO_CHAT = '/';
@@ -241,5 +316,30 @@ constexpr const char* MSG_USO_VENDER = "Uso: /vender <item> <cantidad>  (por ej 
 constexpr const char* MSG_COMANDO_DESCONOCIDO = "Comando desconocido. Probá con /consultar_catalogo, /comprar o /vender";
 constexpr std::uint8_t CANTIDAD_POR_DEFECTO = 1;
 constexpr const char* PREFIJO_ORBE = "orbe_";
+constexpr int CHAT_TAMANIO_FUENTE = 16;
+constexpr int CHAT_ALTO_LINEA = 18;
+constexpr int CHAT_MARGEN = 10;
+constexpr int CHAT_RELLENO_FONDO = 4;
+constexpr int CHAT_ANCHO_PANEL = 480;
+constexpr int CHAT_ALTURA_BASE = 80; 
+constexpr std::size_t CHAT_MAX_LINEAS_VISIBLES = 8;
+constexpr std::size_t CHAT_MAX_LINEAS_GUARDADAS = 50;
+constexpr std::size_t CHAT_MAX_CARACTERES_LINEA = 60;
+constexpr std::size_t CHAT_MAX_CARACTERES_ENTRADA = 90;
+constexpr float CHAT_SEGUNDOS_VISIBLE = 10.0F;
+constexpr const char* CHAT_PREFIJO_ENTRADA = "> ";
+constexpr const char* CHAT_CURSOR = "_";
+constexpr unsigned char UTF8_MASCARA_BYTE = 0xC0;
+constexpr unsigned char UTF8_BYTE_CONTINUACION = 0x80;
+
+// Reglas del jugador (Server)
+constexpr int PROPORCION_ENERGIA_BAJA = 10; 
+constexpr int PROPORCION_VIDA_GRAVE = 5;
+constexpr int DIVISOR_DANIO_VIDA_GRAVE = 2;
+constexpr int DIVISOR_VELOCIDAD_ENERGIA_BAJA = 2;
+constexpr int DIVISOR_RECUPERACION_INCONSCIENTE = 2;
+constexpr float SEGUNDOS_POR_ENERGIA_DEFENSA = 1.0F;
+constexpr std::uint16_t COSTO_ENERGIA_DEFENSA = 1;
+constexpr float DISTANCIA_INICIAL_OBJETIVO = 100000.0F;
 
 #endif

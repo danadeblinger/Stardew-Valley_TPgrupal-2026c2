@@ -15,10 +15,6 @@
 // No decide nada del juego, solo traduce ids a imagenes y las ubica en la pantalla
 class RenderizadorMapa {
 private:
-    static constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO;
-    static constexpr int FRAMES_DECORACION = 4;
-    static constexpr float DURACION_FRAME_DECORACION = 0.15F;
-
     SDL2pp::Renderer& renderizador;
     CatalogoTiles catalogo;
     std::map<std::string, SDL2pp::Texture> texturas;  // la clave es la ruta de la imagen

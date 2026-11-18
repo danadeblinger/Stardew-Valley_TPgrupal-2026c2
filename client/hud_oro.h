@@ -10,12 +10,6 @@
 // y el texto se vuelve a renderizar solo cuando el oro cambia
 class HudOro {
 private:
-    static constexpr int POSICION_X = 10;
-    static constexpr int POSICION_Y = 42;
-    static constexpr int LADO_ICONO = 20;
-    static constexpr int SEPARACION = 6;
-    static constexpr int TAMANIO_FUENTE = 20;
-
     SDL2pp::Renderer& renderizador;
     SDL2pp::Texture icono;
     SDL2pp::Font fuente;

@@ -17,19 +17,6 @@
 // Muestra las ultimas lineas de chat y maneja la barra donde se escribe.
 class PanelChat {
 private:
-    static constexpr int TAMANIO_FUENTE = 16;
-    static constexpr int ALTO_LINEA = 18;
-    static constexpr int MARGEN = 10;
-    static constexpr int ANCHO_PANEL = 480;
-    static constexpr int ALTURA_BASE = 80;  // distancia al borde de abajo, para no tapar el inventario
-    static constexpr std::size_t MAX_LINEAS_VISIBLES = 8;
-    static constexpr std::size_t MAX_LINEAS_GUARDADAS = 50;
-    static constexpr std::size_t MAX_CARACTERES_LINEA = 60;
-    static constexpr std::size_t MAX_CARACTERES_ENTRADA = 90;
-    static constexpr float SEGUNDOS_VISIBLE = 10.0F;
-    static constexpr unsigned char MASCARA_UTF8 = 0xC0;
-    static constexpr unsigned char CONTINUACION_UTF8 = 0x80;
-
     struct LineaChat {
         SDL2pp::Texture textura;
         float segundos_restantes;

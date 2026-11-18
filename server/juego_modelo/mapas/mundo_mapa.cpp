@@ -309,7 +309,7 @@ void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
 
 Jugador* MundoMapa::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
     Jugador* elegido = nullptr;
-    float menor_distancia = 100000;
+    float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
 
     for (auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() != mapa.get_nombre() || jugador.esta_inconsciente()) {

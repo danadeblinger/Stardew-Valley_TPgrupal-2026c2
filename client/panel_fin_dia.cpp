@@ -7,13 +7,13 @@
 
 PanelFinDia::PanelFinDia(SDL2pp::Renderer& renderizador):
     renderizador(renderizador),
-    fuente(RUTA_FUENTE, TAMANIO_FUENTE),
-    texto_ok(crear_texto("OK")),
-    texto_espera(crear_texto("Esperando a los demás jugadores...")),
+    fuente(RUTA_FUENTE, FIN_DIA_TAMANIO_FUENTE),
+    texto_ok(crear_texto(FIN_DIA_TEXTO_OK)),
+    texto_espera(crear_texto(FIN_DIA_TEXTO_ESPERA)),
     visible(false),
     confirmado(false) {}
 
-// corta por palabras para que cada linea entre en ANCHO_MAXIMO_TEXTO pixeles
+// corta por palabras para que cada linea entre en FIN_DIA_ANCHO_MAXIMO_TEXTO pixeles
 // puede ser q haya otra manera, pero no se me ocurrio
 std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& contenido) const {
     std::vector<std::string> lineas;
@@ -23,7 +23,7 @@ std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& conten
 
     while (palabras >> palabra) {
         const std::string candidata = actual.empty() ? palabra : actual + " " + palabra;
-        if (!actual.empty() && fuente.GetSizeUTF8(candidata).x > ANCHO_MAXIMO_TEXTO) {
+        if (!actual.empty() && fuente.GetSizeUTF8(candidata).x > FIN_DIA_ANCHO_MAXIMO_TEXTO) {
             lineas.push_back(actual);
             actual = palabra;
         } else {
@@ -40,7 +40,7 @@ std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& conten
 // una textura con todas las lineas una abajo de otra
 SDL2pp::Texture PanelFinDia::crear_texto(const std::string& contenido) {
     
-    const SDL2pp::Color blanco(255, 255, 255, 255);
+    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
     const std::vector<std::string> lineas = cortar_en_lineas(contenido);
     const int alto_linea = fuente.GetLineSkip();
     
@@ -74,7 +74,7 @@ SDL2pp::Texture PanelFinDia::crear_texto(const std::string& contenido) {
 void PanelFinDia::mostrar(const std::string& motivo) {
     visible = true;
     confirmado = false;
-    texto_motivo.emplace(crear_texto(motivo.empty() ? "El día terminó." : motivo));
+    texto_motivo.emplace(crear_texto(motivo.empty() ? FIN_DIA_TEXTO_POR_DEFECTO : motivo));
 }
 
 void PanelFinDia::ocultar() {
@@ -84,9 +84,11 @@ void PanelFinDia::ocultar() {
 
 SDL2pp::Rect PanelFinDia::rect_boton() const {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-    return SDL2pp::Rect(ventana.x / 2 - ANCHO_BOTON / 2,
-        ventana.y / 2 + DISTANCIA_AL_CENTRO - ALTO_BOTON / 2, ANCHO_BOTON, ALTO_BOTON);
+    return SDL2pp::Rect(ventana.x / 2 - FIN_DIA_ANCHO_BOTON / 2,
+        ventana.y / 2 + FIN_DIA_DISTANCIA_AL_CENTRO - FIN_DIA_ALTO_BOTON / 2,
+        FIN_DIA_ANCHO_BOTON, FIN_DIA_ALTO_BOTON);
 }
+
 
 std::optional<AccionCliente> PanelFinDia::procesar_evento(const SDL_Event& evento) {
     
@@ -97,11 +99,11 @@ std::optional<AccionCliente> PanelFinDia::procesar_evento(const SDL_Event& event
     const bool apreto_enter = evento.type == SDL_KEYDOWN && !evento.key.repeat &&
         evento.key.keysym.sym == SDLK_RETURN;
     
-        const bool hizo_click = evento.type == SDL_MOUSEBUTTONDOWN &&
+    const bool hizo_click = evento.type == SDL_MOUSEBUTTONDOWN &&
         evento.button.button == SDL_BUTTON_LEFT &&
         rect_boton().Contains(SDL2pp::Point(evento.button.x, evento.button.y));
     
-        if (!apreto_enter && !hizo_click) {
+    if (!apreto_enter && !hizo_click) {
         return std::nullopt;
     }
     
@@ -127,18 +129,18 @@ void PanelFinDia::dibujar() {
     
     if (texto_motivo) {
         dibujar_centrado(*texto_motivo, centro_x,
-            centro_y - DISTANCIA_AL_CENTRO - texto_motivo->GetSize().y / 2);
+            centro_y - FIN_DIA_DISTANCIA_AL_CENTRO - texto_motivo->GetSize().y / 2);
     }
 
     if (confirmado) {
-        dibujar_centrado(texto_espera, centro_x, centro_y + DISTANCIA_AL_CENTRO);
+        dibujar_centrado(texto_espera, centro_x, centro_y + FIN_DIA_DISTANCIA_AL_CENTRO);
         return;
     }
     
     const SDL2pp::Rect boton = rect_boton();
-    renderizador.SetDrawColor(105, 65, 35, 255);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
     renderizador.FillRect(boton);
-    renderizador.SetDrawColor(225, 185, 125, 255);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
     renderizador.DrawRect(boton);
     dibujar_centrado(texto_ok, boton.x + boton.w / 2, boton.y + boton.h / 2);
 }

@@ -11,6 +11,7 @@
 
 #include "pantalla_juego.h"
 #include "pantalla_titulo.h"
+#include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
@@ -49,7 +50,7 @@ void Cliente::bucle_principal() {
     cambiar_pantalla(TipoPantalla::TITULO);
 
     const Duracion delta =
-            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(1.0 / FPS));
+            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(1.0 / FRAMES_POR_SEGUNDO));
 
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();

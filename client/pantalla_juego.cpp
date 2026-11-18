@@ -169,17 +169,19 @@ void PantallaJuego::dibujar_fin_de_dia() {
     }
 
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-
+    
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 170));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_PANTALLA_FIN_DIA));
     renderizador.FillRect(SDL2pp::Rect(0, 0, ventana.x, ventana.y));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
-
+    
     const SDL2pp::Point icono = textura_reloj_arena.GetSize();
-
+    const int ancho_icono = icono.x * ESCALA_ICONO_RELOJ_ARENA;
+    const int alto_icono = icono.y * ESCALA_ICONO_RELOJ_ARENA;
+    
     renderizador.Copy(textura_reloj_arena, SDL2pp::NullOpt,
-                      SDL2pp::Rect((ventana.x - icono.x * 2) / 2, (ventana.y - icono.y * 2) / 2,
-                                   icono.x * 2, icono.y * 2));
+    SDL2pp::Rect((ventana.x - ancho_icono) / 2, (ventana.y - alto_icono) / 2, ancho_icono, alto_icono));
+
     panel_fin_dia.dibujar();
 }
 
@@ -249,7 +251,7 @@ void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
 }
 
 void PantallaJuego::seleccionar_slot(int slot) {
-    if (slot >= 0 && slot < 9) {
+    if (slot >= 0 && slot < INVENTARIO_JUGADOR_CAPACIDAD) {
         slot_seleccionado = slot;
     }
 }
@@ -272,83 +274,82 @@ void PantallaJuego::eliminar_objeto(std::uint32_t id) {
 
 void PantallaJuego::dibujar_proyectiles(const SDL2pp::Point& camara) {
     for (const ProyectilDTO& proyectil: proyectiles) {
-        renderizador.SetDrawColor(proyectil.tipo == TipoLlama::AZUL ?
-                                          SDL2pp::Color(60, 120, 255, 255) :
-                                          SDL2pp::Color(60, 220, 90, 255));
-
-        renderizador.FillRect(SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
-                                           static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
-                                           14, 14));
+        if (proyectil.tipo == TipoLlama::AZUL) {
+            renderizador.SetDrawColor(SDL2pp::Color(COLOR_LLAMA_AZUL, ALPHA_OPACO));
+        } else {
+            renderizador.SetDrawColor(SDL2pp::Color(COLOR_LLAMA_VERDE, ALPHA_OPACO));
+        }
+        renderizador.FillRect(
+            SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
+            static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
+            LADO_PROYECTIL_PANTALLA, LADO_PROYECTIL_PANTALLA));
     }
 }
 
 // Barras de vida y energía solo del jugador local
 void PantallaJuego::dibujar_barras() {
-    const int ancho_max = ANCHO_BARRA_MAXIMA;
-
     for (const JugadorDTO& jugador: jugadores) {
         if (jugador.id != id_jugador_local) {
             continue;
         }
 
-        const int ancho_vida = std::min(ancho_max, jugador.vida * ancho_max / jugador.vida_maxima);
-
+        const int ancho_vida = std::min(ANCHO_BARRA_MAXIMA,
+            jugador.vida * ANCHO_BARRA_MAXIMA / jugador.vida_maxima);
+        
         const int ancho_energia =
-                std::min(ancho_max, jugador.energia * ancho_max / jugador.energia_maxima);
-
-        renderizador.SetDrawColor(SDL2pp::Color(200, 30, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 10, ancho_vida, 12));
-
-        renderizador.SetDrawColor(SDL2pp::Color(230, 200, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 26, ancho_energia, 12));
-
+            std::min(ANCHO_BARRA_MAXIMA, jugador.energia * ANCHO_BARRA_MAXIMA / jugador.energia_maxima);
+       
+        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO));
+        renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_VIDA_Y, ancho_vida, BARRA_ALTO));
+        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_ENERGIA, ALPHA_OPACO));
+        renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_ENERGIA_Y, ancho_energia, BARRA_ALTO));
+        
         hud_oro.dibujar(jugador.oro);
     }
 }
 
 void PantallaJuego::dibujar_inventario() {
-    const int cantidad_slots = 9;
-    const int tamanio_slot = 48;
-    const int separacion = 4;
-    const int margen = 8;
-
-    const int ancho_barra = cantidad_slots * tamanio_slot + (cantidad_slots - 1) * separacion;
+    const int cantidad_slots = INVENTARIO_JUGADOR_CAPACIDAD;
+    const int ancho_barra = cantidad_slots * INVENTARIO_TAMANIO_CASILLERO +
+        (cantidad_slots - 1) * INVENTARIO_SEPARACION;
 
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-
     const int inicio_x = (ventana.x - ancho_barra) / 2;
-    const int inicio_y = ventana.y - tamanio_slot - 2 * margen;
+    const int inicio_y = ventana.y - INVENTARIO_TAMANIO_CASILLERO - 2 * INVENTARIO_MARGEN;
 
-    const SDL2pp::Rect fondo(inicio_x - margen, inicio_y - margen, ancho_barra + margen * 2,
-                             tamanio_slot + margen * 2);
-
-    renderizador.SetDrawColor(105, 65, 35, 255);
+    const SDL2pp::Rect fondo(inicio_x - INVENTARIO_MARGEN, inicio_y - INVENTARIO_MARGEN,
+        ancho_barra + INVENTARIO_MARGEN * 2, INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_MARGEN * 2);
+    
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
     renderizador.FillRect(fondo);
-
-    renderizador.SetDrawColor(225, 185, 125, 255);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
     renderizador.DrawRect(fondo);
 
     for (int i = 0; i < cantidad_slots; i++) {
-        const int x = inicio_x + i * (tamanio_slot + separacion);
 
-        const SDL2pp::Rect slot(x, inicio_y, tamanio_slot, tamanio_slot);
+        const int x = inicio_x + i * (INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_SEPARACION);
+        const SDL2pp::Rect slot(x, inicio_y, INVENTARIO_TAMANIO_CASILLERO, INVENTARIO_TAMANIO_CASILLERO);
 
-        renderizador.SetDrawColor(205, 157, 100, 255);
+        renderizador.SetDrawColor(COLOR_CASILLERO, ALPHA_OPACO);
         renderizador.FillRect(slot);
 
-        renderizador.SetDrawColor(i == slot_seleccionado ? SDL2pp::Color(255, 220, 0, 255) :
-                                                           SDL2pp::Color(105, 65, 35, 255));
+        if (i == slot_seleccionado) {
+            renderizador.SetDrawColor(COLOR_CASILLERO_SELECCIONADO, ALPHA_OPACO);
+        } else {
+            renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+        }
 
         renderizador.DrawRect(slot);
 
         if (static_cast<std::size_t>(i) >= inventario_local.casilleros.size()) {
             continue;
         }
-
+        
         const CasilleroDTO& casillero = inventario_local.casilleros[i];
-
+        
         if (!casillero.esta_vacio) {
-            dibujar_objeto(casillero.objeto, SDL2pp::Rect(x + 8, inicio_y + 8, 32, 32));
+            dibujar_objeto(casillero.objeto,
+                SDL2pp::Rect(x + INVENTARIO_RELLENO_ICONO, inicio_y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO));
         }
     }
 }

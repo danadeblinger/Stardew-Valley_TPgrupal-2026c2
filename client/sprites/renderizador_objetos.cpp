@@ -62,10 +62,10 @@ int RenderizadorObjetos::obtener_cantidad_etapas(TipoObjeto tipo) const {
         case TipoObjeto::FRUTILLA:
         case TipoObjeto::CEBOLLA_VERDEO:
         case TipoObjeto::CALABAZA:
-            return 6;
+            return ETAPAS_CULTIVO_COMUN;
 
         case TipoObjeto::PAPA:
-            return 7;
+            return ETAPAS_PAPA;
 
         default:
             return 0;
@@ -103,21 +103,18 @@ void RenderizadorObjetos::eliminar(std::uint32_t id) {
     objetos.erase(id);
 }
 // Dibuja el cultivo usando la fila correspondiente y su etapa de crecimiento.
-void RenderizadorObjetos::dibujar_cultivo(
-        const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
-
-    constexpr int ANCHO_SPRITE = 16;
-    constexpr int ALTO_SPRITE = 32;
+void RenderizadorObjetos::dibujar_cultivo(const ObjetoVisual& objeto,
+    const SDL2pp::Point& camara) {
 
     const int fila = obtener_fila_cultivo(objeto.tipo);
-
     if (fila < 0) {
         return;
     }
 
     int etapa = static_cast<int>(objeto.estado);
-
+    
     const int cantidad_etapas = obtener_cantidad_etapas(objeto.tipo);
+    
     if (cantidad_etapas == 0) {
         return;
     }
@@ -127,20 +124,15 @@ void RenderizadorObjetos::dibujar_cultivo(
     if (etapa < 0) {
         etapa = 0;
     }
-    const SDL2pp::Rect origen(
-            etapa * ANCHO_SPRITE,
-            fila * ALTO_SPRITE,
-            ANCHO_SPRITE,
-            ALTO_SPRITE);
-
-    const int ancho_destino = ANCHO_SPRITE * ESCALA_MUNDO;
-    const int alto_destino = ALTO_SPRITE * ESCALA_MUNDO;
-
-    const SDL2pp::Rect destino(
-            static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
-            static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - alto_destino / 2,
-            ancho_destino,
-            alto_destino);
+    
+    const SDL2pp::Rect origen(etapa * ANCHO_SPRITE_CULTIVO, fila * ALTO_SPRITE_CULTIVO,
+        ANCHO_SPRITE_CULTIVO, ALTO_SPRITE_CULTIVO);
+    
+    const int ancho_destino = ANCHO_SPRITE_CULTIVO * ESCALA_MUNDO;
+    const int alto_destino = ALTO_SPRITE_CULTIVO * ESCALA_MUNDO;
+    const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+        static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - alto_destino / 2,
+        ancho_destino, alto_destino);
 
     renderizador.Copy(cultivos, origen, destino);
 }

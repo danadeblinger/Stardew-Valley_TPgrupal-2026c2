@@ -12,6 +12,8 @@
 #include <stdexcept>
 #include <utility>
 
+#include "common/common_constantes.h"
+
 QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) const {
     QPixmap pixmap(ruta);
     if (pixmap.isNull())
@@ -26,7 +28,7 @@ PantallaTitulo::PantallaTitulo():
         boton_cargar(this->crear_boton(RutasTitulo::btn_cargar)),
         boton_unirse(this->crear_boton(RutasTitulo::btn_unirse)),
         boton_salir(this->crear_boton(RutasTitulo::btn_salir)) {
-    this->ventana.setWindowTitle("Stardew Valley");
+    this->ventana.setWindowTitle("NOMBRE_VENTANA");
     this->ventana.resize(this->ancho_inicial_ventana, this->alto_inicial_ventana);
     this->aplicar_fondo();
 

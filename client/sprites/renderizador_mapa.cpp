@@ -4,6 +4,8 @@
 #include <stdexcept>
 #include <utility>
 
+#include "common/common_constantes.h"
+
 RenderizadorMapa::RenderizadorMapa(SDL2pp::Renderer& renderizador):
         renderizador(renderizador), catalogo(), texturas(), mapa(), animadas(), tiempo(0) { 
             cargar_decoraciones_animadas();}
@@ -19,7 +21,7 @@ void RenderizadorMapa::cargar_decoraciones_animadas() {
 
     for (const auto& [id, prefijo]: prefijos) {
         std::vector<SDL2pp::Texture>& frames = animadas[id];
-        for (int i = 1; i <= FRAMES_DECORACION; ++i) {
+        for (int i = 1; i <= FRAMES_POR_ANIMACION; ++i) {
             frames.emplace_back(renderizador, std::string(RUTA_ITEMS) + prefijo +
                                                       std::to_string(i) + ".png");
         }
@@ -37,7 +39,7 @@ SDL2pp::Texture& RenderizadorMapa::textura_decoracion(std::uint32_t id, const In
         return obtener_textura(info.imagen);
     }
 
-    const int frame = static_cast<int>(tiempo / DURACION_FRAME_DECORACION) % FRAMES_DECORACION;
+    const int frame = static_cast<int>(tiempo / DURACION_FRAME_DECORACION) % FRAMES_POR_ANIMACION;
     return it->second[frame];
 }
 

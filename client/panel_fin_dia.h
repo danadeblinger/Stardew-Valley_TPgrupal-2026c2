@@ -12,12 +12,6 @@
 
 class PanelFinDia {
 private:
-    static constexpr int TAMANIO_FUENTE = 22;
-    static constexpr int ANCHO_MAXIMO_TEXTO = 600;
-    static constexpr int ANCHO_BOTON = 140;
-    static constexpr int ALTO_BOTON = 48;
-    static constexpr int DISTANCIA_AL_CENTRO = 80;  // separacion respecto al reloj de arena
-
     SDL2pp::Renderer& renderizador;
     SDL2pp::Font fuente;
     SDL2pp::Texture texto_ok;

@@ -14,16 +14,6 @@
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
 private:
-    static constexpr int FRAMES_MONEDA = 3;
-    static constexpr float DURACION_FRAME_MONEDA = 0.15F;
-    static constexpr int LADO_ITEM_PANTALLA = 20;  // el hitbox del item es de 10 px
-    static constexpr int GEMA_X = 100;
-    static constexpr int GEMA_LADO = 10;
-    static constexpr int GEMA_Y_PLATA = 17;
-    static constexpr int GEMA_Y_CARBON = 49;
-    static constexpr int GEMA_Y_LAPISLAZULI = 81;
-    static constexpr int GEMA_Y_ORO = 113;
-
     // esto no se si esta bien así o conviene sacarlo afuera?
     struct ItemVisual {
         TipoObjeto tipo;
@@ -40,7 +30,7 @@ private:
 
     bool es_item_de_suelo(TipoObjeto tipo) const;
 
-        std::optional<SDL2pp::Rect> recorte_mineral(TipoObjeto tipo) const;
+    std::optional<SDL2pp::Rect> recorte_mineral(TipoObjeto tipo) const;
 
 public:
     explicit RenderizadorItems(SDL2pp::Renderer& renderizador);

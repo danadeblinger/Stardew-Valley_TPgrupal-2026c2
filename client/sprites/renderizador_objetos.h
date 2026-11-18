@@ -1,7 +1,6 @@
 #ifndef RENDERIZADOR_OBJETOS_H
 #define RENDERIZADOR_OBJETOS_H
 
-#include <array>
 #include <cstdint>
 #include <map>
 #include <string>
@@ -18,17 +17,6 @@
 // Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
 class RenderizadorObjetos {
 private:
-    static constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO;
-    static constexpr int FRAMES_POR_ANIMACION = 4;
-    static constexpr float DURACION_FRAME_OBJETO = 0.1F;
-    static constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
-    static constexpr int ANCHO_SPRITE_NPC = 16; 
-    static constexpr int ALTO_SPRITE_NPC = 32;
-    // Orden en que se muestran los frames al activarse
-    static constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_COFRE{1, 0, 3, 2};
-    static constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_PINCHES{2, 3, 1, 0};
-    static constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_LANZALLAMAS{0, 1, 2, 3};
-
     struct ObjetoVisual {
         TipoObjeto tipo;
         float x;

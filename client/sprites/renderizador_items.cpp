@@ -38,7 +38,7 @@ void RenderizadorItems::dibujar(const SDL2pp::Point& camara) {
             renderizador.Copy(minerales, *recorte, destino);
         } else {
             // todavia no hay sprite de huevos
-            renderizador.SetDrawColor(SDL2pp::Color(245, 235, 210, 255));
+            renderizador.SetDrawColor(SDL2pp::Color(COLOR_HUEVO, ALPHA_OPACO));
             renderizador.FillRect(destino);
         }
     }
