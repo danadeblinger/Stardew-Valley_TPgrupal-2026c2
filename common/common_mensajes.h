@@ -78,12 +78,25 @@ struct DetenerDefensaMensaje {};
 
 
 struct ConfirmarFinDiaMensaje {};
+
+struct ConsultarCatalogoMensaje {};
+
+struct ComprarMensaje {
+    std::string item;
+    uint8_t cantidad = 0;
+};
+struct VenderMensaje {
+    std::string item;
+    uint8_t cantidad = 0;
+};
+
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
-                     ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
-                     InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
-                     UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
-                     ConfirmarFinDiaMensaje>;
+            ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
+            InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
+            UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
+            ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
+            VenderMensaje>;
 
 
 //============================================

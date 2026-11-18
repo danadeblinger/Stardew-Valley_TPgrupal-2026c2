@@ -112,26 +112,20 @@ ResultadoAccionCliente ComandoConfirmarFinDia::ejecutar(Juego& juego) {
     return juego.confirmar_fin_dia(id_jugador);
 }
 
-/*
-ComandoConsultarCatalogo::ComandoConsultarCatalogo(uint32_t id_jugador):
-        id_jugador(id_jugador) {}
-
+ComandoConsultarCatalogo::ComandoConsultarCatalogo(uint32_t id_jugador): id_jugador(id_jugador) {}
 ResultadoAccionCliente ComandoConsultarCatalogo::ejecutar(Juego& juego) {
     return juego.consultar_catalogo(id_jugador);
 }
 
-ComandoComprar::ComandoComprar(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad):
-        id_jugador(id_jugador), obj(obj), cantidad(cantidad) {}
-
+ComandoComprar::ComandoComprar(uint32_t id_jugador, const std::string& item, uint8_t cantidad):
+    id_jugador(id_jugador), item(item), cantidad(cantidad) {}
 ResultadoAccionCliente ComandoComprar::ejecutar(Juego& juego) {
-    return juego.comprar_a_npc(id_jugador, obj, cantidad);
+    return juego.comprar_a_npc(id_jugador, item, cantidad);
 }
 
-ComandoVender::ComandoVender(uint32_t id_jugador, TipoObjeto obj, uint8_t cantidad):
-        id_jugador(id_jugador), obj(obj), cantidad(cantidad) {}
-
+ComandoVender::ComandoVender(uint32_t id_jugador, const std::string& item, uint8_t cantidad):
+    id_jugador(id_jugador), item(item), cantidad(cantidad) {}
 ResultadoAccionCliente ComandoVender::ejecutar(Juego& juego) {
-    return juego.vender_a_npc(id_jugador, obj, cantidad);
+    return juego.vender_a_npc(id_jugador, item, cantidad);
 }
 
-*/

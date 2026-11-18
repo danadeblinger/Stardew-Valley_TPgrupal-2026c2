@@ -22,6 +22,7 @@ private:
     uint16_t max_energia;
     bool esta_defendiendo;
     float tiempo_acumulado_defensa;
+    std::optional<uint32_t> npc_actual;
 
 public:
     Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
@@ -59,6 +60,10 @@ public:
     void actualizar_defensa(float tiempo_transcurrido);
 
     void despertar();
+
+    void hablar_con(uint32_t id_npc);
+    void dejar_de_hablar();
+    std::optional<uint32_t> get_npc_actual() const;
 };
 
 #endif

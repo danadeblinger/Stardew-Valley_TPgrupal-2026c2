@@ -23,6 +23,7 @@ PantallaJuego::PantallaJuego():
     items(renderizador),
     objetos(renderizador),
     hud_oro(renderizador),
+    panel_chat(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
     fin_de_dia(false),
@@ -67,8 +68,14 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
 void PantallaJuego::procesar_eventos() {
     SDL_Event evento;
     while (SDL_PollEvent(&evento)) {
-        if (evento.type == SDL_QUIT ||
-            (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE)) {
+        if (evento.type == SDL_QUIT) {
+            siguiente = TipoPantalla::SALIR;
+            return;
+        }
+        if (procesar_evento_de_chat(evento)) {
+            continue; 
+        }
+        if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE) {
             siguiente = TipoPantalla::SALIR;
             return;
         }
@@ -85,6 +92,24 @@ void PantallaJuego::procesar_eventos() {
     }
 }
 
+// true si el chat estaba escribiendo o acaba de abrirse con este evento
+bool PantallaJuego::procesar_evento_de_chat(const SDL_Event& evento) {
+    
+    const bool tenia_el_foco = panel_chat.esta_escribiendo();
+    
+    if (const std::optional<AccionCliente> accion =
+            panel_chat.procesar_evento(evento, !fin_de_dia)) {
+        acciones_pendientes.push_back(*accion);
+    }
+
+    if (!tenia_el_foco && panel_chat.esta_escribiendo()) {
+        teclas.reiniciar();
+        acciones_pendientes.push_back(DetenerMovimientoMensaje{});
+    }
+
+    return tenia_el_foco || panel_chat.esta_escribiendo();
+}
+
 // Actualiza las animaciones y el estado visual de la partida
 std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor> mensajes) {
     while (!mensajes.empty()) {
@@ -97,14 +122,15 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
     items.avanzar(SEGUNDOS_POR_FRAME);
+    panel_chat.avanzar(SEGUNDOS_POR_FRAME);
 
     std::vector<AccionCliente> acciones;
     acciones.swap(acciones_pendientes);
     return acciones;
 }
 
-void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
-    std::cerr << "[chat] " << chat.emisor << ": " << chat.texto << '\n';
+void PantallaJuego::mostrar_chat(const MensajeChat& chat) { 
+    panel_chat.agregar_mensaje(chat); 
 }
 
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
@@ -370,6 +396,7 @@ void PantallaJuego::dibujar() {
     renderizador_mapa.dibujar_techo(camara);
 
     dibujar_barras();
+    panel_chat.dibujar();
     dibujar_inventario();
     dibujar_fin_de_dia();
 

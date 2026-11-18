@@ -130,9 +130,16 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
     reiniciar_cooldown();
 }
 
+void Jugador::hablar_con(uint32_t id_npc) { npc_actual = id_npc; }
+
+void Jugador::dejar_de_hablar() { npc_actual.reset(); }
+
+std::optional<uint32_t> Jugador::get_npc_actual() const { return npc_actual; }
+
 void Jugador::cambiar_mapa(const std::string& nuevo_mapa, const Posicion& nueva_posicion) {
     mapa_actual = nuevo_mapa;
-    mover_a(nueva_posicion); 
+    mover_a(nueva_posicion);
+    npc_actual.reset();
 }
 
 std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
@@ -165,4 +172,5 @@ void Jugador::despertar() {
     esta_defendiendo = false;
     tiempo_acumulado_defensa = 0.0;
     detener_movimiento();
+    npc_actual.reset();
 }

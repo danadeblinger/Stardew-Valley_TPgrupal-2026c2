@@ -20,9 +20,10 @@
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 
-MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config):
+MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro):
         mapa(mapa),
         config(config),
+        registro(registro),
         id_item(INICIO_ID_ITEM),
         id_npc(INICIO_ID_NPC),
         id_cultivo(INICIO_ID_CULTIVO),
@@ -40,6 +41,9 @@ MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config):
     }
     for (const SpawnCofre& spawn: mapa.get_spawns_cofres()) {
         crear_cofre_mazmorra(spawn);
+    }
+    for (const SpawnNpc& spawn: mapa.get_spawns_npcs()) {
+        crear_npc(spawn);
     }
 }
 
@@ -728,4 +732,50 @@ Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile
         (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
         TAMANIO_TILE, TAMANIO_TILE);
     return interactuable_en(zona);
+}
+
+void MundoMapa::crear_npc(const SpawnNpc& spawn) {
+    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
+    interactuables.emplace(id_npc, armar_npc(id_npc, spawn.tipo, hitbox));
+    ++id_npc;
+}
+
+std::vector<TipoObjeto> MundoMapa::ids_de(CategoriaObjeto categoria) const {
+    std::vector<TipoObjeto> ids;
+    for (const InfoObjeto* info: registro.de_categoria(categoria)) {
+        ids.push_back(info->id);
+    }
+    return ids;
+}
+
+// Que vende y que compra cada comerciante MODULARIZAR
+std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo,
+    const Hitbox& hitbox) const {
+    switch (tipo) {
+        case TipoObjeto::NPC_MARNIE:
+            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Marnie",
+                "Hola! Soy Marnie, la ganadera del pueblo.",
+                ids_de(CategoriaObjeto::ANIMAL),
+                std::vector<CategoriaObjeto>{CategoriaObjeto::ANIMAL});
+        case TipoObjeto::NPC_CLINT:
+            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Clint",
+            "Soy Clint, el herrero. Compro todos tus minerales.",
+            std::vector<TipoObjeto>{},
+            std::vector<CategoriaObjeto>{CategoriaObjeto::MINERAL});
+        case TipoObjeto::NPC_PIERRE:
+            return std::make_unique<Npc>(
+                id, tipo, hitbox, registro, "Pierre",
+                "Bienvenido a Pierre's General Store. Semillas y cosechas.",
+                ids_de(CategoriaObjeto::SEMILLA),
+                std::vector<CategoriaObjeto>{CategoriaObjeto::PRODUCTO_GRANJA});
+        case TipoObjeto::NPC_ROBIN: {
+            std::vector<TipoObjeto> catalogo = ids_de(CategoriaObjeto::DECORATIVO);
+            catalogo.push_back(TipoObjeto::COFRE);
+            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Robin",
+                "Hola, soy Robin, la carpintera. Mirá mi catálogo.",
+                catalogo, std::vector<CategoriaObjeto>{});
+        }
+        default:
+            throw std::invalid_argument("Tipo de npc desconocido");
+    }
 }

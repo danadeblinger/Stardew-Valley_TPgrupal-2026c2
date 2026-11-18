@@ -31,6 +31,11 @@ struct SpawnCofre {
     Posicion posicion;
 };
 
+struct SpawnNpc {
+    TipoObjeto tipo;
+    Posicion posicion;
+};
+
 struct Portal {
     Hitbox zona;                
     std::string mapa_destino;   
@@ -50,7 +55,7 @@ private:
     std::vector<Portal> portales;
     std::vector<SpawnTrampa> spawns_trampas;
     std::vector<SpawnCofre> spawns_cofres;
-
+    std::vector<SpawnNpc> spawns_npcs;
 
     bool es_posicion_valida(const Posicion& posicion, float ancho, float alto) const;
     bool tiles_son_transitables(const Hitbox& hitbox) const;
@@ -59,12 +64,13 @@ public:
     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
          std::vector<Tile> tiles, std::vector<Posicion> apariciones,
          std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales, std::vector<SpawnTrampa> spawns_trampas,
-         std::vector<SpawnCofre> spawns_cofres);
+         std::vector<SpawnCofre> spawns_cofres, std::vector<SpawnNpc> spawns_npcs);
 
     const std::string& get_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;
     const std::vector<SpawnTrampa>& get_spawns_trampas() const;
     const std::vector<SpawnCofre>& get_spawns_cofres() const;
+    const std::vector<SpawnNpc>& get_spawns_npcs() const;
 
     bool es_granja() const;
 

@@ -5,7 +5,7 @@
 #include "server/juego_modelo/interactuables/cofre.h"
 
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
-        gestor_mapas(gestor_mapas), gestor_mundos(gestor_mapas, config), registro_objetos(registro_objetos), config(config),
+        gestor_mapas(gestor_mapas), gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
         reloj(config.get_minutos_por_dia()) {}
 
 
@@ -213,12 +213,14 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
         return resultado;
     }
 
-    const std::string& nombre_emisor = emisor->second.get_nombre();
-    MensajeChat privado_destino{TipoChat::PRIVADO, nombre_emisor, texto};
-    MensajeChat privado_copia_emisor{TipoChat::PRIVADO, nombre_emisor,
-                                     "/@" + destinatario + " " + texto};
-    resultado.a_jugador(id_emisor, privado_copia_emisor);
-    resultado.a_jugador(*id_destino, privado_destino);
+    const MensajeChat privado{TipoChat::PRIVADO, emisor->second.get_nombre(),
+        std::string(1, PREFIJO_CHAT_PRIVADO) + destinatario + " " + texto};
+    resultado.a_jugador(id_emisor, privado);
+
+    if (*id_destino != id_emisor) {
+        resultado.a_jugador(*id_destino, privado);
+    }
+
     return resultado;
 }
 
@@ -530,4 +532,83 @@ void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
+}
+
+Jugador* Juego::buscar_jugador(uint32_t id) {
+    const auto it = jugadores.find(id);
+    return it == jugadores.end() ? nullptr : &it->second;
+}
+
+Interactuable* Juego::buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    
+    const std::optional<uint32_t> id_npc = jugador.get_npc_actual();
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    Interactuable* npc = (id_npc && mundo) ? mundo->get_interactuable_por_id(*id_npc) : nullptr;
+    
+    if (npc == nullptr || npc->get_tipo() != TipoInteractuable::NPC) {
+        jugador.dejar_de_hablar();
+        resultado.a_jugador(jugador.get_id(),
+            MensajeChat{TipoChat::ERROR, "ERROR", "Primero hacé click en un comerciante para hablarle."});
+        return nullptr;
+    }
+
+    if (!jugador.esta_al_alcance(npc->get_hitbox())) {
+        jugador.dejar_de_hablar();
+        resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR", "Estás muy lejos del comerciante. Acercate y hacele click."});
+        return nullptr;
+    }
+
+    return npc;
+}
+
+ResultadoAccionCliente Juego::consultar_catalogo(uint32_t id_jugador) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+
+    if (jugador == nullptr) {
+        return resultado;
+    }
+
+    Interactuable* npc = buscar_npc_de(*jugador, resultado);
+
+    if (npc != nullptr) {
+        npc->consultar_catalogo(*jugador, resultado);
+    }
+
+    return resultado;
+}
+
+ResultadoAccionCliente Juego::comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+ 
+    if (jugador == nullptr) {
+        return resultado;
+    }
+ 
+    Interactuable* npc = buscar_npc_de(*jugador, resultado);
+ 
+    if (npc != nullptr) {
+        npc->comprar(*jugador, item, cantidad, resultado);
+    }
+ 
+    return resultado;
+}
+
+ResultadoAccionCliente Juego::vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+
+    if (jugador == nullptr) {
+        return resultado;
+    }
+
+    Interactuable* npc = buscar_npc_de(*jugador, resultado);
+
+    if (npc != nullptr) {
+        npc->vender(*jugador, item, cantidad, resultado);
+    }
+
+    return resultado;
 }

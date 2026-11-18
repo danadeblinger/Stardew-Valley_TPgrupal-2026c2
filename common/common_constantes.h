@@ -53,6 +53,11 @@ enum class TipoObjeto : std::uint8_t {
     TRAMPA_PINCHES = 0x50,
     TRAMPA_LANZALLAMAS = 0x51,
     COFRE_MAZMORRA = 0x52,
+
+    NPC_MARNIE = 0x60,
+    NPC_CLINT = 0x61,
+    NPC_PIERRE = 0x62,
+    NPC_ROBIN = 0x63,
 };
 
 
@@ -69,7 +74,8 @@ enum class CategoriaObjeto : std::uint8_t {
     PRODUCTO_GRANJA,
     SEMILLA,
     DECORATIVO,
-    MUEBLE
+    MUEBLE,
+    ANIMAL
 };
 
 enum class EstadoObjeto : std::uint8_t {
@@ -118,6 +124,7 @@ constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
 constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
 constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
+constexpr const char* RUTA_NPCS = "client/Assets/Market/NPCs/";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -205,5 +212,18 @@ constexpr const char* CAPA_CUERPO = "base";
 constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
+
+// Chat
+constexpr char PREFIJO_COMANDO_CHAT = '/';
+constexpr char PREFIJO_CHAT_PRIVADO = '@';
+constexpr const char* MSG_USO_CHAT_PRIVADO = "Uso: @usuario mensaje";
+constexpr const char* CMD_CONSULTAR_CATALOGO = "consultar_catalogo";
+constexpr const char* CMD_COMPRAR = "comprar";
+constexpr const char* CMD_VENDER = "vender";
+constexpr const char* MSG_USO_COMPRAR = "Uso: /comprar <item> <cantidad>  (por ej /comprar vacas 2)";
+constexpr const char* MSG_USO_VENDER = "Uso: /vender <item> <cantidad>  (por ej /vender orbe_oro 5)";
+constexpr const char* MSG_COMANDO_DESCONOCIDO = "Comando desconocido. Probá con /consultar_catalogo, /comprar o /vender";
+constexpr std::uint8_t CANTIDAD_POR_DEFECTO = 1;
+constexpr const char* PREFIJO_ORBE = "orbe_";
 
 #endif

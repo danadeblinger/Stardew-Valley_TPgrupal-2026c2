@@ -61,6 +61,14 @@ private:
 
     void enviar_interactuar(const InteractuarMensaje& mensaje);
 
+    void enviar_chat_publico(const ChatPublicoMensaje& mensaje);
+
+    void enviar_chat_privado(const ChatPrivadoMensaje& mensaje);
+
+    void enviar_comprar(const ComprarMensaje& mensaje);
+
+    void enviar_vender(const VenderMensaje& mensaje);
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 

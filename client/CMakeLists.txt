@@ -19,3 +19,4 @@ target_sources(taller_client
 
 add_subdirectory(sprites)
 add_subdirectory(entrada)
+add_subdirectory(chat)

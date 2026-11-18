@@ -135,18 +135,16 @@ enum class OpcodeCS : std::uint8_t {
     PEDIR_CODIGO_MULTIPLAYER = 0x50,
 
 
-    // El servidor valida que el NPC exista en el mapa del jugador y que esté cerca.
-    // Se envía: CONSULTAR_CATALOGO | uint32_t id_npc
-    // Devuelve: CATALOGO_NPC
+    // El servidor usa el comerciante con el que el jugador interactuo por ultima vez
+    // Se envía: CONSULTAR_CATALOGO
+    // Devuelve: MENSAJE_CHAT tipo NPC con el catalogo
     CONSULTAR_CATALOGO = 0x60,
 
-    // Se envía: COMPRAR | uint32_t id_npc | uint16_t id_item | uint8_t cantidad
-    // Devuelve: INVENTARIO_ACTUALIZACION + MENSAJE_CHAT tipo NPC con el resultado.
-    //           Si no se pudo (oro insuficiente, inventario lleno, NPC lejos,
-    //           item que ese NPC no vende): MENSAJE_CHAT tipo ERROR con el motivo.
+    // Se envía: COMPRAR | string item | uint8_t cantidad
+    // Devuelve: INVENTARIO_ACTUALIZACION + MENSAJE_CHAT tipo NPC con el resultado
     COMPRAR = 0x61,
-
-    // Se envía: VENDER | uint32_t id_npc | uint8_t casillero_inventario | uint8_t cantidad
+    
+    // Se envía: VENDER | string item | uint8_t cantidad
     // Devuelve: igual que COMPRAR
     VENDER = 0x62,
 

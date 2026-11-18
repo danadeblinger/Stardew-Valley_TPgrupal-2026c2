@@ -1,4 +1,3 @@
-
 #include "renderizador_objetos.h"
 
 #include <stdexcept>
@@ -9,7 +8,9 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador):
         cofre_abierto(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
-        cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png") {}
+        cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png") {
+            cargar_npcs();
+        }
 
 // Carga prefijo1.png ... prefijoN.png.
 std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::string& prefijo) {
@@ -25,9 +26,10 @@ std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::strin
 }
 
 bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
-    return tipo == TipoObjeto::COFRE_MAZMORRA ||
-           tipo == TipoObjeto::TRAMPA_PINCHES ||
-           tipo == TipoObjeto::TRAMPA_LANZALLAMAS;
+    return tipo == TipoObjeto::COFRE_MAZMORRA || 
+        tipo == TipoObjeto::TRAMPA_PINCHES ||
+        tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
+        es_npc(tipo);
 }
 
 bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
@@ -157,6 +159,33 @@ SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto)
     }
 }
 
+bool RenderizadorObjetos::es_npc(TipoObjeto tipo) const {
+    return tipo >= TipoObjeto::NPC_MARNIE && tipo <= TipoObjeto::NPC_ROBIN;
+}
+
+void RenderizadorObjetos::cargar_npcs() {
+    
+    const std::pair<TipoObjeto, const char*> archivos[] = {
+            {TipoObjeto::NPC_MARNIE, "NPC_Marnie.png"},
+            {TipoObjeto::NPC_CLINT, "NPC_Clint.png"},
+            {TipoObjeto::NPC_PIERRE, "NPC_Pierre.png"},
+            {TipoObjeto::NPC_ROBIN, "NPC_Robin.png"},
+    };
+    
+    for (const auto& [tipo, archivo]: archivos) {
+        npcs.try_emplace(tipo, renderizador, std::string(RUTA_NPCS) + archivo);
+    }
+}
+
+void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int ancho = ANCHO_SPRITE_NPC * ESCALA_MUNDO;
+    const int alto = ALTO_SPRITE_NPC * ESCALA_MUNDO;
+    const SDL2pp::Rect origen(0, 0, ANCHO_SPRITE_NPC, ALTO_SPRITE_NPC);
+    const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+        static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - (alto - LADO_TILE), ancho, alto);
+    renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
+}
+
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, objeto]: objetos) {
 
@@ -165,11 +194,16 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             continue;
         }
 
+        if (es_npc(objeto.tipo)) {
+            dibujar_npc(objeto, camara);
+            continue;
+        }
+
         const SDL2pp::Rect destino(
-                static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
-                static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
-                LADO_TILE,
-                LADO_TILE);
+            static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+            static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
+            LADO_TILE,
+            LADO_TILE);
 
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino);
     }

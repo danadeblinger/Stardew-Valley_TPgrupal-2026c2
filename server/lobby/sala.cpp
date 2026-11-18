@@ -107,6 +107,20 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         return std::make_shared<ComandoConfirmarFinDia>(id);
     }
 
+    if (std::holds_alternative<ConsultarCatalogoMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConsultarCatalogo>(id);
+    }
+
+    if (std::holds_alternative<ComprarMensaje>(accion.accion)) {
+        const auto& compra = std::get<ComprarMensaje>(accion.accion);
+        return std::make_shared<ComandoComprar>(id, compra.item, compra.cantidad);
+    }
+    
+    if (std::holds_alternative<VenderMensaje>(accion.accion)) {
+        const auto& venta = std::get<VenderMensaje>(accion.accion);
+        return std::make_shared<ComandoVender>(id, venta.item, venta.cantidad);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 

@@ -11,7 +11,6 @@
 
 #include "interactuable.h"
 
-
 class Npc: public Interactuable {
 private:
     const RegistroObjetos& registro;
@@ -25,20 +24,32 @@ private:
     std::vector<CategoriaObjeto> categorias_comprables;
 
     void armar_mensaje_catalogo();
+    void decir(const Jugador& jugador, const std::string& texto,
+        ResultadoAccionCliente& resultado) const;
+    uint32_t contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) const;
+    uint32_t precio_de_venta(TipoObjeto objeto, Calidad calidad) const;
+    uint32_t retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad) const;
 
 public:
-    Npc(uint32_t id, const Hitbox& hitbox, const RegistroObjetos& registro,
+    Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroObjetos& registro,
         const std::string& nombre, const std::string& mensaje_bienvenida,
         const std::vector<TipoObjeto>& catalogo_completo,
-        const std::vector<CategoriaObjeto>& categorias_comprables);
+        const std::vector<CategoriaObjeto>& categorias_comprables
+    );
 
     const std::string& get_nombre() const;
     const std::string& get_mensaje_bienvenida() const;
     const std::string& get_mensaje_catalogo() const;
 
-    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     bool vende(TipoObjeto objeto) const;
     bool acepta_comprar(CategoriaObjeto categoria) const;
+
+    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
+    void consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado) override;
+    void comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
+        ResultadoAccionCliente& resultado) override;
+    void vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
+        ResultadoAccionCliente& resultado) override;
 };
 
 #endif

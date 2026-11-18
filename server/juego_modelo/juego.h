@@ -42,6 +42,8 @@ private:
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
 
+    Jugador* buscar_jugador(uint32_t id);
+    Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
 
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const;
     Posicion elegir_spawn(const Mapa& mapa) const;
@@ -99,6 +101,10 @@ public:
 
     ResultadoAccionCliente remover_jugador(uint32_t id);
     ResultadoAccionCliente confirmar_fin_dia(uint32_t id_jugador);
+
+    ResultadoAccionCliente consultar_catalogo(uint32_t id_jugador);
+    ResultadoAccionCliente comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
+    ResultadoAccionCliente vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
 
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;

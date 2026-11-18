@@ -19,6 +19,7 @@ private:
 public:
     TeclasMovimiento();
     std::optional<AccionCliente> traducir(const SDL_Event& evento);
+    void reiniciar();
 };
 
 #endif

@@ -1,5 +1,6 @@
 #include "registro_objetos.h"
 
+#include <cctype>
 #include <utility>
 
 #include "server/juego_modelo/herramientas/herramientas.h"  // ajustá la ruta
@@ -16,6 +17,7 @@ RegistroObjetos::RegistroObjetos() {
             {"semillas", CategoriaObjeto::SEMILLA},
             {"decorativos", CategoriaObjeto::DECORATIVO},
             {"muebles", CategoriaObjeto::MUEBLE},
+            {"animales", CategoriaObjeto::ANIMAL},
     };
 
     for (const auto& [grupo, categoria]: grupos) {
@@ -114,6 +116,31 @@ std::vector<const InfoObjeto*> RegistroObjetos::de_categoria(CategoriaObjeto cat
         resultado.push_back(&items.at(id));
     }
     return resultado;
+}
+
+// convierte el texto bien, ej mayuscula que sea miniscula o que si hay espacio se lea como _
+std::string RegistroObjetos::normalizar(const std::string& texto) const {
+    std::string resultado;
+    for (const char c: texto) {
+        resultado += (c == ' ') ? '_' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    const std::string prefijo = PREFIJO_ORBE;
+    if (resultado.compare(0, prefijo.size(), prefijo) == 0) {
+        resultado.erase(0, prefijo.size());
+    }
+    return resultado;
+}
+
+// busca un objeto por su nombre y devuelve su identificador (tmb tiene en cuenta los plurales)
+std::optional<TipoObjeto> RegistroObjetos::buscar_por_nombre(const std::string& nombre) const {
+    const std::string buscado = normalizar(nombre);
+    for (const auto& [id, info]: items) {
+        const std::string candidato = normalizar(info.nombre);
+        if (candidato == buscado || candidato + "s" == buscado) {
+            return id;
+        }
+    }
+    return std::nullopt;
 }
 
 RegistroObjetos::~RegistroObjetos() {}
