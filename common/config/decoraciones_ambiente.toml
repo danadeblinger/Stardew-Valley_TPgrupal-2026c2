@@ -26,6 +26,7 @@ imagen = "client/Assets/Decoraciones_ambiente/copa_arbol.png"
 colisiona = false
 ancho_tile = 6
 alto_tile = 4
+offset_y = -3
 
 [[decoracion_ambiente]]
 id = 5
@@ -39,8 +40,9 @@ offset_y = -2
 id = 6
 imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_2.png"
 colisiona = false
-ancho_tile = 7
-alto_tile = 4
+ancho_tile = 6
+alto_tile = 5
+offset_y = -4
 
 [[decoracion_ambiente]]
 id = 7
@@ -56,6 +58,8 @@ imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_3.png"
 colisiona = false
 ancho_tile = 3
 alto_tile = 4
+offset_y = -3
+
 
 [[decoracion_ambiente]]
 id = 9
@@ -192,7 +196,7 @@ alto_tile = 3
 [[decoracion_ambiente]]
 id = 30
 imagen = "client/Assets/Decoraciones_ambiente/pierre_market_1.png"
-colisiona = false
+colisiona = true
 ancho_tile = 10
 alto_tile = 9
 offset_y =  -8
@@ -206,7 +210,7 @@ ancho_tile = 7
 [[decoracion_ambiente]]
 id = 32
 imagen = "client/Assets/Decoraciones_ambiente/robin_casa.png"
-colisiona = false
+colisiona = true
 ancho_tile = 10
 alto_tile = 11
 offset_y =  -10
