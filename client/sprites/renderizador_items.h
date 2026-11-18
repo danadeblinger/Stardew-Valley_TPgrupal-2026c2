@@ -14,7 +14,7 @@
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
 private:
-    static constexpr int FRAMES_MONEDA = 4;
+    static constexpr int FRAMES_MONEDA = 3;
     static constexpr float DURACION_FRAME_MONEDA = 0.15F;
     static constexpr int LADO_ITEM_PANTALLA = 20;  // el hitbox del item es de 10 px
     static constexpr int GEMA_X = 100;

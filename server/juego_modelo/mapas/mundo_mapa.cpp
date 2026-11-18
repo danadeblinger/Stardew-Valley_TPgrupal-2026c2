@@ -735,7 +735,9 @@ Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile
 }
 
 void MundoMapa::crear_npc(const SpawnNpc& spawn) {
-    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
+    const Posicion pies(spawn.posicion.get_x() + (TAMANIO_TILE - NPC_ANCHO_HITBOX) / 2,
+        spawn.posicion.get_y() + TAMANIO_TILE - NPC_ALTO_HITBOX);
+    const Hitbox hitbox(pies, NPC_ANCHO_HITBOX, NPC_ALTO_HITBOX);
     interactuables.emplace(id_npc, armar_npc(id_npc, spawn.tipo, hitbox));
     ++id_npc;
 }

@@ -127,10 +127,12 @@ y = 14
 tipo = "orco"
 x = 12
 y = 16
+
 [[enemigo]]
 tipo = "orco"
 x = 14
 y = 16
+
 [[enemigo]]
 tipo = "orco"
 x = 16
@@ -147,10 +149,11 @@ tipo = "pinches"
 x = 20
 y = 16
 
+# pegado a la pared
 [[trampa]]
 tipo = "lanzallamas"
-x = 30
-y = 18
+x = 1
+y = 15
 
 [[cofre_oro]]
 x = 40

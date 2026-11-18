@@ -16,18 +16,24 @@
 class RenderizadorMapa {
 private:
     static constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO;
+    static constexpr int FRAMES_DECORACION = 4;
+    static constexpr float DURACION_FRAME_DECORACION = 0.15F;
 
     SDL2pp::Renderer& renderizador;
     CatalogoTiles catalogo;
     std::map<std::string, SDL2pp::Texture> texturas;  // la clave es la ruta de la imagen
     MapaDatosDTO mapa;
+    std::map<std::uint32_t, std::vector<SDL2pp::Texture>> animadas;  // id deco y frames
+    float tiempo;
 
     SDL2pp::Texture& obtener_textura(const std::string& ruta);
+    SDL2pp::Texture& textura_decoracion(std::uint32_t id, const InfoTile& info);
     void precargar_suelos(const std::vector<std::uint32_t>& capa);
     void precargar_decoraciones(const std::vector<std::uint32_t>& capa);
     void dibujar_tile_suelo(const std::vector<std::uint32_t>& capa, int columna, int fila, const SDL2pp::Point& camara);
     void dibujar_capa_decoracion(const std::vector<std::uint32_t>& capa,
                                  const SDL2pp::Point& camara);
+    void cargar_decoraciones_animadas();
 
 public:
     explicit RenderizadorMapa(SDL2pp::Renderer& renderizador);
@@ -43,6 +49,8 @@ public:
     void dibujar_suelo(const SDL2pp::Point& camara);
     void dibujar_decoracion(const SDL2pp::Point& camara);
     void dibujar_techo(const SDL2pp::Point& camara);
+    
+    void avanzar(float segundos);
 };
 
 #endif

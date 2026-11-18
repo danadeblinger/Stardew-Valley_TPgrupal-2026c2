@@ -122,6 +122,8 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
     items.avanzar(SEGUNDOS_POR_FRAME);
+    objetos.avanzar(SEGUNDOS_POR_FRAME);
+    renderizador_mapa.avanzar(SEGUNDOS_POR_FRAME);
     panel_chat.avanzar(SEGUNDOS_POR_FRAME);
 
     std::vector<AccionCliente> acciones;

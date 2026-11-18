@@ -4,8 +4,7 @@
 
 RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador):
         renderizador(renderizador),
-        cofre_cerrado(cargar_frames("chest/chest_")),
-        cofre_abierto(cargar_frames("chest/chest_open_")),
+        cofre(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
         cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png") {
@@ -88,8 +87,15 @@ void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
 void RenderizadorObjetos::actualizar(const ObjetoActualizadoMensaje& mensaje) {
     const auto it = objetos.find(mensaje.id_objeto);
 
-    if (it != objetos.end()) {
+    if (it != objetos.end() && it->second.estado != mensaje.estado) {
         it->second.estado = mensaje.estado;
+        it->second.animacion.reiniciar();
+    }
+}
+
+void RenderizadorObjetos::avanzar(float segundos) {
+    for (auto& [id, objeto]: objetos) {
+        objeto.animacion.avanzar(segundos);
     }
 }
 
@@ -142,17 +148,19 @@ void RenderizadorObjetos::dibujar_cultivo(
 // ETAPA_0 = cofre cerrado / trampa inactiva.
 // ETAPA_1 = cofre abierto / trampa activa.
 SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto) {
-    const bool etapa_1 = (objeto.estado == EstadoObjeto::ETAPA_1);
+    const int paso = objeto.animacion.frame(FRAMES_POR_ANIMACION, DURACION_FRAME_OBJETO, false);
+    const bool activo = (objeto.estado == EstadoObjeto::ETAPA_1);
+    const int posicion = activo ? paso : FRAMES_POR_ANIMACION - 1 - paso;
 
     switch (objeto.tipo) {
         case TipoObjeto::COFRE_MAZMORRA:
-            return etapa_1 ? cofre_abierto.front() : cofre_cerrado.back();
+            return cofre[ORDEN_COFRE[posicion]];
 
         case TipoObjeto::TRAMPA_PINCHES:
-            return etapa_1 ? pinches.front() : pinches.back();
+            return pinches[ORDEN_PINCHES[posicion]];
 
         case TipoObjeto::TRAMPA_LANZALLAMAS:
-            return etapa_1 ? lanzallamas.front() : lanzallamas.back();
+            return lanzallamas[ORDEN_LANZALLAMAS[posicion]];
 
         default:
             throw std::invalid_argument("Objeto fijo sin sprites");
@@ -180,9 +188,12 @@ void RenderizadorObjetos::cargar_npcs() {
 void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
     const int ancho = ANCHO_SPRITE_NPC * ESCALA_MUNDO;
     const int alto = ALTO_SPRITE_NPC * ESCALA_MUNDO;
+    const int centro_pies_x = static_cast<int>((objeto.x + NPC_ANCHO_HITBOX / 2) * ESCALA_MUNDO) - camara.x;
+    const int suelo_y = static_cast<int>((objeto.y + NPC_ALTO_HITBOX) * ESCALA_MUNDO) - camara.y;
+
     const SDL2pp::Rect origen(0, 0, ANCHO_SPRITE_NPC, ALTO_SPRITE_NPC);
-    const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
-        static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - (alto - LADO_TILE), ancho, alto);
+    const SDL2pp::Rect destino(centro_pies_x - ancho / 2, suelo_y - alto, ancho, alto);
+
     renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
 }
 

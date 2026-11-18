@@ -99,8 +99,6 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
     if (esta_inconsciente())
         return;
     if (!puede_realizar_accion()) {
-        resultado.a_jugador(id, MensajeChat{TipoChat::ERROR, "ERROR",
-                                            "Tienes que esperar para volver a actuar."});
         return;
     }
 

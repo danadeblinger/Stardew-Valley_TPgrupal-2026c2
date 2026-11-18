@@ -137,6 +137,8 @@ constexpr std::uint32_t INICIO_ID_COFRE = 20000;
 constexpr std::uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr std::uint32_t INICIO_ID_ITEM = 40000;
 constexpr std::uint32_t INICIO_ID_ANIMAL = 60000;
+constexpr float NPC_ANCHO_HITBOX = 12.0F;
+constexpr float NPC_ALTO_HITBOX = 8.0F;
 
 // Tiempo
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
