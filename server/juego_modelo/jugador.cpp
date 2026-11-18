@@ -156,10 +156,9 @@ std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
 
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id,   pos.get_x(), pos.get_y(), direccion, esta_moviendo,
-                      vida, energia,     oro,         max_vida,  max_energia};
+    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo,
+        vida, energia, oro, max_vida, max_energia, esta_inconsciente()};
 }
-
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
 

@@ -45,6 +45,7 @@ struct JugadorDTO {
     uint32_t oro;
     uint16_t vida_maxima;
     uint16_t energia_maxima;
+    bool esta_inconsciente;
 };
 
 struct EnemigoDTO {

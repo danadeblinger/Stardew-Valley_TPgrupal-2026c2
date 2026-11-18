@@ -11,7 +11,15 @@
 
 #include "hoja_sprites.h"
 
-enum class EstadoJugador : std::uint8_t { QUIETO, CAMINANDO, ATACANDO, PICANDO, CAVANDO, REGANDO };
+enum class EstadoJugador : std::uint8_t {
+    QUIETO,
+    CAMINANDO,
+    ATACANDO,
+    PICANDO,
+    CAVANDO,
+    REGANDO,
+    MURIENDO
+};
 
 class CatalogoSpritesJugador {
 private:
