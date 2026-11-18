@@ -90,6 +90,12 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
             return DetenerDefensaMensaje{};
         case OpcodeCS::CONFIRMAR_FIN_DIA:
             return ConfirmarFinDiaMensaje{};
+        case OpcodeCS::CONSULTAR_CATALOGO:
+            return ConsultarCatalogoMensaje{};
+        case OpcodeCS::COMPRAR:
+            return recibir_comprar();
+        case OpcodeCS::VENDER:
+            return recibir_vender();
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -150,6 +156,20 @@ AccionCliente ProtocoloServidor::recibir_usar_objeto() {
     usar.x_tile = recibir_uint16();
     usar.y_tile = recibir_uint16();
     return usar;
+}
+
+AccionCliente ProtocoloServidor::recibir_comprar() {
+    ComprarMensaje compra;
+    compra.item = recibir_string();
+    compra.cantidad = recibir_uint8();
+    return compra;
+}
+
+AccionCliente ProtocoloServidor::recibir_vender() {
+    VenderMensaje venta;
+    venta.item = recibir_string();
+    venta.cantidad = recibir_uint8();
+    return venta;
 }
 
 // -------------------------------

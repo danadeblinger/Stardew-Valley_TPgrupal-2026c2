@@ -33,9 +33,12 @@ private:
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;
     std::vector<SpawnTrampa> leer_spawns_trampas(const toml::table& config) const;
     std::vector<SpawnCofre> leer_spawns_cofres(const toml::table& config) const;
+    std::vector<SpawnNpc> leer_spawns_npcs(const toml::table& config) const;
+    
     TipoObjeto leer_tipo_trampa(const std::string& nombre) const;
     TipoEnemigo leer_tipo_enemigo(const std::string& nombre) const;
     TipoLlama leer_tipo_llama(const std::string& nombre) const;
+    TipoObjeto leer_tipo_npc(const std::string& nombre) const;
 
 public:
     explicit LectorMapa(const CatalogoTiles& catalogo);

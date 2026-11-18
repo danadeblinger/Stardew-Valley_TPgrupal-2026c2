@@ -287,3 +287,24 @@ y = 29
 [[aparicion]]
 x = 27
 y = 43
+
+# Comerciantes
+[[npc]]
+tipo = "marnie"
+x = 20
+y = 11
+
+[[npc]]
+tipo = "clint"
+x = 22
+y = 11
+
+[[npc]]
+tipo = "pierre"
+x = 24
+y = 11
+
+[[npc]]
+tipo = "robin"
+x = 26
+y = 11

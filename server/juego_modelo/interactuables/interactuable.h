@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <string>
 
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
@@ -64,6 +65,14 @@ public:
     // true si este objeto se ve afectado por la herramienta que el jugador tiene en la mano
     // y si es false, significa interactuar, es decir, abrir, hablar, cosechar
     virtual bool responde_a_herramienta(TipoObjeto herramienta) const;
+
+    virtual void consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado);
+    
+    virtual void comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
+        ResultadoAccionCliente& resultado);
+    
+    virtual void vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
+        ResultadoAccionCliente& resultado);
 
     Interactuable(const Interactuable&) = delete;
     Interactuable& operator=(const Interactuable&) = delete;

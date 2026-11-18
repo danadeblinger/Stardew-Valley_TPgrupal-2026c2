@@ -172,4 +172,35 @@ public:
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
+class ComandoConsultarCatalogo: public Comando {
+private:
+    const uint32_t id_jugador;
+
+public:
+    explicit ComandoConsultarCatalogo(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoComprar: public Comando {
+private:
+    const uint32_t id_jugador;
+    const std::string item;
+    const uint8_t cantidad;
+
+public:
+    ComandoComprar(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoVender: public Comando {
+private:
+    const uint32_t id_jugador;
+    const std::string item;
+    const uint8_t cantidad;
+
+public:
+    ComandoVender(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
 #endif

@@ -50,6 +50,8 @@ private:
     AccionCliente recibir_depositar_en_cofre();
     AccionCliente recibir_retirar_de_cofre();
     AccionCliente recibir_usar_objeto();
+    AccionCliente recibir_comprar();
+    AccionCliente recibir_vender();
 
 public:
     explicit ProtocoloServidor(Socket&& socket);

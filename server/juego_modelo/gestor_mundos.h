@@ -8,6 +8,7 @@
 
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 #include "server/juego_modelo/gestor_mapas.h"
+#include "server/juego_modelo/registro_objetos.h"
 
 class GestorMundos {
 private:
@@ -17,7 +18,8 @@ private:
             std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
 
 public:
-    GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config);
+    GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config,
+        const RegistroObjetos& registro);
 
     void actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,  ResultadoAccionCliente& resultado);
     

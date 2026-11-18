@@ -28,6 +28,12 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_chat_publico(std::get<ChatPublicoMensaje>(accion));
     } else if (std::holds_alternative<ChatPrivadoMensaje>(accion)) {
         enviar_chat_privado(std::get<ChatPrivadoMensaje>(accion));
+    } else if (std::holds_alternative<ConsultarCatalogoMensaje>(accion)) {
+        enviar_opcode_cs(OpcodeCS::CONSULTAR_CATALOGO);
+    } else if (std::holds_alternative<ComprarMensaje>(accion)) {
+        enviar_comprar(std::get<ComprarMensaje>(accion));
+    } else if (std::holds_alternative<VenderMensaje>(accion)) {
+        enviar_vender(std::get<VenderMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -65,6 +71,18 @@ void ProtocoloCliente::enviar_chat_privado(const ChatPrivadoMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::CHAT_PRIVADO);
     enviar_string(mensaje.destinatario);
     enviar_string(mensaje.texto);
+}
+
+void ProtocoloCliente::enviar_comprar(const ComprarMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::COMPRAR);
+    enviar_string(mensaje.item);
+    enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar_vender(const VenderMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::VENDER);
+    enviar_string(mensaje.item);
+    enviar_uint8(mensaje.cantidad);
 }
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {

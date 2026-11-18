@@ -1,9 +1,11 @@
 #include "gestor_mundos.h"
 
-GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config) : gestor_mapas(gestor_mapas){
-    for (const auto& [nombre_mapa, mapa] : gestor_mapas.get_mapas()) {
-        mapas_activos.try_emplace(nombre_mapa, mapa, config);
-    }
+GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config,
+    const RegistroObjetos& registro):
+    gestor_mapas(gestor_mapas) {
+        for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
+            mapas_activos.try_emplace(nombre_mapa, mapa, config, registro);
+        }
 }
 
 void GestorMundos::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,

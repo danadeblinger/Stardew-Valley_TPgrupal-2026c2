@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -43,6 +44,8 @@ private:
 
     std::unique_ptr<Herramienta> crear_herramienta(TipoObjeto id) const;
 
+    std::string normalizar(const std::string& texto) const;
+
 public:
     RegistroObjetos();
 
@@ -58,6 +61,8 @@ public:
     const Herramienta* get_herramienta(TipoObjeto id) const;
 
     std::vector<const InfoObjeto*> de_categoria(CategoriaObjeto categoria) const;
+
+    std::optional<TipoObjeto> buscar_por_nombre(const std::string& nombre) const;
 
     ~RegistroObjetos();
 };

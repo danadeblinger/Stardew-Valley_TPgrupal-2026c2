@@ -19,6 +19,7 @@
 #include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
+#include "server/juego_modelo/registro_objetos.h"
 
 #include "mapa.h"
 /*
@@ -63,6 +64,7 @@ private:
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
     Mapa mapa;
     const ConfiguracionJuego& config;
+    const RegistroObjetos& registro;
     uint32_t id_item;
     uint32_t id_npc;
     uint32_t id_cultivo;
@@ -99,6 +101,8 @@ private:
 
     void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
+    void crear_npc(const SpawnNpc& spawn);
+
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
     void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
@@ -125,8 +129,13 @@ private:
     void avisar_muerte_a_pareja(const Enemigo& caido);
     bool crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona, const DatosCultivo& datos, ResultadoAccionCliente& resultado);
 
+    std::unique_ptr<Interactuable> armar_npc(uint32_t id, TipoObjeto tipo,
+        const Hitbox& hitbox) const;
+    
+    std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
+
 public:
-    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config);
+    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
 

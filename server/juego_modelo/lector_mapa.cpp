@@ -84,6 +84,38 @@ TipoLlama LectorMapa::leer_tipo_llama(const std::string& nombre) const {
     throw std::invalid_argument("Tipo de llama desconocido en el mapa: " + nombre);
 }
 
+TipoObjeto LectorMapa::leer_tipo_npc(const std::string& nombre) const {
+    if (nombre == "marnie") {
+        return TipoObjeto::NPC_MARNIE;
+    }
+    if (nombre == "clint") {
+        return TipoObjeto::NPC_CLINT;
+    }
+    if (nombre == "pierre") {
+        return TipoObjeto::NPC_PIERRE;
+    }
+    if (nombre == "robin") {
+        return TipoObjeto::NPC_ROBIN;
+    }
+    throw std::invalid_argument("Tipo de npc desconocido en el mapa: " + nombre);
+}
+
+std::vector<SpawnNpc> LectorMapa::leer_spawns_npcs(const toml::table& config) const {
+    std::vector<SpawnNpc> spawns;
+    const toml::array* lista = config["npc"].as_array();
+    if (lista == nullptr) {
+        return spawns;
+    }
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const std::string tipo = tabla["tipo"].value_or(std::string());
+        spawns.push_back(SpawnNpc{leer_tipo_npc(tipo),
+            Posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
+                leer_numero(tabla, "y") * TAMANIO_TILE)});
+    }
+    return spawns;
+}
+
 std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& config) const {
     std::vector<SpawnEnemigo> spawns;
     const toml::array* lista = config["enemigo"].as_array();
@@ -264,7 +296,9 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector <Portal> portales = leer_portales(config);
     std::vector<SpawnTrampa> spawns_trampas = leer_spawns_trampas(config);
     std::vector<SpawnCofre> spawns_cofres = leer_spawns_cofres(config);
+    std::vector<SpawnNpc> spawns_npcs = leer_spawns_npcs(config);
 
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
-                std::move(spawns), std::move(portales), std::move(spawns_trampas), std::move(spawns_cofres));
+        std::move(spawns), std::move(portales), std::move(spawns_trampas),
+        std::move(spawns_cofres), std::move(spawns_npcs));
 }

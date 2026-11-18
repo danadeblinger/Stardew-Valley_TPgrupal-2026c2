@@ -9,7 +9,7 @@
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
            std::vector<Tile> tiles, std::vector<Posicion> apariciones,
            std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales, std::vector<SpawnTrampa> spawns_trampas,
-           std::vector<SpawnCofre> spawns_cofres):
+           std::vector<SpawnCofre> spawns_cofres, std::vector<SpawnNpc> spawns_npcs):
 
         nombre(std::move(nombre)),
         tipo(tipo),
@@ -20,7 +20,9 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
         spawns_enemigos(std::move(spawns_enemigos)),
         portales(std::move(portales)),
         spawns_trampas(std::move(spawns_trampas)),
-        spawns_cofres(std::move(spawns_cofres)) {
+        spawns_cofres(std::move(spawns_cofres)),
+        spawns_npcs(std::move(spawns_npcs))
+        {
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre +
                                     "': la cantidad de tiles no coincide con ancho x alto");
@@ -39,6 +41,8 @@ const std::vector<SpawnEnemigo>& Mapa::get_spawns_enemigos() const { return spaw
 const std::vector<SpawnTrampa>& Mapa::get_spawns_trampas() const { return spawns_trampas; }
 
 const std::vector<SpawnCofre>& Mapa::get_spawns_cofres() const { return spawns_cofres; }
+
+const std::vector<SpawnNpc>& Mapa::get_spawns_npcs() const { return spawns_npcs; }
 
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
 
