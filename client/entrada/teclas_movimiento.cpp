@@ -40,3 +40,5 @@ std::optional<AccionCliente> TeclasMovimiento::traducir(const SDL_Event& evento)
     }
     return std::nullopt;  // si se soltó una que no mandaba que siga igual
 }
+
+void TeclasMovimiento::reiniciar() { presionadas.clear(); }

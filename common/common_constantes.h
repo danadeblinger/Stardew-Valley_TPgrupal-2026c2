@@ -206,4 +206,10 @@ constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
 
+// Chat
+constexpr char PREFIJO_COMANDO_CHAT = '/';
+constexpr char PREFIJO_CHAT_PRIVADO = '@';
+constexpr const char* MSG_USO_CHAT_PRIVADO = "Uso: @usuario mensaje";
+constexpr const char* MSG_SIN_COMANDOS = "Los comandos de comerciantes todavia no estan disponibles.";
+
 #endif

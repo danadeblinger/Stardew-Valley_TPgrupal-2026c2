@@ -8,6 +8,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
 
+#include "client/chat/panel_chat.h"
 #include "client/entrada/teclas_movimiento.h"
 #include "client/entrada/traductor_click.h"
 #include "client/sprites/renderizador_enemigos.h"
@@ -40,6 +41,7 @@ private:
     RenderizadorObjetos objetos;
 
     HudOro hud_oro;
+    PanelChat panel_chat;
 
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;
@@ -59,6 +61,7 @@ private:
     // Entrada: mensajes del servidor y eventos SDL de la propia ventana
     void procesar_mensaje(const MensajeServidor& mensaje);
     void procesar_eventos();
+    bool procesar_evento_de_chat(const SDL_Event& evento);
 
     // Estado visual
     void actualizar_jugadores(const std::vector<JugadorDTO>& nuevos_jugadores);

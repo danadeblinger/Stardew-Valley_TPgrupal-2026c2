@@ -61,6 +61,10 @@ private:
 
     void enviar_interactuar(const InteractuarMensaje& mensaje);
 
+    void enviar_chat_publico(const ChatPublicoMensaje& mensaje);
+
+    void enviar_chat_privado(const ChatPrivadoMensaje& mensaje);
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 

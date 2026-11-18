@@ -213,12 +213,14 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
         return resultado;
     }
 
-    const std::string& nombre_emisor = emisor->second.get_nombre();
-    MensajeChat privado_destino{TipoChat::PRIVADO, nombre_emisor, texto};
-    MensajeChat privado_copia_emisor{TipoChat::PRIVADO, nombre_emisor,
-                                     "/@" + destinatario + " " + texto};
-    resultado.a_jugador(id_emisor, privado_copia_emisor);
-    resultado.a_jugador(*id_destino, privado_destino);
+    const MensajeChat privado{TipoChat::PRIVADO, emisor->second.get_nombre(),
+        std::string(1, PREFIJO_CHAT_PRIVADO) + destinatario + " " + texto};
+    resultado.a_jugador(id_emisor, privado);
+
+    if (*id_destino != id_emisor) {
+        resultado.a_jugador(*id_destino, privado);
+    }
+
     return resultado;
 }
 

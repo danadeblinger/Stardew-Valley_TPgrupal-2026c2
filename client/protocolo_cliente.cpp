@@ -24,6 +24,10 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_opcode_cs(OpcodeCS::CONFIRMAR_FIN_DIA);
     } else if (std::holds_alternative<InteractuarMensaje>(accion)) {
         enviar_interactuar(std::get<InteractuarMensaje>(accion));
+    } else if (std::holds_alternative<ChatPublicoMensaje>(accion)) {
+        enviar_chat_publico(std::get<ChatPublicoMensaje>(accion));
+    } else if (std::holds_alternative<ChatPrivadoMensaje>(accion)) {
+        enviar_chat_privado(std::get<ChatPrivadoMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -50,6 +54,17 @@ void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& 
 
 void ProtocoloCliente::enviar_detener_movimiento() {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::DETENER_MOVIMIENTO));
+}
+
+void ProtocoloCliente::enviar_chat_publico(const ChatPublicoMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::CHAT_PUBLICO);
+    enviar_string(mensaje.texto);
+}
+
+void ProtocoloCliente::enviar_chat_privado(const ChatPrivadoMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::CHAT_PRIVADO);
+    enviar_string(mensaje.destinatario);
+    enviar_string(mensaje.texto);
 }
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
