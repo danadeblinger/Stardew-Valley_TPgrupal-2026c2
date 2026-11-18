@@ -25,10 +25,13 @@ PantallaJuego::PantallaJuego():
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
+    hud_reloj(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
     fin_de_dia(false),
-    dia_actual(0) {}
+    dia_actual(0),
+    hora_actual(0),
+    minuto_actual(0) {}
 
 TipoPantalla PantallaJuego::pedido_cambio_pantalla() const { return siguiente; }
 
@@ -42,6 +45,7 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         actualizar_enemigos(snapshot->enemigos);
         actualizar_proyectiles(snapshot->proyectiles);
         actualizar_dia(snapshot->dia_actual);
+        actualizar_hora(snapshot->hora_actual, snapshot->minuto_actual);
     } else if (const AccionRealizadaMensaje* accion =
                        std::get_if<AccionRealizadaMensaje>(&mensaje)) {
         registrar_accion(*accion);
@@ -152,6 +156,11 @@ void PantallaJuego::actualizar_dia(std::uint32_t dia) {
     }
 
     dia_actual = dia;
+}
+
+void PantallaJuego::actualizar_hora(std::uint8_t hora, std::uint8_t minuto) {
+    hora_actual = hora;
+    minuto_actual = minuto;
 }
 
 void PantallaJuego::dibujar_fin_de_dia() {
@@ -405,6 +414,11 @@ void PantallaJuego::dibujar() {
     renderizador_mapa.dibujar_techo(camara);
 
     dibujar_barras();
+    
+    if (dia_actual != 0) {
+        hud_reloj.dibujar(dia_actual, hora_actual, minuto_actual);
+    }
+
     panel_chat.dibujar();
     dibujar_inventario();
     dibujar_fin_de_dia();

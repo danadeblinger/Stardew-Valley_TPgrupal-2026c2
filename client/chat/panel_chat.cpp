@@ -189,7 +189,7 @@ void PanelChat::actualizar_textura_entrada() {
 
 void PanelChat::dibujar_fondo(int y, int alto) {
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 150));
+    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 185));
     renderizador.FillRect(SDL2pp::Rect(MARGEN - 4, y - 4, ANCHO_PANEL, alto + 8));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
 }
@@ -206,9 +206,7 @@ void PanelChat::dibujar() {
     const int alto_total = static_cast<int>(cantidad) * ALTO_LINEA + (escribiendo ? ALTO_LINEA : 0);
     const int y_inicial = base - alto_total;
     
-    if (escribiendo) {
-        dibujar_fondo(y_inicial, alto_total);
-    }
+    dibujar_fondo(y_inicial, alto_total);
 
     for (std::size_t i = 0; i < cantidad; ++i) {
         LineaChat& linea = lineas[lineas.size() - cantidad + i];

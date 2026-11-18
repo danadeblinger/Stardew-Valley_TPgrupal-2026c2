@@ -19,7 +19,7 @@
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "panel_fin_dia.h"
-
+#include "hud_reloj.h"
 #include "hud_oro.h"
 #include "pantalla.h"
 
@@ -44,6 +44,7 @@ private:
     HudOro hud_oro;
     PanelChat panel_chat;
     PanelFinDia panel_fin_dia;
+    HudReloj hud_reloj;
 
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;
@@ -54,6 +55,8 @@ private:
     int slot_seleccionado;
     bool fin_de_dia;
     std::uint32_t dia_actual;
+    std::uint8_t hora_actual;
+    std::uint8_t minuto_actual;
 
     TeclasMovimiento teclas;
     TraductorClick traductor;
@@ -70,6 +73,7 @@ private:
     void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos);
     void actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos);
     void actualizar_dia(std::uint32_t dia);
+    void actualizar_hora(std::uint8_t hora, std::uint8_t minuto);
     void agregar_objeto(const ObjetoAgregadoMensaje& mensaje);
     void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje);
     void eliminar_objeto(std::uint32_t id);

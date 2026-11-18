@@ -250,6 +250,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = recibir_uint32();
     snapshot.hora_actual = recibir_uint8();
+    snapshot.minuto_actual = recibir_uint8();   
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();

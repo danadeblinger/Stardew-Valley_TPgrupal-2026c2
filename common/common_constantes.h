@@ -122,7 +122,7 @@ constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_ju
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
-constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/Iceberg-Regular.ttf";
 constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
 constexpr const char* RUTA_NPCS = "client/Assets/Market/NPCs/";
 
@@ -151,6 +151,20 @@ constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 constexpr float SEGUNDOS_POR_MIN = 60;
 constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
+constexpr float MINUTOS_POR_HORA = 60;
+constexpr int PASO_MINUTOS_RELOJ = 10;
+constexpr int HORAS_EN_UN_DIA = 24;
+constexpr int HORAS_MEDIO_DIA = 12;
+constexpr int UMBRAL_DOS_DIGITOS = 10;
+
+// Reloj
+constexpr int RELOJ_MARGEN = 10;
+constexpr int RELOJ_RELLENO = 6;
+constexpr int RELOJ_TAMANIO_FUENTE = 22;
+constexpr std::uint8_t ALPHA_OPACO = 255;
+constexpr std::uint8_t ALPHA_FONDO_RELOJ = 150;
+#define COLOR_BLANCO 255, 255, 255
+#define COLOR_NEGRO 0, 0, 0
 
 // Jugador
 constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
