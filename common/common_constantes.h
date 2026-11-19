@@ -148,6 +148,7 @@ constexpr float FACTOR_COORDENADA_RED = 100.0F;
 // Rutas
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
+constexpr const char* NOMBRE_MAPA_DESPERTAR = "pueblo";
 constexpr const char* RUTA_CONFIG_TILES = "common/config";
 constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
@@ -460,9 +461,9 @@ constexpr const char* MSG_SUBIDA_NIVEL = "Subieron al siguiente nivel ";
 constexpr const char* EMISOR_CAVERNA = "Caverna";
 
 // Generacion de niveles (cantidades por nivel)
-constexpr int ESQUELETOS_MIN = 0;
+constexpr int ESQUELETOS_MIN = 1;
 constexpr int ESQUELETOS_MAX = 3;
-constexpr int GRUPOS_ORCOS_MIN = 0;
+constexpr int GRUPOS_ORCOS_MIN = 1;
 constexpr int GRUPOS_ORCOS_MAX = 2;
 constexpr int PAREJAS_VAMPIROS_MIN = 0;
 constexpr int PAREJAS_VAMPIROS_MAX = 1;

@@ -526,12 +526,25 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
     gestor_mundos.procesar_fin_de_dia(resultado);
     for (auto& [id, jugador]: jugadores) {
-        jugador.despertar();
-        const Mapa& mapa = gestor_mapas.obtener_mapa(jugador.get_mapa());
-        jugador.mover_a(elegir_spawn(mapa));
+        despertar_jugador(jugador, resultado);
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
+}
+
+void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    jugador.despertar();
+    const Mapa& mapa = gestor_mapas.obtener_mapa(NOMBRE_MAPA_DESPERTAR);
+    const Posicion spawn = elegir_spawn(mapa);
+    if (jugador.get_mapa() == mapa.get_nombre()) {
+        jugador.mover_a(spawn);
+        return;
+    }
+    jugador.cambiar_mapa(mapa.get_nombre(), spawn);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(mapa.get_nombre());
+    if (mundo != nullptr) {
+        mundo->presentar_a(jugador.get_id(), spawn, resultado);
+    }
 }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {

@@ -52,6 +52,7 @@ private:
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
 
     void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
+    void despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado);
 
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
