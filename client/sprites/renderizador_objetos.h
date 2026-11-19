@@ -11,8 +11,8 @@
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
-
 #include "animacion.h"
+#include "hoja_minerales.h"
 
 // Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
 class RenderizadorObjetos {
@@ -31,11 +31,13 @@ private:
     };
 
     SDL2pp::Renderer& renderizador;
+    HojaMinerales& minerales;
     std::vector<SDL2pp::Texture> cofre;
     std::vector<SDL2pp::Texture> pinches;
     std::vector<SDL2pp::Texture> lanzallamas;
     std::map<std::uint32_t, ObjetoVisual> objetos;
     SDL2pp::Texture cultivos;
+    SDL2pp::Texture roca;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
@@ -44,6 +46,7 @@ private:
     bool es_objeto_fijo(TipoObjeto tipo) const;
     bool es_npc(TipoObjeto tipo) const;
     bool es_cultivo(TipoObjeto tipo) const;
+    bool es_roca(TipoObjeto tipo) const;
 
     SDL2pp::Texture& elegir_textura(const ObjetoVisual& objeto);
     
@@ -52,9 +55,13 @@ private:
     
     void dibujar_cultivo(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+    void dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+
+    TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 
 public:
-    explicit RenderizadorObjetos(SDL2pp::Renderer& renderizador);
+    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales);
+ 
     RenderizadorObjetos(const RenderizadorObjetos&) = delete;
     RenderizadorObjetos& operator=(const RenderizadorObjetos&) = delete;
 

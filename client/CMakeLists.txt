@@ -1,6 +1,7 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
+    contador_cantidades.cpp
     hud_oro.cpp
     hud_reloj.cpp
     main.cpp
@@ -11,6 +12,7 @@ target_sources(taller_client
     receptor.cpp
     PUBLIC
     cliente.h
+    contador_cantidades.h
     hud_oro.h
     hud_reloj.h
     panel_fin_dia.h

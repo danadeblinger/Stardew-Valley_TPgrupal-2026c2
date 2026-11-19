@@ -1,13 +1,17 @@
 #include "renderizador_objetos.h"
 
+#include <algorithm>
+#include <cstdint>
 #include <stdexcept>
 
-RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador):
+RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
         renderizador(renderizador),
+        minerales(minerales),
         cofre(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
-        cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png") {
+        cultivos(renderizador, RUTA_CULTIVOS),
+        roca(renderizador, RUTA_ROCA) {
             cargar_npcs();
         }
 
@@ -28,7 +32,8 @@ bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
     return tipo == TipoObjeto::COFRE_MAZMORRA || 
         tipo == TipoObjeto::TRAMPA_PINCHES ||
         tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
-        es_npc(tipo);
+        es_npc(tipo) ||
+        es_roca(tipo);
 }
 
 bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
@@ -163,6 +168,25 @@ bool RenderizadorObjetos::es_npc(TipoObjeto tipo) const {
     return tipo >= TipoObjeto::NPC_MARNIE && tipo <= TipoObjeto::NPC_ROBIN;
 }
 
+bool RenderizadorObjetos::es_roca(TipoObjeto tipo) const {
+    return tipo >= TipoObjeto::ROCA_CARBON && tipo <= TipoObjeto::ROCA_ORO;
+}
+
+TipoObjeto RenderizadorObjetos::mineral_de_roca(TipoObjeto roca) const {
+    switch (roca) {
+        case TipoObjeto::ROCA_CARBON:
+            return TipoObjeto::CARBON;
+        case TipoObjeto::ROCA_LAPISLAZULI:
+            return TipoObjeto::LAPISLAZULI;
+        case TipoObjeto::ROCA_PLATA:
+            return TipoObjeto::PLATA;
+        case TipoObjeto::ROCA_ORO:
+            return TipoObjeto::ORO;
+        default:
+            throw std::invalid_argument("Roca desconocida");
+    }
+}
+
 void RenderizadorObjetos::cargar_npcs() {
     
     const std::pair<TipoObjeto, const char*> archivos[] = {
@@ -189,6 +213,23 @@ void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::
     renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
 }
 
+void RenderizadorObjetos::dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int etapa = std::min(static_cast<int>(objeto.estado), ETAPAS_MINERAL - 1);
+    const int frame = objeto.animacion.frame(FRAMES_TEMBLOR_ROCA, DURACION_FRAME_TEMBLOR_ROCA, false);
+    const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x + DESPLAZAMIENTO_TEMBLOR_ROCA[frame];
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+    const std::uint8_t brillo = BRILLO_ROCA_POR_ETAPA[etapa];
+
+    roca.SetColorMod(brillo, brillo, brillo);
+    renderizador.Copy(roca, SDL2pp::NullOpt, SDL2pp::Rect(x, y, LADO_TILE, LADO_TILE));
+
+    const int margen = (LADO_TILE - LADO_ITEM_PANTALLA) / 2;
+
+    minerales.dibujar(mineral_de_roca(objeto.tipo),
+
+    SDL2pp::Rect(x + margen, y + margen, LADO_ITEM_PANTALLA, LADO_ITEM_PANTALLA));
+}
+
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, objeto]: objetos) {
 
@@ -199,6 +240,11 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
 
         if (es_npc(objeto.tipo)) {
             dibujar_npc(objeto, camara);
+            continue;
+        }
+
+        if (es_roca(objeto.tipo)) {
+            dibujar_roca(objeto, camara);
             continue;
         }
 

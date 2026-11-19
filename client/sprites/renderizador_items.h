@@ -4,12 +4,12 @@
 #include <cstdint>
 #include <map>
 #include <vector>
-#include <optional>
 
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
+#include "hoja_minerales.h"
 
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
@@ -22,18 +22,16 @@ private:
     };
 
     SDL2pp::Renderer& renderizador;
+    HojaMinerales& minerales;
     std::vector<SDL2pp::Texture> frames_moneda;
-    SDL2pp::Texture minerales;
     std::map<std::uint32_t, ItemVisual> items;
-
+    
     float tiempo;
 
     bool es_item_de_suelo(TipoObjeto tipo) const;
 
-    std::optional<SDL2pp::Rect> recorte_mineral(TipoObjeto tipo) const;
-
 public:
-    explicit RenderizadorItems(SDL2pp::Renderer& renderizador);
+    RenderizadorItems(SDL2pp::Renderer& renderizador, HojaMinerales& minerales);
 
     void agregar(const ObjetoAgregadoMensaje& mensaje);
     void eliminar(std::uint32_t id);

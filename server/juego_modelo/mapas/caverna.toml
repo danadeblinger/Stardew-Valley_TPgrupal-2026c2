@@ -96,19 +96,19 @@ destino_y = 10
 #  Aparicion de jugadores
 [[aparicion]]
 x = 17
-y = 24
+y = 27
 
 [[aparicion]]
 x = 15
 y = 27
 
 [[aparicion]]
-x = 17
-y = 26
+x = 16
+y = 27
 
 [[aparicion]]
 x = 14
-y = 23
+y = 27
 
 # Enemigos de prueba
 [[enemigo]]
@@ -158,3 +158,28 @@ y = 15
 [[cofre_oro]]
 x = 40
 y = 16
+
+[[mineral]]
+tipo = "carbon"
+x = 12
+y = 28
+
+[[mineral]]
+tipo = "carbon"
+x = 13
+y = 28
+
+[[mineral]]
+tipo = "lapislazuli"
+x = 15
+y = 28
+
+[[mineral]]
+tipo = "plata"
+x = 14
+y = 28
+
+[[mineral]]
+tipo = "oro"
+x = 16
+y = 28

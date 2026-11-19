@@ -9,8 +9,11 @@
 #include <SDL2pp/SDL2pp.hh>
 
 #include "client/chat/panel_chat.h"
+#include "client/contador_cantidades.h"
 #include "client/entrada/teclas_movimiento.h"
 #include "client/entrada/traductor_click.h"
+#include "client/sprites/hoja_minerales.h"
+#include "client/sprites/iconos_objetos.h"
 #include "client/sprites/renderizador_enemigos.h"
 #include "client/sprites/renderizador_items.h"
 #include "client/sprites/renderizador_jugadores.h"
@@ -27,20 +30,18 @@ class PantallaJuego: public Pantalla {
 private:
     SDL2pp::Window ventana;
     SDL2pp::Renderer renderizador;
-
-    SDL2pp::Texture textura_pico;
-    SDL2pp::Texture textura_espada;
-    SDL2pp::Texture textura_pala;
-    SDL2pp::Texture textura_misc;
     SDL2pp::Texture textura_reloj_arena;
-    SDL2pp::Texture textura_cultivos;
+    
+    HojaMinerales hoja_minerales;
+    IconosObjetos iconos;
+    ContadorCantidades contador_cantidades;
 
     RenderizadorEnemigos enemigos;
     RenderizadorMapa renderizador_mapa;
     RenderizadorJugadores jugadores_visuales;
     RenderizadorItems items;
     RenderizadorObjetos objetos;
-
+    
     HudOro hud_oro;
     PanelChat panel_chat;
     PanelFinDia panel_fin_dia;
@@ -90,7 +91,6 @@ private:
     void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
     void dibujar_inventario();
-    void dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino);
     void dibujar_fin_de_dia();
 
 public:

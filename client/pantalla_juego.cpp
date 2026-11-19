@@ -8,20 +8,18 @@
 #include <optional>
 
 PantallaJuego::PantallaJuego():
-    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-        ANCHO_VENTANA, ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
+    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
+        ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
     renderizador(ventana, -1, SDL_RENDERER_SOFTWARE),
-    textura_pico(renderizador, "client/Assets/Misc/pickaxe.png"),
-    textura_espada(renderizador, "client/Assets/Misc/sword.png"),
-    textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
-    textura_misc(renderizador, "client/Assets/Misc/town.png"),
-    textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
-    textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
+    textura_reloj_arena(renderizador, RUTA_RELOJ_ARENA),
+    hoja_minerales(renderizador),
+    iconos(renderizador, hoja_minerales),
+    contador_cantidades(renderizador),
     enemigos(renderizador),
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
-    items(renderizador),
-    objetos(renderizador),
+    items(renderizador, hoja_minerales),
+    objetos(renderizador, hoja_minerales),
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
@@ -240,6 +238,7 @@ void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
 
 void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
     establecer_mapa(cambio.mapa);
+    enemigos.limpiar();
     objetos.limpiar();
     items.limpiar();
     proyectiles.clear();
@@ -319,7 +318,7 @@ void PantallaJuego::dibujar_inventario() {
 
     const SDL2pp::Rect fondo(inicio_x - INVENTARIO_MARGEN, inicio_y - INVENTARIO_MARGEN,
         ancho_barra + INVENTARIO_MARGEN * 2, INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_MARGEN * 2);
-    
+
     renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
     renderizador.FillRect(fondo);
     renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
@@ -347,51 +346,19 @@ void PantallaJuego::dibujar_inventario() {
         
         const CasilleroDTO& casillero = inventario_local.casilleros[i];
         
-        if (!casillero.esta_vacio) {
-            dibujar_objeto(casillero.objeto,
-                SDL2pp::Rect(x + INVENTARIO_RELLENO_ICONO, inicio_y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO));
+        if (casillero.esta_vacio) {
+            continue;
         }
-    }
-}
 
-void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino) {
-
-    switch (objeto) {
-        case TipoObjeto::PICO:
-            renderizador.Copy(textura_pico, SDL2pp::Rect(0, 0, 13, 13), destino);
-            break;
-
-        case TipoObjeto::REGADERA:
-            renderizador.Copy(textura_misc, SDL2pp::Rect(672, 704, 16, 16), destino);
-            break;
-
-        case TipoObjeto::PALA:
-            renderizador.Copy(textura_pala, SDL2pp::Rect(0, 0, 14, 14), destino);
-            break;
-
-        case TipoObjeto::ESPADA:
-            renderizador.Copy(textura_espada, SDL2pp::Rect(0, 0, 14, 14), destino);
-            break;
+        iconos.dibujar(casillero.objeto,
+            SDL2pp::Rect(x + INVENTARIO_RELLENO_ICONO, inicio_y + INVENTARIO_RELLENO_ICONO,
+            INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO));
         
-        case TipoObjeto::SEMILLA_FRUTILLA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 16, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 48, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_PAPA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 80, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_CALABAZA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 112, 16, 16), destino);
-            break;
-
-        default:
-            // Todavía no hay sprite para los demás objetos
-            break;
+        if (casillero.cantidad > 1) {
+           contador_cantidades.dibujar(
+                casillero.cantidad, x + INVENTARIO_TAMANIO_CASILLERO - INVENTARIO_MARGEN_CONTADOR,
+                inicio_y + INVENTARIO_TAMANIO_CASILLERO - INVENTARIO_MARGEN_CONTADOR);
+        }  
     }
 }
 

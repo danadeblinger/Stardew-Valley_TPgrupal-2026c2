@@ -19,8 +19,6 @@ Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion
     // Semillas iniciales para probar los cultivos.
     inventario.guardar(TipoObjeto::SEMILLA_FRUTILLA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::SEMILLA_CEBOLLA_VERDEO, Calidad::BASE, 1);
-    inventario.guardar(TipoObjeto::SEMILLA_PAPA, Calidad::BASE, 1);
-    inventario.guardar(TipoObjeto::SEMILLA_CALABAZA, Calidad::BASE, 1);
 }
 
 const std::string& Jugador::get_nombre() const { return nombre; }

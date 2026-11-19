@@ -10,9 +10,10 @@ private:
     uint8_t golpes_actuales;
     uint8_t golpes_totales;
     bool roto;
+    uint8_t golpes_necesarios(TipoObjeto recurso) const;
 
 public:
-    Mineral(uint32_t id, const Hitbox& hitbox, TipoObjeto tipo_recurso, uint8_t golpes_totales);
+    Mineral(uint32_t id, const Hitbox& hitbox, TipoObjeto tipo_recurso);
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
@@ -23,6 +24,8 @@ public:
     bool responde_a_herramienta(TipoObjeto herramienta) const override;
 
     EstadoObjeto get_estado() const override;
+
+    TipoObjeto get_tipo_para_cliente() const override;
 };
 
 #endif

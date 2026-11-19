@@ -4,6 +4,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <utility>
 
 // Enums 
 
@@ -60,6 +61,11 @@ enum class TipoObjeto : std::uint8_t {
     NPC_CLINT = 0x61,
     NPC_PIERRE = 0x62,
     NPC_ROBIN = 0x63,
+
+    ROCA_CARBON = 0x70,
+    ROCA_LAPISLAZULI = 0x71,
+    ROCA_PLATA = 0x72,
+    ROCA_ORO = 0x73,
 };
 
 
@@ -402,5 +408,48 @@ constexpr int UMBRAL_4_EXCELENTE = 40;
 constexpr int UMBRAL_4_INCREIBLE = 80;
 constexpr int UMBRAL_3_BUENO = 60;
 constexpr int UMBRAL_2_BUENO = 70;
+
+// Mineria (server)
+constexpr std::uint8_t GOLPES_CARBON = 3;
+constexpr std::uint8_t GOLPES_LAPISLAZULI = 6;
+constexpr std::uint8_t GOLPES_PLATA = 10;
+constexpr std::uint8_t GOLPES_ORO = 15;
+constexpr int ETAPAS_MINERAL = 3;
+constexpr int PROBABILIDAD_ROTURA_LAPISLAZULI = 15;
+constexpr int PROBABILIDAD_MANADA_ORCOS = 10;
+constexpr int ORCOS_POR_GRUPO_MIN = 3;
+constexpr int ORCOS_POR_GRUPO_MAX = 6;
+constexpr float DISTANCIA_MANADA = 4.0F * TAMANIO_TILE;
+constexpr std::uint32_t INICIO_ID_MINERAL = 70000;
+constexpr const char* EMISOR_MINA = "Mina";
+constexpr const char* MSG_LAPISLAZULI_ROTO = "El lapislazuli se rompio y no obtuviste nada :(";
+constexpr const char* MSG_MANADA_ORCOS = "Se acerca una manada de orcos, cuidado!";
+// Vecinos (dx, dy) alrededor de un pto para poder ubicar grupos de enemigos
+constexpr std::array<std::pair<int, int>, 8> VECINOS_GRUPO{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}};
+
+// Mineria (cliente)
+constexpr const char* RUTA_ROCA = "client/Assets/Misc/rock.png";
+constexpr const char* RUTA_PICO = "client/Assets/Misc/pickaxe.png";
+constexpr const char* RUTA_ESPADA = "client/Assets/Misc/sword.png";
+constexpr const char* RUTA_PALA = "client/Assets/Misc/shovel.png";
+constexpr const char* RUTA_MISC_TOWN = "client/Assets/Misc/town.png";
+constexpr const char* RUTA_RELOJ_ARENA = "client/Assets/Misc/sandtimer.png";
+constexpr const char* RUTA_CULTIVOS = "client/Assets/Farm/Crops/Spring Crops.png";
+constexpr int ICONO_PICO_LADO = 13;
+constexpr int ICONO_HERRAMIENTA_LADO = 14;
+constexpr int ICONO_LADO = 16;
+constexpr int ICONO_REGADERA_X = 672;
+constexpr int ICONO_REGADERA_Y = 704;
+constexpr int ICONO_SEMILLA_X = 112;
+constexpr int ICONO_SEMILLA_Y_FRUTILLA = 16;
+constexpr int ICONO_SEMILLA_Y_CEBOLLA = 48;
+constexpr int ICONO_SEMILLA_Y_PAPA = 80;
+constexpr int ICONO_SEMILLA_Y_CALABAZA = 112;
+constexpr int INVENTARIO_TAMANIO_FUENTE = 14;
+constexpr int INVENTARIO_MARGEN_CONTADOR = 3;
+constexpr int FRAMES_TEMBLOR_ROCA = 4;
+constexpr float DURACION_FRAME_TEMBLOR_ROCA = 0.05F;
+constexpr std::array<int, FRAMES_TEMBLOR_ROCA> DESPLAZAMIENTO_TEMBLOR_ROCA{3, -3, 2, 0};
+constexpr std::array<std::uint8_t, ETAPAS_MINERAL> BRILLO_ROCA_POR_ETAPA{255, 200, 140};
 
 #endif
