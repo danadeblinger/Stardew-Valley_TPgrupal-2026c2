@@ -494,4 +494,19 @@ constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
 constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
 constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
 
+// Sangre
+#define COLOR_SANGRE_OSCURA 120, 0, 0
+#define COLOR_SANGRE_CLARA 170, 15, 15
+constexpr std::uint8_t ALPHA_SANGRE = 220;
+constexpr int SANGRE_LADO = 16; 
+constexpr float SANGRE_DESPLAZAMIENTO_Y = 4.0F;
+// Cada mancha = x, y, ancho, alto, 0 = oscura / 1 = clara
+constexpr std::array<std::array<int, 5>, 5> SANGRE_MANCHAS{{
+    {4, 2, 8, 12, 0},
+    {2, 4, 12, 8, 0},
+    {3, 3, 10, 10, 0},
+    {6, 5, 4, 4, 1},
+    {5, 8, 3, 3, 1},
+}};
+
 #endif

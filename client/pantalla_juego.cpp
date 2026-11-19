@@ -20,6 +20,7 @@ PantallaJuego::PantallaJuego():
     jugadores_visuales(renderizador),
     items(renderizador, hoja_minerales),
     objetos(renderizador, hoja_minerales),
+    sangre(renderizador),
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
@@ -374,6 +375,7 @@ void PantallaJuego::dibujar() {
 
     objetos.dibujar(camara);
     items.dibujar(camara);
+    sangre.dibujar(jugadores, camara);
     jugadores_visuales.dibujar(camara);
     enemigos.dibujar(camara);
 

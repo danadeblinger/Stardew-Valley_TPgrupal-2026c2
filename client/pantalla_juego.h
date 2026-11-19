@@ -19,6 +19,7 @@
 #include "client/sprites/renderizador_jugadores.h"
 #include "client/sprites/renderizador_mapa.h"
 #include "client/sprites/renderizador_objetos.h"
+#include "client/sprites/renderizador_sangre.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "panel_fin_dia.h"
@@ -41,6 +42,7 @@ private:
     RenderizadorJugadores jugadores_visuales;
     RenderizadorItems items;
     RenderizadorObjetos objetos;
+    RenderizadorSangre sangre;
     
     HudOro hud_oro;
     PanelChat panel_chat;
