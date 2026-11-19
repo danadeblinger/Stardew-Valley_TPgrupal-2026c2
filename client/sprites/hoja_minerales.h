@@ -12,7 +12,8 @@ private:
     SDL2pp::Renderer& renderizador;
     SDL2pp::Texture textura;
 
-    std::optional<SDL2pp::Rect> recorte(TipoObjeto mineral) const;
+    std::optional<int> fila_de(TipoObjeto mineral) const;
+    int obtener_fila(TipoObjeto mineral) const;
 
 public:
     explicit HojaMinerales(SDL2pp::Renderer& renderizador);
@@ -21,6 +22,7 @@ public:
 
     bool tiene_sprite(TipoObjeto objeto) const;
     void dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino);
+    void dibujar_roca(TipoObjeto mineral, int etapa, const SDL2pp::Rect& destino);
 };
 
 #endif

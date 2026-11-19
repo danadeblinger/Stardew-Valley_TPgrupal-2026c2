@@ -10,8 +10,8 @@ rapido = 8
 
 [jugador]
 vida_inicial = 1000
-energia_inicial = 100
-danio_espada = 10
+energia_inicial = 300
+danio_espada = 25
 velocidad = 70
 
 [enemigos.esqueleto]

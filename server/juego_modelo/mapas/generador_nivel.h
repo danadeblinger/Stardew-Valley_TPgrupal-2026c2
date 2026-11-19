@@ -39,8 +39,8 @@ private:
 
     void agregar_enemigos(NivelGenerado& nivel, TipoEnemigo tipo, float ancho, float alto, std::size_t cantidad);
     void generar_esqueletos(NivelGenerado& nivel);
-    void generar_orcos(NivelGenerado& nivel);
-    void generar_vampiros(NivelGenerado& nivel);
+    void generar_orcos(NivelGenerado& nivel, std::uint32_t numero_nivel);
+    void generar_vampiros(NivelGenerado& nivel, std::uint32_t numero_nivel);
     void generar_calaveras(NivelGenerado& nivel);
     void generar_trampas(NivelGenerado& nivel);
     void colocar_trampas(NivelGenerado& nivel, TipoObjeto tipo, const std::vector<Posicion>& baldosas, int cantidad);

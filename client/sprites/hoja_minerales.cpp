@@ -5,29 +5,40 @@
 HojaMinerales::HojaMinerales(SDL2pp::Renderer& renderizador):
     renderizador(renderizador), textura(renderizador, RUTA_MINERALES) {}
 
-std::optional<SDL2pp::Rect> HojaMinerales::recorte(TipoObjeto mineral) const {
+std::optional<int> HojaMinerales::fila_de(TipoObjeto mineral) const {
     switch (mineral) {
         case TipoObjeto::PLATA:
-            return SDL2pp::Rect(GEMA_X, GEMA_Y_PLATA, GEMA_LADO, GEMA_LADO);
+        return ORE_FILA_PLATA;
         case TipoObjeto::CARBON:
-            return SDL2pp::Rect(GEMA_X, GEMA_Y_CARBON, GEMA_LADO, GEMA_LADO);
+            return ORE_FILA_CARBON;
         case TipoObjeto::LAPISLAZULI:
-            return SDL2pp::Rect(GEMA_X, GEMA_Y_LAPISLAZULI, GEMA_LADO, GEMA_LADO);
+            return ORE_FILA_LAPISLAZULI;
         case TipoObjeto::ORO:
-            return SDL2pp::Rect(GEMA_X, GEMA_Y_ORO, GEMA_LADO, GEMA_LADO);
+            return ORE_FILA_ORO;
         default:
             return std::nullopt;
     }
 }
 
-bool HojaMinerales::tiene_sprite(TipoObjeto objeto) const {
-    return recorte(objeto).has_value();
-}
-
-void HojaMinerales::dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino) {
-    const std::optional<SDL2pp::Rect> origen = recorte(mineral);
-    if (!origen) {
+int HojaMinerales::obtener_fila(TipoObjeto mineral) const {
+    const std::optional<int> fila = fila_de(mineral);
+    if (!fila) {
         throw std::invalid_argument("El objeto no es un mineral");
     }
-    renderizador.Copy(textura, *origen, destino);
+    return *fila;
+}
+
+bool HojaMinerales::tiene_sprite(TipoObjeto objeto) const { return fila_de(objeto).has_value(); }
+
+void HojaMinerales::dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino) {
+    const int fila = obtener_fila(mineral);
+    renderizador.Copy(textura,
+        SDL2pp::Rect(ORE_GEMA_X, fila * ORE_CELDA + ORE_GEMA_OFFSET_Y,
+        ORE_GEMA_LADO, ORE_GEMA_LADO), destino);
+}
+
+void HojaMinerales::dibujar_roca(TipoObjeto mineral, int etapa, const SDL2pp::Rect& destino) {
+    const int fila = obtener_fila(mineral);
+    renderizador.Copy(textura,
+        SDL2pp::Rect(etapa * ORE_CELDA, fila * ORE_CELDA, ORE_CELDA, ORE_CELDA), destino);
 }

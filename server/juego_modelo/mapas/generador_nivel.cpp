@@ -143,8 +143,9 @@ void GeneradorNivel::generar_esqueletos(NivelGenerado& nivel) {
     }
 }
 
-void GeneradorNivel::generar_orcos(NivelGenerado& nivel) {
-    const int grupos = rng.obtener_entre(GRUPOS_ORCOS_MIN, GRUPOS_ORCOS_MAX);
+void GeneradorNivel::generar_orcos(NivelGenerado& nivel, std::uint32_t numero_nivel) {
+    const int maximo = std::min(GRUPOS_ORCOS_MAX, 1 + static_cast<int>(numero_nivel / NIVELES_POR_GRUPO_EXTRA));
+    const int grupos = rng.obtener_entre(GRUPOS_ORCOS_MIN, maximo);
     for (int i = 0; i < grupos; ++i) {
         const int cantidad = rng.obtener_entre(ORCOS_POR_GRUPO_MIN, ORCOS_POR_GRUPO_MAX);
         agregar_enemigos(nivel, TipoEnemigo::ORCO, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO, static_cast<std::size_t>(cantidad));
@@ -152,13 +153,16 @@ void GeneradorNivel::generar_orcos(NivelGenerado& nivel) {
 }
 
 // La vampira nace en el primer lugar y el vampiro en el segundo
-void GeneradorNivel::generar_vampiros(NivelGenerado& nivel) {
+void GeneradorNivel::generar_vampiros(NivelGenerado& nivel, std::uint32_t numero_nivel) {
+    if (numero_nivel < NIVEL_MINIMO_VAMPIROS) {
+        return;
+    }
     const int parejas = rng.obtener_entre(PAREJAS_VAMPIROS_MIN, PAREJAS_VAMPIROS_MAX);
     for (int i = 0; i < parejas; ++i) {
         const std::vector<Posicion> pareja =
         reservar_grupo(ANCHO_HITBOX_VAMPIRO, ALTO_HITBOX_VAMPIRO, CANTIDAD_PAREJA_VAMPIROS);
         if (pareja.size() == CANTIDAD_PAREJA_VAMPIROS) {
-            nivel.enemigos.push_back(SpawnEnemigo{TipoEnemigo::VAMPIRO, TipoLlama::AZUL, pareja[0], pareja[1]});
+           nivel.enemigos.push_back( SpawnEnemigo{TipoEnemigo::VAMPIRO, TipoLlama::AZUL, pareja[0], pareja[1]});
         }
     }
 }
@@ -224,8 +228,8 @@ void GeneradorNivel::generar_minerales(NivelGenerado& nivel, std::uint32_t numer
 NivelGenerado GeneradorNivel::generar(std::uint32_t numero_nivel) {
     NivelGenerado nivel;
     ocupados.clear();
-    generar_orcos(nivel);
-    generar_vampiros(nivel);
+    generar_orcos(nivel, numero_nivel);
+    generar_vampiros(nivel, numero_nivel);
     generar_esqueletos(nivel);
     generar_calaveras(nivel);
     generar_trampas(nivel);

@@ -304,12 +304,14 @@ constexpr int ANCHO_SPRITE_CULTIVO = 16;
 constexpr int ALTO_SPRITE_CULTIVO = 32;
 constexpr int ETAPAS_CULTIVO_COMUN = 6;
 constexpr int ETAPAS_PAPA = 7;
-constexpr int GEMA_X = 97;
-constexpr int GEMA_LADO = 10;
-constexpr int GEMA_Y_PLATA = 27;
-constexpr int GEMA_Y_CARBON = 54;
-constexpr int GEMA_Y_LAPISLAZULI = 81;
-constexpr int GEMA_Y_ORO = 108;
+constexpr int ORE_CELDA = 32;
+constexpr int ORE_GEMA_X = 100;
+constexpr int ORE_GEMA_OFFSET_Y = 17;
+constexpr int ORE_GEMA_LADO = 10;
+constexpr int ORE_FILA_PLATA = 0;
+constexpr int ORE_FILA_CARBON = 1;
+constexpr int ORE_FILA_LAPISLAZULI = 2;
+constexpr int ORE_FILA_ORO = 3;
 constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_COFRE{1, 0, 3, 2};
 constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_PINCHES{2, 3, 1, 0};
 constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_LANZALLAMAS{0, 1, 2, 3};
@@ -428,7 +430,6 @@ constexpr const char* MSG_MANADA_ORCOS = "Se acerca una manada de orcos, cuidado
 constexpr std::array<std::pair<int, int>, 8> VECINOS_GRUPO{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}};
 
 // Mineria (cliente)
-constexpr const char* RUTA_ROCA = "client/Assets/Misc/rock.png";
 constexpr const char* RUTA_PICO = "client/Assets/Misc/pickaxe.png";
 constexpr const char* RUTA_ESPADA = "client/Assets/Misc/sword.png";
 constexpr const char* RUTA_PALA = "client/Assets/Misc/shovel.png";
@@ -447,10 +448,9 @@ constexpr int ICONO_SEMILLA_Y_PAPA = 80;
 constexpr int ICONO_SEMILLA_Y_CALABAZA = 112;
 constexpr int INVENTARIO_TAMANIO_FUENTE = 14;
 constexpr int INVENTARIO_MARGEN_CONTADOR = 3;
-constexpr int FRAMES_TEMBLOR_ROCA = 4;
+constexpr int FRAMES_TEMBLOR_ROCA = 8;
 constexpr float DURACION_FRAME_TEMBLOR_ROCA = 0.05F;
-constexpr std::array<int, FRAMES_TEMBLOR_ROCA> DESPLAZAMIENTO_TEMBLOR_ROCA{3, -3, 2, 0};
-constexpr std::array<std::uint8_t, ETAPAS_MINERAL> BRILLO_ROCA_POR_ETAPA{255, 200, 140};
+constexpr std::array<int, FRAMES_TEMBLOR_ROCA> DESPLAZAMIENTO_TEMBLOR_ROCA{3, -3, 3, -2, 2, -1, 1, 0};
 
 // Niveles de la caverna
 constexpr std::uint32_t NIVELES_CAVERNA = 10;
@@ -460,9 +460,9 @@ constexpr const char* MSG_SUBIDA_NIVEL = "Subieron al siguiente nivel ";
 constexpr const char* EMISOR_CAVERNA = "Caverna";
 
 // Generacion de niveles (cantidades por nivel)
-constexpr int ESQUELETOS_MIN = 1;
+constexpr int ESQUELETOS_MIN = 0;
 constexpr int ESQUELETOS_MAX = 3;
-constexpr int GRUPOS_ORCOS_MIN = 1;
+constexpr int GRUPOS_ORCOS_MIN = 0;
 constexpr int GRUPOS_ORCOS_MAX = 2;
 constexpr int PAREJAS_VAMPIROS_MIN = 0;
 constexpr int PAREJAS_VAMPIROS_MAX = 1;
@@ -483,6 +483,8 @@ constexpr int PLATA_MIN = 2;
 constexpr int PLATA_MAX = 4;
 constexpr int ORO_MIN = 1;
 constexpr int ORO_MAX = 2;
+constexpr int NIVELES_POR_GRUPO_EXTRA = 4;
+constexpr std::uint32_t NIVEL_MINIMO_VAMPIROS = 3;
 
 // Reglas de ubicacion
 constexpr int INTENTOS_COLOCACION = 200;

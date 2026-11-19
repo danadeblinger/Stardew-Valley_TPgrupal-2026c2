@@ -10,8 +10,7 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
         cofre(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
-        cultivos(renderizador, RUTA_CULTIVOS),
-        roca(renderizador, RUTA_ROCA) {
+        cultivos(renderizador, RUTA_CULTIVOS) {
             cargar_npcs();
         }
 
@@ -91,8 +90,14 @@ void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
 
 void RenderizadorObjetos::actualizar(const ObjetoActualizadoMensaje& mensaje) {
     const auto it = objetos.find(mensaje.id_objeto);
+    
+    if (it == objetos.end()) {
+        return;
+    }
 
-    if (it != objetos.end() && it->second.estado != mensaje.estado) {
+    const bool cambio_estado = it->second.estado != mensaje.estado;
+
+    if (cambio_estado || es_roca(it->second.tipo)) {
         it->second.estado = mensaje.estado;
         it->second.animacion.reiniciar();
     }
@@ -213,21 +218,13 @@ void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::
     renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
 }
 
+// La roca se va achicando con los golpes y tiembla en el golpe del pico
 void RenderizadorObjetos::dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
     const int etapa = std::min(static_cast<int>(objeto.estado), ETAPAS_MINERAL - 1);
     const int frame = objeto.animacion.frame(FRAMES_TEMBLOR_ROCA, DURACION_FRAME_TEMBLOR_ROCA, false);
     const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x + DESPLAZAMIENTO_TEMBLOR_ROCA[frame];
     const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
-    const std::uint8_t brillo = BRILLO_ROCA_POR_ETAPA[etapa];
-
-    roca.SetColorMod(brillo, brillo, brillo);
-    renderizador.Copy(roca, SDL2pp::NullOpt, SDL2pp::Rect(x, y, LADO_TILE, LADO_TILE));
-
-    const int margen = (LADO_TILE - LADO_ITEM_PANTALLA) / 2;
-
-    minerales.dibujar(mineral_de_roca(objeto.tipo),
-
-    SDL2pp::Rect(x + margen, y + margen, LADO_ITEM_PANTALLA, LADO_ITEM_PANTALLA));
+    minerales.dibujar_roca(mineral_de_roca(objeto.tipo), etapa, SDL2pp::Rect(x, y, LADO_TILE, LADO_TILE));
 }
 
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
