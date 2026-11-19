@@ -66,6 +66,12 @@ public:
     Posicion get_aparicion(std::size_t indice) const;
 
     MapaDatosDTO get_dto() const;
+
+    uint16_t get_ancho_tiles() const;
+    uint16_t get_alto_tiles() const;
+    bool es_caverna() const;
+    
+    std::optional<Hitbox> get_zona_escalera() const;
 };
 
 #endif

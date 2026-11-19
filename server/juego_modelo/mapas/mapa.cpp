@@ -139,3 +139,20 @@ MapaDatosDTO Mapa::get_dto() const {
 
     return dto;
 }
+
+uint16_t Mapa::get_ancho_tiles() const { return ancho_tiles; }
+
+uint16_t Mapa::get_alto_tiles() const { return alto_tiles; }
+
+bool Mapa::es_caverna() const { return tipo == TipoMapa::CAVERNA; }
+
+std::optional<Hitbox> Mapa::get_zona_escalera() const {
+    const auto it = std::find_if(portales.begin(), portales.end(),
+    [](const Portal& portal) { 
+        return portal.es_escalera; 
+    });
+    if (it == portales.end()) {
+    return std::nullopt;
+    }
+    return it->zona;
+}

@@ -93,6 +93,17 @@ destino = "pueblo"
 destino_x = 18
 destino_y = 10
 
+# Escalera que sube de nivel
+[[portal]]
+x = 42
+y = 3
+ancho = 1
+alto = 2
+destino = "caverna"
+destino_x = 17
+destino_y = 24
+escalera = true
+
 #  Aparicion de jugadores
 [[aparicion]]
 x = 17

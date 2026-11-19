@@ -452,4 +452,44 @@ constexpr float DURACION_FRAME_TEMBLOR_ROCA = 0.05F;
 constexpr std::array<int, FRAMES_TEMBLOR_ROCA> DESPLAZAMIENTO_TEMBLOR_ROCA{3, -3, 2, 0};
 constexpr std::array<std::uint8_t, ETAPAS_MINERAL> BRILLO_ROCA_POR_ETAPA{255, 200, 140};
 
+// Niveles de la caverna
+constexpr std::uint32_t NIVELES_CAVERNA = 10;
+constexpr std::uint32_t NIVEL_INICIAL_CAVERNA = 1;
+constexpr std::uint32_t NIVEL_MINIMO_ORO = 5;
+constexpr const char* MSG_SUBIDA_NIVEL = "Subieron al siguiente nivel ";
+constexpr const char* EMISOR_CAVERNA = "Caverna";
+
+// Generacion de niveles (cantidades por nivel)
+constexpr int ESQUELETOS_MIN = 1;
+constexpr int ESQUELETOS_MAX = 3;
+constexpr int GRUPOS_ORCOS_MIN = 1;
+constexpr int GRUPOS_ORCOS_MAX = 2;
+constexpr int PAREJAS_VAMPIROS_MIN = 0;
+constexpr int PAREJAS_VAMPIROS_MAX = 1;
+constexpr std::size_t CANTIDAD_PAREJA_VAMPIROS = 2;
+constexpr int CALAVERAS_POR_NIVEL = 1;
+constexpr int PROBABILIDAD_CALAVERA_VERDE = 50;
+constexpr int PINCHES_MIN = 1;
+constexpr int PINCHES_MAX = 3;
+constexpr int LANZALLAMAS_MIN = 1;
+constexpr int LANZALLAMAS_MAX = 3;
+constexpr int COFRES_ORO_MIN = 1;
+constexpr int COFRES_ORO_MAX = 2;
+constexpr int CARBON_MIN = 6;
+constexpr int CARBON_MAX = 10;
+constexpr int LAPISLAZULI_MIN = 3;
+constexpr int LAPISLAZULI_MAX = 6;
+constexpr int PLATA_MIN = 2;
+constexpr int PLATA_MAX = 4;
+constexpr int ORO_MIN = 1;
+constexpr int ORO_MAX = 2;
+
+// Reglas de ubicacion
+constexpr int INTENTOS_COLOCACION = 200;
+constexpr int RADIO_ZONA_SEGURA_TILES = 6; 
+constexpr int RADIO_ZONA_ESCALERA_TILES = 3;
+constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
+constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
+constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+
 #endif
