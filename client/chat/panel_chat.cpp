@@ -91,6 +91,7 @@ void PanelChat::abrir() {
     escribiendo = true;
     entrada.clear();
     SDL_StartTextInput();
+    SDL_FlushEvent(SDL_TEXTINPUT);
 }
 
 void PanelChat::cerrar() {
