@@ -483,31 +483,18 @@ bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCl
                      TerrenoActualizadoMensaje{nuevo_id_suelo, tile_x, tile_y});
     return true;
 }
-
-static std::optional<DatosCultivo> obtener_datos_cultivo(TipoObjeto semilla) {
+std::optional<DatosCultivo> MundoMapa::datos_cultivo(TipoObjeto semilla) const {
     switch (semilla) {
         case TipoObjeto::SEMILLA_FRUTILLA:
-            return DatosCultivo{
-                TipoObjeto::FRUTILLA, 4, 2, false, true, 2
-            };
-
+            return DatosCultivo{TipoObjeto::FRUTILLA, FRUTILLA_DIAS, FRUTILLA_RIEGOS, false, true, FRUTILLA_DIAS_RECOSECHA};
         case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            return DatosCultivo{
-                TipoObjeto::CEBOLLA_VERDEO, 2, 3, false, false, 0
-            };
-
+            return DatosCultivo{TipoObjeto::CEBOLLA_VERDEO, CEBOLLA_DIAS, CEBOLLA_RIEGOS, false, false, 0};
         case TipoObjeto::SEMILLA_PAPA:
-            return DatosCultivo{
-                TipoObjeto::PAPA, 3, 2, true, false, 0
-            };
-
+            return DatosCultivo{TipoObjeto::PAPA, PAPA_DIAS, PAPA_RIEGOS, true, false, 0};
         case TipoObjeto::SEMILLA_CALABAZA:
-            return DatosCultivo{
-                TipoObjeto::CALABAZA, 7, 1, false, false, 0
-            };
-
+            return DatosCultivo{TipoObjeto::CALABAZA, CALABAZA_DIAS, CALABAZA_RIEGOS, false, false, 0};
         default:
-            return std::nullopt;
+        return std::nullopt;
     }
 }
 
@@ -551,7 +538,7 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay algo plantado en este lugar."});
         return false;
     }
-    auto datos = obtener_datos_cultivo(semilla);
+    const std::optional<DatosCultivo> datos = datos_cultivo(semilla);
     if (!datos.has_value()) {
         return false;
     }

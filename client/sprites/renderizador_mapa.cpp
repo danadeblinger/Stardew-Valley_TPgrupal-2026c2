@@ -13,10 +13,10 @@ RenderizadorMapa::RenderizadorMapa(SDL2pp::Renderer& renderizador):
 // Para animar otra decoración agregar una linea con el id y el prefijo de sus frames
 void RenderizadorMapa::cargar_decoraciones_animadas() {
     const std::pair<std::uint32_t, const char*> prefijos[] = {
-        {15, "flag/flag_"},
-        {18, "torch/side_torch_"},
-        {19, "torch/torch_"},
-        {20, "torch/torch_"},
+        {ID_DECO_BANDERA, PREFIJO_ANIM_BANDERA},
+        {ID_DECO_ANTORCHA_LATERAL, PREFIJO_ANIM_ANTORCHA_LATERAL},
+        {ID_DECO_ANTORCHA_A, PREFIJO_ANIM_ANTORCHA},
+        {ID_DECO_ANTORCHA_B, PREFIJO_ANIM_ANTORCHA},
     };
 
     for (const auto& [id, prefijo]: prefijos) {

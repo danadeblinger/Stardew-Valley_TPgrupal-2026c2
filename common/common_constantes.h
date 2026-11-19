@@ -256,6 +256,10 @@ constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llam
 constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
 constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
 
+// Vampiros
+constexpr std::uint16_t MULTIPLICADOR_FRENESI = 2;
+
+
 // HUD
 constexpr int HUD_ORO_POSICION_X = 10;
 constexpr int HUD_ORO_POSICION_Y = 42;
@@ -341,5 +345,62 @@ constexpr int DIVISOR_RECUPERACION_INCONSCIENTE = 2;
 constexpr float SEGUNDOS_POR_ENERGIA_DEFENSA = 1.0F;
 constexpr std::uint16_t COSTO_ENERGIA_DEFENSA = 1;
 constexpr float DISTANCIA_INICIAL_OBJETIVO = 100000.0F;
+
+// Pantalla de titulo (Qt)
+constexpr const char* RUTA_PANTALLA_TITULO = "client/Assets/PantallaLobby/";
+constexpr const char* ARCHIVO_FONDO_TITULO = "fondo_pantalla_principal.png";
+constexpr const char* ARCHIVO_LOGO_TITULO = "Logo.png";
+constexpr const char* BOTON_NUEVA_PARTIDA = "btn_nueva_partida";
+constexpr const char* BOTON_CARGAR_PARTIDA = "btn_cargar_partida";
+constexpr const char* BOTON_UNIRSE_CODIGO = "btn_unirse_codigo";
+constexpr const char* BOTON_SALIR = "btn_salir";
+constexpr const char* SUFIJO_BOTON_NORMAL = ".png";
+constexpr const char* SUFIJO_BOTON_HOVER = "_hover.png";
+constexpr const char* SUFIJO_BOTON_PRESS = "_press.png";
+constexpr int TITULO_ANCHO_VENTANA = 800;
+constexpr int TITULO_ALTO_VENTANA = 600;
+constexpr int TITULO_MARGEN = 40;
+constexpr int TITULO_SEPARACION_HORIZONTAL = 60;
+constexpr int TITULO_SEPARACION_VERTICAL = 40;
+
+// Partida de prueba (hasta tener las pantallas de crear y unirse)
+constexpr const char* NOMBRE_PARTIDA_PRUEBA = "prueba";
+constexpr const char* NOMBRE_PERSONAJE_CREADOR = "A";
+constexpr const char* NOMBRE_PERSONAJE_INVITADO = "B";
+constexpr std::uint8_t MAX_JUGADORES_PRUEBA = 4;
+
+// Decoraciones animadas del mapa
+constexpr std::uint32_t ID_DECO_BANDERA = 15;
+constexpr std::uint32_t ID_DECO_ANTORCHA_LATERAL = 18;
+constexpr std::uint32_t ID_DECO_ANTORCHA_A = 19;
+constexpr std::uint32_t ID_DECO_ANTORCHA_B = 20;
+constexpr const char* PREFIJO_ANIM_BANDERA = "flag/flag_";
+constexpr const char* PREFIJO_ANIM_ANTORCHA_LATERAL = "torch/side_torch_";
+constexpr const char* PREFIJO_ANIM_ANTORCHA = "torch/torch_";
+
+// Cultivos 
+constexpr std::uint8_t FRUTILLA_DIAS = 4;
+constexpr std::uint8_t FRUTILLA_RIEGOS = 2;
+constexpr std::uint8_t FRUTILLA_DIAS_RECOSECHA = 2;
+constexpr std::uint8_t CEBOLLA_DIAS = 2;
+constexpr std::uint8_t CEBOLLA_RIEGOS = 3;
+constexpr std::uint8_t PAPA_DIAS = 3;
+constexpr std::uint8_t PAPA_RIEGOS = 2;
+constexpr std::uint8_t CALABAZA_DIAS = 7;
+constexpr std::uint8_t CALABAZA_RIEGOS = 1;
+
+// Calidad de cosecha
+constexpr int CALIDAD_PUNTOS_INICIALES = 5;
+constexpr int CALIDAD_PUNTOS_ALTOS = 4;
+constexpr int CALIDAD_PUNTOS_MEDIOS = 3;
+constexpr int CALIDAD_PUNTOS_BAJOS = 2;
+constexpr int CALIDAD_PUNTOS_MINIMOS = 1;
+constexpr int TIRADA_MAXIMA = 99;
+constexpr int UMBRAL_5_PERFECTA = 50;
+constexpr int UMBRAL_5_EXCELENTE = 80;
+constexpr int UMBRAL_4_EXCELENTE = 40;
+constexpr int UMBRAL_4_INCREIBLE = 80;
+constexpr int UMBRAL_3_BUENO = 60;
+constexpr int UMBRAL_2_BUENO = 70;
 
 #endif

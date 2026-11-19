@@ -397,7 +397,7 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
 
 // Orden de capas: suelo, decoración, objetos, personajes, techos e interfaz
 void PantallaJuego::dibujar() {
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_OPACO));
     renderizador.Clear();
 
     const SDL2pp::Point camara = get_camara();

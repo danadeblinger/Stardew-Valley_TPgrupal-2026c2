@@ -22,14 +22,14 @@ QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) const {
 }
 
 PantallaTitulo::PantallaTitulo():
-        imagen_fondo_original(cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::fondo)),
-        imagen_logo(cargar_pixmap(QString(RutasTitulo::base) + RutasTitulo::logo)),
-        boton_nueva(this->crear_boton(RutasTitulo::btn_nueva)),
-        boton_cargar(this->crear_boton(RutasTitulo::btn_cargar)),
-        boton_unirse(this->crear_boton(RutasTitulo::btn_unirse)),
-        boton_salir(this->crear_boton(RutasTitulo::btn_salir)) {
-    this->ventana.setWindowTitle("NOMBRE_VENTANA");
-    this->ventana.resize(this->ancho_inicial_ventana, this->alto_inicial_ventana);
+    imagen_fondo_original(cargar_pixmap(QString(RUTA_PANTALLA_TITULO) + ARCHIVO_FONDO_TITULO)),
+    imagen_logo(cargar_pixmap(QString(RUTA_PANTALLA_TITULO) + ARCHIVO_LOGO_TITULO)),
+    boton_nueva(this->crear_boton(BOTON_NUEVA_PARTIDA)),
+    boton_cargar(this->crear_boton(BOTON_CARGAR_PARTIDA)),
+    boton_unirse(this->crear_boton(BOTON_UNIRSE_CODIGO)),
+    boton_salir(this->crear_boton(BOTON_SALIR)) {
+    this->ventana.setWindowTitle(NOMBRE_VENTANA);
+    this->ventana.resize(TITULO_ANCHO_VENTANA, TITULO_ALTO_VENTANA);
     this->aplicar_fondo();
 
     QLabel* logo = new QLabel(&(this->ventana));
@@ -37,8 +37,8 @@ PantallaTitulo::PantallaTitulo():
     logo->setFixedSize(this->imagen_logo.size());
 
     QGridLayout* grilla = new QGridLayout;
-    grilla->setHorizontalSpacing(60);
-    grilla->setVerticalSpacing(40);
+    grilla->setHorizontalSpacing(TITULO_SEPARACION_HORIZONTAL);
+    grilla->setVerticalSpacing(TITULO_SEPARACION_VERTICAL);
     grilla->addWidget(this->boton_nueva.widget, 0, 0);
     grilla->addWidget(this->boton_cargar.widget, 0, 1);
     grilla->addWidget(this->boton_unirse.widget, 1, 0);
@@ -46,7 +46,7 @@ PantallaTitulo::PantallaTitulo():
     grilla->setAlignment(Qt::AlignHCenter);
 
     QVBoxLayout* layout_principal = new QVBoxLayout(&(this->ventana));
-    layout_principal->setContentsMargins(this->margen, this->margen, this->margen, this->margen);
+    layout_principal->setContentsMargins(TITULO_MARGEN, TITULO_MARGEN, TITULO_MARGEN, TITULO_MARGEN);
     layout_principal->addWidget(logo, 0, Qt::AlignHCenter);
     layout_principal->addStretch(1);
     layout_principal->addLayout(grilla);
@@ -62,11 +62,11 @@ PantallaTitulo::PantallaTitulo():
 }
 
 Boton PantallaTitulo::crear_boton(const QString& nombre) {
-    const QString ruta_base = QString(RutasTitulo::base) + nombre;
+    const QString ruta_base = QString(RUTA_PANTALLA_TITULO) + nombre;
     SpritesBoton sprites{
-            cargar_pixmap(ruta_base + RutasTitulo::normal),
-            cargar_pixmap(ruta_base + RutasTitulo::hover),
-            cargar_pixmap(ruta_base + RutasTitulo::press),
+        cargar_pixmap(ruta_base + SUFIJO_BOTON_NORMAL),
+        cargar_pixmap(ruta_base + SUFIJO_BOTON_HOVER),
+        cargar_pixmap(ruta_base + SUFIJO_BOTON_PRESS),
     };
 
     QPushButton* widget = new QPushButton(&(this->ventana));

@@ -134,6 +134,8 @@ private:
     
     std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
 
+    std::optional<DatosCultivo> datos_cultivo(TipoObjeto semilla) const;
+
 public:
     MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
