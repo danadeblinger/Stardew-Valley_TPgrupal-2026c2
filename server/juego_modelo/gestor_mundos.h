@@ -26,6 +26,7 @@ public:
     const MundoMapa* get_mundo(const std::string& nombre_mapa) const;
     MundoMapa* get_mundo(const std::string& nombre_mapa);
     std::vector<std::string> nombres_mapas() const;
+    void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 
     GestorMundos(const GestorMundos&) = delete;                 
     GestorMundos& operator=(const GestorMundos&) = delete;

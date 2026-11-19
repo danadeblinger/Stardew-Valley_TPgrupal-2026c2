@@ -91,7 +91,7 @@ bool Juego::todos_confirmaron() const {
 
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
-    const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
+    const std::string nombre_mapa = NOMBRE_MAPA_INICIAL;
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
     auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, elegir_spawn(mapa), nombre_personaje,
@@ -524,9 +524,7 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 }
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
-    for (auto& [nombre, mundo]: mundos_activos) {
-        mundo.procesar_fin_de_dia(resultado);
-    }
+    gestor_mundos.procesar_fin_de_dia(resultado);
     for (auto& [id, jugador]: jugadores) {
         jugador.despertar();
         const Mapa& mapa = gestor_mapas.obtener_mapa(jugador.get_mapa());

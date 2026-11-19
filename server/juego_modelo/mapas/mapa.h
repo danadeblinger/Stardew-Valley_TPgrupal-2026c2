@@ -74,9 +74,6 @@ public:
 
     bool es_granja() const;
 
-    // Si es un mapa que es distinto por jugador (granja e interior de la cabaña) da true
-    bool es_por_jugador() const;
-
     bool esta_dentro_de_los_limites(const Hitbox& hitbox) const;
     bool tile_esta_dentro_de_los_limites(uint16_t tile_x, uint16_t tile_y) const;
 

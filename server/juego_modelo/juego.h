@@ -37,7 +37,6 @@ private:
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-    std::unordered_map<std::string, MundoMapa> mundos_activos;
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;

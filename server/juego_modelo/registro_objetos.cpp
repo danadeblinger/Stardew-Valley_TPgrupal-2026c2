@@ -109,8 +109,10 @@ float RegistroObjetos::get_multiplicador_calidad(Calidad calidad) const {
 
 std::vector<const InfoObjeto*> RegistroObjetos::de_categoria(CategoriaObjeto categoria) const {
     std::vector<const InfoObjeto*> resultado;
-
-    auto it = por_categoria.find(categoria);
+    const auto it = por_categoria.find(categoria);
+    if (it == por_categoria.end()) {
+        return resultado;
+    }
     for (TipoObjeto id: it->second) {
         // cppcheck-suppress useStlAlgorithm
         resultado.push_back(&items.at(id));

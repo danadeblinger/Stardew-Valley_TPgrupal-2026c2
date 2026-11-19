@@ -70,3 +70,9 @@ std::vector<std::string> GestorMundos::nombres_mapas() const {
     }
     return nombres;
 }
+
+void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [nombre, mundo]: mapas_activos) {
+        mundo.procesar_fin_de_dia(resultado);
+    }
+}
