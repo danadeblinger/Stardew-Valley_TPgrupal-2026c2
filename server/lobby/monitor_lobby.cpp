@@ -58,6 +58,17 @@ std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
     return unir_a(sala, nombre_personaje, cola);
 }
 
+std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+    std::unique_lock<std::mutex> lock(mtx);
+    const auto it = codigo_a_partida.find(codigo);
+    if (it == codigo_a_partida.end()) {
+        return std::nullopt;
+    }
+    std::string nombre_partida = it->second;
+    
+    lock.unlock();
+    return unirse(nombre_partida, nombre_personaje, cola);
+}
 std::vector<InfoPartida> MonitorLobby::listar() const {
     std::lock_guard<std::mutex> lock(mtx);
     std::vector<InfoPartida> lista;
@@ -67,3 +78,30 @@ std::vector<InfoPartida> MonitorLobby::listar() const {
     }
     return lista;
 }
+
+std::optional<uint32_t> MonitorLobby::obtener_codigo(const std::string& nombre_partida){
+    std::unique_lock <std::mutex> lock(mtx);
+
+    if( partidas.find(nombre_partida) == partidas.end()){
+        return std::nullopt;
+    }
+
+    const auto it = partida_a_codigo.find(nombre_partida);
+    if (it != partida_a_codigo.end()){
+        return it->second;
+    }
+    const ConfigCodigos& codigos = configuracion.get_codigos_info();
+    uint32_t codigo = static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
+
+    //Buscamos hasta encontrar uno diferente
+    while (codigo_a_partida.find(codigo) != codigo_a_partida.end()) {
+        codigo = static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
+    }
+
+    partida_a_codigo.emplace(nombre_partida, codigo);
+    codigo_a_partida.emplace(codigo, nombre_partida);
+    lock.unlock();
+    return codigo;
+}
+
+

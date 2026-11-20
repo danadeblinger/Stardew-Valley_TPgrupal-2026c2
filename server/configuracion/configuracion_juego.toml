@@ -1,6 +1,8 @@
 [juego]
 velocidad_dia = "medio" 
 max_jugadores = 4
+codigo_min = 10000
+codigo_max = 50000
 
 # Minutos reales que dura un dia de juego (sería de 6 am a 2 am)
 [velocidad_dia]

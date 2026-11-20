@@ -44,13 +44,14 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
-        case OpcodeCS::CREAR_PARTIDA:
-            return responder_ingreso(
-                    pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje,
-                                                     pedido.max_jugadores, cola_actualizacion));
+        case OpcodeCS::CREAR_PARTIDA:{ 
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores, cola_actualizacion));
+            es_creador = ingreso.has_value();
+            return ingreso;
+        }
         case OpcodeCS::UNIRSE:
             return responder_ingreso(pedido.tipo,
-                                     lobby.unirse(pedido.nombre_partida, pedido.nombre_personaje,
+                                     lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
                                                   cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado();
@@ -106,6 +107,10 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
         if (!accion) {
             return;
         }
+        if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(*accion)) {
+            enviar_codigo(sala);
+            continue; 
+        }
         sala.encolar_accion(AccionDeJugador{id_jugador, *accion});
     }
 }
@@ -115,6 +120,15 @@ void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emiso
     emisor.join();
 }
 
+void ClientHandler::enviar_codigo(Sala& sala){
+    if(!es_creador){
+        return; 
+    }
+    const auto codigo = lobby.obtener_codigo(sala.obtener_info().nombre);
+    if (codigo) {
+        cola_actualizacion->try_push(CodigoMultiplayerMensaje{*codigo});
+    }
+}
 void ClientHandler::matar() {
     stop();
     protocolo.apagar();

@@ -39,6 +39,7 @@ private:
     void enviar(const AccionRealizadaMensaje& mensaje);
     void enviar(const NotificacionMensaje& mensaje);
     void enviar(const FinDiaMensaje& mensaje);
+    void enviar(const CodigoMultiplayerMensaje& mensaje);
 
     // Recibir acciones de juego
     AccionCliente recibir_cuerpo_accion(OpcodeCS opcode);
