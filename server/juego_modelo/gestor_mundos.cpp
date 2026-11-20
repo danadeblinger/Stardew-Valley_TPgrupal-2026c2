@@ -85,9 +85,3 @@ void GestorMundos::cargar_mapas_de(const std::string& duenio) {
         }
     }
 }
-
-void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
-    for (auto& [nombre, mundo]: mapas_activos) {
-        mundo.procesar_fin_de_dia(resultado);
-    }
-}

@@ -352,7 +352,7 @@ void MundoMapa::atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAcc
 
 void MundoMapa::notificar_sangre(const Jugadores& jugadores) {
     for (const auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != mapa.get_nombre() || !jugador.esta_grave()) {
+        if (jugador.get_mapa() != nombre || !jugador.esta_grave()) {
             continue;
         }
         for (auto& [id_enemigo_actual, enemigo]: enemigos) {
@@ -819,7 +819,7 @@ std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo
 
 std::optional<Posicion> MundoMapa::buscar_posicion_animal() const {
     const float tamanio = static_cast<float>(TAMANIO_TILE);
-    for (std::size_t i = 0; i < mapa.cantidad_de_estado_de_itemones(); ++i) {
+    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
         const Posicion origen = mapa.get_aparicion(i);
         for (int radio = 1; radio <= 4; ++radio) {
             for (int dy = -radio; dy <= radio; ++dy) {
@@ -877,7 +877,7 @@ bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoA
     for (auto it = interactuables.begin(); it != interactuables.end() && restantes > 0;) {
         Interactuable* interactuable = it->second.get();
         if (interactuable->get_tipo() == TipoInteractuable::ANIMAL && interactuable->get_subtipo() == especie) {
-            resultado.a_mapa(mapa.get_nombre(), ObjetoEliminadoMensaje{interactuable->get_id()});
+            resultado.a_mapa(nombre, ObjetoEliminadoMensaje{interactuable->get_id()});
             it = interactuables.erase(it);
             --restantes;
         } else {
@@ -919,7 +919,7 @@ void MundoMapa::invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionClie
         }
     }
     
-    resultado.a_mapa(mapa.get_nombre(),
+    resultado.a_mapa(nombre,
     MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_MANADA_ORCOS});
 }
 
@@ -980,7 +980,7 @@ void MundoMapa::reiniciar_caverna() {
 
 bool MundoMapa::hay_jugadores_en_mapa(const Jugadores& jugadores) const {
     return std::any_of(jugadores.begin(), jugadores.end(), [this](const auto& entrada) {
-        return entrada.second.get_mapa() == mapa.get_nombre();
+        return entrada.second.get_mapa() == nombre;
     });
 }
 
@@ -1000,7 +1000,7 @@ void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& result
     std::size_t indice = 0;
     
     for (auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != mapa.get_nombre()) {
+        if (jugador.get_mapa() != nombre) {
             continue;
         }
         const Posicion llegada = mapa.get_aparicion(indice % mapa.cantidad_de_apariciones());
@@ -1009,7 +1009,7 @@ void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& result
         ++indice;
     }
 
-    resultado.a_mapa(mapa.get_nombre(),
+    resultado.a_mapa(nombre,
     MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
     MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
 }

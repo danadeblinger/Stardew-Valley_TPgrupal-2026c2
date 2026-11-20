@@ -21,7 +21,7 @@ private:
     uint16_t ancho_tiles;
     uint16_t alto_tiles;
     std::vector<Tile> tiles;
-    Posicion aparicion;
+    std::vector<Posicion> apariciones;
     std::vector<SpawnEnemigo> spawns_enemigos;
     std::vector<Portal> portales;
     std::vector<SpawnTrampa> spawns_trampas;
@@ -67,7 +67,12 @@ public:
     MapaDatosDTO get_dto() const;
 
     bool es_caverna() const;
+
+    std::size_t cantidad_de_apariciones() const;
+    Posicion get_aparicion(std::size_t indice) const;
     
+    bool es_por_jugador() const; 
+
     std::optional<Hitbox> get_zona_escalera() const;
 };
 

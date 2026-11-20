@@ -28,7 +28,7 @@ private:
                                   uint16_t alto) const;
 
     std::vector<Portal> leer_portales(const toml::table& config) const ;
-    Posicion leer_aparicion(const toml::table& config) const;
+    std::vector<Posicion> leer_apariciones(const toml::table& config) const;
 
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;
     std::vector<SpawnTrampa> leer_spawns_trampas(const toml::table& config) const;

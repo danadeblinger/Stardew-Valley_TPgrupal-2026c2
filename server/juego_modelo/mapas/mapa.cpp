@@ -149,3 +149,7 @@ std::optional<Hitbox> Mapa::get_zona_escalera() const {
     }
     return it->zona;
 }
+
+std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
+
+Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
