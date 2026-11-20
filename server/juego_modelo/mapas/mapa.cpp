@@ -5,30 +5,30 @@
 #include <stdexcept>
 #include <utility>
 
-
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-           std::vector<Tile> tiles, Posicion aparicion,
-           std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales, std::vector<SpawnTrampa> spawns_trampas,
-           std::vector<SpawnCofre> spawns_cofres, std::vector<SpawnNpc> spawns_npcs):
-
+           std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+           std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
+           std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
+           std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
         alto_tiles(alto_tiles),
         tiles(std::move(tiles)),
-        aparicion(aparicion),
+        apariciones(std::move(apariciones)),
         spawns_enemigos(std::move(spawns_enemigos)),
         portales(std::move(portales)),
         spawns_trampas(std::move(spawns_trampas)),
         spawns_cofres(std::move(spawns_cofres)),
-        spawns_npcs(std::move(spawns_npcs))
-        {
+        spawns_npcs(std::move(spawns_npcs)),
+        spawns_minerales(std::move(spawns_minerales)) {
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
-        throw std::invalid_argument("Mapa '" + this->nombre +
-                                    "': la cantidad de tiles no coincide con ancho x alto");
+        throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
+    }
+    if (this->apariciones.empty()) {
+        throw std::invalid_argument("Mapa '" + this->nombre + "': no tiene posiciones de aparicion");
     }
 }
-
 
 const std::string& Mapa::get_nombre() const { return nombre; }
 
@@ -40,7 +40,13 @@ const std::vector<SpawnCofre>& Mapa::get_spawns_cofres() const { return spawns_c
 
 const std::vector<SpawnNpc>& Mapa::get_spawns_npcs() const { return spawns_npcs; }
 
+const std::vector<SpawnMineral>& Mapa::get_spawns_minerales() const { return spawns_minerales; }
+
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
+
+uint16_t Mapa::get_ancho_tiles() const { return ancho_tiles; }
+
+uint16_t Mapa::get_alto_tiles() const { return alto_tiles; }
 
 bool Mapa::es_posicion_valida(const Posicion& posicion, float ancho, float alto) const {
     const float ancho_mapa = static_cast<float>(ancho_tiles * TAMANIO_TILE);
@@ -111,8 +117,6 @@ bool Mapa::es_por_jugador() const {
     return tipo == TipoMapa::GRANJA || tipo == TipoMapa::INTERIOR_CABANA;
 }
 
-Posicion Mapa::get_aparicion() const {return aparicion; }
-
 MapaDatosDTO Mapa::get_dto() const {
     MapaDatosDTO dto;
     dto.nombre = nombre;
@@ -132,4 +136,16 @@ MapaDatosDTO Mapa::get_dto() const {
     }
 
     return dto;
+}
+bool Mapa::es_caverna() const { return tipo == TipoMapa::CAVERNA; }
+
+std::optional<Hitbox> Mapa::get_zona_escalera() const {
+    const auto it = std::find_if(portales.begin(), portales.end(),
+    [](const Portal& portal) { 
+        return portal.es_escalera; 
+    });
+    if (it == portales.end()) {
+    return std::nullopt;
+    }
+    return it->zona;
 }

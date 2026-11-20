@@ -19,18 +19,26 @@ Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion
     // Semillas iniciales para probar los cultivos.
     inventario.guardar(TipoObjeto::SEMILLA_FRUTILLA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::SEMILLA_CEBOLLA_VERDEO, Calidad::BASE, 1);
-    inventario.guardar(TipoObjeto::SEMILLA_PAPA, Calidad::BASE, 1);
-    inventario.guardar(TipoObjeto::SEMILLA_CALABAZA, Calidad::BASE, 1);
 }
 
 const std::string& Jugador::get_nombre() const { return nombre; }
 
 uint32_t Jugador::get_oro() const { return oro; }
 
-bool Jugador::tiene_poca_energia() const { return energia * 10 <= max_energia; }
-bool Jugador::esta_grave() const { return vida * 5 <= max_vida; }
-bool Jugador::esta_inconsciente() const { return vida == 0 || energia == 0; }
+bool Jugador::tiene_poca_energia() const { 
+    return energia * PROPORCION_ENERGIA_BAJA <= max_energia;
+}
+
+bool Jugador::esta_grave() const { 
+    return vida * PROPORCION_VIDA_GRAVE <= max_vida; 
+}
+
+bool Jugador::esta_inconsciente() const { 
+    return vida == 0 || energia == 0; 
+}
+
 const std::string& Jugador::get_mapa() const {return mapa_actual;}
+
 void Jugador::gastar_energia(uint16_t costo) { energia = (costo >= energia) ? 0 : energia - costo; }
 
 void Jugador::iniciar_defensa() { esta_defendiendo = true; }
@@ -47,9 +55,9 @@ void Jugador::actualizar_defensa(float tiempo_transcurrido) {
         return;
     }
     tiempo_acumulado_defensa += tiempo_transcurrido;
-    while (tiempo_acumulado_defensa >= 1.0 && esta_defendiendo) {
-        tiempo_acumulado_defensa -= 1.0;
-        gastar_energia(1);
+        while (tiempo_acumulado_defensa >= SEGUNDOS_POR_ENERGIA_DEFENSA && esta_defendiendo) {
+        tiempo_acumulado_defensa -= SEGUNDOS_POR_ENERGIA_DEFENSA;
+        gastar_energia(COSTO_ENERGIA_DEFENSA);
         if (energia == 0) {
             detener_defensa();
         }
@@ -57,7 +65,7 @@ void Jugador::actualizar_defensa(float tiempo_transcurrido) {
 }
 
 uint16_t Jugador::get_danio() const {
-    return esta_grave() ? static_cast<uint16_t>(danio_ataque / 2) : danio_ataque;
+    return esta_grave() ? static_cast<uint16_t>(danio_ataque / DIVISOR_DANIO_VIDA_GRAVE) : danio_ataque;
 }
 
 void Jugador::recibir_danio(uint16_t cantidad) {
@@ -89,7 +97,7 @@ Posicion Jugador::calcular_proxima_posicion(float delta_time) {
     if (!esta_moviendo || esta_inconsciente()) {
         return hitbox.get_posicion();
     }
-    const float v = tiene_poca_energia() ? velocidad / 2 : velocidad;
+    const float v = tiene_poca_energia() ? velocidad / DIVISOR_VELOCIDAD_ENERGIA_BAJA : velocidad;
     return hitbox.get_posicion().trasladar(direccion, v * delta_time);
 }
 
@@ -99,8 +107,6 @@ void Jugador::usar_herramienta(const Herramienta& herramienta, uint16_t tile_x, 
     if (esta_inconsciente())
         return;
     if (!puede_realizar_accion()) {
-        resultado.a_jugador(id, MensajeChat{TipoChat::ERROR, "ERROR",
-                                            "Tienes que esperar para volver a actuar."});
         return;
     }
 
@@ -148,10 +154,9 @@ std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
 
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id,   pos.get_x(), pos.get_y(), direccion, esta_moviendo,
-                      vida, energia,     oro,         max_vida,  max_energia};
+    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo,
+        vida, energia, oro, max_vida, max_energia, esta_inconsciente()};
 }
-
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
 
@@ -167,8 +172,8 @@ bool Jugador::gastar_oro(uint32_t cantidad) {
 // Cuando exista la cama debería ser la mitad salvo que duerma en la cama
 void Jugador::despertar() {
     const bool cayo = esta_inconsciente();
-    vida = cayo ? max_vida / 2 : max_vida;
-    energia = cayo ? max_energia / 2 : max_energia;
+    vida = cayo ? max_vida / DIVISOR_RECUPERACION_INCONSCIENTE : max_vida;
+    energia = cayo ? max_energia / DIVISOR_RECUPERACION_INCONSCIENTE : max_energia;
     esta_defendiendo = false;
     tiempo_acumulado_defensa = 0.0;
     detener_movimiento();

@@ -93,11 +93,33 @@ destino = "pueblo"
 destino_x = 18
 destino_y = 10
 
+# Escalera que sube de nivel
+[[portal]]
+x = 42
+y = 3
+ancho = 1
+alto = 2
+destino = "caverna"
+destino_x = 17
+destino_y = 24
+escalera = true
 
-[aparicion]
+#  Aparicion de jugadores
+[[aparicion]]
 x = 17
-y = 24
+y = 27
 
+[[aparicion]]
+x = 15
+y = 27
+
+[[aparicion]]
+x = 16
+y = 27
+
+[[aparicion]]
+x = 14
+y = 27
 
 # Enemigos de prueba
 [[enemigo]]
@@ -116,10 +138,12 @@ y = 14
 tipo = "orco"
 x = 12
 y = 16
+
 [[enemigo]]
 tipo = "orco"
 x = 14
 y = 16
+
 [[enemigo]]
 tipo = "orco"
 x = 16
@@ -136,11 +160,37 @@ tipo = "pinches"
 x = 20
 y = 16
 
+# pegado a la pared
 [[trampa]]
 tipo = "lanzallamas"
-x = 30
-y = 18
+x = 1
+y = 15
 
 [[cofre_oro]]
 x = 40
 y = 16
+
+[[mineral]]
+tipo = "carbon"
+x = 12
+y = 28
+
+[[mineral]]
+tipo = "carbon"
+x = 13
+y = 28
+
+[[mineral]]
+tipo = "lapislazuli"
+x = 15
+y = 28
+
+[[mineral]]
+tipo = "plata"
+x = 14
+y = 28
+
+[[mineral]]
+tipo = "oro"
+x = 16
+y = 28

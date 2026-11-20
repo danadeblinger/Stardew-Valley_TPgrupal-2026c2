@@ -38,9 +38,7 @@ void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio, s
     jugador.cambiar_mapa(clave, cambio.llegada);
     resultado.a_jugador(cambio.id_jugador,CambioMapaMensaje{mundo_destino->get_mapa().get_dto(), cambio.llegada.get_x(), cambio.llegada.get_y()});
     
-    for (const ObjetoAgregadoMensaje& objeto: mundo_destino->get_objetos_agregados()) {
-        resultado.a_jugador(cambio.id_jugador, objeto);
-    }
+    mundo_destino->presentar_a(cambio.id_jugador, cambio.llegada, resultado);
 }
 
 void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
@@ -85,5 +83,11 @@ void GestorMundos::cargar_mapas_de(const std::string& duenio) {
             const std::string clave = nombre_para(nombre_mapa, duenio);
             mapas_activos.try_emplace(clave, mapa, clave, config, registro);
         }
+    }
+}
+
+void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [nombre, mundo]: mapas_activos) {
+        mundo.procesar_fin_de_dia(resultado);
     }
 }

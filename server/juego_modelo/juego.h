@@ -35,13 +35,15 @@ private:
     std::unordered_map<uint32_t, Jugador> jugadores;
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
-    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-    
+    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama    
+
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
 
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
+    void comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const;
@@ -50,6 +52,7 @@ private:
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
 
     void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
+    void despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado);
 
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
@@ -57,6 +60,9 @@ private:
     // void terminar_dia(ResultadoAccionCliente& resultado);
     bool jugadores_estan_inconscientes() const;
     bool todos_confirmaron() const;
+  
+    bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
+    Posicion elegir_spawn(const MundoMapa& mundo) const;
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,

@@ -42,6 +42,7 @@ public:
     uint32_t get_id() const;
     TipoInteractuable get_tipo() const;
     TipoObjeto get_subtipo() const;
+    virtual TipoObjeto get_tipo_para_cliente() const;
     bool bloquea() const;
     const Hitbox& get_hitbox() const;
 

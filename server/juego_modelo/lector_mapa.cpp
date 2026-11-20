@@ -40,13 +40,14 @@ std::vector<Portal> LectorMapa::leer_portales(const toml::table& config) const {
         
         const float destino_x = leer_numero(tabla, "destino_x");
         const float destino_y = leer_numero(tabla, "destino_y");
+        const bool es_escalera = tabla["escalera"].value_or(false);
 
         Hitbox zona_portal(Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE), 
                            ancho * TAMANIO_TILE, alto * TAMANIO_TILE);
                            
         Posicion posicion_llegada(destino_x * TAMANIO_TILE, destino_y * TAMANIO_TILE);
 
-        portales.push_back(Portal{zona_portal, mapa_destino, posicion_llegada});
+        portales.push_back(Portal{zona_portal, mapa_destino, posicion_llegada, es_escalera});
     }
     
     return portales;
@@ -175,6 +176,41 @@ std::vector<SpawnCofre> LectorMapa::leer_spawns_cofres(const toml::table& config
     return spawns;
 }
 
+TipoObjeto LectorMapa::leer_tipo_mineral(const std::string& nombre) const {
+    if (nombre == "carbon") {
+        return TipoObjeto::CARBON;
+    }
+    if (nombre == "lapislazuli") {
+        return TipoObjeto::LAPISLAZULI;
+    }
+    if (nombre == "plata") {
+        return TipoObjeto::PLATA;
+    }
+    if (nombre == "oro") {
+        return TipoObjeto::ORO;
+    }
+    throw std::invalid_argument("Tipo de mineral desconocido en el mapa: " + nombre);
+}
+
+std::vector<SpawnMineral> LectorMapa::leer_spawns_minerales(const toml::table& config) const {
+    std::vector<SpawnMineral> spawns;
+    const toml::array* lista = config["mineral"].as_array();
+    
+    if (lista == nullptr) {
+        return spawns;
+    }
+    
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const std::string tipo = tabla["tipo"].value_or(std::string());
+        spawns.push_back(SpawnMineral{leer_tipo_mineral(tipo),
+        Posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
+        leer_numero(tabla, "y") * TAMANIO_TILE)});
+    }
+    
+    return spawns;
+}
+
 std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std::string_view clave,
                                                  std::uint16_t ancho, std::uint16_t alto) const {
     std::vector<std::uint32_t> ids(static_cast<size_t>(ancho) * alto, 0);
@@ -290,8 +326,9 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<SpawnTrampa> spawns_trampas = leer_spawns_trampas(config);
     std::vector<SpawnCofre> spawns_cofres = leer_spawns_cofres(config);
     std::vector<SpawnNpc> spawns_npcs = leer_spawns_npcs(config);
+    std::vector<SpawnMineral> spawns_minerales = leer_spawns_minerales(config);
 
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), aparicion,
         std::move(spawns), std::move(portales), std::move(spawns_trampas),
-        std::move(spawns_cofres), std::move(spawns_npcs));
+        std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales));
 }

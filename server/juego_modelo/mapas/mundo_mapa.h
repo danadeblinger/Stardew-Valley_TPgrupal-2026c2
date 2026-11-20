@@ -5,16 +5,19 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <optional>
 
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
-
+#include "nivel_generado.h"
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/enemigos/enemigo.h"
+#include "server/juego_modelo/enemigos/orco.h"
+#include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/interactuable.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/jugador.h"
@@ -73,12 +76,18 @@ private:
     uint32_t id_proyectil;
     uint32_t id_trampa;
     std::string nombre;
+    uint32_t id_animal;
+    uint32_t id_mineral;
+    uint32_t nivel_actual;
+    bool habia_jugadores;
+    bool subir_nivel_pendiente;
     RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
+    std::optional<Posicion> buscar_posicion_animal() const;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
     void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
@@ -103,12 +112,13 @@ private:
     void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
     void crear_npc(const SpawnNpc& spawn);
+    uint8_t contar_animales(TipoObjeto especie) const;
 
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
     void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
 
-    bool colisiona_con_interactuables(const Hitbox& hitbox) const;
+    bool colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_ignorado = 0) const;
     bool colisiona_con_enemigos(const Hitbox& hitbox, const Enemigo* enemigo_comparar) const;
     bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
                                  const Jugadores& jugadores) const;
@@ -135,6 +145,29 @@ private:
     
     std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
 
+    std::optional<DatosCultivo> datos_cultivo(TipoObjeto semilla) const;
+
+    void crear_mineral(const SpawnMineral& spawn);
+    void entregar_mineral(const Interactuable& roca, const Jugador& jugador, ResultadoAccionCliente& resultado);
+
+    void invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionCliente& resultado);
+    bool intentar_agregar_orco(const Posicion& posicion);
+
+    EstadoObjeto estado_de_item(TipoObjeto tipo) const;
+
+    void instanciar(const NivelGenerado& nivel);
+    
+    void cargar_nivel();
+    void vaciar_nivel();
+    void reiniciar_caverna();
+    void subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+    void resolver_nivel_caverna(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+    void registrar_portal(const Portal& portal, const Jugador& jugador);
+    
+    bool hay_jugadores_en_mapa(const Jugadores& jugadores) const;
+    
+    void notificar_sangre(const Jugadores& jugadores);
+
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
@@ -152,12 +185,17 @@ public:
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en_tile(uint16_t x_tile, uint16_t y_tile);
 
-    bool animal_puede_ocupar(const Hitbox& hitbox) const;
+    bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal) const;
+    bool puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const;
+    bool agregar_animal(TipoObjeto especie, uint8_t cantidad);
+    bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 
     const std::string& get_nombre() const;
 
+    // Le manda al jugador el mapa y los objetos que hay
+    void presentar_a(uint32_t id_jugador, const Posicion& llegada, ResultadoAccionCliente& resultado) const;
 
     void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
                      ResultadoAccionCliente& resultado);

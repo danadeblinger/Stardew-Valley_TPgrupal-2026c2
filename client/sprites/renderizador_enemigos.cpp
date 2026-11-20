@@ -52,3 +52,5 @@ void RenderizadorEnemigos::dibujar(const SDL2pp::Point& camara) {
                      visual.esta_mirando_izquierda());
     }
 }
+
+void RenderizadorEnemigos::limpiar() { visuales.clear(); }

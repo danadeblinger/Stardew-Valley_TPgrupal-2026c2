@@ -1,7 +1,10 @@
 #ifndef COMMON_CONSTANTES_H
 #define COMMON_CONSTANTES_H
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
+#include <utility>
 
 // Enums 
 
@@ -58,6 +61,11 @@ enum class TipoObjeto : std::uint8_t {
     NPC_CLINT = 0x61,
     NPC_PIERRE = 0x62,
     NPC_ROBIN = 0x63,
+
+    ROCA_CARBON = 0x70,
+    ROCA_LAPISLAZULI = 0x71,
+    ROCA_PLATA = 0x72,
+    ROCA_ORO = 0x73,
 };
 
 
@@ -104,6 +112,29 @@ enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LIST
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
 
+// Ventana
+constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
+constexpr int ANCHO_VENTANA = 768;
+constexpr int ALTO_VENTANA = 512;
+
+// Transparecia y colores (R, G, B)
+constexpr std::uint8_t ALPHA_FONDO_CHAT = 185;
+constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
+#define COLOR_DORADO 255, 215, 0
+#define COLOR_CHAT_PRIVADO 255, 150, 255
+#define COLOR_CHAT_NPC 255, 220, 100
+#define COLOR_CHAT_ERROR 255, 90, 90
+#define COLOR_CHAT_SISTEMA 130, 200, 255
+#define COLOR_MADERA_OSCURA 105, 65, 35
+#define COLOR_MADERA_CLARA 225, 185, 125
+#define COLOR_CASILLERO 205, 157, 100
+#define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
+#define COLOR_BARRA_VIDA 200, 30, 30
+#define COLOR_BARRA_ENERGIA 230, 200, 30
+#define COLOR_LLAMA_AZUL 60, 120, 255
+#define COLOR_LLAMA_VERDE 60, 220, 90
+#define COLOR_HUEVO 245, 235, 210
+
 // Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
@@ -117,14 +148,17 @@ constexpr float FACTOR_COORDENADA_RED = 100.0F;
 // Rutas
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
+constexpr const char* NOMBRE_MAPA_DESPERTAR = "granja";
 constexpr const char* RUTA_CONFIG_TILES = "common/config";
 constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
 constexpr const char* RUTA_JUGADOR = "client/Assets/Characters/Generic/";
 constexpr const char* RUTA_ITEMS = "client/Assets/Caverns/items and trap_animation/";
-constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/Iceberg-Regular.ttf";
 constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
 constexpr const char* RUTA_NPCS = "client/Assets/Market/NPCs/";
+constexpr const char* RUTA_HUEVOS = "client/Assets/Farm/Animals/egg.png";
+constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -137,6 +171,8 @@ constexpr std::uint32_t INICIO_ID_COFRE = 20000;
 constexpr std::uint32_t INICIO_ID_ENEMIGO = 30000;
 constexpr std::uint32_t INICIO_ID_ITEM = 40000;
 constexpr std::uint32_t INICIO_ID_ANIMAL = 60000;
+constexpr float NPC_ANCHO_HITBOX = 12.0F;
+constexpr float NPC_ALTO_HITBOX = 8.0F;
 
 // Tiempo
 constexpr unsigned int TICKS_POR_SEGUNDO = 30;
@@ -149,6 +185,20 @@ constexpr float SEGUNDOS_POR_PENALIZACION_SIN_RIEGO = 180.0f;  // 3 minutos
 constexpr float SEGUNDOS_POR_MIN = 60;
 constexpr float HORAS_POR_DIA = 20;  // de 6 am a 2 am
 constexpr float HORA_INICIO_DIA = 6;
+constexpr float MINUTOS_POR_HORA = 60;
+constexpr int PASO_MINUTOS_RELOJ = 10;
+constexpr int HORAS_EN_UN_DIA = 24;
+constexpr int HORAS_MEDIO_DIA = 12;
+constexpr int UMBRAL_DOS_DIGITOS = 10;
+
+// Reloj
+constexpr int RELOJ_MARGEN = 10;
+constexpr int RELOJ_RELLENO = 6;
+constexpr int RELOJ_TAMANIO_FUENTE = 22;
+constexpr std::uint8_t ALPHA_OPACO = 255;
+constexpr std::uint8_t ALPHA_FONDO_RELOJ = 150;
+#define COLOR_BLANCO 255, 255, 255
+#define COLOR_NEGRO 0, 0, 0
 
 // Jugador
 constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
@@ -165,6 +215,17 @@ constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 
+// Pantalla de fin de día
+constexpr int FIN_DIA_TAMANIO_FUENTE = 22;
+constexpr int FIN_DIA_ANCHO_MAXIMO_TEXTO = 600;
+constexpr int FIN_DIA_ANCHO_BOTON = 140;
+constexpr int FIN_DIA_ALTO_BOTON = 48;
+constexpr int FIN_DIA_DISTANCIA_AL_CENTRO = 80;
+constexpr int ESCALA_ICONO_RELOJ_ARENA = 2;
+constexpr const char* FIN_DIA_TEXTO_OK = "OK";
+constexpr const char* FIN_DIA_TEXTO_ESPERA = "Esperando a los demás jugadores...";
+constexpr const char* FIN_DIA_TEXTO_POR_DEFECTO = "El día terminó.";
+
 // Cultivos y animales
 constexpr float VELOCIDAD_VACA = 12;
 constexpr float VELOCIDAD_GALLINA = 20;
@@ -172,6 +233,8 @@ constexpr std::uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
 constexpr std::uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
 constexpr int TIEMPO_MIN_HASTA_CAMBIAR_ACCION = 2;
 constexpr int TIEMPO_MAX_HASTA_CAMBIAR_ACCION = 5;
+constexpr std::uint8_t MAX_VACAS_POR_GRANJA = 5;
+constexpr std::uint8_t MAX_GALLINAS_POR_GRANJA = 10;
 
 // Enemigos y drops
 constexpr int ORO_DROP_MINIMO = 5;
@@ -204,14 +267,59 @@ constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llam
 constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
 constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
 
+// Vampiros
+constexpr std::uint16_t MULTIPLICADOR_FRENESI = 2;
 
-// Cliente / sprites
+
+// HUD
+constexpr int HUD_ORO_POSICION_X = 10;
+constexpr int HUD_ORO_POSICION_Y = 42;
+constexpr int HUD_ORO_LADO_ICONO = 20;
+constexpr int HUD_ORO_SEPARACION = 6;
+constexpr int HUD_ORO_TAMANIO_FUENTE = 20;
+constexpr int BARRA_X = 10;
+constexpr int BARRA_VIDA_Y = 10;
+constexpr int BARRA_ENERGIA_Y = 26;
+constexpr int BARRA_ALTO = 12;
+constexpr int INVENTARIO_TAMANIO_CASILLERO = 48;
+constexpr int INVENTARIO_SEPARACION = 4;
+constexpr int INVENTARIO_MARGEN = 8;
+constexpr int INVENTARIO_RELLENO_ICONO = 8;
+constexpr int INVENTARIO_LADO_ICONO = 32;
+constexpr int LADO_PROYECTIL_PANTALLA = 14;
+
+// Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
-constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s = cooldown
+constexpr float DURACION_FRAME_ACCION_JUGADOR = 0.04F;  // 10 frames = 0.4 s
 constexpr const char* CAPA_CUERPO = "base";
 constexpr const char* CAPA_HERRAMIENTAS = "tools";
 constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
+constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO; 
+constexpr int FRAMES_POR_ANIMACION = 4;
+constexpr float DURACION_FRAME_OBJETO = 0.1F;
+constexpr float DURACION_FRAME_DECORACION = 0.15F;
+constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
+constexpr int FRAMES_MONEDA = 3; 
+constexpr float DURACION_FRAME_MONEDA = 0.15F;
+constexpr int LADO_ITEM_PANTALLA = 20; 
+constexpr int ANCHO_SPRITE_NPC = 16; 
+constexpr int ALTO_SPRITE_NPC = 32;
+constexpr int ANCHO_SPRITE_CULTIVO = 16;
+constexpr int ALTO_SPRITE_CULTIVO = 32;
+constexpr int ETAPAS_CULTIVO_COMUN = 6;
+constexpr int ETAPAS_PAPA = 7;
+constexpr int ORE_CELDA = 32;
+constexpr int ORE_GEMA_X = 100;
+constexpr int ORE_GEMA_OFFSET_Y = 17;
+constexpr int ORE_GEMA_LADO = 10;
+constexpr int ORE_FILA_PLATA = 0;
+constexpr int ORE_FILA_CARBON = 1;
+constexpr int ORE_FILA_LAPISLAZULI = 2;
+constexpr int ORE_FILA_ORO = 3;
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_COFRE{1, 0, 3, 2};
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_PINCHES{2, 3, 1, 0};
+constexpr std::array<int, FRAMES_POR_ANIMACION> ORDEN_LANZALLAMAS{0, 1, 2, 3};
 
 // Chat
 constexpr char PREFIJO_COMANDO_CHAT = '/';
@@ -225,5 +333,185 @@ constexpr const char* MSG_USO_VENDER = "Uso: /vender <item> <cantidad>  (por ej 
 constexpr const char* MSG_COMANDO_DESCONOCIDO = "Comando desconocido. Probá con /consultar_catalogo, /comprar o /vender";
 constexpr std::uint8_t CANTIDAD_POR_DEFECTO = 1;
 constexpr const char* PREFIJO_ORBE = "orbe_";
+constexpr int CHAT_TAMANIO_FUENTE = 16;
+constexpr int CHAT_ALTO_LINEA = 18;
+constexpr int CHAT_MARGEN = 10;
+constexpr int CHAT_RELLENO_FONDO = 4;
+constexpr int CHAT_ANCHO_PANEL = 480;
+constexpr int CHAT_ALTURA_BASE = 80; 
+constexpr std::size_t CHAT_MAX_LINEAS_VISIBLES = 8;
+constexpr std::size_t CHAT_MAX_LINEAS_GUARDADAS = 50;
+constexpr std::size_t CHAT_MAX_CARACTERES_LINEA = 60;
+constexpr std::size_t CHAT_MAX_CARACTERES_ENTRADA = 90;
+constexpr float CHAT_SEGUNDOS_VISIBLE = 10.0F;
+constexpr const char* CHAT_PREFIJO_ENTRADA = "> ";
+constexpr const char* CHAT_CURSOR = "_";
+constexpr unsigned char UTF8_MASCARA_BYTE = 0xC0;
+constexpr unsigned char UTF8_BYTE_CONTINUACION = 0x80;
+
+// Reglas del jugador (Server)
+constexpr int PROPORCION_ENERGIA_BAJA = 10; 
+constexpr int PROPORCION_VIDA_GRAVE = 5;
+constexpr int DIVISOR_DANIO_VIDA_GRAVE = 2;
+constexpr int DIVISOR_VELOCIDAD_ENERGIA_BAJA = 2;
+constexpr int DIVISOR_RECUPERACION_INCONSCIENTE = 2;
+constexpr float SEGUNDOS_POR_ENERGIA_DEFENSA = 1.0F;
+constexpr std::uint16_t COSTO_ENERGIA_DEFENSA = 1;
+constexpr float DISTANCIA_INICIAL_OBJETIVO = 100000.0F;
+
+// Pantalla de titulo (Qt)
+constexpr const char* RUTA_PANTALLA_TITULO = "client/Assets/PantallaLobby/";
+constexpr const char* ARCHIVO_FONDO_TITULO = "fondo_pantalla_principal.png";
+constexpr const char* ARCHIVO_LOGO_TITULO = "Logo.png";
+constexpr const char* BOTON_NUEVA_PARTIDA = "btn_nueva_partida";
+constexpr const char* BOTON_CARGAR_PARTIDA = "btn_cargar_partida";
+constexpr const char* BOTON_UNIRSE_CODIGO = "btn_unirse_codigo";
+constexpr const char* BOTON_SALIR = "btn_salir";
+constexpr const char* SUFIJO_BOTON_NORMAL = ".png";
+constexpr const char* SUFIJO_BOTON_HOVER = "_hover.png";
+constexpr const char* SUFIJO_BOTON_PRESS = "_press.png";
+constexpr int TITULO_ANCHO_VENTANA = 800;
+constexpr int TITULO_ALTO_VENTANA = 600;
+constexpr int TITULO_MARGEN = 40;
+constexpr int TITULO_SEPARACION_HORIZONTAL = 60;
+constexpr int TITULO_SEPARACION_VERTICAL = 40;
+
+// Partida de prueba (hasta tener las pantallas de crear y unirse)
+constexpr const char* NOMBRE_PARTIDA_PRUEBA = "prueba";
+constexpr const char* NOMBRE_PERSONAJE_CREADOR = "A";
+constexpr const char* NOMBRE_PERSONAJE_INVITADO = "B";
+constexpr std::uint8_t MAX_JUGADORES_PRUEBA = 4;
+
+// Decoraciones animadas del mapa
+constexpr std::uint32_t ID_DECO_BANDERA = 15;
+constexpr std::uint32_t ID_DECO_ANTORCHA_LATERAL = 18;
+constexpr std::uint32_t ID_DECO_ANTORCHA_A = 19;
+constexpr std::uint32_t ID_DECO_ANTORCHA_B = 20;
+constexpr const char* PREFIJO_ANIM_BANDERA = "flag/flag_";
+constexpr const char* PREFIJO_ANIM_ANTORCHA_LATERAL = "torch/side_torch_";
+constexpr const char* PREFIJO_ANIM_ANTORCHA = "torch/torch_";
+
+// Cultivos 
+constexpr std::uint8_t FRUTILLA_DIAS = 4;
+constexpr std::uint8_t FRUTILLA_RIEGOS = 2;
+constexpr std::uint8_t FRUTILLA_DIAS_RECOSECHA = 2;
+constexpr std::uint8_t CEBOLLA_DIAS = 2;
+constexpr std::uint8_t CEBOLLA_RIEGOS = 3;
+constexpr std::uint8_t PAPA_DIAS = 3;
+constexpr std::uint8_t PAPA_RIEGOS = 2;
+constexpr std::uint8_t CALABAZA_DIAS = 7;
+constexpr std::uint8_t CALABAZA_RIEGOS = 1;
+
+// Calidad de cosecha
+constexpr int CALIDAD_PUNTOS_INICIALES = 5;
+constexpr int CALIDAD_PUNTOS_ALTOS = 4;
+constexpr int CALIDAD_PUNTOS_MEDIOS = 3;
+constexpr int CALIDAD_PUNTOS_BAJOS = 2;
+constexpr int CALIDAD_PUNTOS_MINIMOS = 1;
+constexpr int TIRADA_MAXIMA = 99;
+constexpr int UMBRAL_5_PERFECTA = 50;
+constexpr int UMBRAL_5_EXCELENTE = 80;
+constexpr int UMBRAL_4_EXCELENTE = 40;
+constexpr int UMBRAL_4_INCREIBLE = 80;
+constexpr int UMBRAL_3_BUENO = 60;
+constexpr int UMBRAL_2_BUENO = 70;
+
+// Mineria (server)
+constexpr std::uint8_t GOLPES_CARBON = 3;
+constexpr std::uint8_t GOLPES_LAPISLAZULI = 6;
+constexpr std::uint8_t GOLPES_PLATA = 10;
+constexpr std::uint8_t GOLPES_ORO = 15;
+constexpr int ETAPAS_MINERAL = 3;
+constexpr int PROBABILIDAD_ROTURA_LAPISLAZULI = 15;
+constexpr int PROBABILIDAD_MANADA_ORCOS = 10;
+constexpr int ORCOS_POR_GRUPO_MIN = 3;
+constexpr int ORCOS_POR_GRUPO_MAX = 6;
+constexpr float DISTANCIA_MANADA = 4.0F * TAMANIO_TILE;
+constexpr std::uint32_t INICIO_ID_MINERAL = 70000;
+constexpr const char* EMISOR_MINA = "Mina";
+constexpr const char* MSG_LAPISLAZULI_ROTO = "El lapislazuli se rompio y no obtuviste nada :(";
+constexpr const char* MSG_MANADA_ORCOS = "Se acerca una manada de orcos, cuidado!";
+// Vecinos (dx, dy) alrededor de un pto para poder ubicar grupos de enemigos
+constexpr std::array<std::pair<int, int>, 8> VECINOS_GRUPO{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}};
+
+// Mineria (cliente)
+constexpr const char* RUTA_PICO = "client/Assets/Misc/pickaxe.png";
+constexpr const char* RUTA_ESPADA = "client/Assets/Misc/sword.png";
+constexpr const char* RUTA_PALA = "client/Assets/Misc/shovel.png";
+constexpr const char* RUTA_MISC_TOWN = "client/Assets/Misc/town.png";
+constexpr const char* RUTA_RELOJ_ARENA = "client/Assets/Misc/sandtimer.png";
+constexpr const char* RUTA_CULTIVOS = "client/Assets/Farm/Crops/Spring Crops.png";
+constexpr int ICONO_PICO_LADO = 13;
+constexpr int ICONO_HERRAMIENTA_LADO = 14;
+constexpr int ICONO_LADO = 16;
+constexpr int ICONO_REGADERA_X = 672;
+constexpr int ICONO_REGADERA_Y = 704;
+constexpr int ICONO_SEMILLA_X = 112;
+constexpr int ICONO_SEMILLA_Y_FRUTILLA = 16;
+constexpr int ICONO_SEMILLA_Y_CEBOLLA = 48;
+constexpr int ICONO_SEMILLA_Y_PAPA = 80;
+constexpr int ICONO_SEMILLA_Y_CALABAZA = 112;
+constexpr int INVENTARIO_TAMANIO_FUENTE = 14;
+constexpr int INVENTARIO_MARGEN_CONTADOR = 3;
+constexpr int FRAMES_TEMBLOR_ROCA = 8;
+constexpr float DURACION_FRAME_TEMBLOR_ROCA = 0.05F;
+constexpr std::array<int, FRAMES_TEMBLOR_ROCA> DESPLAZAMIENTO_TEMBLOR_ROCA{3, -3, 3, -2, 2, -1, 1, 0};
+
+// Niveles de la caverna
+constexpr std::uint32_t NIVELES_CAVERNA = 10;
+constexpr std::uint32_t NIVEL_INICIAL_CAVERNA = 1;
+constexpr std::uint32_t NIVEL_MINIMO_ORO = 5;
+constexpr const char* MSG_SUBIDA_NIVEL = "Subieron al siguiente nivel ";
+constexpr const char* EMISOR_CAVERNA = "Caverna";
+
+// Generacion de niveles (cantidades por nivel)
+constexpr int ESQUELETOS_MIN = 1;
+constexpr int ESQUELETOS_MAX = 3;
+constexpr int GRUPOS_ORCOS_MIN = 1;
+constexpr int GRUPOS_ORCOS_MAX = 2;
+constexpr int PAREJAS_VAMPIROS_MIN = 0;
+constexpr int PAREJAS_VAMPIROS_MAX = 1;
+constexpr std::size_t CANTIDAD_PAREJA_VAMPIROS = 2;
+constexpr int CALAVERAS_POR_NIVEL = 1;
+constexpr int PROBABILIDAD_CALAVERA_VERDE = 50;
+constexpr int PINCHES_MIN = 1;
+constexpr int PINCHES_MAX = 3;
+constexpr int LANZALLAMAS_MIN = 1;
+constexpr int LANZALLAMAS_MAX = 3;
+constexpr int COFRES_ORO_MIN = 1;
+constexpr int COFRES_ORO_MAX = 2;
+constexpr int CARBON_MIN = 6;
+constexpr int CARBON_MAX = 10;
+constexpr int LAPISLAZULI_MIN = 3;
+constexpr int LAPISLAZULI_MAX = 6;
+constexpr int PLATA_MIN = 2;
+constexpr int PLATA_MAX = 4;
+constexpr int ORO_MIN = 1;
+constexpr int ORO_MAX = 2;
+constexpr int NIVELES_POR_GRUPO_EXTRA = 4;
+constexpr std::uint32_t NIVEL_MINIMO_VAMPIROS = 3;
+
+// Reglas de ubicacion
+constexpr int INTENTOS_COLOCACION = 200;
+constexpr int RADIO_ZONA_SEGURA_TILES = 6; 
+constexpr int RADIO_ZONA_ESCALERA_TILES = 3;
+constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
+constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
+constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+
+// Sangre
+#define COLOR_SANGRE_OSCURA 120, 0, 0
+#define COLOR_SANGRE_CLARA 170, 15, 15
+constexpr std::uint8_t ALPHA_SANGRE = 220;
+constexpr int SANGRE_LADO = 16; 
+constexpr float SANGRE_DESPLAZAMIENTO_Y = 4.0F;
+// Cada mancha = x, y, ancho, alto, 0 = oscura / 1 = clara
+constexpr std::array<std::array<int, 5>, 5> SANGRE_MANCHAS{{
+    {4, 2, 8, 12, 0},
+    {2, 4, 12, 8, 0},
+    {3, 3, 10, 10, 0},
+    {6, 5, 4, 4, 1},
+    {5, 8, 3, 3, 1},
+}};
 
 #endif

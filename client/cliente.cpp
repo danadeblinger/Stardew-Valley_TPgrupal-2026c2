@@ -11,6 +11,7 @@
 
 #include "pantalla_juego.h"
 #include "pantalla_titulo.h"
+#include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
@@ -49,7 +50,7 @@ void Cliente::bucle_principal() {
     cambiar_pantalla(TipoPantalla::TITULO);
 
     const Duracion delta =
-            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(1.0 / FPS));
+            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(1.0 / FRAMES_POR_SEGUNDO));
 
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();
@@ -88,21 +89,18 @@ void Cliente::bucle_principal() {
 
 void Cliente::entrar_a_partida(bool unirse_a_partida) {
     PedidoLobby pedido;
-    pedido.nombre_partida = "prueba";
-
+    pedido.nombre_partida = NOMBRE_PARTIDA_PRUEBA;
     if (unirse_a_partida) {
         pedido.tipo = OpcodeCS::UNIRSE;
-        pedido.nombre_personaje = "B";
-
+        pedido.nombre_personaje = NOMBRE_PERSONAJE_INVITADO;
         std::cout << "Intentando unirse a la partida: " << pedido.nombre_partida << '\n';
     } else {
         pedido.tipo = OpcodeCS::CREAR_PARTIDA;
-        pedido.nombre_personaje = "A";
-        pedido.max_jugadores = 4;
-
+        pedido.nombre_personaje = NOMBRE_PERSONAJE_CREADOR;
+        pedido.max_jugadores = MAX_JUGADORES_PRUEBA;
         std::cout << "Creando partida: " << pedido.nombre_partida << '\n';
     }
-
+    
     enviar_pedido(pedido);
 
     RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();

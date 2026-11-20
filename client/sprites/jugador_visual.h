@@ -15,12 +15,14 @@ private:
     float y;
     bool mirando_izquierda;
     bool moviendose;
+    bool inconsciente;
     bool en_servidor;
     EstadoJugador estado;
     Animacion animacion;
 
     EstadoJugador estado_base() const;
     bool es_de_un_solo_disparo() const;
+    bool se_repite() const;
     float duracion_frame() const;
     void mirar_hacia(Direccion direccion);
     void cambiar_estado(EstadoJugador nuevo);
