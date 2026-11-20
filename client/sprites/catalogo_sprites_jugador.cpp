@@ -3,9 +3,9 @@
 #include <stdexcept>
 
 CatalogoSpritesJugador::CatalogoSpritesJugador(SDL2pp::Renderer& renderizador) {
-    const EstadoJugador estados[] = {EstadoJugador::QUIETO,   EstadoJugador::CAMINANDO,
-                                     EstadoJugador::ATACANDO, EstadoJugador::PICANDO,
-                                     EstadoJugador::CAVANDO,  EstadoJugador::REGANDO};
+    const EstadoJugador estados[] = {EstadoJugador::QUIETO, EstadoJugador::CAMINANDO,
+        EstadoJugador::ATACANDO, EstadoJugador::PICANDO, EstadoJugador::CAVANDO, 
+        EstadoJugador::REGANDO, EstadoJugador::MURIENDO};
     for (const EstadoJugador estado: estados) {
         const DescriptorSprite d = describir(estado);
         cuerpos.try_emplace(estado, renderizador, ruta_capa(d, CAPA_CUERPO), d.frames);
@@ -20,7 +20,6 @@ std::string CatalogoSpritesJugador::ruta_capa(const DescriptorSprite& d,
            std::to_string(d.frames) + ".png";
 }
 
-// La cant de frames sale del nombre de cada archivo
 CatalogoSpritesJugador::DescriptorSprite CatalogoSpritesJugador::describir(
         EstadoJugador estado) const {
     switch (estado) {
@@ -36,6 +35,8 @@ CatalogoSpritesJugador::DescriptorSprite CatalogoSpritesJugador::describir(
             return {"DIG", "dig", 13};
         case EstadoJugador::REGANDO:
             return {"WATERING", "watering", 5};
+        case EstadoJugador::MURIENDO:
+            return {"DEATH", "death", 13};
         default:
             throw std::invalid_argument("Estado de jugador sin sprites");
     }

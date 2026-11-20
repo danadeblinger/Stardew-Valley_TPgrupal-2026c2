@@ -7,22 +7,22 @@
 #include "common/common_constantes.h"
 
 PanelChat::PanelChat(SDL2pp::Renderer& renderizador):
-    renderizador(renderizador), fuente(RUTA_FUENTE, TAMANIO_FUENTE), escribiendo(false) {}
+    renderizador(renderizador), fuente(RUTA_FUENTE, CHAT_TAMANIO_FUENTE), escribiendo(false) {}
 
 bool PanelChat::esta_escribiendo() const { return escribiendo; }
 
 SDL2pp::Color PanelChat::color_de(TipoChat tipo) const {
     switch (tipo) {
         case TipoChat::PUBLICO:
-            return SDL2pp::Color(255, 255, 255, 255);
+            return SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO);
         case TipoChat::PRIVADO:
-            return SDL2pp::Color(255, 150, 255, 255);
+            return SDL2pp::Color(COLOR_CHAT_PRIVADO, ALPHA_OPACO);
         case TipoChat::NPC:
-            return SDL2pp::Color(255, 220, 100, 255);
+            return SDL2pp::Color(COLOR_CHAT_NPC, ALPHA_OPACO);
         case TipoChat::ERROR:
-            return SDL2pp::Color(255, 90, 90, 255);
+            return SDL2pp::Color(COLOR_CHAT_ERROR, ALPHA_OPACO);
         case TipoChat::SISTEMA:
-            return SDL2pp::Color(130, 200, 255, 255);
+            return SDL2pp::Color(COLOR_CHAT_SISTEMA, ALPHA_OPACO);
         default:
             throw std::invalid_argument("Tipo de chat desconocido");
     }
@@ -58,7 +58,7 @@ std::vector<std::string> PanelChat::cortar_renglon(const std::string& renglon) c
     std::string actual;
     
     while (palabras >> palabra) {
-        if (!actual.empty() && actual.size() + 1 + palabra.size() > MAX_CARACTERES_LINEA) {
+        if (!actual.empty() && actual.size() + 1 + palabra.size() > CHAT_MAX_CARACTERES_LINEA) {
             partes.push_back(actual);
             actual.clear();
         }
@@ -80,8 +80,8 @@ void PanelChat::agregar_mensaje(const MensajeChat& mensaje) {
     for (const std::string& texto: dividir_en_lineas(formatear(mensaje))) {
         lineas.push_back(LineaChat{
                 SDL2pp::Texture(renderizador, fuente.RenderUTF8_Blended(texto, color)),
-                SEGUNDOS_VISIBLE});
-        if (lineas.size() > MAX_LINEAS_GUARDADAS) {
+                CHAT_SEGUNDOS_VISIBLE});
+        if (lineas.size() > CHAT_MAX_LINEAS_GUARDADAS) {
             lineas.pop_front();
         }
     }
@@ -91,6 +91,7 @@ void PanelChat::abrir() {
     escribiendo = true;
     entrada.clear();
     SDL_StartTextInput();
+    SDL_FlushEvent(SDL_TEXTINPUT);
 }
 
 void PanelChat::cerrar() {
@@ -100,7 +101,7 @@ void PanelChat::cerrar() {
 }
 
 void PanelChat::agregar_texto(const std::string& texto) {
-    if (entrada.size() + texto.size() <= MAX_CARACTERES_ENTRADA) {
+    if (entrada.size() + texto.size() <= CHAT_MAX_CARACTERES_ENTRADA) {
         entrada += texto;
     }
 }
@@ -109,7 +110,7 @@ void PanelChat::borrar_ultimo_caracter() {
     while (!entrada.empty()) {
         const unsigned char ultimo = static_cast<unsigned char>(entrada.back());
         entrada.pop_back();
-        if ((ultimo & MASCARA_UTF8) != CONTINUACION_UTF8) {
+        if ((ultimo & UTF8_MASCARA_BYTE) != UTF8_BYTE_CONTINUACION) {
             break; 
         }
     }
@@ -167,7 +168,7 @@ void PanelChat::avanzar(float segundos) {
 
 std::size_t PanelChat::cantidad_a_mostrar() const {
     std::size_t cantidad = 0;
-    for (auto it = lineas.rbegin(); it != lineas.rend() && cantidad < MAX_LINEAS_VISIBLES; ++it) {
+    for (auto it = lineas.rbegin(); it != lineas.rend() && cantidad < CHAT_MAX_LINEAS_VISIBLES; ++it) {
         if (!escribiendo && it->segundos_restantes <= 0) {
             break;
         }
@@ -178,19 +179,20 @@ std::size_t PanelChat::cantidad_a_mostrar() const {
 
 // Se vuelve a renderizar solo cuando cambia el texto
 void PanelChat::actualizar_textura_entrada() {
-    const std::string visible = "> " + entrada + "_";
+    const std::string visible = std::string(CHAT_PREFIJO_ENTRADA) + entrada + CHAT_CURSOR;
     if (visible == entrada_renderizada) {
         return;
     }
-    const SDL2pp::Color blanco(255, 255, 255, 255);
+    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
     textura_entrada.emplace(renderizador, fuente.RenderUTF8_Blended(visible, blanco));
     entrada_renderizada = visible;
 }
 
 void PanelChat::dibujar_fondo(int y, int alto) {
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 150));
-    renderizador.FillRect(SDL2pp::Rect(MARGEN - 4, y - 4, ANCHO_PANEL, alto + 8));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_CHAT));
+    renderizador.FillRect(SDL2pp::Rect(CHAT_MARGEN - CHAT_RELLENO_FONDO, y - CHAT_RELLENO_FONDO,
+        CHAT_ANCHO_PANEL, alto + 2 * CHAT_RELLENO_FONDO));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
 }
 
@@ -202,19 +204,17 @@ void PanelChat::dibujar() {
     }
 
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-    const int base = ventana.y - ALTURA_BASE;
-    const int alto_total = static_cast<int>(cantidad) * ALTO_LINEA + (escribiendo ? ALTO_LINEA : 0);
+    const int base = ventana.y - CHAT_ALTURA_BASE;
+    const int alto_total = static_cast<int>(cantidad) * CHAT_ALTO_LINEA + (escribiendo ? CHAT_ALTO_LINEA : 0);
     const int y_inicial = base - alto_total;
     
-    if (escribiendo) {
-        dibujar_fondo(y_inicial, alto_total);
-    }
+    dibujar_fondo(y_inicial, alto_total);
 
     for (std::size_t i = 0; i < cantidad; ++i) {
         LineaChat& linea = lineas[lineas.size() - cantidad + i];
         const SDL2pp::Point tamanio = linea.textura.GetSize();
         renderizador.Copy(linea.textura, SDL2pp::NullOpt,
-            SDL2pp::Rect(MARGEN, y_inicial + static_cast<int>(i) * ALTO_LINEA,
+            SDL2pp::Rect(CHAT_MARGEN, y_inicial + static_cast<int>(i) * CHAT_ALTO_LINEA,
             tamanio.x, tamanio.y));
     }
 
@@ -222,6 +222,6 @@ void PanelChat::dibujar() {
         actualizar_textura_entrada();
         const SDL2pp::Point tamanio = textura_entrada->GetSize();
         renderizador.Copy(*textura_entrada, SDL2pp::NullOpt,
-            SDL2pp::Rect(MARGEN, base - ALTO_LINEA, tamanio.x, tamanio.y));
+            SDL2pp::Rect(CHAT_MARGEN, base - CHAT_ALTO_LINEA, tamanio.x, tamanio.y));
     }
 }

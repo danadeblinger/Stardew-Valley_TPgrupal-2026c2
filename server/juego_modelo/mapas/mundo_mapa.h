@@ -12,10 +12,12 @@
 
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
-
+#include "nivel_generado.h"
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/configuracion_juego.h"
 #include "server/juego_modelo/enemigos/enemigo.h"
+#include "server/juego_modelo/enemigos/orco.h"
+#include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/interactuable.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/jugador.h"
@@ -74,6 +76,10 @@ private:
     uint32_t id_proyectil;
     uint32_t id_trampa;
     uint32_t id_animal;
+    uint32_t id_mineral;
+    uint32_t nivel_actual;
+    bool habia_jugadores;
+    bool subir_nivel_pendiente;
     RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
@@ -138,6 +144,29 @@ private:
     
     std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
 
+    std::optional<DatosCultivo> datos_cultivo(TipoObjeto semilla) const;
+
+    void crear_mineral(const SpawnMineral& spawn);
+    void entregar_mineral(const Interactuable& roca, const Jugador& jugador, ResultadoAccionCliente& resultado);
+
+    void invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionCliente& resultado);
+    bool intentar_agregar_orco(const Posicion& posicion);
+
+    EstadoObjeto estado_de_item(TipoObjeto tipo) const;
+
+    void instanciar(const NivelGenerado& nivel);
+    
+    void cargar_nivel();
+    void vaciar_nivel();
+    void reiniciar_caverna();
+    void subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+    void resolver_nivel_caverna(Jugadores& jugadores, ResultadoAccionCliente& resultado);
+    void registrar_portal(const Portal& portal, const Jugador& jugador);
+    
+    bool hay_jugadores_en_mapa(const Jugadores& jugadores) const;
+    
+    void notificar_sangre(const Jugadores& jugadores);
+
 public:
     MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
@@ -164,6 +193,8 @@ public:
 
     const std::string& get_nombre() const;
 
+    // Le manda al jugador el mapa y los objetos que hay
+    void presentar_a(uint32_t id_jugador, const Posicion& llegada, ResultadoAccionCliente& resultado) const;
 
     void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
                      ResultadoAccionCliente& resultado);

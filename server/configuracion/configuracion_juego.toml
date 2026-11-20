@@ -9,10 +9,10 @@ medio = 14
 rapido = 8
 
 [jugador]
-vida_inicial = 1000
-energia_inicial = 100
-danio_espada = 10
-velocidad = 70
+vida_inicial = 2000
+energia_inicial = 500
+danio_espada = 25
+velocidad = 80
 
 [enemigos.esqueleto]
 vida = 50

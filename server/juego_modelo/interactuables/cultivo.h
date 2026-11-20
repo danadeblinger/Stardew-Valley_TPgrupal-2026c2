@@ -34,6 +34,7 @@ private:
     bool aviso_riego_enviado;
 
     Calidad calcular_calidad_final();
+    Calidad calidad_segun_tirada(int puntos, int tirada) const;
 
 public:
     Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,

@@ -5,6 +5,8 @@ target_sources(taller_client
     catalogo_sprites_jugador.cpp
     catalogo_sprites_enemigos.cpp
     enemigo_visual.cpp
+    iconos_objetos.cpp
+    hoja_minerales.cpp
     hoja_sprites.cpp
     jugador_visual.cpp
     renderizador_enemigos.cpp
@@ -13,12 +15,15 @@ target_sources(taller_client
     renderizador_mapa.cpp
     renderizador_objetos.cpp
     renderizador_animales.cpp
+    renderizador_sangre.cpp
     PUBLIC
     # .h files
     animacion.h
     catalogo_sprites_jugador.h
     catalogo_sprites_enemigos.h
     enemigo_visual.h
+    iconos_objetos.h
+    hoja_minerales.h
     hoja_sprites.h
     jugador_visual.h
     renderizador_enemigos.h
@@ -26,4 +31,5 @@ target_sources(taller_client
     renderizador_jugadores.h
     renderizador_mapa.h
     renderizador_objetos.h
+    renderizador_sangre.h
 )

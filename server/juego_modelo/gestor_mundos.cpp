@@ -28,20 +28,13 @@ void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio,
     }
 
     it->second.cambiar_mapa(cambio.mapa_destino, cambio.llegada);
-    const Mapa& mapa_destino = gestor_mapas.obtener_mapa(cambio.mapa_destino);
-    
-    resultado.a_jugador(cambio.id_jugador, CambioMapaMensaje{mapa_destino.get_dto(), 
-        cambio.llegada.get_x(), cambio.llegada.get_y()});
-
-    // se mantienen los objetos que ya estan
     const MundoMapa* mundo_destino = get_mundo(cambio.mapa_destino);
+    
     if (mundo_destino == nullptr) {
         return;
     }
     
-    for (const ObjetoAgregadoMensaje& objeto: mundo_destino->get_objetos_agregados()) {
-        resultado.a_jugador(cambio.id_jugador, objeto);
-    }
+    mundo_destino->presentar_a(cambio.id_jugador, cambio.llegada, resultado);
 }
 
 
@@ -69,4 +62,10 @@ std::vector<std::string> GestorMundos::nombres_mapas() const {
         nombres.push_back(nombre);
     }
     return nombres;
+}
+
+void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [nombre, mundo]: mapas_activos) {
+        mundo.procesar_fin_de_dia(resultado);
+    }
 }

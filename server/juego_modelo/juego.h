@@ -37,7 +37,6 @@ private:
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-    std::unordered_map<std::string, MundoMapa> mundos_activos;
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
@@ -55,6 +54,7 @@ private:
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
 
     void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
+    void despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado);
 
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,

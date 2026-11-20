@@ -1,0 +1,45 @@
+#ifndef SPAWNS_H
+#define SPAWNS_H
+
+#include <optional>
+#include <string>
+
+#include "common/common_constantes.h"
+#include "common/posicion.h"
+#include "server/juego_modelo/hitbox.h"
+
+// Donde aparece un enemigo al crearse el mundo de este mapa
+struct SpawnEnemigo {
+    TipoEnemigo tipo;
+    TipoLlama llama;
+    Posicion posicion;
+    std::optional<Posicion> posicion_pareja; // donde nace el vampiro
+};
+
+struct SpawnTrampa {
+    TipoObjeto tipo;
+    Posicion posicion;
+};
+
+struct SpawnCofre {
+    Posicion posicion;
+};
+
+struct SpawnNpc {
+ TipoObjeto tipo;
+ Posicion posicion;
+};
+
+struct SpawnMineral {
+    TipoObjeto tipo;
+    Posicion posicion;
+};
+
+struct Portal {
+    Hitbox zona;
+    std::string mapa_destino;
+    Posicion llegada;
+    bool es_escalera = false;
+};
+
+#endif

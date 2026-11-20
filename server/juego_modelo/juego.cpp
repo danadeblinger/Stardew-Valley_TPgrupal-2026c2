@@ -92,7 +92,7 @@ bool Juego::todos_confirmaron() const {
 
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
-    const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
+    const std::string nombre_mapa = NOMBRE_MAPA_INICIAL;
     const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
 
     auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, elegir_spawn(mapa), nombre_personaje,
@@ -463,12 +463,14 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = reloj.get_dia();
     snapshot.hora_actual = reloj.get_hora();
+    snapshot.minuto_actual = reloj.get_minuto();
+
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() == nombre_mapa) {
             snapshot.jugadores.push_back(jugador.get_jugador_dto());
         }
     }
-    
+
     const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
     if (mundo != nullptr) {
         snapshot.enemigos = mundo->get_enemigos_dto();
@@ -523,16 +525,27 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 }
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
-    for (auto& [nombre, mundo]: mundos_activos) {
-        mundo.procesar_fin_de_dia(resultado);
-    }
+    gestor_mundos.procesar_fin_de_dia(resultado);
     for (auto& [id, jugador]: jugadores) {
-        jugador.despertar();
-        const Mapa& mapa = gestor_mapas.obtener_mapa(jugador.get_mapa());
-        jugador.mover_a(elegir_spawn(mapa));
+        despertar_jugador(jugador, resultado);
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
+}
+
+void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    jugador.despertar();
+    const Mapa& mapa = gestor_mapas.obtener_mapa(NOMBRE_MAPA_DESPERTAR);
+    const Posicion spawn = elegir_spawn(mapa);
+    if (jugador.get_mapa() == mapa.get_nombre()) {
+        jugador.mover_a(spawn);
+        return;
+    }
+    jugador.cambiar_mapa(mapa.get_nombre(), spawn);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(mapa.get_nombre());
+    if (mundo != nullptr) {
+        mundo->presentar_a(jugador.get_id(), spawn, resultado);
+    }
 }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {

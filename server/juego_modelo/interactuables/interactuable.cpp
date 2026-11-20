@@ -60,3 +60,5 @@ void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t,
         ResultadoAccionCliente& resultado) {
                 consultar_catalogo(jugador, resultado);
 }
+
+TipoObjeto Interactuable::get_tipo_para_cliente() const { return subtipo; }

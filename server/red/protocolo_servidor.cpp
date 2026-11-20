@@ -218,6 +218,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint32(jugador.oro);
         enviar_uint16(jugador.vida_maxima);
         enviar_uint16(jugador.energia_maxima);
+        enviar_bool(jugador.esta_inconsciente);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
@@ -259,6 +260,7 @@ void ProtocoloServidor::enviar(const JuegoSnapshot& snapshot) {
     enviar_opcode_sc(OpcodeSC::SNAPSHOT);
     enviar_uint32(snapshot.dia_actual);
     enviar_uint8(snapshot.hora_actual);
+    enviar_uint8(snapshot.minuto_actual);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
     enviar_proyectiles(snapshot.proyectiles);

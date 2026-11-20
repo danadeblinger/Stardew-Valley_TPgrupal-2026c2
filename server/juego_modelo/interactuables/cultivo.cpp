@@ -1,5 +1,7 @@
 #include "cultivo.h"
 
+#include <algorithm>
+
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/jugador.h"
 
@@ -27,56 +29,41 @@ Cultivo::Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
 
 
 Calidad Cultivo::calcular_calidad_final() {
-    int calidad = 5;  // Comenzamos con calidad perfecta
+    const int penalizacion_riego = static_cast<int>(tiempo_sin_regar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
+    const int penalizacion_cosecha = static_cast<int>(tiempo_listo_sin_cosechar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
+    const int puntos = std::max(CALIDAD_PUNTOS_MINIMOS,
+    
+    CALIDAD_PUNTOS_INICIALES - penalizacion_riego - penalizacion_cosecha -
 
-    int penalizacion_riego =
-            static_cast<int>(tiempo_sin_regar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
-    int penalizacion_cosecha =
-            static_cast<int>(tiempo_listo_sin_cosechar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
-
-    calidad -= penalizacion_riego;
-    calidad -= penalizacion_cosecha;
-
-    calidad -= dias_retraso_riego;
-    calidad -= dias_listo_sin_cosechar;
-
-    if (calidad < 1) {
-        calidad = 1;
-    }
+    dias_retraso_riego - dias_listo_sin_cosechar);
 
     RNG rng;
-    int tirada = rng.obtener_entre(0, 99);
 
-    if (calidad >= 5) {
-        if (tirada < 50) {
-            return Calidad::PERFECTA;
-        } else if (tirada < 80) {
-            return Calidad::EXCELENTE;
-        } else {
-            return Calidad::INCREIBLE;
-        }
-    } else if (calidad == 4) {
-        if (tirada < 40) {
-            return Calidad::EXCELENTE;
-        } else if (tirada < 80) {
-            return Calidad::INCREIBLE;
-        } else {
-            return Calidad::PERFECTA;
-        }
-    } else if (calidad == 3) {
-        if (tirada < 60) {
-            return Calidad::BUENO;
-        } else {
-            return Calidad::EXCELENTE;
-        }
-    } else if (calidad == 2) {
-        if (tirada < 70) {
-            return Calidad::BUENO;
-        } else {
+    return calidad_segun_tirada(puntos, rng.obtener_entre(0, TIRADA_MAXIMA));
+}
+
+Calidad Cultivo::calidad_segun_tirada(int puntos, int tirada) const {
+    switch (puntos) {
+        case CALIDAD_PUNTOS_INICIALES:
+            if (tirada < UMBRAL_5_PERFECTA) {
+                return Calidad::PERFECTA;
+            }
+            return tirada < UMBRAL_5_EXCELENTE ? Calidad::EXCELENTE : Calidad::INCREIBLE;
+        
+        case CALIDAD_PUNTOS_ALTOS:
+            if (tirada < UMBRAL_4_EXCELENTE) {
+                return Calidad::EXCELENTE;
+             }
+            return tirada < UMBRAL_4_INCREIBLE ? Calidad::INCREIBLE : Calidad::PERFECTA;
+        
+        case CALIDAD_PUNTOS_MEDIOS:
+            return tirada < UMBRAL_3_BUENO ? Calidad::BUENO : Calidad::EXCELENTE;
+        
+        case CALIDAD_PUNTOS_BAJOS:
+            return tirada < UMBRAL_2_BUENO ? Calidad::BUENO : Calidad::BASE;
+        
+        default:
             return Calidad::BASE;
-        }
-    } else {
-        return Calidad::BASE;
     }
 }
 
@@ -200,17 +187,17 @@ void Cultivo::actualizar(float dt, MundoMapa& mapa, ResultadoAccionCliente& resu
 }
 
 EstadoObjeto Cultivo::get_estado() const {
+    const int etapas = (tipo_fruto == TipoObjeto::PAPA) ? ETAPAS_PAPA : ETAPAS_CULTIVO_COMUN;
+    const int ultima_etapa = etapas - 1;
     if (esta_listo()) {
-        return (tipo_fruto == TipoObjeto::PAPA) ? EstadoObjeto::ETAPA_6 : EstadoObjeto::ETAPA_5;
+        return static_cast<EstadoObjeto>(ultima_etapa);
     }
     if (dias_totales == 0) {
         return EstadoObjeto::ETAPA_0;
     }
-    float progreso = static_cast<float>(dias_crecimiento) / static_cast<float>(dias_totales);
+    const float progreso = static_cast<float>(dias_crecimiento) / static_cast<float>(dias_totales);
     // La papa tiene 7 etapas (0 a 6).
     // Los otros cultivos tienen 6 etapas (0 a 5).
-    const int ultima_etapa = (tipo_fruto == TipoObjeto::PAPA) ? 6 : 5;
-
     uint8_t etapa = static_cast<uint8_t>(progreso * ultima_etapa);
 
     if (etapa >= ultima_etapa) {

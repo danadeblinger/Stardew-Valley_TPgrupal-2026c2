@@ -9,17 +9,22 @@
 #include <SDL2pp/SDL2pp.hh>
 
 #include "client/chat/panel_chat.h"
+#include "client/contador_cantidades.h"
 #include "client/entrada/teclas_movimiento.h"
 #include "client/entrada/traductor_click.h"
+#include "client/sprites/hoja_minerales.h"
+#include "client/sprites/iconos_objetos.h"
 #include "client/sprites/renderizador_enemigos.h"
 #include "client/sprites/renderizador_items.h"
 #include "client/sprites/renderizador_jugadores.h"
 #include "client/sprites/renderizador_mapa.h"
 #include "client/sprites/renderizador_objetos.h"
 #include "client/sprites/renderizador_animales.h"
+#include "client/sprites/renderizador_sangre.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
-
+#include "panel_fin_dia.h"
+#include "hud_reloj.h"
 #include "hud_oro.h"
 #include "pantalla.h"
 
@@ -27,15 +32,11 @@ class PantallaJuego: public Pantalla {
 private:
     SDL2pp::Window ventana;
     SDL2pp::Renderer renderizador;
-
-    SDL2pp::Texture textura_pico;
-    SDL2pp::Texture textura_espada;
-    SDL2pp::Texture textura_pala;
-    SDL2pp::Texture textura_misc;
     SDL2pp::Texture textura_reloj_arena;
-    SDL2pp::Texture textura_cultivos;
-    SDL2pp::Texture textura_leche;
-    SDL2pp::Texture textura_huevo;
+
+    HojaMinerales hoja_minerales;
+    IconosObjetos iconos;
+    ContadorCantidades contador_cantidades;
 
     RenderizadorEnemigos enemigos;
     RenderizadorAnimales animales;
@@ -43,9 +44,12 @@ private:
     RenderizadorJugadores jugadores_visuales;
     RenderizadorItems items;
     RenderizadorObjetos objetos;
-
+    RenderizadorSangre sangre;
+    
     HudOro hud_oro;
     PanelChat panel_chat;
+    PanelFinDia panel_fin_dia;
+    HudReloj hud_reloj;
 
     std::vector<JugadorDTO> jugadores;
     std::vector<ProyectilDTO> proyectiles;
@@ -56,6 +60,8 @@ private:
     int slot_seleccionado;
     bool fin_de_dia;
     std::uint32_t dia_actual;
+    std::uint8_t hora_actual;
+    std::uint8_t minuto_actual;
 
     TeclasMovimiento teclas;
     TraductorClick traductor;
@@ -72,6 +78,7 @@ private:
     void actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos);
     void actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos);
     void actualizar_dia(std::uint32_t dia);
+    void actualizar_hora(std::uint8_t hora, std::uint8_t minuto);
     void agregar_objeto(const ObjetoAgregadoMensaje& mensaje);
     void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje);
     void eliminar_objeto(std::uint32_t id);
@@ -88,7 +95,6 @@ private:
     void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
     void dibujar_inventario();
-    void dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino);
     void dibujar_fin_de_dia();
 
 public:

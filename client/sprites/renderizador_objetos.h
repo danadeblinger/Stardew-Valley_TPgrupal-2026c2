@@ -4,32 +4,35 @@
 #include <cstdint>
 #include <map>
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
+#include "animacion.h"
+#include "hoja_minerales.h"
 
 // Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
 class RenderizadorObjetos {
 private:
-    static constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO;
-    static constexpr int FRAMES_POR_ANIMACION = 4;
-    static constexpr int ANCHO_SPRITE_NPC = 16;
-    static constexpr int ALTO_SPRITE_NPC = 32;
-
     struct ObjetoVisual {
         TipoObjeto tipo;
         float x;
         float y;
         EstadoObjeto estado;
+        Animacion animacion;
+
+        ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado):
+            tipo(tipo), x(x), y(y), estado(estado), animacion() {
+            animacion.avanzar(SEGUNDOS_ANIMACION_TERMINADA);
+        }
     };
 
     SDL2pp::Renderer& renderizador;
-    std::vector<SDL2pp::Texture> cofre_cerrado;
-    std::vector<SDL2pp::Texture> cofre_abierto;
+    HojaMinerales& minerales;
+    std::vector<SDL2pp::Texture> cofre;
     std::vector<SDL2pp::Texture> pinches;
     std::vector<SDL2pp::Texture> lanzallamas;
     std::map<std::uint32_t, ObjetoVisual> objetos;
@@ -38,9 +41,11 @@ private:
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
     
+    void cargar_npcs();
     bool es_objeto_fijo(TipoObjeto tipo) const;
     bool es_npc(TipoObjeto tipo) const;
     bool es_cultivo(TipoObjeto tipo) const;
+    bool es_roca(TipoObjeto tipo) const;
 
     SDL2pp::Texture& elegir_textura(const ObjetoVisual& objeto);
     
@@ -49,19 +54,22 @@ private:
     
     void dibujar_cultivo(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+    void dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
 
-    void cargar_npcs();
+    TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 
 public:
-    explicit RenderizadorObjetos(SDL2pp::Renderer& renderizador);
+    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales);
+ 
     RenderizadorObjetos(const RenderizadorObjetos&) = delete;
     RenderizadorObjetos& operator=(const RenderizadorObjetos&) = delete;
 
     void agregar(const ObjetoAgregadoMensaje& mensaje);
     void actualizar(const ObjetoActualizadoMensaje& mensaje);
     void eliminar(std::uint32_t id);
-    void dibujar(const SDL2pp::Point& camara);
     void limpiar();
+    void avanzar(float segundos);
+    void dibujar(const SDL2pp::Point& camara);
 };
 
 #endif

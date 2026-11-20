@@ -23,6 +23,8 @@ public:
     uint8_t get_hora() const;
     bool esta_detenido() const;  // Es fin de dia
 
+    uint8_t get_minuto() const;
+
     Reloj(const Reloj&) = delete;
     Reloj& operator=(const Reloj&) = delete;
 

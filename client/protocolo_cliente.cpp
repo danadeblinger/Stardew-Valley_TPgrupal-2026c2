@@ -177,6 +177,7 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.oro = recibir_uint32();
         jugador.vida_maxima = recibir_uint16();
         jugador.energia_maxima = recibir_uint16();
+        jugador.esta_inconsciente = recibir_bool();
         jugadores.push_back(jugador);
     }
 
@@ -250,6 +251,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = recibir_uint32();
     snapshot.hora_actual = recibir_uint8();
+    snapshot.minuto_actual = recibir_uint8();   
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();

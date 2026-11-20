@@ -11,23 +11,6 @@
 
 #include "pantalla.h"
 
-namespace RutasTitulo {
-static constexpr const char* base = "client/Assets/PantallaLobby/";
-
-static constexpr const char* fondo = "fondo_pantalla_principal.png";
-
-static constexpr const char* logo = "Logo.png";
-
-static constexpr const char* btn_nueva = "btn_nueva_partida";
-static constexpr const char* btn_cargar = "btn_cargar_partida";
-static constexpr const char* btn_unirse = "btn_unirse_codigo";
-static constexpr const char* btn_salir = "btn_salir";
-
-static constexpr const char* normal = ".png";
-static constexpr const char* hover = "_hover.png";
-static constexpr const char* press = "_press.png";
-}  // namespace RutasTitulo
-
 enum class EstadoBoton { NORMAL, HOVER, PRESS };
 
 struct SpritesBoton {
@@ -44,10 +27,6 @@ struct Boton {
 
 class PantallaTitulo: public Pantalla {
 private:
-    static constexpr int ancho_inicial_ventana = 800;
-    static constexpr int alto_inicial_ventana = 600;
-    static constexpr int margen = 40;
-
     QWidget ventana;
     QSize tamanio_ventana;
     QPixmap imagen_fondo_original;
