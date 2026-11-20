@@ -50,6 +50,8 @@ private:
     FinDiaMensaje recibir_fin_dia_mensaje();
 
     JugadorInconscienteMensaje recibir_jugador_inconsciente_mensaje();
+
+    CodigoMultiplayerMensaje recibir_codigo_multiplayer();
  
     void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
 
@@ -68,6 +70,8 @@ private:
     void enviar_comprar(const ComprarMensaje& mensaje);
 
     void enviar_vender(const VenderMensaje& mensaje);
+
+    void enviar_generar_codigo_multiplayer();
 
 public:
     explicit ProtocoloCliente(Socket&& socket);

@@ -75,6 +75,12 @@ void ConfiguracionJuego::leer_juego(const toml::table& config) {
         throw std::runtime_error(
                 "Configuracion invalida: minutos por dia y jugadores deben ser > 0");
     }
+
+    codigos_info.codigo_min = static_cast<uint32_t>(leer_numero(juego, "juego", "codigo_min"));
+    codigos_info.codigo_max = static_cast<uint32_t>(leer_numero(juego, "juego", "codigo_max"));
+    if (codigos_info.codigo_min == 0 || codigos_info.codigo_min > codigos_info.codigo_max) {
+        throw std::runtime_error("Configuracion invalida: codigo_min debe ser mayor 0 y menor a codigo_max");
+    }
 }
 
 void ConfiguracionJuego::leer_jugador(const toml::table& config) {
@@ -129,3 +135,4 @@ const ConfigJugador& ConfiguracionJuego::get_jugador() const { return jugador; }
 const ConfigEnemigos& ConfiguracionJuego::get_enemigos() const { return enemigos; }
 const ConfigTrampas& ConfiguracionJuego::get_trampas() const { return trampas; }
 const ConfigCofres& ConfiguracionJuego::get_cofres() const { return cofres; }
+const ConfigCodigos& ConfiguracionJuego::get_codigos_info() const {return codigos_info;}

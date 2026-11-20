@@ -14,16 +14,10 @@ float LectorMapa::leer_numero(const toml::table& tabla, std::string_view clave) 
 }
 
 
-std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) const {
-    std::vector<Posicion> apariciones;
-
-    for (const toml::node& nodo: *config["aparicion"].as_array()) {
-        const toml::table& tabla = *nodo.as_table();
-        const float x = leer_numero(tabla, "x");
-        const float y = leer_numero(tabla, "y");
-        apariciones.emplace_back(x * TAMANIO_TILE, y * TAMANIO_TILE);
-    }
-    return apariciones;
+Posicion LectorMapa::leer_aparicion(const toml::table& config) const {
+    const toml::table* tabla = config["aparicion"].as_table();
+    
+    return Posicion(leer_numero(*tabla, "x") * TAMANIO_TILE,leer_numero(*tabla, "y") * TAMANIO_TILE);
 }
 
 std::vector<Portal> LectorMapa::leer_portales(const toml::table& config) const {
@@ -282,7 +276,6 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, co
         // decoracion con colision igual a true
         if (id_d != 0) {
             const auto& info_dec = catalogo.get_decoracion(id_d);
-            if (info_dec.colisiona) {
                 int col_inicio = static_cast<int>(x) + info_dec.offset_x;
                 int fila_inicio = static_cast<int>(y) + info_dec.offset_y;
 
@@ -297,9 +290,9 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, co
                             std::size_t idx_objetivo =
                                     static_cast<std::size_t>(objetivo_y) * ancho + objetivo_x;
 
-                            tiles[idx_objetivo].colision = true;
-                            tiles[idx_objetivo].plantable = false;
-                        }
+                            tiles[idx_objetivo].colision = info_dec.colisiona;
+                            tiles[idx_objetivo].plantable = info_dec.plantable;
+                        
                     }
                 }
             }
@@ -327,7 +320,7 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     auto techo = leer_capa(config, "techo", ancho, alto);
 
     std::vector<Tile> tiles = armar_tiles(suelo, suelo_detalles, decoracion, techo, ancho, alto);
-    std::vector<Posicion> apariciones = leer_apariciones(config);
+    Posicion aparicion = leer_aparicion(config);
     std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);
     std::vector <Portal> portales = leer_portales(config);
     std::vector<SpawnTrampa> spawns_trampas = leer_spawns_trampas(config);
@@ -335,7 +328,7 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<SpawnNpc> spawns_npcs = leer_spawns_npcs(config);
     std::vector<SpawnMineral> spawns_minerales = leer_spawns_minerales(config);
 
-    return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
+    return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), aparicion,
         std::move(spawns), std::move(portales), std::move(spawns_trampas),
         std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales));
 }

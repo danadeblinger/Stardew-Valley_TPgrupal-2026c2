@@ -24,7 +24,7 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
 PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::UNIRSE;
-    pedido.nombre_partida = recibir_string();
+    pedido.codigo = recibir_uint32();
     pedido.nombre_personaje = recibir_string();
     return pedido;
 }
@@ -96,6 +96,8 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
             return recibir_comprar();
         case OpcodeCS::VENDER:
             return recibir_vender();
+        case OpcodeCS::PEDIR_CODIGO_MULTIPLAYER:
+            return GenerarCodigoMultiplayerMensaje{};
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -406,4 +408,9 @@ void ProtocoloServidor::enviar(const FinDiaMensaje& mensaje) {
 
 void ProtocoloServidor::enviar(const JugadorInconscienteMensaje& /*mensaje*/) {
     enviar_opcode_sc(OpcodeSC::JUGADOR_INCONSCIENTE);
+}
+
+void ProtocoloServidor::enviar(const CodigoMultiplayerMensaje& mensaje) {
+    enviar_opcode_sc(OpcodeSC::CODIGO_MULTIPLAYER);
+    enviar_uint32(mensaje.codigo);
 }

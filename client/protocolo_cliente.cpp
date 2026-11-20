@@ -34,7 +34,9 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_comprar(std::get<ComprarMensaje>(accion));
     } else if (std::holds_alternative<VenderMensaje>(accion)) {
         enviar_vender(std::get<VenderMensaje>(accion));
-    } else {
+    }else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje> (accion)){
+        enviar_generar_codigo_multiplayer();
+    }else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
 }
@@ -85,6 +87,9 @@ void ProtocoloCliente::enviar_vender(const VenderMensaje& mensaje) {
     enviar_uint8(mensaje.cantidad);
 }
 
+void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
+    enviar_opcode_cs(OpcodeCS::PEDIR_CODIGO_MULTIPLAYER);
+}
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
     std::vector<InfoPartida> partidas;
     std::uint16_t cantidad = recibir_uint16();
@@ -149,7 +154,7 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             break;
 
         case OpcodeCS::UNIRSE:
-            enviar_string(pedido.nombre_partida);
+            enviar_uint32(pedido.codigo);
             enviar_string(pedido.nombre_personaje);
             break;
 
@@ -242,6 +247,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_resultado_regalo();
         case OpcodeSC::FIN_DIA:
             return recibir_fin_dia_mensaje();
+        case OpcodeSC::CODIGO_MULTIPLAYER:
+            return recibir_codigo_multiplayer();
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }
@@ -440,3 +447,12 @@ CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
     mensaje.y = recibir_coordenada();
     return mensaje;
 } 
+
+
+
+CodigoMultiplayerMensaje ProtocoloCliente::recibir_codigo_multiplayer(){
+    CodigoMultiplayerMensaje mensaje;
+    mensaje.codigo = recibir_uint32();
+    return mensaje;
+} 
+

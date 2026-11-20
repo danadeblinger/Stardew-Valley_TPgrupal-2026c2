@@ -18,6 +18,7 @@ struct PedidoLobby {
     std::string nombre_partida;
     std::string nombre_personaje;
     uint8_t max_jugadores = 0;
+    uint32_t codigo = 0;
 };
 
 // ---- Juego: lo que arma el cliente para enviar ----
@@ -90,13 +91,14 @@ struct VenderMensaje {
     uint8_t cantidad = 0;
 };
 
+struct GenerarCodigoMultiplayerMensaje {};
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
             ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
             InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
             UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
             ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
-            VenderMensaje>;
+            VenderMensaje, GenerarCodigoMultiplayerMensaje>;
 
 
 //============================================
@@ -219,11 +221,15 @@ struct CambioMapaMensaje {
     float x; 
     float y;
 };
+
+struct CodigoMultiplayerMensaje{
+    uint32_t codigo;
+};
 using MensajeServidor =
         std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje>;
+                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, CodigoMultiplayerMensaje>;
 
 #endif

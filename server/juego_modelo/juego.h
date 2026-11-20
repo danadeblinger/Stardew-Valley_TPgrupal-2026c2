@@ -28,7 +28,6 @@ struct RegaloPendiente {
 
 class Juego {
 private:
-    const GestorMapas& gestor_mapas; 
     GestorMundos gestor_mundos;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& config;
@@ -36,7 +35,7 @@ private:
     std::unordered_map<uint32_t, Jugador> jugadores;
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
-    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
+    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama    
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
@@ -46,8 +45,7 @@ private:
     void vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
     void comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
-    bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const;
-    Posicion elegir_spawn(const Mapa& mapa) const;
+    
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const;
 
 
@@ -62,6 +60,9 @@ private:
     // void terminar_dia(ResultadoAccionCliente& resultado);
     bool jugadores_estan_inconscientes() const;
     bool todos_confirmaron() const;
+  
+    bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
+    Posicion elegir_spawn(const MundoMapa& mundo) const;
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,

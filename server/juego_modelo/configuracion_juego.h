@@ -49,6 +49,11 @@ struct ConfigCofres {
     uint32_t oro_maximo;
 };
 
+struct ConfigCodigos {
+    uint32_t codigo_min;
+    uint32_t codigo_max;
+};
+
 // Lee configuracion_juego.toml una vez al arrancar el server
 class ConfiguracionJuego {
 private:
@@ -58,6 +63,7 @@ private:
     ConfigEnemigos enemigos{};
     ConfigTrampas trampas{};
     ConfigCofres cofres{};
+    ConfigCodigos codigos_info{};
 
     double leer_numero(const toml::table& tabla, std::string_view seccion,
                        std::string_view clave) const;
@@ -80,6 +86,7 @@ public:
     const ConfigEnemigos& get_enemigos() const;
     const ConfigTrampas& get_trampas() const;
     const ConfigCofres& get_cofres() const;
+    const ConfigCodigos& get_codigos_info() const;
 };
 
 #endif

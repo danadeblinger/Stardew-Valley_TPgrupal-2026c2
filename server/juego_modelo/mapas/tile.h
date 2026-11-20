@@ -11,6 +11,7 @@ struct Tile {
 
     bool colision = false;
     bool plantable = false;
+    bool colisiona_animal = false;
     uint32_t tile_al_cavar = 0;
 };
 

@@ -1,38 +1,15 @@
 #include "juego.h"
 
 #include <cmath>
+#include <stdexcept>
 
 #include "server/juego_modelo/interactuables/cofre.h"
 #include "server/juego_modelo/interactuables/npc.h"
 
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
-        gestor_mapas(gestor_mapas), gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
+    gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
         reloj(config.get_minutos_por_dia()) {}
 
-
-bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const {
-    const float radio = TAMANIO_TILE;
-    for (const auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != nombre_mapa) {
-            continue;
-        }
-        const Posicion& p = jugador.get_hitbox().get_posicion();
-        if (std::hypot(p.get_x() - punto.get_x(), p.get_y() - punto.get_y()) < radio) {
-            return true;
-        }
-    }
-    return false;
-}
-
-Posicion Juego::elegir_spawn(const Mapa& mapa) const {
-    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
-        const Posicion candidata = mapa.get_aparicion(i);
-        if (!hay_jugador_cerca(candidata, mapa.get_nombre())) {
-            return candidata;
-        }
-    }
-    return mapa.get_aparicion(0);
-}
 
 std::optional<uint32_t> Juego::buscar_id_por_nombre(const std::string& nombre) const {
     for (const auto& [id, jugador]: jugadores) {
@@ -90,26 +67,27 @@ bool Juego::todos_confirmaron() const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
 }
 
-ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
-                                            const std::string& nombre_personaje) {
-    const std::string nombre_mapa = NOMBRE_MAPA_INICIAL;
-    const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
+ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
+    gestor_mundos.cargar_mapas_de(nombre_personaje);
+    const std::string nombre_mapa =
+            gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, nombre_personaje);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
+    if (mundo == nullptr) {
+        throw std::runtime_error("No existe el mapa inicial: " + nombre_mapa);
+    }
+    const Mapa& mapa = mundo->get_mapa();
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, elegir_spawn(mapa), nombre_personaje,
+    auto insercion = jugadores.try_emplace(
+            id_jugador, id_jugador, nombre_mapa, elegir_spawn(*mundo), nombre_personaje,
             static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
             config.get_jugador());
 
     Jugador& jugador = insercion.first->second;
     ResultadoAccionCliente resultado;
     resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
-                                                         jugador.get_inventario_dto()});
-
-    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
-
-    if (mundo != nullptr) {
-        for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
-            resultado.a_jugador(id_jugador, objeto);
-        }
+         jugador.get_inventario_dto()});
+    for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
+        resultado.a_jugador(id_jugador, objeto);
     }
 
     for (const auto& [otro_id_jugador, otro]: jugadores) {
@@ -121,8 +99,8 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     }
     if (reloj.esta_detenido()) {
         resultado.a_jugador(
-                id_jugador,
-                FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
+            id_jugador,
+            FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
     }
     return resultado;
 }
@@ -535,17 +513,19 @@ void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
 
 void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.despertar();
-    const Mapa& mapa = gestor_mapas.obtener_mapa(NOMBRE_MAPA_DESPERTAR);
-    const Posicion spawn = elegir_spawn(mapa);
-    if (jugador.get_mapa() == mapa.get_nombre()) {
+    const std::string destino =
+            gestor_mundos.nombre_para(NOMBRE_MAPA_DESPERTAR, jugador.get_nombre());
+    const MundoMapa* mundo = gestor_mundos.get_mundo(destino);
+    if (mundo == nullptr) {
+        return;
+    }
+    const Posicion spawn = elegir_spawn(*mundo);
+    if (jugador.get_mapa() == destino) {
         jugador.mover_a(spawn);
         return;
     }
-    jugador.cambiar_mapa(mapa.get_nombre(), spawn);
-    const MundoMapa* mundo = gestor_mundos.get_mundo(mapa.get_nombre());
-    if (mundo != nullptr) {
-        mundo->presentar_a(jugador.get_id(), spawn, resultado);
-    }
+    jugador.cambiar_mapa(destino, spawn);
+    mundo->presentar_a(jugador.get_id(), spawn, resultado);
 }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {
@@ -694,4 +674,29 @@ ResultadoAccionCliente Juego::vender_a_npc(uint32_t id_jugador, const std::strin
     npc->vender(*jugador, item, cantidad, resultado);
 
     return resultado;
+}
+
+bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const {
+    const float radio = TAMANIO_TILE;
+    for (const auto& [id, jugador]: jugadores) {
+        if (jugador.get_mapa() != nombre_mundo) {
+            continue;
+        }
+        const Posicion& p = jugador.get_hitbox().get_posicion();
+        if (std::hypot(p.get_x() - punto.get_x(), p.get_y() - punto.get_y()) < radio) {
+            return true;
+        }
+    }
+    return false;
+}
+
+Posicion Juego::elegir_spawn(const MundoMapa& mundo) const {
+    const Mapa& mapa = mundo.get_mapa();
+    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
+        const Posicion candidata = mapa.get_aparicion(i);
+        if (!hay_jugador_cerca(candidata, mundo.get_nombre())) {
+            return candidata;
+        }
+    }
+    return mapa.get_aparicion(0);
 }

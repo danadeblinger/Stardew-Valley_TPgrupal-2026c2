@@ -147,8 +147,8 @@ constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
-constexpr const char* NOMBRE_MAPA_INICIAL = "caverna";
-constexpr const char* NOMBRE_MAPA_DESPERTAR = "pueblo";
+constexpr const char* NOMBRE_MAPA_INICIAL = "pueblo";
+constexpr const char* NOMBRE_MAPA_DESPERTAR = "granja";
 constexpr const char* RUTA_CONFIG_TILES = "common/config";
 constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";

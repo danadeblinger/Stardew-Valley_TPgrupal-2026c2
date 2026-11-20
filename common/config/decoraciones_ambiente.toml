@@ -26,6 +26,7 @@ imagen = "client/Assets/Decoraciones_ambiente/copa_arbol.png"
 colisiona = false
 ancho_tile = 6
 alto_tile = 4
+offset_y = -3
 
 [[decoracion_ambiente]]
 id = 5
@@ -39,8 +40,9 @@ offset_y = -2
 id = 6
 imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_2.png"
 colisiona = false
-ancho_tile = 7
-alto_tile = 4
+ancho_tile = 6
+alto_tile = 5
+offset_y = -4
 
 [[decoracion_ambiente]]
 id = 7
@@ -56,6 +58,8 @@ imagen = "client/Assets/Decoraciones_ambiente/copa_arbol_3.png"
 colisiona = false
 ancho_tile = 3
 alto_tile = 4
+offset_y = -3
+
 
 [[decoracion_ambiente]]
 id = 9
@@ -192,7 +196,7 @@ alto_tile = 3
 [[decoracion_ambiente]]
 id = 30
 imagen = "client/Assets/Decoraciones_ambiente/pierre_market_1.png"
-colisiona = false
+colisiona = true
 ancho_tile = 10
 alto_tile = 9
 offset_y =  -8
@@ -206,7 +210,110 @@ ancho_tile = 7
 [[decoracion_ambiente]]
 id = 32
 imagen = "client/Assets/Decoraciones_ambiente/robin_casa.png"
-colisiona = false
+colisiona = true
 ancho_tile = 10
 alto_tile = 11
 offset_y =  -10
+
+[[decoracion_ambiente]]
+id = 33
+imagen = "client/Assets/Decoraciones_ambiente/cama_1.png"
+colisiona = true
+ancho_tile = 2
+alto_tile = 4
+offset_y= -3
+
+[[decoracion_ambiente]]
+id = 34
+imagen = "client/Assets/Decoraciones_ambiente/cama_2.png"
+colisiona = false
+ancho_tile = 2
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 35
+imagen = "client/Assets/Decoraciones_ambiente/cabana_1.png"
+colisiona = true
+ancho_tile = 9
+alto_tile = 5
+offset_y= -4
+
+[[decoracion_ambiente]]
+id = 36
+imagen = "client/Assets/Decoraciones_ambiente/cabana_2.png"
+colisiona = false
+ancho_tile = 9
+alto_tile = 3
+offset_y = -2
+
+[[decoracion_ambiente]]
+id = 37
+imagen = "client/Assets/Decoraciones_ambiente/valla_1.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 38
+imagen = "client/Assets/Decoraciones_ambiente/valla_2.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 39
+imagen = "client/Assets/Decoraciones_ambiente/valla_3.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 40
+imagen = "client/Assets/Decoraciones_ambiente/valla_4.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 41
+imagen = "client/Assets/Decoraciones_ambiente/valla_5.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 42
+imagen = "client/Assets/Decoraciones_ambiente/valla_6.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 43
+imagen = "client/Assets/Decoraciones_ambiente/valla_7.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+[[decoracion_ambiente]]
+id = 44
+imagen = "client/Assets/Decoraciones_ambiente/valla_8.png"
+colisiona = true
+ancho_tile = 1
+alto_tile = 2
+offset_y= -1
+
+
+[[decoracion_ambiente]]
+id = 45
+imagen = "client/Assets/Decoraciones_ambiente/entrada_cabana.png"
+colisiona = false
+ancho_tile = 7

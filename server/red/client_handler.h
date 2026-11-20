@@ -15,12 +15,15 @@
 #include "emisor.h"
 #include "protocolo_servidor.h"
 
+#include <variant>
+
 class ClientHandler: public Thread {
 private:
     ProtocoloServidor protocolo;
     MonitorLobby& lobby;
     ColaActualizacionPtr cola_actualizacion;
-
+    bool es_creador = false; //Si es creador de una partida
+   
     void run() override;
 
     std::optional<ResultadoUnion> atender_lobby();
@@ -33,6 +36,7 @@ private:
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);
 
+    void enviar_codigo(Sala& sala);
 public:
     ClientHandler(Socket&& socket, MonitorLobby& lobby);
     void matar();

@@ -5,12 +5,11 @@
 #include <stdexcept>
 #include <utility>
 
-
 Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-    std::vector<Tile> tiles, std::vector<Posicion> apariciones,
-    std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
-    std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
-    std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales):
+           std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+           std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
+           std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
+           std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
@@ -23,17 +22,13 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
         spawns_cofres(std::move(spawns_cofres)),
         spawns_npcs(std::move(spawns_npcs)),
         spawns_minerales(std::move(spawns_minerales)) {
-    
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
-        throw std::invalid_argument("Mapa '" + this->nombre +
-                                    "': la cantidad de tiles no coincide con ancho x alto");
+        throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
     }
     if (this->apariciones.empty()) {
-        throw std::invalid_argument("Mapa '" + this->nombre +
-                                    "': no tiene posiciones de aparicion");
+        throw std::invalid_argument("Mapa '" + this->nombre + "': no tiene posiciones de aparicion");
     }
 }
-
 
 const std::string& Mapa::get_nombre() const { return nombre; }
 
@@ -77,7 +72,7 @@ void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_
                             bool es_plantable) {
     Tile& tile = tiles[static_cast<std::size_t>(tile_y) * ancho_tiles +
                        static_cast<std::size_t>(tile_x)];
-    tile.id_suelo = nuevo_id_suelo;
+    tile.id_suelo_detalles = nuevo_id_suelo;
     tile.plantable = es_plantable;
 }
 
@@ -118,10 +113,9 @@ const Portal* Mapa::portal_en(const Hitbox& hitbox) const {
     return nullptr;
 }
 
-
-std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
-
-Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
+bool Mapa::es_por_jugador() const {
+    return tipo == TipoMapa::GRANJA || tipo == TipoMapa::INTERIOR_CABANA;
+}
 
 MapaDatosDTO Mapa::get_dto() const {
     MapaDatosDTO dto;

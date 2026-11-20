@@ -75,6 +75,7 @@ private:
     uint32_t id_enemigo;
     uint32_t id_proyectil;
     uint32_t id_trampa;
+    std::string nombre;
     uint32_t id_animal;
     uint32_t id_mineral;
     uint32_t nivel_actual;
@@ -168,7 +169,7 @@ private:
     void notificar_sangre(const Jugadores& jugadores);
 
 public:
-    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
+    MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
@@ -204,6 +205,8 @@ public:
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
+
+    const Mapa& get_mapa() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;
