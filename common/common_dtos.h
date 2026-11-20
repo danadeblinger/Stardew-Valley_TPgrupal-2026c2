@@ -66,6 +66,7 @@ struct ProyectilDTO {
 
 struct AnimalDTO {
     uint32_t id;
+    TipoObjeto tipo;
     float x;
     float y;
     Direccion dir;

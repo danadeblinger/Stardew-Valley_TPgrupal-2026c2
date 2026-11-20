@@ -16,6 +16,7 @@
 #include "client/sprites/renderizador_jugadores.h"
 #include "client/sprites/renderizador_mapa.h"
 #include "client/sprites/renderizador_objetos.h"
+#include "client/sprites/renderizador_animales.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 
@@ -33,8 +34,11 @@ private:
     SDL2pp::Texture textura_misc;
     SDL2pp::Texture textura_reloj_arena;
     SDL2pp::Texture textura_cultivos;
+    SDL2pp::Texture textura_leche;
+    SDL2pp::Texture textura_huevo;
 
     RenderizadorEnemigos enemigos;
+    RenderizadorAnimales animales;
     RenderizadorMapa renderizador_mapa;
     RenderizadorJugadores jugadores_visuales;
     RenderizadorItems items;
@@ -92,6 +96,7 @@ public:
 
     TipoPantalla pedido_cambio_pantalla() const override;
     std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;
+    void actualizar_animales(const std::vector<AnimalDTO>& nuevos) override;
     void dibujar() override;
 };
 

@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <optional>
 
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
@@ -72,12 +73,14 @@ private:
     uint32_t id_enemigo;
     uint32_t id_proyectil;
     uint32_t id_trampa;
+    uint32_t id_animal;
     RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
+    std::optional<Posicion> buscar_posicion_animal() const;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
     void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
@@ -102,12 +105,13 @@ private:
     void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
     void crear_npc(const SpawnNpc& spawn);
+    uint8_t contar_animales(TipoObjeto especie) const;
 
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
     void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
 
-    bool colisiona_con_interactuables(const Hitbox& hitbox) const;
+    bool colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_ignorado = 0) const;
     bool colisiona_con_enemigos(const Hitbox& hitbox, const Enemigo* enemigo_comparar) const;
     bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
                                  const Jugadores& jugadores) const;
@@ -151,7 +155,10 @@ public:
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en_tile(uint16_t x_tile, uint16_t y_tile);
 
-    bool animal_puede_ocupar(const Hitbox& hitbox) const;
+    bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal) const;
+    bool puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const;
+    bool agregar_animal(TipoObjeto especie, uint8_t cantidad);
+    bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 

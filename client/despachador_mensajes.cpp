@@ -10,6 +10,7 @@ void DespachadorMensajes::operator()(const JuegoSnapshot& snapshot) const {
     pantalla.actualizar_enemigos(snapshot.enemigos);
     pantalla.actualizar_proyectiles(snapshot.proyectiles);
     pantalla.actualizar_dia(snapshot.dia_actual);
+    pantalla.actualizar_animales(snapshot.animales);
 }
 
 void DespachadorMensajes::operator()(const AccionRealizadaMensaje& mensaje) const {

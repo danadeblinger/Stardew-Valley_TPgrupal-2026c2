@@ -35,6 +35,8 @@ public:
 
     virtual void dibujar() = 0;
 
+    virtual void actualizar_animales(const std::vector<AnimalDTO>&) {}
+
     virtual ~Pantalla() = default;
 };
 

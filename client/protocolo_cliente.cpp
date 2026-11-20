@@ -333,6 +333,7 @@ std::vector<AnimalDTO> ProtocoloCliente::recibir_animales() {
     for (std::uint16_t i = 0; i < cantidad; i++) {
         AnimalDTO animal;
         animal.id = recibir_uint32();
+        animal.tipo = static_cast<TipoObjeto>(recibir_uint8());
         animal.x = recibir_coordenada();
         animal.y = recibir_coordenada();
         animal.dir = static_cast<Direccion>(recibir_uint8());

@@ -172,6 +172,8 @@ constexpr std::uint8_t DIAS_PARA_PRODUCIR_LECHE = 2;
 constexpr std::uint8_t DIAS_PARA_PRODUCIR_HUEVO = 1;
 constexpr int TIEMPO_MIN_HASTA_CAMBIAR_ACCION = 2;
 constexpr int TIEMPO_MAX_HASTA_CAMBIAR_ACCION = 5;
+constexpr std::uint8_t MAX_VACAS_POR_GRANJA = 5;
+constexpr std::uint8_t MAX_GALLINAS_POR_GRANJA = 10;
 
 // Enemigos y drops
 constexpr int ORO_DROP_MINIMO = 5;

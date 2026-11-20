@@ -73,6 +73,8 @@ public:
     const std::vector<SpawnNpc>& get_spawns_npcs() const;
 
     bool es_granja() const;
+    uint16_t get_ancho_tiles() const;
+    uint16_t get_alto_tiles() const;
 
     // Si es un mapa que es distinto por jugador (granja e interior de la cabaña) da true
     bool es_por_jugador() const;

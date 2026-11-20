@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 #include <cstdint>
+#include <cmath>
 
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/enemigos/calavera.h"
@@ -30,7 +31,8 @@ MundoMapa::MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const R
         id_cofre(INICIO_ID_COFRE),
         id_enemigo(INICIO_ID_ENEMIGO),
         id_proyectil(1),
-        id_trampa(INICIO_ID_TRAMPA) {
+        id_trampa(INICIO_ID_TRAMPA),
+        id_animal(INICIO_ID_ANIMAL) {
 
     // Acá inicializaríamos los enemigos usando los spawns del mapa
     for (const SpawnEnemigo& spawn: mapa.get_spawns_enemigos()) {
@@ -88,8 +90,11 @@ void MundoMapa::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
     enemigo.detener_movimiento();
 }
 
-bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox) const {
+bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_ignorado) const {
     for (const auto& [id, interactuable]: interactuables) {
+        if (id == id_ignorado) {
+            continue;
+        }
         if (interactuable->bloquea() && hitbox.colisiona_con(interactuable->get_hitbox())) {
             return true;
         }
@@ -587,8 +592,8 @@ Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
     return nullptr;
 }
 
-bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal) const {
-    return mapa.puede_ocupar(hitbox_animal) && !colisiona_con_interactuables(hitbox_animal) &&
+bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal) const {
+    return mapa.puede_ocupar(hitbox_animal) && !colisiona_con_interactuables(hitbox_animal, id_animal) &&
            !colisiona_con_enemigos(hitbox_animal, nullptr);
 }
 Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
@@ -748,6 +753,27 @@ std::vector<TipoObjeto> MundoMapa::ids_de(CategoriaObjeto categoria) const {
     return ids;
 }
 
+uint8_t MundoMapa::contar_animales(TipoObjeto especie) const {
+    uint8_t cantidad = 0;
+    for (const auto& par : interactuables) {
+        const auto& interactuable = par.second;
+        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL && interactuable->get_subtipo() == especie) {
+            ++cantidad;
+        }
+    }
+    return cantidad;
+}
+
+bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
+    if (especie == TipoObjeto::VACA) {
+        return contar_animales(especie) + cantidad <= MAX_VACAS_POR_GRANJA;
+    }
+    if (especie == TipoObjeto::GALLINA) {
+        return contar_animales(especie) + cantidad <= MAX_GALLINAS_POR_GRANJA;
+    }
+    return false;
+}
+
 // Que vende y que compra cada comerciante MODULARIZAR
 std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo,
     const Hitbox& hitbox) const {
@@ -779,3 +805,75 @@ std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo
             throw std::invalid_argument("Tipo de npc desconocido");
     }
 }
+
+
+std::optional<Posicion> MundoMapa::buscar_posicion_animal() const {
+    const float tamanio = static_cast<float>(TAMANIO_TILE);
+    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
+        const Posicion origen = mapa.get_aparicion(i);
+        for (int radio = 1; radio <= 4; ++radio) {
+            for (int dy = -radio; dy <= radio; ++dy) {
+                for (int dx = -radio; dx <= radio; ++dx) {
+                    if (std::abs(dx) != radio && std::abs(dy) != radio) {
+                        continue;
+                    }
+                    const Posicion posicion(
+                        origen.get_x() + dx * tamanio,
+                        origen.get_y() + dy * tamanio
+                    );
+                    const Hitbox hitbox(posicion, tamanio, tamanio);
+                    if (!mapa.puede_ocupar(hitbox) ||
+                        colisiona_con_interactuables(hitbox) ||
+                        colisiona_con_enemigos(hitbox, nullptr)) {
+                        continue;
+                    }
+                    return posicion;
+                }
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+
+bool MundoMapa::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
+    if (!mapa.es_granja() || cantidad == 0 || !puede_agregar_animales(especie, cantidad)) {
+        return false;
+    }
+    std::vector<uint32_t> ids_creados;
+    for (uint8_t i = 0; i < cantidad; ++i) {
+        const auto posicion = buscar_posicion_animal();
+        if (!posicion.has_value()) {
+            for (uint32_t id : ids_creados) {
+                interactuables.erase(id);
+            }
+            return false;
+        }
+        const float tamanio = static_cast<float>(TAMANIO_TILE);
+        const Hitbox hitbox(posicion.value(), tamanio, tamanio);
+        interactuables.emplace(id_animal, std::make_unique<Animal>(id_animal, especie, hitbox));
+        ids_creados.push_back(id_animal);
+        ++id_animal;
+    }
+    return true;
+}
+
+
+bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado) {
+    if (!mapa.es_granja() || cantidad == 0 || contar_animales(especie) < cantidad) {
+        return false;
+    }
+    uint8_t restantes = cantidad;
+    for (auto it = interactuables.begin(); it != interactuables.end() && restantes > 0;) {
+        Interactuable* interactuable = it->second.get();
+        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL && interactuable->get_subtipo() == especie) {
+            resultado.a_mapa(mapa.get_nombre(), ObjetoEliminadoMensaje{interactuable->get_id()});
+            it = interactuables.erase(it);
+            --restantes;
+        } else {
+            ++it;
+        }
+    }
+    return restantes == 0;
+}
+

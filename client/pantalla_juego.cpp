@@ -17,7 +17,10 @@ PantallaJuego::PantallaJuego():
     textura_misc(renderizador, "client/Assets/Misc/town.png"),
     textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
     textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
+    textura_leche(renderizador, "client/Assets/Farm/Animals/milk.png"),
+    textura_huevo(renderizador, "client/Assets/Farm/Animals/egg.png"),
     enemigos(renderizador),
+    animales(renderizador),
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
     items(renderizador),
@@ -41,6 +44,7 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         actualizar_enemigos(snapshot->enemigos);
         actualizar_proyectiles(snapshot->proyectiles);
         actualizar_dia(snapshot->dia_actual);
+        actualizar_animales(snapshot->animales);
     } else if (const AccionRealizadaMensaje* accion =
                        std::get_if<AccionRealizadaMensaje>(&mensaje)) {
         registrar_accion(*accion);
@@ -120,6 +124,7 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     procesar_eventos();
 
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
+    animales.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
     items.avanzar(SEGUNDOS_POR_FRAME);
     panel_chat.avanzar(SEGUNDOS_POR_FRAME);
@@ -199,6 +204,10 @@ void PantallaJuego::actualizar_jugadores(
 void PantallaJuego::actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) {
 
     enemigos.sincronizar(nuevos);
+}
+
+void PantallaJuego::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
+    animales.sincronizar(nuevos);
 }
 
 void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) {
@@ -370,8 +379,16 @@ void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destin
             renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 112, 16, 16), destino);
             break;
 
+        case TipoObjeto::LECHE:
+            renderizador.Copy(textura_leche, SDL2pp::NullOpt, destino);
+            break;
+
+        case TipoObjeto::HUEVO:
+            renderizador.Copy(textura_huevo, SDL2pp::NullOpt, destino);
+            break;
+        
         default:
-            // Todavía no hay sprite para los demás objetos
+            // Todavia no hay sprite para los demas objetos
             break;
     }
 }
@@ -390,6 +407,7 @@ void PantallaJuego::dibujar() {
     items.dibujar(camara);
     jugadores_visuales.dibujar(camara);
     enemigos.dibujar(camara);
+    animales.dibujar(get_camara());
 
     dibujar_proyectiles(camara);
 

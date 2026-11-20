@@ -46,6 +46,10 @@ const std::vector<SpawnNpc>& Mapa::get_spawns_npcs() const { return spawns_npcs;
 
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
 
+uint16_t Mapa::get_ancho_tiles() const { return ancho_tiles; }
+
+uint16_t Mapa::get_alto_tiles() const { return alto_tiles; }
+
 bool Mapa::es_posicion_valida(const Posicion& posicion, float ancho, float alto) const {
     const float ancho_mapa = static_cast<float>(ancho_tiles * TAMANIO_TILE);
     const float alto_mapa = static_cast<float>(alto_tiles * TAMANIO_TILE);

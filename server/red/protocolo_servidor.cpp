@@ -247,6 +247,7 @@ void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) 
     enviar_uint16(static_cast<std::uint16_t>(animales.size()));
     for (const AnimalDTO& animal: animales) {
         enviar_uint32(animal.id);
+        enviar_uint8(static_cast<std::uint8_t>(animal.tipo));
         enviar_coordenada(animal.x);
         enviar_coordenada(animal.y);
         enviar_uint8(static_cast<std::uint8_t>(animal.dir));

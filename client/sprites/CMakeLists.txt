@@ -12,6 +12,7 @@ target_sources(taller_client
     renderizador_jugadores.cpp
     renderizador_mapa.cpp
     renderizador_objetos.cpp
+    renderizador_animales.cpp
     PUBLIC
     # .h files
     animacion.h

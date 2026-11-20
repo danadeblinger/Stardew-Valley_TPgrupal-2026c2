@@ -44,6 +44,8 @@ private:
 
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
+    void comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const;
     Posicion elegir_spawn(const Mapa& mapa) const;
