@@ -93,22 +93,11 @@ destino = "pueblo"
 destino_x = 18
 destino_y = 10
 
-#  Aparicion de jugadores
-[[aparicion]]
+
+[aparicion]
 x = 17
 y = 24
 
-[[aparicion]]
-x = 15
-y = 27
-
-[[aparicion]]
-x = 17
-y = 26
-
-[[aparicion]]
-x = 14
-y = 23
 
 # Enemigos de prueba
 [[enemigo]]

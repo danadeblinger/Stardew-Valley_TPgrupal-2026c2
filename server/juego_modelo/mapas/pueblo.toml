@@ -253,14 +253,14 @@ techo = [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 
 
 
-#[[portal]]
-#x = 0
-#y = 44
-#ancho = 1
-#alto = 2
-#destino = "granja"      
-#destino_x = ?
-#destino_y = ?
+[[portal]]
+x = 0
+y = 44
+ancho = 1
+alto = 2
+destino = "granja"      
+destino_x = 34
+destino_y = 33
 
 [[portal]]
 x= 18
@@ -271,22 +271,10 @@ destino = "caverna"
 destino_x = 15
 destino_y = 23
 
-#  Aparicion de jugadores
-[[aparicion]]
+[aparicion]
 x = 31
 y = 29
 
-[[aparicion]]
-x = 34
-y = 41
-
-[[aparicion]]
-x = 40
-y = 29
-
-[[aparicion]]
-x = 27
-y = 43
 
 # Comerciantes
 [[npc]]

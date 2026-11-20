@@ -50,7 +50,7 @@ private:
     uint16_t ancho_tiles;
     uint16_t alto_tiles;
     std::vector<Tile> tiles;
-    std::vector<Posicion> apariciones;  // en pixeles
+    Posicion aparicion;
     std::vector<SpawnEnemigo> spawns_enemigos;
     std::vector<Portal> portales;
     std::vector<SpawnTrampa> spawns_trampas;
@@ -62,7 +62,7 @@ private:
 
 public:
     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
-         std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+         std::vector<Tile> tiles, Posicion aparicion,
          std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales, std::vector<SpawnTrampa> spawns_trampas,
          std::vector<SpawnCofre> spawns_cofres, std::vector<SpawnNpc> spawns_npcs);
 
@@ -91,8 +91,7 @@ public:
     void establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
                           bool es_plantable);
 
-    std::size_t cantidad_de_apariciones() const;
-    Posicion get_aparicion(std::size_t indice) const;
+    Posicion get_aparicion() const;
 
     MapaDatosDTO get_dto() const;
 };

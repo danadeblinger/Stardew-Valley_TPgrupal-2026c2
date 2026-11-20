@@ -72,6 +72,7 @@ private:
     uint32_t id_enemigo;
     uint32_t id_proyectil;
     uint32_t id_trampa;
+    std::string nombre;
     RNG rng;
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
@@ -135,7 +136,7 @@ private:
     std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
 
 public:
-    MundoMapa(const Mapa& mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
+    MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 
     void actualizar(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
@@ -166,6 +167,8 @@ public:
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
+
+    const Mapa& get_mapa() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;

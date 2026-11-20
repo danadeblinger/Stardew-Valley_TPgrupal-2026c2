@@ -28,7 +28,6 @@ struct RegaloPendiente {
 
 class Juego {
 private:
-    const GestorMapas& gestor_mapas; 
     GestorMundos gestor_mundos;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& config;
@@ -37,16 +36,14 @@ private:
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-    std::unordered_map<std::string, MundoMapa> mundos_activos;
-
+    
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
 
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
 
-    bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const;
-    Posicion elegir_spawn(const Mapa& mapa) const;
+    
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const;
 
 

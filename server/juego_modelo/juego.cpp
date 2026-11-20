@@ -5,33 +5,9 @@
 #include "server/juego_modelo/interactuables/cofre.h"
 
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
-        gestor_mapas(gestor_mapas), gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
+    gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
         reloj(config.get_minutos_por_dia()) {}
 
-
-bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mapa) const {
-    const float radio = TAMANIO_TILE;
-    for (const auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != nombre_mapa) {
-            continue;
-        }
-        const Posicion& p = jugador.get_hitbox().get_posicion();
-        if (std::hypot(p.get_x() - punto.get_x(), p.get_y() - punto.get_y()) < radio) {
-            return true;
-        }
-    }
-    return false;
-}
-
-Posicion Juego::elegir_spawn(const Mapa& mapa) const {
-    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
-        const Posicion candidata = mapa.get_aparicion(i);
-        if (!hay_jugador_cerca(candidata, mapa.get_nombre())) {
-            return candidata;
-        }
-    }
-    return mapa.get_aparicion(0);
-}
 
 std::optional<uint32_t> Juego::buscar_id_por_nombre(const std::string& nombre) const {
     for (const auto& [id, jugador]: jugadores) {
@@ -91,19 +67,16 @@ bool Juego::todos_confirmaron() const {
 
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
                                             const std::string& nombre_personaje) {
-    const std::string& nombre_mapa = NOMBRE_MAPA_INICIAL;
-    const Mapa& mapa = gestor_mapas.obtener_mapa(nombre_mapa);
+     gestor_mundos.cargar_mapas_de(nombre_personaje);
+    const std::string nombre_mapa = gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, nombre_personaje);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
+    const Mapa& mapa = mundo->get_mapa();
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, elegir_spawn(mapa), nombre_personaje,
-            static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
-            config.get_jugador());
-
+    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, mapa.get_aparicion(), nombre_personaje, static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)), config.get_jugador());
+   
     Jugador& jugador = insercion.first->second;
     ResultadoAccionCliente resultado;
-    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
-                                                         jugador.get_inventario_dto()});
-
-    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
+    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),jugador.get_inventario_dto()});
 
     if (mundo != nullptr) {
         for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
@@ -522,13 +495,12 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 }
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
-    for (auto& [nombre, mundo]: mundos_activos) {
-        mundo.procesar_fin_de_dia(resultado);
-    }
+    gestor_mundos.procesar_fin_de_dia(resultado);
+
     for (auto& [id, jugador]: jugadores) {
         jugador.despertar();
-        const Mapa& mapa = gestor_mapas.obtener_mapa(jugador.get_mapa());
-        jugador.mover_a(elegir_spawn(mapa));
+         const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+        jugador.mover_a(mundo->get_mapa().get_aparicion());
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
