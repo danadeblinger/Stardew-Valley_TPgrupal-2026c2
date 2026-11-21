@@ -265,7 +265,7 @@ constexpr float SEGUNDOS_REVIVIR_VAMPIRO = 25;
 constexpr float RADIO_DETECCION_SANGRE = 100;
 constexpr std::uint16_t MULTIPLICADOR_DANIO_LLAMA_VERDE = 2;
 constexpr float DIVISOR_VELOCIDAD_LLAMA_VERDE = 2;
-constexpr float TAMANIO_LLAMA = 7.0F;
+constexpr float TAMANIO_LLAMA = 10.0F;
 constexpr float VIDA_LLAMA_SEGUNDOS = 4.0F;
 
 constexpr float LADO_HITBOX_ITEM = 10.0F;
@@ -302,7 +302,7 @@ constexpr int INVENTARIO_SEPARACION = 4;
 constexpr int INVENTARIO_MARGEN = 8;
 constexpr int INVENTARIO_RELLENO_ICONO = 8;
 constexpr int INVENTARIO_LADO_ICONO = 32;
-constexpr int LADO_PROYECTIL_PANTALLA = 14;
+constexpr int LADO_PROYECTIL_PANTALLA = 18;
 constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 
 // Animaciones / sprites
@@ -323,6 +323,8 @@ constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
 constexpr int FRAMES_MONEDA = 3; 
 constexpr float DURACION_FRAME_MONEDA = 0.15F;
 constexpr int LADO_ITEM_PANTALLA = 20; 
+constexpr int LADO_MINERAL_SUELO_PANTALLA = 16;
+constexpr int MARGEN_ICONO_MINERAL = 3;
 constexpr int ANCHO_SPRITE_NPC = 16; 
 constexpr int ALTO_SPRITE_NPC = 32;
 constexpr int ANCHO_SPRITE_CULTIVO = 16;
