@@ -26,6 +26,7 @@ PantallaJuego::PantallaJuego():
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
+    panel_regalo(renderizador, iconos),
     hud_reloj(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -69,6 +70,14 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         mostrar_chat(*chat);
     } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
         cambiar_mapa(*cambio);
+    } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
+        nombres_jugadores[info->id_jugador] = info->nombre;
+    } else if (const RegaloRecibidoMensaje* regalo =
+        std::get_if<RegaloRecibidoMensaje>(&mensaje)) {
+        mostrar_regalo(*regalo);
+    } else if (const ResultadoRegaloMensaje* resultado =
+        std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
+        mostrar_resultado_regalo(*resultado);
     }
 }
 
@@ -85,6 +94,10 @@ void PantallaJuego::procesar_eventos() {
         if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE) {
             siguiente = TipoPantalla::SALIR;
             return;
+        }
+        if (const std::optional<AccionCliente> accion = panel_regalo.procesar_evento(evento)) {
+            acciones_pendientes.push_back(*accion);
+            continue;
         }
         if (fin_de_dia) {
             if (const std::optional<AccionCliente> accion = panel_fin_dia.procesar_evento(evento)) {
@@ -144,6 +157,19 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
 
 void PantallaJuego::mostrar_chat(const MensajeChat& chat) { 
     panel_chat.agregar_mensaje(chat); 
+}
+
+void PantallaJuego::mostrar_regalo(const RegaloRecibidoMensaje& regalo) {
+    const auto it = nombres_jugadores.find(regalo.id_origen);
+    const std::string nombre = (it != nombres_jugadores.end()) ? it->second : NOMBRE_JUGADOR_DESCONOCIDO;
+    panel_regalo.mostrar(regalo, nombre);
+}
+
+void PantallaJuego::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado) {
+    const std::string texto =
+        resultado.nombre_destinatario +
+        (resultado.aceptado ? MSG_REGALO_ACEPTADO : MSG_REGALO_RECHAZADO);
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO, texto});
 }
 
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
@@ -392,6 +418,7 @@ void PantallaJuego::dibujar() {
 
     panel_chat.dibujar();
     dibujar_inventario();
+    panel_regalo.dibujar();
     dibujar_fin_de_dia();
 
     renderizador.Present();

@@ -64,6 +64,11 @@ private:
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
     Posicion elegir_spawn(const MundoMapa& mundo) const;
 
+    bool es_regalable(TipoObjeto objeto) const;
+    bool estan_cerca_para_regalo(const Jugador& uno, const Jugador& otro) const;
+
+    std::optional<uint32_t> buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const;
+
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
                    const ConfiguracionJuego& config);

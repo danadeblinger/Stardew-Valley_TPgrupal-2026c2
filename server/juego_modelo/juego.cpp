@@ -207,7 +207,7 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
 ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario,
                                              uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
-    if (jugadores.find(id_emisor) == jugadores.end() ||
+    if (id_emisor == id_destinatario || jugadores.find(id_emisor) == jugadores.end() ||
         jugadores.find(id_destinatario) == jugadores.end()) {
         resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR",
                                                    "No se encontró al jugador destino."});
@@ -219,10 +219,12 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
                                         "Ese jugador ya tiene un regalo pendiente de responder."});
         return resultado;
     }
-
-    auto& emisor = jugadores.at(id_emisor);
-
-    // Falta validar cercania entre el emisor y receptor
+    Jugador& emisor = jugadores.at(id_emisor);
+    const Jugador& destinatario = jugadores.at(id_destinatario);
+    if (!estan_cerca_para_regalo(emisor, destinatario)) {
+        resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR", MSG_REGALO_LEJOS});
+        return resultado;
+    }
     const std::optional<Casillero> retirado = emisor.retirar_objeto(casillero, cantidad);
     if (!retirado) {
         resultado.a_jugador(id_emisor,
@@ -230,8 +232,7 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
                                         "El casillero seleccionado está vacío o es inválido."});
         return resultado;
     }
-    if (!registro_objetos.existe(retirado->objeto) ||
-        !registro_objetos[retirado->objeto].es_regalable) {
+    if (!es_regalable(retirado->objeto)) {
         emisor.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
         resultado.a_jugador(id_emisor,
                             MensajeChat{TipoChat::ERROR, "ERROR",
@@ -241,10 +242,18 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
 
     regalos_pendientes[id_destinatario] =
             RegaloPendiente{id_emisor, retirado->objeto, retirado->calidad, retirado->cantidad};
+    const InfoObjeto& info = registro_objetos[retirado->objeto];
     resultado.a_jugador(id_destinatario,
                         RegaloRecibidoMensaje{id_emisor, retirado->objeto, retirado->calidad,
                                               retirado->cantidad});
+    resultado.a_jugador(
+        id_destinatario,
+        MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO,
+            emisor.get_nombre() + MSG_REGALO_OFERTA + std::to_string(retirado->cantidad) + 
+            " x " + info.nombre + MSG_REGALO_RESPONDER});
     resultado.a_jugador(id_emisor, InventarioActualizadoMensaje{emisor.get_inventario_dto()});
+    resultado.a_jugador(id_emisor, MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO,
+        MSG_REGALO_ESPERANDO + destinatario.get_nombre() + "."});
     return resultado;
 }
 
@@ -335,6 +344,15 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
     }
     const std::optional<Casillero> slot = jugador.get_objeto_usado(casillero);
     const TipoObjeto en_mano = slot ? slot->objeto : TipoObjeto::NINGUNO;
+
+     // Si tengo algo regalable en la mano y clickeo a otro jugador, es un regalo
+    if (es_regalable(en_mano)) {
+        const std::optional<uint32_t> destinatario =
+                buscar_jugador_en_tile(jugador, x_tile, y_tile);
+        if (destinatario) {
+            return ofrecer_regalo(id_jugador, *destinatario, casillero, CANTIDAD_REGALO);
+        }
+    }
 
     // Si hay un objeto en el tile y lo que tengo en la mano no es lo que lo afecta:
     const Interactuable* objetivo = mundo->interactuable_en_tile(x_tile, y_tile);
@@ -699,4 +717,25 @@ Posicion Juego::elegir_spawn(const MundoMapa& mundo) const {
         }
     }
     return mapa.get_aparicion(0);
+}
+
+bool Juego::es_regalable(TipoObjeto objeto) const {
+    return registro_objetos.existe(objeto) && registro_objetos[objeto].es_regalable;
+}
+
+bool Juego::estan_cerca_para_regalo(const Jugador& uno, const Jugador& otro) const {
+    return uno.get_mapa() == otro.get_mapa() &&
+        uno.get_hitbox().distancia_a(otro.get_hitbox()) <= DISTANCIA_MAXIMA_REGALO;
+}
+
+// Devuelve el id de otro jugador (del mismo mapa) que pisa el tile clickeado
+std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
+    for (const auto& [id, jugador]: jugadores) {
+        if (id != emisor.get_id() && jugador.get_mapa() == emisor.get_mapa() &&
+            jugador.get_hitbox().colisiona_con(zona)) {
+            return id;
+        }
+    }
+    return std::nullopt;
 }

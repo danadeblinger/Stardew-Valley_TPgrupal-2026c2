@@ -2,6 +2,7 @@
 #define PANTALLA_JUEGO_H
 
 #include <cstdint>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -24,6 +25,7 @@
 #include "client/sprites/renderizador_sangre.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
+#include "panel_regalo.h"
 #include "panel_fin_dia.h"
 #include "hud_reloj.h"
 #include "hud_oro.h"
@@ -51,9 +53,11 @@ private:
     HudOro hud_oro;
     PanelChat panel_chat;
     PanelFinDia panel_fin_dia;
+    PanelRegalo panel_regalo;
     HudReloj hud_reloj;
 
     std::vector<JugadorDTO> jugadores;
+    std::map<std::uint32_t, std::string> nombres_jugadores;
 
     InventarioDTO inventario_local{};
 
@@ -89,6 +93,8 @@ private:
     void actualizar_inventario(const InventarioDTO& inventario);
     void mostrar_fin_de_dia(const std::string& motivo);
     void mostrar_chat(const MensajeChat& chat);
+    void mostrar_regalo(const RegaloRecibidoMensaje& regalo);
+    void mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado);
 
     void seleccionar_slot(int slot);
     SDL2pp::Point get_camara() const;
