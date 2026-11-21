@@ -53,6 +53,7 @@ private:
     AccionCliente recibir_usar_objeto();
     AccionCliente recibir_comprar();
     AccionCliente recibir_vender();
+    AccionCliente recibir_cheat();
 
 public:
     explicit ProtocoloServidor(Socket&& socket);

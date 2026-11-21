@@ -9,6 +9,7 @@
 
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
+#include "common/common_constantes.h"
 
 enum class TipoPantalla : std::uint8_t {
     NINGUNA = 0x00,
@@ -19,11 +20,6 @@ enum class TipoPantalla : std::uint8_t {
     UNIRSE_PARTIDA = 0x05,
 };
 class Pantalla {
-protected:
-    //para que todas las ventanas usen el mismo nombre y tamaño inicial
-    static constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
-    static constexpr int ANCHO_VENTANA = 768;
-    static constexpr int ALTO_VENTANA = 512;
 public:
     Pantalla() = default;
     Pantalla(const Pantalla&) = delete;
@@ -33,7 +29,11 @@ public:
 
     virtual std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) = 0;
 
+    virtual std::vector<PedidoLobby> obtener_pedidos() { return {}; }
+
     virtual void dibujar() = 0;
+
+    virtual void actualizar_animales(const std::vector<AnimalDTO>&) {}
 
     virtual ~Pantalla() = default;
 };

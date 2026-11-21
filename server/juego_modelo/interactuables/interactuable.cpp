@@ -28,6 +28,8 @@ bool Interactuable::regar(Jugador&, ResultadoAccionCliente&) { return false; }
 
 bool Interactuable::picar(Jugador&, ResultadoAccionCliente&) { return false; }
 
+void Interactuable::cuidar(Jugador&, ResultadoAccionCliente&) {}
+
 void Interactuable::recibir_deposito(Jugador& jugador, uint8_t, uint8_t,
         ResultadoAccionCliente& resultado) {
                 resultado.a_jugador(jugador.get_id(),
@@ -60,3 +62,5 @@ void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t,
         ResultadoAccionCliente& resultado) {
                 consultar_catalogo(jugador, resultado);
 }
+
+TipoObjeto Interactuable::get_tipo_para_cliente() const { return subtipo; }

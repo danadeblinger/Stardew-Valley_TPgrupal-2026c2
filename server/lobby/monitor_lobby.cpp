@@ -69,6 +69,43 @@ std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo, c
     lock.unlock();
     return unirse(nombre_partida, nombre_personaje, cola);
 }
+
+/* PARA TESTEAR PODER UNIRME, COMENTEN EN EL DE ARRIBA Y DESCOMENTEN ESTE
+std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(
+        uint32_t codigo,
+        const std::string& nombre_personaje,
+        const ColaActualizacionPtr& cola) {
+
+    std::unique_lock<std::mutex> lock(mtx);
+
+    // Si no se tiene el codigo, unirse a la unica partida existente.
+    if (codigo == 0) {
+
+        if (partidas.size() != 1) {
+            return std::nullopt;
+        }
+
+        Sala& sala = partidas.begin()->second.obtener_sala();
+
+        lock.unlock();
+
+        return unir_a(sala, nombre_personaje, cola);
+    }
+
+    const auto it = codigo_a_partida.find(codigo);
+
+    if (it == codigo_a_partida.end()) {
+        return std::nullopt;
+    }
+
+    const std::string nombre_partida = it->second;
+
+    lock.unlock();
+
+    return unirse(nombre_partida, nombre_personaje, cola);
+}
+*/
+
 std::vector<InfoPartida> MonitorLobby::listar() const {
     std::lock_guard<std::mutex> lock(mtx);
     std::vector<InfoPartida> lista;

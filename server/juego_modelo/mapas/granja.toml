@@ -209,7 +209,7 @@ destino_x = 1
 destino_y = 44
 
 
-[aparicion]
+[[aparicion]]
 x=34
 y=33
 

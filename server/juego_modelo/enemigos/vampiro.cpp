@@ -17,9 +17,9 @@ void Vampiro::activar_frenesi() {
         return;
     en_frenesi = true;
     if (genero == GeneroVampiro::VAMPIRA) {
-        velocidad = velocidad_base * 2;
+        velocidad = velocidad_base * MULTIPLICADOR_FRENESI;
     } else {
-        danio_ataque = danio_base * 2;
+        danio_ataque = danio_base * MULTIPLICADOR_FRENESI;
     }
 }
 

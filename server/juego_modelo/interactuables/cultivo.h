@@ -34,6 +34,7 @@ private:
     bool aviso_riego_enviado;
 
     Calidad calcular_calidad_final();
+    Calidad calidad_segun_tirada(int puntos, int tirada) const;
 
 public:
     Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
@@ -50,6 +51,7 @@ public:
     bool necesita_riego() const;
     bool esta_listo() const;
     bool responde_a_herramienta(TipoObjeto herramienta) const override;
+    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     EstadoObjeto get_estado() const override;
 };
 

@@ -5,18 +5,28 @@ JugadorVisual::JugadorVisual(const JugadorDTO& dto):
     y(dto.y),
     mirando_izquierda(false),
     moviendose(false),
+    inconsciente(false),
     en_servidor(true),
     estado(EstadoJugador::QUIETO),
     animacion() {
-       sincronizar(dto);
+        sincronizar(dto);
 }
 
 EstadoJugador JugadorVisual::estado_base() const {
+    if (inconsciente) {
+        return EstadoJugador::MURIENDO;
+    }
     return moviendose ? EstadoJugador::CAMINANDO : EstadoJugador::QUIETO;
 }
 
 bool JugadorVisual::es_de_un_solo_disparo() const {
-    return estado != EstadoJugador::QUIETO && estado != EstadoJugador::CAMINANDO;
+    return estado != EstadoJugador::QUIETO && estado != EstadoJugador::CAMINANDO &&
+        estado != EstadoJugador::MURIENDO;
+}
+
+// idle y caminar se repiten
+bool JugadorVisual::se_repite() const {
+    return estado == EstadoJugador::QUIETO || estado == EstadoJugador::CAMINANDO;
 }
 
 // Las acciones duran lo mismo que el cooldown del jugador para que no se pisen
@@ -48,10 +58,13 @@ void JugadorVisual::iniciar_accion(EstadoJugador nuevo, Direccion direccion) {
 void JugadorVisual::sincronizar(const JugadorDTO& dto) {
     x = dto.x;
     y = dto.y;
+
     moviendose = dto.esta_moviendose;
+    inconsciente = dto.esta_inconsciente;
     en_servidor = true;
     mirar_hacia(dto.dir);
-    if (!es_de_un_solo_disparo()) {
+
+    if (inconsciente || !es_de_un_solo_disparo()) {
         cambiar_estado(estado_base());
     }
 }
@@ -59,6 +72,9 @@ void JugadorVisual::sincronizar(const JugadorDTO& dto) {
 void JugadorVisual::marcar_ausente() { en_servidor = false; }
 
 void JugadorVisual::reaccionar(AccionAnimada accion, Direccion direccion) {
+    if (inconsciente) {
+        return;
+    }
     switch (accion) {
         case AccionAnimada::ATACAR:
             iniciar_accion(EstadoJugador::ATACANDO, direccion);
@@ -73,7 +89,7 @@ void JugadorVisual::reaccionar(AccionAnimada accion, Direccion direccion) {
             iniciar_accion(EstadoJugador::REGANDO, direccion);
             break;
         default:
-            break;  // golpe, muerte y demas todavia no tienen animacion de jugador
+            break;
     }
 }
 
@@ -85,12 +101,13 @@ void JugadorVisual::avanzar(float segundos, int frames_del_estado) {
 }
 
 int JugadorVisual::frame(int frames_del_estado) const {
-    // idle y caminar se repiten, las acciones se quedan en el ultimo frame
-    return animacion.frame(frames_del_estado, duracion_frame(), !es_de_un_solo_disparo());
+    return animacion.frame(frames_del_estado, duracion_frame(), se_repite());
 }
 
 bool JugadorVisual::esta_en_servidor() const { return en_servidor; }
+
 EstadoJugador JugadorVisual::get_estado() const { return estado; }
+
 bool JugadorVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point JugadorVisual::get_centro_pantalla() const {

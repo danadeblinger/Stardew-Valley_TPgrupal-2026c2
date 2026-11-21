@@ -24,8 +24,6 @@ private:
     using RelojSistema = std::chrono::steady_clock;
     using Duracion = RelojSistema::duration;
 
-    static constexpr double FPS = 60.0;
-
     int qt_argc;
 
     SDL2pp::SDL sdl;

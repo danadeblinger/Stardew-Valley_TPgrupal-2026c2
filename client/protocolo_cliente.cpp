@@ -34,9 +34,13 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_comprar(std::get<ComprarMensaje>(accion));
     } else if (std::holds_alternative<VenderMensaje>(accion)) {
         enviar_vender(std::get<VenderMensaje>(accion));
-    }else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje> (accion)){
+    } else if (std::holds_alternative<ResponderRegaloMensaje>(accion)) {
+        enviar_responder_regalo(std::get<ResponderRegaloMensaje>(accion));
+    } else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(accion)) {
         enviar_generar_codigo_multiplayer();
-    }else {
+    } else if (std::holds_alternative<CheatMensaje>(accion)) {
+        enviar_cheat(std::get<CheatMensaje>(accion));
+    } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
 }
@@ -85,6 +89,19 @@ void ProtocoloCliente::enviar_vender(const VenderMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::VENDER);
     enviar_string(mensaje.item);
     enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar_responder_regalo(const ResponderRegaloMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::RESPONDER_REGALO);
+    enviar_uint32(mensaje.id_objetivo);
+    enviar_bool(mensaje.es_aceptado);
+}
+
+void ProtocoloCliente::enviar_cheat(const CheatMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::CHEAT);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.objetivo));
+    enviar_uint32(mensaje.cantidad);
 }
 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
@@ -182,6 +199,7 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.oro = recibir_uint32();
         jugador.vida_maxima = recibir_uint16();
         jugador.energia_maxima = recibir_uint16();
+        jugador.esta_inconsciente = recibir_bool();
         jugadores.push_back(jugador);
     }
 
@@ -257,6 +275,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = recibir_uint32();
     snapshot.hora_actual = recibir_uint8();
+    snapshot.minuto_actual = recibir_uint8();   
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();
@@ -340,6 +359,7 @@ std::vector<AnimalDTO> ProtocoloCliente::recibir_animales() {
     for (std::uint16_t i = 0; i < cantidad; i++) {
         AnimalDTO animal;
         animal.id = recibir_uint32();
+        animal.tipo = static_cast<TipoObjeto>(recibir_uint8());
         animal.x = recibir_coordenada();
         animal.y = recibir_coordenada();
         animal.dir = static_cast<Direccion>(recibir_uint8());

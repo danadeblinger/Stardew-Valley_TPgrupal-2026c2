@@ -35,13 +35,15 @@ private:
     std::unordered_map<uint32_t, Jugador> jugadores;
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
-    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama
-    
+    // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama    
+
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
 
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
+    void comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const;
@@ -50,6 +52,7 @@ private:
     void manejo_desconexion_jugador_regalo(std::uint32_t id_jugador);
 
     void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
+    void despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado);
 
     // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
@@ -57,6 +60,20 @@ private:
     // void terminar_dia(ResultadoAccionCliente& resultado);
     bool jugadores_estan_inconscientes() const;
     bool todos_confirmaron() const;
+  
+    bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
+    Posicion elegir_spawn(const MundoMapa& mundo) const;
+
+    bool es_regalable(TipoObjeto objeto) const;
+    bool estan_cerca_para_regalo(const Jugador& uno, const Jugador& otro) const;
+
+    std::optional<uint32_t> buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const;
+
+    void cheat_modificar_recurso(Jugador& jugador, const CheatMensaje& cheat, ResultadoAccionCliente& resultado);
+    void cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const;
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
@@ -102,7 +119,8 @@ public:
     ResultadoAccionCliente consultar_catalogo(uint32_t id_jugador);
     ResultadoAccionCliente comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
-
+    ResultadoAccionCliente aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat);
+    
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;
 };

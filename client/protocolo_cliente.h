@@ -71,6 +71,10 @@ private:
 
     void enviar_vender(const VenderMensaje& mensaje);
 
+    void enviar_responder_regalo(const ResponderRegaloMensaje& mensaje);
+
+    void enviar_cheat(const CheatMensaje& mensaje);
+
     void enviar_generar_codigo_multiplayer();
 
 public:

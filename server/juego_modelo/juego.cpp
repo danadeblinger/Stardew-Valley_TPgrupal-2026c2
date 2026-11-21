@@ -1,8 +1,10 @@
 #include "juego.h"
 
 #include <cmath>
+#include <stdexcept>
 
 #include "server/juego_modelo/interactuables/cofre.h"
+#include "server/juego_modelo/interactuables/npc.h"
 
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
     gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
@@ -65,23 +67,27 @@ bool Juego::todos_confirmaron() const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
 }
 
-ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
-                                            const std::string& nombre_personaje) {
-     gestor_mundos.cargar_mapas_de(nombre_personaje);
-    const std::string nombre_mapa = gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, nombre_personaje);
+ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
+    gestor_mundos.cargar_mapas_de(nombre_personaje);
+    const std::string nombre_mapa =
+            gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, nombre_personaje);
     const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
+    if (mundo == nullptr) {
+        throw std::runtime_error("No existe el mapa inicial: " + nombre_mapa);
+    }
     const Mapa& mapa = mundo->get_mapa();
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, mapa.get_aparicion(), nombre_personaje, static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)), config.get_jugador());
-   
+    auto insercion = jugadores.try_emplace(
+            id_jugador, id_jugador, nombre_mapa, elegir_spawn(*mundo), nombre_personaje,
+            static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
+            config.get_jugador());
+
     Jugador& jugador = insercion.first->second;
     ResultadoAccionCliente resultado;
-    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),jugador.get_inventario_dto()});
-
-    if (mundo != nullptr) {
-        for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
-            resultado.a_jugador(id_jugador, objeto);
-        }
+    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
+         jugador.get_inventario_dto()});
+    for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
+        resultado.a_jugador(id_jugador, objeto);
     }
 
     for (const auto& [otro_id_jugador, otro]: jugadores) {
@@ -93,8 +99,8 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     }
     if (reloj.esta_detenido()) {
         resultado.a_jugador(
-                id_jugador,
-                FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
+            id_jugador,
+            FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
     }
     return resultado;
 }
@@ -201,7 +207,7 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
 ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_destinatario,
                                              uint8_t casillero, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
-    if (jugadores.find(id_emisor) == jugadores.end() ||
+    if (id_emisor == id_destinatario || jugadores.find(id_emisor) == jugadores.end() ||
         jugadores.find(id_destinatario) == jugadores.end()) {
         resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR",
                                                    "No se encontró al jugador destino."});
@@ -213,10 +219,12 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
                                         "Ese jugador ya tiene un regalo pendiente de responder."});
         return resultado;
     }
-
-    auto& emisor = jugadores.at(id_emisor);
-
-    // Falta validar cercania entre el emisor y receptor
+    Jugador& emisor = jugadores.at(id_emisor);
+    const Jugador& destinatario = jugadores.at(id_destinatario);
+    if (!estan_cerca_para_regalo(emisor, destinatario)) {
+        resultado.a_jugador(id_emisor, MensajeChat{TipoChat::ERROR, "ERROR", MSG_REGALO_LEJOS});
+        return resultado;
+    }
     const std::optional<Casillero> retirado = emisor.retirar_objeto(casillero, cantidad);
     if (!retirado) {
         resultado.a_jugador(id_emisor,
@@ -224,8 +232,7 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
                                         "El casillero seleccionado está vacío o es inválido."});
         return resultado;
     }
-    if (!registro_objetos.existe(retirado->objeto) ||
-        !registro_objetos[retirado->objeto].es_regalable) {
+    if (!es_regalable(retirado->objeto)) {
         emisor.guardar_objeto(retirado->objeto, retirado->calidad, retirado->cantidad);
         resultado.a_jugador(id_emisor,
                             MensajeChat{TipoChat::ERROR, "ERROR",
@@ -235,10 +242,18 @@ ResultadoAccionCliente Juego::ofrecer_regalo(uint32_t id_emisor, uint32_t id_des
 
     regalos_pendientes[id_destinatario] =
             RegaloPendiente{id_emisor, retirado->objeto, retirado->calidad, retirado->cantidad};
+    const InfoObjeto& info = registro_objetos[retirado->objeto];
     resultado.a_jugador(id_destinatario,
                         RegaloRecibidoMensaje{id_emisor, retirado->objeto, retirado->calidad,
                                               retirado->cantidad});
+    resultado.a_jugador(
+        id_destinatario,
+        MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO,
+            emisor.get_nombre() + MSG_REGALO_OFERTA + std::to_string(retirado->cantidad) + 
+            " x " + info.nombre + MSG_REGALO_RESPONDER});
     resultado.a_jugador(id_emisor, InventarioActualizadoMensaje{emisor.get_inventario_dto()});
+    resultado.a_jugador(id_emisor, MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO,
+        MSG_REGALO_ESPERANDO + destinatario.get_nombre() + "."});
     return resultado;
 }
 
@@ -329,6 +344,15 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
     }
     const std::optional<Casillero> slot = jugador.get_objeto_usado(casillero);
     const TipoObjeto en_mano = slot ? slot->objeto : TipoObjeto::NINGUNO;
+
+     // Si tengo algo regalable en la mano y clickeo a otro jugador, es un regalo
+    if (es_regalable(en_mano)) {
+        const std::optional<uint32_t> destinatario =
+                buscar_jugador_en_tile(jugador, x_tile, y_tile);
+        if (destinatario) {
+            return ofrecer_regalo(id_jugador, *destinatario, casillero, CANTIDAD_REGALO);
+        }
+    }
 
     // Si hay un objeto en el tile y lo que tengo en la mano no es lo que lo afecta:
     const Interactuable* objetivo = mundo->interactuable_en_tile(x_tile, y_tile);
@@ -435,12 +459,14 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = reloj.get_dia();
     snapshot.hora_actual = reloj.get_hora();
+    snapshot.minuto_actual = reloj.get_minuto();
+
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() == nombre_mapa) {
             snapshot.jugadores.push_back(jugador.get_jugador_dto());
         }
     }
-    
+
     const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
     if (mundo != nullptr) {
         snapshot.enemigos = mundo->get_enemigos_dto();
@@ -496,14 +522,28 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
     gestor_mundos.procesar_fin_de_dia(resultado);
-
     for (auto& [id, jugador]: jugadores) {
-        jugador.despertar();
-         const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
-        jugador.mover_a(mundo->get_mapa().get_aparicion());
+        despertar_jugador(jugador, resultado);
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
+}
+
+void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    jugador.despertar();
+    const std::string destino =
+            gestor_mundos.nombre_para(NOMBRE_MAPA_DESPERTAR, jugador.get_nombre());
+    const MundoMapa* mundo = gestor_mundos.get_mundo(destino);
+    if (mundo == nullptr) {
+        return;
+    }
+    const Posicion spawn = elegir_spawn(*mundo);
+    if (jugador.get_mapa() == destino) {
+        jugador.mover_a(spawn);
+        return;
+    }
+    jugador.cambiar_mapa(destino, spawn);
+    mundo->presentar_a(jugador.get_id(), spawn, resultado);
 }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {
@@ -551,36 +591,253 @@ ResultadoAccionCliente Juego::consultar_catalogo(uint32_t id_jugador) {
     return resultado;
 }
 
+
+void Juego::comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado) {
+    if (cantidad == 0) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "La cantidad debe ser mayor que cero."});
+        return;
+    }
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr || !mundo->puede_agregar_animales(animal, cantidad)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "No podes comprar esa cantidad. Revisa el limite de animales de tu granja."});
+        return;
+    }
+    const uint32_t precio = registro_objetos[animal].precio_compra * cantidad;
+    if (!jugador.gastar_oro(precio)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "No tenes suficiente oro. Necesitas " + std::to_string(precio) + " monedas."});
+        return;
+    }
+    if (!mundo->agregar_animal(animal, cantidad)) {
+        jugador.agregar_oro(precio);
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "No hay suficiente espacio libre en la granja."});
+        return;
+    }
+    resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::NPC, "Marnie", "Compra exitosa: " + std::to_string(cantidad) + " animales por " + std::to_string(precio) + " monedas."});
+    return;
+}
+
+
+
 ResultadoAccionCliente Juego::comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
- 
     if (jugador == nullptr) {
         return resultado;
     }
- 
     Interactuable* npc = buscar_npc_de(*jugador, resultado);
- 
-    if (npc != nullptr) {
-        npc->comprar(*jugador, item, cantidad, resultado);
+    if (npc == nullptr) {
+        return resultado;
     }
- 
+    const auto objeto = registro_objetos.buscar_por_nombre(item);
+    if (!objeto) {
+        resultado.a_jugador(jugador->get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "No existe ese objeto."});
+        return resultado;
+    }
+    if (*objeto == TipoObjeto::VACA || *objeto == TipoObjeto::GALLINA) {
+        if (npc->get_subtipo() != TipoObjeto::NPC_MARNIE) {
+            resultado.a_jugador(jugador->get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Solamente Marnie vende animales."});
+            return resultado;
+        }
+        comprar_animales_a_marnie(*jugador, *objeto, cantidad, resultado);
+        return resultado;
+    }
+    npc->comprar(*jugador, item, cantidad, resultado);
     return resultado;
 }
+
+
+void Juego::vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado) {
+    if (npc.get_subtipo() != TipoObjeto::NPC_MARNIE) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Solamente Marnie compra animales."});
+        return;
+    }
+    if (cantidad == 0) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "La cantidad debe ser mayor que cero."});
+        return;
+    }
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr) {
+        return;
+    }
+    const uint32_t precio = static_cast<uint32_t>(registro_objetos[animal].precio_venta) * cantidad;
+    if (!mundo->vender_animales(animal, cantidad, resultado)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "No tenes suficientes animales de esa especie en la granja."});
+        return;
+    }
+    jugador.agregar_oro(precio);
+    resultado.a_jugador(jugador.get_id(),MensajeChat{TipoChat::NPC, "Marnie", "Venta exitosa: " + std::to_string(cantidad) + " animales por " + std::to_string(precio) + " monedas."});
+}
+
+
 
 ResultadoAccionCliente Juego::vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
-
     if (jugador == nullptr) {
         return resultado;
     }
-
     Interactuable* npc = buscar_npc_de(*jugador, resultado);
-
-    if (npc != nullptr) {
-        npc->vender(*jugador, item, cantidad, resultado);
+    if (npc == nullptr) {
+        return resultado;
     }
+    const auto objeto = registro_objetos.buscar_por_nombre(item);
+    if (!objeto) {
+        resultado.a_jugador(jugador->get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "No existe ese objeto."});
+        return resultado;
+    }
+    if (*objeto == TipoObjeto::VACA || *objeto == TipoObjeto::GALLINA) {
+        vender_animales_a_marnie(*jugador, *npc, *objeto, cantidad, resultado);
+        return resultado;
+    }
+    npc->vender(*jugador, item, cantidad, resultado);
 
     return resultado;
+}
+
+bool Juego::hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const {
+    const float radio = TAMANIO_TILE;
+    for (const auto& [id, jugador]: jugadores) {
+        if (jugador.get_mapa() != nombre_mundo) {
+            continue;
+        }
+        const Posicion& p = jugador.get_hitbox().get_posicion();
+        if (std::hypot(p.get_x() - punto.get_x(), p.get_y() - punto.get_y()) < radio) {
+            return true;
+        }
+    }
+    return false;
+}
+
+Posicion Juego::elegir_spawn(const MundoMapa& mundo) const {
+    const Mapa& mapa = mundo.get_mapa();
+    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
+        const Posicion candidata = mapa.get_aparicion(i);
+        if (!hay_jugador_cerca(candidata, mundo.get_nombre())) {
+            return candidata;
+        }
+    }
+    return mapa.get_aparicion(0);
+}
+
+bool Juego::es_regalable(TipoObjeto objeto) const {
+    return registro_objetos.existe(objeto) && registro_objetos[objeto].es_regalable;
+}
+
+bool Juego::estan_cerca_para_regalo(const Jugador& uno, const Jugador& otro) const {
+    return uno.get_mapa() == otro.get_mapa() &&
+        uno.get_hitbox().distancia_a(otro.get_hitbox()) <= DISTANCIA_MAXIMA_REGALO;
+}
+
+// Devuelve el id de otro jugador (del mismo mapa) que pisa el tile clickeado
+std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
+    for (const auto& [id, jugador]: jugadores) {
+        if (id != emisor.get_id() && jugador.get_mapa() == emisor.get_mapa() &&
+            jugador.get_hitbox().colisiona_con(zona)) {
+            return id;
+        }
+    }
+    return std::nullopt;
+}
+
+void Juego::responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const {
+    resultado.a_jugador(jugador.get_id(), MensajeChat{tipo, EMISOR_CHEAT, texto});
+}
+
+ResultadoAccionCliente Juego::aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+    if (jugador == nullptr) {
+        return resultado;
+    }
+    switch (cheat.accion) {
+        case AccionCheat::AGREGAR:
+        case AccionCheat::QUITAR:
+            cheat_modificar_recurso(*jugador, cheat, resultado);
+            break;
+        case AccionCheat::COMPLETAR:
+            cheat_completar(*jugador, cheat.objetivo, resultado);
+            break;
+        case AccionCheat::CUIDAR:
+            cheat_cuidar(*jugador, cheat.objetivo, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Cheat desconocido");
+    }
+    return resultado;
+}
+
+void Juego::cheat_modificar_recurso(Jugador& jugador, const CheatMensaje& cheat, ResultadoAccionCliente& resultado) {
+    const bool es_agregado = (cheat.accion == AccionCheat::AGREGAR);
+    switch (cheat.objetivo) {
+        case ObjetivoCheat::ORO:
+            if (es_agregado) {
+                jugador.agregar_oro(cheat.cantidad);
+            } else {
+                jugador.quitar_oro(cheat.cantidad);
+            }
+            break;
+        case ObjetivoCheat::VIDA:
+            if (es_agregado) {
+                jugador.agregar_vida(cheat.cantidad);
+            } else {
+                jugador.quitar_vida(cheat.cantidad);
+            }
+            break;
+        case ObjetivoCheat::ENERGIA:
+            if (es_agregado) {
+                jugador.agregar_energia(cheat.cantidad);
+            } else {
+                jugador.quitar_energia(cheat.cantidad);
+            }
+            break;
+        default:
+            throw std::invalid_argument("Recurso invalido para el cheat");
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado) {
+    switch (objetivo) {
+        case ObjetivoCheat::NIVEL_MAZMORRA:
+            cheat_pasar_de_nivel(jugador, resultado);
+            break;
+        case ObjetivoCheat::SET_PELEA:
+        case ObjetivoCheat::SET_MINERALES:
+        case ObjetivoCheat::SET_CULTIVOS:
+        case ObjetivoCheat::SET_ANIMALES:
+            // COMPLETAR CUANDO EXISTA EL SET COMUNITARIO
+            responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_CENTRO_NO_IMPLEMENTADO, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Objetivo invalido para el cheat completar");
+    }
+}
+
+void Juego::cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr || !mundo->pasar_de_nivel()) {
+        responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_SIN_NIVEL, resultado);
+        return;
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr || !mundo->get_mapa().es_granja()) {
+        responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_FUERA_DE_GRANJA, resultado);
+        return;
+    }
+    switch (objetivo) {
+        case ObjetivoCheat::GRANJA_CULTIVOS:
+            mundo->cuidar_todos(TipoInteractuable::CULTIVO, jugador, resultado);
+            break;
+        case ObjetivoCheat::GRANJA_ANIMALES:
+            mundo->cuidar_todos(TipoInteractuable::ANIMAL, jugador, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Objetivo invalido para el cheat cuidar");
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
 }

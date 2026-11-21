@@ -38,9 +38,7 @@ void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio, s
     jugador.cambiar_mapa(clave, cambio.llegada);
     resultado.a_jugador(cambio.id_jugador,CambioMapaMensaje{mundo_destino->get_mapa().get_dto(), cambio.llegada.get_x(), cambio.llegada.get_y()});
     
-    for (const ObjetoAgregadoMensaje& objeto: mundo_destino->get_objetos_agregados()) {
-        resultado.a_jugador(cambio.id_jugador, objeto);
-    }
+    mundo_destino->presentar_a(cambio.id_jugador, cambio.llegada, resultado);
 }
 
 void GestorMundos::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {

@@ -33,7 +33,7 @@ void Animal::caminar(float dt, MundoMapa& mundo) {
         Posicion futura_pos = pos_actual.trasladar(direccion, velocidad * dt);
         Hitbox hb_futura = hitbox;
         hb_futura.actualizar_posicion(futura_pos);
-        if (mundo.animal_puede_ocupar(hb_futura)) {
+        if (mundo.animal_puede_ocupar(hb_futura, id)) {
             hitbox.actualizar_posicion(futura_pos);
         } else {
             esta_moviendo = false;
@@ -96,6 +96,12 @@ void Animal::actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionClien
     manejar_producto_listo(mundo, resultado);
 }
 
+void Animal::cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    if (subtipo == TipoObjeto::VACA && producto_listo) {
+        interactuar(jugador, resultado);
+    }
+}
+
 void Animal::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
     if (producto_listo) {
         return;
@@ -104,12 +110,14 @@ void Animal::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
 
     if (dias_sin_producir >= dias_para_producir) {
         producto_listo = true;
-        aviso_pendiente = true;
+        if (subtipo == TipoObjeto::VACA) {
+            aviso_pendiente = true;
+        }
         dias_sin_producir = 0;
     }
 }
 
 std::optional<AnimalDTO> Animal::get_animal_dto() const {
     const Posicion pos = hitbox.get_posicion();
-    return AnimalDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
+    return AnimalDTO{id, subtipo, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
 }

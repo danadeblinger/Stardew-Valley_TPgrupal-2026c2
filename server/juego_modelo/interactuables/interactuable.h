@@ -42,6 +42,7 @@ public:
     uint32_t get_id() const;
     TipoInteractuable get_tipo() const;
     TipoObjeto get_subtipo() const;
+    virtual TipoObjeto get_tipo_para_cliente() const;
     bool bloquea() const;
     const Hitbox& get_hitbox() const;
 
@@ -51,6 +52,7 @@ public:
     virtual bool debe_ser_eliminado() const;
     virtual bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);
     virtual bool picar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    virtual void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado);
     virtual void recibir_deposito(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
         ResultadoAccionCliente& resultado);
     virtual void entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,

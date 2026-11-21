@@ -98,6 +98,8 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
             return recibir_vender();
         case OpcodeCS::PEDIR_CODIGO_MULTIPLAYER:
             return GenerarCodigoMultiplayerMensaje{};
+        case OpcodeCS::CHEAT:
+            return recibir_cheat();
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -174,6 +176,22 @@ AccionCliente ProtocoloServidor::recibir_vender() {
     return venta;
 }
 
+AccionCliente ProtocoloServidor::recibir_cheat() {
+    const std::uint8_t accion = recibir_uint8();
+    const std::uint8_t objetivo = recibir_uint8();
+
+    if (accion > static_cast<std::uint8_t>(AccionCheat::CUIDAR) ||
+        objetivo > static_cast<std::uint8_t>(ObjetivoCheat::GRANJA_ANIMALES)) {
+        throw std::invalid_argument("Cheat invalido recibido del cliente");
+    }
+
+    CheatMensaje cheat;
+    cheat.accion = static_cast<AccionCheat>(accion);
+    cheat.objetivo = static_cast<ObjetivoCheat>(objetivo);
+    cheat.cantidad = recibir_uint32();
+    return cheat;
+}
+
 // -------------------------------
 // ENVIO DE RESPUESTAS Y MENSAJES
 // -------------------------------
@@ -220,6 +238,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint32(jugador.oro);
         enviar_uint16(jugador.vida_maxima);
         enviar_uint16(jugador.energia_maxima);
+        enviar_bool(jugador.esta_inconsciente);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {
@@ -249,6 +268,7 @@ void ProtocoloServidor::enviar_animales(const std::vector<AnimalDTO>& animales) 
     enviar_uint16(static_cast<std::uint16_t>(animales.size()));
     for (const AnimalDTO& animal: animales) {
         enviar_uint32(animal.id);
+        enviar_uint8(static_cast<std::uint8_t>(animal.tipo));
         enviar_coordenada(animal.x);
         enviar_coordenada(animal.y);
         enviar_uint8(static_cast<std::uint8_t>(animal.dir));
@@ -260,6 +280,7 @@ void ProtocoloServidor::enviar(const JuegoSnapshot& snapshot) {
     enviar_opcode_sc(OpcodeSC::SNAPSHOT);
     enviar_uint32(snapshot.dia_actual);
     enviar_uint8(snapshot.hora_actual);
+    enviar_uint8(snapshot.minuto_actual);
     enviar_jugadores(snapshot.jugadores);
     enviar_enemigos(snapshot.enemigos);
     enviar_proyectiles(snapshot.proyectiles);

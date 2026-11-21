@@ -8,26 +8,32 @@
 #include <optional>
 
 PantallaJuego::PantallaJuego():
-    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-        ANCHO_VENTANA, ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
+    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
+        ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
     renderizador(ventana, -1, SDL_RENDERER_SOFTWARE),
-    textura_pico(renderizador, "client/Assets/Misc/pickaxe.png"),
-    textura_espada(renderizador, "client/Assets/Misc/sword.png"),
-    textura_pala(renderizador, "client/Assets/Misc/shovel.png"),
-    textura_misc(renderizador, "client/Assets/Misc/town.png"),
-    textura_reloj_arena(renderizador, "client/Assets/Misc/sandtimer.png"),
-    textura_cultivos(renderizador, "client/Assets/Farm/Crops/Spring Crops.png"),
+    textura_reloj_arena(renderizador, RUTA_RELOJ_ARENA),
+    hoja_minerales(renderizador),
+    iconos(renderizador, hoja_minerales),
+    contador_cantidades(renderizador),
     enemigos(renderizador),
+    animales(renderizador),
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
-    items(renderizador),
-    objetos(renderizador),
+    items(renderizador, hoja_minerales),
+    objetos(renderizador, hoja_minerales),
+    sangre(renderizador),
+    llamas(renderizador),
     hud_oro(renderizador),
     panel_chat(renderizador),
+    panel_fin_dia(renderizador),
+    panel_regalo(renderizador, iconos),
+    hud_reloj(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
     fin_de_dia(false),
-    dia_actual(0) {}
+    dia_actual(0),
+    hora_actual(0),
+    minuto_actual(0) {}
 
 TipoPantalla PantallaJuego::pedido_cambio_pantalla() const { return siguiente; }
 
@@ -41,6 +47,8 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         actualizar_enemigos(snapshot->enemigos);
         actualizar_proyectiles(snapshot->proyectiles);
         actualizar_dia(snapshot->dia_actual);
+        actualizar_animales(snapshot->animales);
+        actualizar_hora(snapshot->hora_actual, snapshot->minuto_actual);
     } else if (const AccionRealizadaMensaje* accion =
                        std::get_if<AccionRealizadaMensaje>(&mensaje)) {
         registrar_accion(*accion);
@@ -62,6 +70,14 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         mostrar_chat(*chat);
     } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
         cambiar_mapa(*cambio);
+    } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
+        nombres_jugadores[info->id_jugador] = info->nombre;
+    } else if (const RegaloRecibidoMensaje* regalo =
+        std::get_if<RegaloRecibidoMensaje>(&mensaje)) {
+        mostrar_regalo(*regalo);
+    } else if (const ResultadoRegaloMensaje* resultado =
+        std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
+        mostrar_resultado_regalo(*resultado);
     }
 }
 
@@ -79,14 +95,21 @@ void PantallaJuego::procesar_eventos() {
             siguiente = TipoPantalla::SALIR;
             return;
         }
+        if (const std::optional<AccionCliente> accion = panel_regalo.procesar_evento(evento)) {
+            acciones_pendientes.push_back(*accion);
+            continue;
+        }
+        if (fin_de_dia) {
+            if (const std::optional<AccionCliente> accion = panel_fin_dia.procesar_evento(evento)) {
+                acciones_pendientes.push_back(*accion);
+            }
+            continue;
+        }
         if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
             acciones_pendientes.push_back(*accion);
         }
         if (const std::optional<AccionCliente> accion = traductor.traducir(evento, get_camara())) {
             acciones_pendientes.push_back(*accion);
-        }
-        if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_RETURN && fin_de_dia) {
-            acciones_pendientes.push_back(ConfirmarFinDiaMensaje{});
         }
         seleccionar_slot(traductor.get_casillero());
     }
@@ -120,8 +143,11 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     procesar_eventos();
 
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
+    animales.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
     items.avanzar(SEGUNDOS_POR_FRAME);
+    objetos.avanzar(SEGUNDOS_POR_FRAME);
+    renderizador_mapa.avanzar(SEGUNDOS_POR_FRAME);
     panel_chat.avanzar(SEGUNDOS_POR_FRAME);
 
     std::vector<AccionCliente> acciones;
@@ -133,17 +159,37 @@ void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
     panel_chat.agregar_mensaje(chat); 
 }
 
+void PantallaJuego::mostrar_regalo(const RegaloRecibidoMensaje& regalo) {
+    const auto it = nombres_jugadores.find(regalo.id_origen);
+    const std::string nombre = (it != nombres_jugadores.end()) ? it->second : NOMBRE_JUGADOR_DESCONOCIDO;
+    panel_regalo.mostrar(regalo, nombre);
+}
+
+void PantallaJuego::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado) {
+    const std::string texto =
+        resultado.nombre_destinatario +
+        (resultado.aceptado ? MSG_REGALO_ACEPTADO : MSG_REGALO_RECHAZADO);
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO, texto});
+}
+
 void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
-    std::cerr << motivo << '\n';
+    teclas.reiniciar(); 
+    panel_fin_dia.mostrar(motivo);
 }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
     if (dia_actual != 0 && dia > dia_actual) {
         fin_de_dia = false;
+        panel_fin_dia.ocultar();
     }
 
     dia_actual = dia;
+}
+
+void PantallaJuego::actualizar_hora(std::uint8_t hora, std::uint8_t minuto) {
+    hora_actual = hora;
+    minuto_actual = minuto;
 }
 
 void PantallaJuego::dibujar_fin_de_dia() {
@@ -152,17 +198,20 @@ void PantallaJuego::dibujar_fin_de_dia() {
     }
 
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-
+    
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 170));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_PANTALLA_FIN_DIA));
     renderizador.FillRect(SDL2pp::Rect(0, 0, ventana.x, ventana.y));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
-
+    
     const SDL2pp::Point icono = textura_reloj_arena.GetSize();
-
+    const int ancho_icono = icono.x * ESCALA_ICONO_RELOJ_ARENA;
+    const int alto_icono = icono.y * ESCALA_ICONO_RELOJ_ARENA;
+    
     renderizador.Copy(textura_reloj_arena, SDL2pp::NullOpt,
-                      SDL2pp::Rect((ventana.x - icono.x * 2) / 2, (ventana.y - icono.y * 2) / 2,
-                                   icono.x * 2, icono.y * 2));
+    SDL2pp::Rect((ventana.x - ancho_icono) / 2, (ventana.y - alto_icono) / 2, ancho_icono, alto_icono));
+
+    panel_fin_dia.dibujar();
 }
 
 // La cámara centra al jugador local en la ventana sin salirse del mapa
@@ -201,9 +250,12 @@ void PantallaJuego::actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) {
     enemigos.sincronizar(nuevos);
 }
 
-void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) {
+void PantallaJuego::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
+    animales.sincronizar(nuevos);
+}
 
-    proyectiles = nuevos;
+void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) {
+    llamas.sincronizar(nuevos);;
 }
 
 // El id puede ser de un jugador o de un enemigo.
@@ -220,9 +272,11 @@ void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
 
 void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
     establecer_mapa(cambio.mapa);
+    enemigos.limpiar();
+    animales.sincronizar({});
     objetos.limpiar();
     items.limpiar();
-    proyectiles.clear();
+    llamas.limpiar();
 }
 
 void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
@@ -231,7 +285,7 @@ void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
 }
 
 void PantallaJuego::seleccionar_slot(int slot) {
-    if (slot >= 0 && slot < 9) {
+    if (slot >= 0 && slot < INVENTARIO_JUGADOR_CAPACIDAD) {
         slot_seleccionado = slot;
     }
 }
@@ -252,133 +306,93 @@ void PantallaJuego::eliminar_objeto(std::uint32_t id) {
     objetos.eliminar(id);
 }
 
-void PantallaJuego::dibujar_proyectiles(const SDL2pp::Point& camara) {
-    for (const ProyectilDTO& proyectil: proyectiles) {
-        renderizador.SetDrawColor(proyectil.tipo == TipoLlama::AZUL ?
-                                          SDL2pp::Color(60, 120, 255, 255) :
-                                          SDL2pp::Color(60, 220, 90, 255));
-
-        renderizador.FillRect(SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
-                                           static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
-                                           14, 14));
-    }
-}
-
 // Barras de vida y energía solo del jugador local
 void PantallaJuego::dibujar_barras() {
-    const int ancho_max = ANCHO_BARRA_MAXIMA;
-
     for (const JugadorDTO& jugador: jugadores) {
         if (jugador.id != id_jugador_local) {
             continue;
         }
 
-        const int ancho_vida = std::min(ancho_max, jugador.vida * ancho_max / jugador.vida_maxima);
-
+        const int ancho_vida = std::min(ANCHO_BARRA_MAXIMA,
+            jugador.vida * ANCHO_BARRA_MAXIMA / jugador.vida_maxima);
+        
         const int ancho_energia =
-                std::min(ancho_max, jugador.energia * ancho_max / jugador.energia_maxima);
-
-        renderizador.SetDrawColor(SDL2pp::Color(200, 30, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 10, ancho_vida, 12));
-
-        renderizador.SetDrawColor(SDL2pp::Color(230, 200, 30, 255));
-        renderizador.FillRect(SDL2pp::Rect(10, 26, ancho_energia, 12));
-
+            std::min(ANCHO_BARRA_MAXIMA, jugador.energia * ANCHO_BARRA_MAXIMA / jugador.energia_maxima);
+       
+        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO));
+        renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_VIDA_Y, ancho_vida, BARRA_ALTO));
+        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_ENERGIA, ALPHA_OPACO));
+        renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_ENERGIA_Y, ancho_energia, BARRA_ALTO));
+        
         hud_oro.dibujar(jugador.oro);
     }
 }
 
 void PantallaJuego::dibujar_inventario() {
-    const int cantidad_slots = 9;
-    const int tamanio_slot = 48;
-    const int separacion = 4;
-    const int margen = 8;
-
-    const int ancho_barra = cantidad_slots * tamanio_slot + (cantidad_slots - 1) * separacion;
+    const int cantidad_slots = INVENTARIO_JUGADOR_CAPACIDAD;
+    const int ancho_barra = cantidad_slots * INVENTARIO_TAMANIO_CASILLERO +
+        (cantidad_slots - 1) * INVENTARIO_SEPARACION;
 
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-
     const int inicio_x = (ventana.x - ancho_barra) / 2;
-    const int inicio_y = ventana.y - tamanio_slot - 2 * margen;
+    const int inicio_y = ventana.y - INVENTARIO_TAMANIO_CASILLERO - 2 * INVENTARIO_MARGEN;
 
-    const SDL2pp::Rect fondo(inicio_x - margen, inicio_y - margen, ancho_barra + margen * 2,
-                             tamanio_slot + margen * 2);
+    const SDL2pp::Rect fondo(inicio_x - INVENTARIO_MARGEN, inicio_y - INVENTARIO_MARGEN,
+        ancho_barra + INVENTARIO_MARGEN * 2, INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_MARGEN * 2);
 
-    renderizador.SetDrawColor(105, 65, 35, 255);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
     renderizador.FillRect(fondo);
-
-    renderizador.SetDrawColor(225, 185, 125, 255);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
     renderizador.DrawRect(fondo);
 
     for (int i = 0; i < cantidad_slots; i++) {
-        const int x = inicio_x + i * (tamanio_slot + separacion);
 
-        const SDL2pp::Rect slot(x, inicio_y, tamanio_slot, tamanio_slot);
+        const int x = inicio_x + i * (INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_SEPARACION);
+        const SDL2pp::Rect slot(x, inicio_y, INVENTARIO_TAMANIO_CASILLERO, INVENTARIO_TAMANIO_CASILLERO);
 
-        renderizador.SetDrawColor(205, 157, 100, 255);
+        renderizador.SetDrawColor(COLOR_CASILLERO, ALPHA_OPACO);
         renderizador.FillRect(slot);
 
-        renderizador.SetDrawColor(i == slot_seleccionado ? SDL2pp::Color(255, 220, 0, 255) :
-                                                           SDL2pp::Color(105, 65, 35, 255));
+        if (i == slot_seleccionado) {
+            renderizador.SetDrawColor(COLOR_CASILLERO_SELECCIONADO, ALPHA_OPACO);
+        } else {
+            renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+        }
 
         renderizador.DrawRect(slot);
 
         if (static_cast<std::size_t>(i) >= inventario_local.casilleros.size()) {
             continue;
         }
-
-        const CasilleroDTO& casillero = inventario_local.casilleros[i];
-
-        if (!casillero.esta_vacio) {
-            dibujar_objeto(casillero.objeto, SDL2pp::Rect(x + 8, inicio_y + 8, 32, 32));
-        }
-    }
-}
-
-void PantallaJuego::dibujar_objeto(TipoObjeto objeto, const SDL2pp::Rect& destino) {
-
-    switch (objeto) {
-        case TipoObjeto::PICO:
-            renderizador.Copy(textura_pico, SDL2pp::Rect(0, 0, 13, 13), destino);
-            break;
-
-        case TipoObjeto::REGADERA:
-            renderizador.Copy(textura_misc, SDL2pp::Rect(672, 704, 16, 16), destino);
-            break;
-
-        case TipoObjeto::PALA:
-            renderizador.Copy(textura_pala, SDL2pp::Rect(0, 0, 14, 14), destino);
-            break;
-
-        case TipoObjeto::ESPADA:
-            renderizador.Copy(textura_espada, SDL2pp::Rect(0, 0, 14, 14), destino);
-            break;
         
-        case TipoObjeto::SEMILLA_FRUTILLA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 16, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 48, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_PAPA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 80, 16, 16), destino);
-            break;
-            
-        case TipoObjeto::SEMILLA_CALABAZA:
-            renderizador.Copy(textura_cultivos, SDL2pp::Rect(112, 112, 16, 16), destino);
-            break;
+        const CasilleroDTO& casillero = inventario_local.casilleros[i];
+        
+        if (casillero.esta_vacio) {
+            continue;
+        }
+        if (casillero.esta_vacio) {
+            continue;
+        }
 
-        default:
-            // Todavía no hay sprite para los demás objetos
-            break;
+        iconos.dibujar(casillero.objeto,
+            SDL2pp::Rect(
+                x + INVENTARIO_RELLENO_ICONO,
+                inicio_y + INVENTARIO_RELLENO_ICONO,
+                INVENTARIO_LADO_ICONO,
+                INVENTARIO_LADO_ICONO));
+
+        if (casillero.cantidad > 1) {
+            contador_cantidades.dibujar(
+                casillero.cantidad,
+                x + INVENTARIO_TAMANIO_CASILLERO - INVENTARIO_MARGEN_CONTADOR,
+                inicio_y + INVENTARIO_TAMANIO_CASILLERO - INVENTARIO_MARGEN_CONTADOR);
+        }
     }
 }
 
 // Orden de capas: suelo, decoración, objetos, personajes, techos e interfaz
 void PantallaJuego::dibujar() {
-    renderizador.SetDrawColor(SDL2pp::Color(0, 0, 0, 255));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_OPACO));
     renderizador.Clear();
 
     const SDL2pp::Point camara = get_camara();
@@ -388,16 +402,23 @@ void PantallaJuego::dibujar() {
 
     objetos.dibujar(camara);
     items.dibujar(camara);
+    sangre.dibujar(jugadores, camara);
     jugadores_visuales.dibujar(camara);
     enemigos.dibujar(camara);
-
-    dibujar_proyectiles(camara);
+    animales.dibujar(get_camara());
+    llamas.dibujar(camara);
 
     renderizador_mapa.dibujar_techo(camara);
 
     dibujar_barras();
+    
+    if (dia_actual != 0) {
+        hud_reloj.dibujar(dia_actual, hora_actual, minuto_actual);
+    }
+
     panel_chat.dibujar();
     dibujar_inventario();
+    panel_regalo.dibujar();
     dibujar_fin_de_dia();
 
     renderizador.Present();

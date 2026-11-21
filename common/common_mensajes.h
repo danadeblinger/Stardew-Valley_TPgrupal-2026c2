@@ -92,13 +92,20 @@ struct VenderMensaje {
 };
 
 struct GenerarCodigoMultiplayerMensaje {};
+
+struct CheatMensaje {
+    AccionCheat accion = AccionCheat::AGREGAR;
+    ObjetivoCheat objetivo = ObjetivoCheat::ORO;
+    uint32_t cantidad = 0;
+};
+
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
             ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
             InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
             UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
             ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
-            VenderMensaje, GenerarCodigoMultiplayerMensaje>;
+            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje>;
 
 
 //============================================
@@ -121,8 +128,9 @@ struct RespuestaLobby {
 
 // ---- Juego ----
 struct JuegoSnapshot {
-    uint32_t dia_actual;
-    uint8_t hora_actual;
+    uint32_t dia_actual = 0;
+    uint8_t hora_actual = 0;
+    uint8_t minuto_actual = 0;
     std::vector<JugadorDTO> jugadores;
     std::vector<EnemigoDTO> enemigos;
     std::vector<ProyectilDTO> proyectiles;

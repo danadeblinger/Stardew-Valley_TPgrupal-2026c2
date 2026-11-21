@@ -31,7 +31,6 @@ public:
     const MundoMapa* get_mundo(const std::string& nombre_mapa) const;
     MundoMapa* get_mundo(const std::string& nombre_mapa);
     std::vector<std::string> nombres_mapas() const;
-
     
     std::string nombre_para(const std::string& mapa, const std::string& nombre_jugador) const;
 

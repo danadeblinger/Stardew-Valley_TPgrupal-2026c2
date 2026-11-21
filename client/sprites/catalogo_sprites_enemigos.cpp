@@ -3,8 +3,7 @@
 #include <stdexcept>
 
 CatalogoSpritesEnemigos::CatalogoSpritesEnemigos(SDL2pp::Renderer& renderizador) {
-    const TipoEnemigo tipos[] = {TipoEnemigo::ESQUELETO, TipoEnemigo::ORCO, TipoEnemigo::VAMPIRO,
-                                 TipoEnemigo::CALAVERA};
+    const TipoEnemigo tipos[] = {TipoEnemigo::ESQUELETO, TipoEnemigo::ORCO, TipoEnemigo::VAMPIRO};
     const EstadoVisual estados[] = {EstadoVisual::QUIETO, EstadoVisual::CAMINANDO,
                                     EstadoVisual::ATACANDO, EstadoVisual::HERIDO,
                                     EstadoVisual::MURIENDO};
@@ -36,8 +35,6 @@ std::string CatalogoSpritesEnemigos::ruta(TipoEnemigo tipo, EstadoVisual estado)
             const char* sufijos[] = {"idle", "movement", "attack", "take_damage", "death"};
             return base + "Vampire/enemies-vampire_" + sufijos[i] + ".png";
         }
-        case TipoEnemigo::CALAVERA:
-            return base + "Skull/Idle/v1/skull_v1_1.png";
         default:
             throw std::invalid_argument("Tipo de enemigo sin sprites");
     }
