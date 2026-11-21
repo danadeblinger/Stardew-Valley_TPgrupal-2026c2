@@ -22,6 +22,7 @@ PantallaJuego::PantallaJuego():
     items(renderizador, hoja_minerales),
     objetos(renderizador, hoja_minerales),
     sangre(renderizador),
+    llamas(renderizador),
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
@@ -228,8 +229,7 @@ void PantallaJuego::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
 }
 
 void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuevos) {
-
-    proyectiles = nuevos;
+    llamas.sincronizar(nuevos);;
 }
 
 // El id puede ser de un jugador o de un enemigo.
@@ -250,7 +250,7 @@ void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
     animales.sincronizar({});
     objetos.limpiar();
     items.limpiar();
-    proyectiles.clear();
+    llamas.limpiar();
 }
 
 void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
@@ -278,20 +278,6 @@ void PantallaJuego::agregar_objeto(const ObjetoAgregadoMensaje& mensaje) {
 void PantallaJuego::eliminar_objeto(std::uint32_t id) {
     items.eliminar(id);
     objetos.eliminar(id);
-}
-
-void PantallaJuego::dibujar_proyectiles(const SDL2pp::Point& camara) {
-    for (const ProyectilDTO& proyectil: proyectiles) {
-        if (proyectil.tipo == TipoLlama::AZUL) {
-            renderizador.SetDrawColor(SDL2pp::Color(COLOR_LLAMA_AZUL, ALPHA_OPACO));
-        } else {
-            renderizador.SetDrawColor(SDL2pp::Color(COLOR_LLAMA_VERDE, ALPHA_OPACO));
-        }
-        renderizador.FillRect(
-            SDL2pp::Rect(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
-            static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
-            LADO_PROYECTIL_PANTALLA, LADO_PROYECTIL_PANTALLA));
-    }
 }
 
 // Barras de vida y energía solo del jugador local
@@ -394,8 +380,7 @@ void PantallaJuego::dibujar() {
     jugadores_visuales.dibujar(camara);
     enemigos.dibujar(camara);
     animales.dibujar(get_camara());
-
-    dibujar_proyectiles(camara);
+    llamas.dibujar(camara);
 
     renderizador_mapa.dibujar_techo(camara);
 

@@ -20,6 +20,7 @@
 #include "client/sprites/renderizador_mapa.h"
 #include "client/sprites/renderizador_objetos.h"
 #include "client/sprites/renderizador_animales.h"
+#include "client/sprites/renderizador_proyectiles.h"
 #include "client/sprites/renderizador_sangre.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
@@ -45,6 +46,7 @@ private:
     RenderizadorItems items;
     RenderizadorObjetos objetos;
     RenderizadorSangre sangre;
+    RenderizadorProyectiles llamas;
     
     HudOro hud_oro;
     PanelChat panel_chat;
@@ -52,7 +54,6 @@ private:
     HudReloj hud_reloj;
 
     std::vector<JugadorDTO> jugadores;
-    std::vector<ProyectilDTO> proyectiles;
 
     InventarioDTO inventario_local{};
 
@@ -92,7 +93,6 @@ private:
     void seleccionar_slot(int slot);
     SDL2pp::Point get_camara() const;
 
-    void dibujar_proyectiles(const SDL2pp::Point& camara);
     void dibujar_barras();
     void dibujar_inventario();
     void dibujar_fin_de_dia();

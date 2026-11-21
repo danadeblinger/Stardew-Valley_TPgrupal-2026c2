@@ -131,8 +131,7 @@ constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
 #define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
 #define COLOR_BARRA_VIDA 200, 30, 30
 #define COLOR_BARRA_ENERGIA 230, 200, 30
-#define COLOR_LLAMA_AZUL 60, 120, 255
-#define COLOR_LLAMA_VERDE 60, 220, 90
+#define COLOR_LLAMA_VERDE 0, 255, 0
 #define COLOR_HUEVO 245, 235, 210
 
 // Programa y red
@@ -287,6 +286,7 @@ constexpr int INVENTARIO_MARGEN = 8;
 constexpr int INVENTARIO_RELLENO_ICONO = 8;
 constexpr int INVENTARIO_LADO_ICONO = 32;
 constexpr int LADO_PROYECTIL_PANTALLA = 14;
+constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 
 // Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
@@ -297,6 +297,9 @@ constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
 constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO; 
 constexpr int FRAMES_POR_ANIMACION = 4;
+constexpr int FRAMES_CALAVERA = 4;
+constexpr const char* PREFIJO_FRAMES_CALAVERA = "Skull/Idle/v1/skull_v1_";
+constexpr const char* EXTENSION_PNG = ".png";
 constexpr float DURACION_FRAME_OBJETO = 0.1F;
 constexpr float DURACION_FRAME_DECORACION = 0.15F;
 constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
