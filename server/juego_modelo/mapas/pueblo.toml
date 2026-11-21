@@ -270,6 +270,15 @@ destino = "caverna"
 destino_x = 15
 destino_y = 23
 
+[[portal]]
+x= 34
+y = 25
+ancho = 2
+alto = 1
+destino = "centro_comunitario"
+destino_x = 65
+destino_y = 34
+
 [[aparicion]]
 x = 31
 y = 29

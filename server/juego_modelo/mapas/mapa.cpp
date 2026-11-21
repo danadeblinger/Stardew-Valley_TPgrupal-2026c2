@@ -25,9 +25,7 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
     }
-    if (this->apariciones.empty()) {
-        throw std::invalid_argument("Mapa '" + this->nombre + "': no tiene posiciones de aparicion");
-    }
+    
 }
 
 const std::string& Mapa::get_nombre() const { return nombre; }
