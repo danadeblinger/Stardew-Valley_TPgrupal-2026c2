@@ -40,6 +40,11 @@ public:
     bool esta_inconsciente() const;
     const std::string& get_mapa() const;
     void agregar_oro(uint32_t cantidad);
+    void quitar_oro(uint32_t cantidad);
+    void agregar_vida(uint32_t cantidad);
+    void quitar_vida(uint32_t cantidad);
+    void agregar_energia(uint32_t cantidad);
+    void quitar_energia(uint32_t cantidad);
     std::optional<Casillero> retirar_objeto(uint8_t casillero, uint8_t cantidad);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
     bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);

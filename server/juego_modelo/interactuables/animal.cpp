@@ -96,6 +96,12 @@ void Animal::actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionClien
     manejar_producto_listo(mundo, resultado);
 }
 
+void Animal::cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    if (subtipo == TipoObjeto::VACA && producto_listo) {
+        interactuar(jugador, resultado);
+    }
+}
+
 void Animal::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
     if (producto_listo) {
         return;

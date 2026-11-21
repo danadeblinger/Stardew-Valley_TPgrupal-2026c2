@@ -2,6 +2,7 @@
 #define PARSER_CHAT_H
 
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <sstream>
 #include <string>
@@ -18,6 +19,10 @@ struct ResultadoParseoChat {
 // Traduce lo que escribe el usuario a la accion que se le manda al server
 class ParserChat {
 private:
+    const std::map<std::string, AccionCheat> acciones_cheat;
+    const std::map<std::string, ObjetivoCheat> recursos_cheat;
+    const std::map<AccionCheat, std::map<std::string, ObjetivoCheat>> objetivos_cheat;
+
     ResultadoParseoChat parsear_privado(const std::string& destinatario,
         std::istringstream& palabras) const;
     
@@ -32,8 +37,14 @@ private:
     std::optional<std::pair<std::string, std::uint8_t>> leer_item_y_cantidad(
         std::istringstream& palabras) const;
 
+    ResultadoParseoChat parsear_cheat(const std::string& nombre, std::istringstream& palabras) const;
+    
+    bool necesita_cantidad(AccionCheat accion) const;
+    
+    std::optional<std::uint32_t> leer_cantidad(std::istringstream& palabras) const;
+
 public:
-    ParserChat() = default;
+    ParserChat();
     ResultadoParseoChat parsear(const std::string& linea) const;
 };
 

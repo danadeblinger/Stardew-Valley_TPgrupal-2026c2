@@ -207,6 +207,11 @@ EstadoObjeto Cultivo::get_estado() const {
     return static_cast<EstadoObjeto>(etapa);
 }
 
+// Riega hasta completar los riegos de hoy (cada regar() resetea tiempo_sin_regar, asi sale mejor calidad)
+void Cultivo::cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    while (necesita_riego() && regar(jugador, resultado)) {}
+}
+
 bool Cultivo::debe_ser_eliminado() const { return cosechado; }
 
 bool Cultivo::responde_a_herramienta(TipoObjeto herramienta) const {

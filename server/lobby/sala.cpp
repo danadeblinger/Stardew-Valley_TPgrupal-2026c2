@@ -121,6 +121,11 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         return std::make_shared<ComandoVender>(id, venta.item, venta.cantidad);
     }
 
+    if (std::holds_alternative<CheatMensaje>(accion.accion)) {
+        const auto& cheat = std::get<CheatMensaje>(accion.accion);
+        return std::make_shared<ComandoCheat>(id, cheat);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 

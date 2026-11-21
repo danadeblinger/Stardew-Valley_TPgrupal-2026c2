@@ -112,6 +112,21 @@ enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LIST
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
 
+enum class AccionCheat : uint8_t { AGREGAR, QUITAR, COMPLETAR, CUIDAR };
+
+enum class ObjetivoCheat : uint8_t {
+    ORO,
+    VIDA,
+    ENERGIA,
+    SET_PELEA,
+    SET_MINERALES,
+    SET_CULTIVOS,
+    SET_ANIMALES,
+    NIVEL_MAZMORRA,
+    GRANJA_CULTIVOS,
+    GRANJA_ANIMALES
+};
+
 // Ventana
 constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
 constexpr int ANCHO_VENTANA = 768;
@@ -131,9 +146,10 @@ constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
 #define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
 #define COLOR_BARRA_VIDA 200, 30, 30
 #define COLOR_BARRA_ENERGIA 230, 200, 30
-#define COLOR_LLAMA_AZUL 60, 120, 255
-#define COLOR_LLAMA_VERDE 60, 220, 90
+#define COLOR_LLAMA_VERDE 0, 255, 0
 #define COLOR_HUEVO 245, 235, 210
+#define COLOR_SANGRE_OSCURA 120, 0, 0
+#define COLOR_SANGRE_CLARA 170, 15, 15
 
 // Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
@@ -287,6 +303,7 @@ constexpr int INVENTARIO_MARGEN = 8;
 constexpr int INVENTARIO_RELLENO_ICONO = 8;
 constexpr int INVENTARIO_LADO_ICONO = 32;
 constexpr int LADO_PROYECTIL_PANTALLA = 14;
+constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 
 // Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
@@ -297,6 +314,9 @@ constexpr const char* ESTILO_PELO_JUGADOR = "longhair";
 constexpr int ANCHO_BARRA_MAXIMA = 150;
 constexpr int LADO_TILE = TAMANIO_TILE * ESCALA_MUNDO; 
 constexpr int FRAMES_POR_ANIMACION = 4;
+constexpr int FRAMES_CALAVERA = 4;
+constexpr const char* PREFIJO_FRAMES_CALAVERA = "Skull/Idle/v1/skull_v1_";
+constexpr const char* EXTENSION_PNG = ".png";
 constexpr float DURACION_FRAME_OBJETO = 0.1F;
 constexpr float DURACION_FRAME_DECORACION = 0.15F;
 constexpr float SEGUNDOS_ANIMACION_TERMINADA = 1000.0F;
@@ -500,8 +520,6 @@ constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
 constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
 
 // Sangre
-#define COLOR_SANGRE_OSCURA 120, 0, 0
-#define COLOR_SANGRE_CLARA 170, 15, 15
 constexpr std::uint8_t ALPHA_SANGRE = 220;
 constexpr int SANGRE_LADO = 16; 
 constexpr float SANGRE_DESPLAZAMIENTO_Y = 4.0F;
@@ -513,5 +531,58 @@ constexpr std::array<std::array<int, 5>, 5> SANGRE_MANCHAS{{
     {6, 5, 4, 4, 1},
     {5, 8, 3, 3, 1},
 }};
+
+// Regalos
+constexpr std::uint8_t CANTIDAD_REGALO = 1;
+constexpr const char* EMISOR_REGALO = "Regalo";
+constexpr const char* NOMBRE_JUGADOR_DESCONOCIDO = "Un jugador";
+constexpr const char* MSG_REGALO_LEJOS = "Tenés que acercarte más a ese jugador para regalarle algo.";
+constexpr const char* MSG_REGALO_OFERTA = " te ofrece ";
+constexpr const char* MSG_REGALO_RESPONDER = ". Presioná Y para aceptar o N para rechazar.";
+constexpr const char* MSG_REGALO_ESPERANDO = "Esperando la respuesta de ";
+constexpr const char* MSG_REGALO_ACEPTADO = " aceptó tu regalo.";
+constexpr const char* MSG_REGALO_RECHAZADO = " rechazó tu regalo.";
+
+// Panel de regalo (cliente)
+constexpr const char* RUTA_ICONO_ACEPTAR = "client/Assets/Misc/confirm.png";
+constexpr const char* RUTA_ICONO_RECHAZAR = "client/Assets/Misc/cancel.png";
+constexpr const char* REGALO_TEXTO_TITULO = " te ofrece un regalo:";
+constexpr const char* REGALO_PREFIJO_CANTIDAD = "x";
+constexpr int REGALO_TAMANIO_FUENTE = 18;
+constexpr int REGALO_ANCHO_PANEL = 360;
+constexpr int REGALO_ALTO_PANEL = 125;
+constexpr int REGALO_MARGEN_SUPERIOR = 60;
+constexpr int REGALO_RELLENO = 10;
+constexpr int REGALO_SEPARACION = 12;
+constexpr int REGALO_LADO_ICONO = 32;
+constexpr int REGALO_LADO_BOTON = 32;
+constexpr int REGALO_SEPARACION_BOTONES = 40;
+constexpr std::uint8_t ALPHA_FONDO_REGALO = 200;
+
+// Cheats
+constexpr char PREFIJO_CHEAT_CHAT = '#';
+constexpr const char* CMD_CHEAT_AGREGAR = "agregar";
+constexpr const char* CMD_CHEAT_QUITAR = "quitar";
+constexpr const char* CMD_CHEAT_COMPLETAR = "completar";
+constexpr const char* CMD_CHEAT_CUIDAR = "cuidar";
+constexpr const char* CHEAT_ORO = "oro";
+constexpr const char* CHEAT_VIDA = "vida";
+constexpr const char* CHEAT_ENERGIA = "energia";
+constexpr const char* CHEAT_ENERGIA_CON_TILDE = "energía";
+constexpr const char* CHEAT_PELEA = "pelea";
+constexpr const char* CHEAT_MINERALES = "minerales";
+constexpr const char* CHEAT_CULTIVOS = "cultivos";
+constexpr const char* CHEAT_ANIMALES = "animales";
+constexpr const char* CHEAT_NIVEL = "nivel";
+constexpr const char* EMISOR_CHEAT = "Cheat";
+constexpr const char* MSG_USO_CHEAT =
+    "Uso: #agregar|#quitar <oro|vida|energia> <cantidad>, #completar "
+    "<pelea|minerales|cultivos|animales|nivel>, #cuidar <cultivos|animales>";
+constexpr const char* MSG_CHEAT_DESCONOCIDO = "Cheat desconocido. Probá con #agregar, #quitar, #completar o #cuidar";
+constexpr const char* MSG_CHEAT_SOLO_ADMIN = "Solo el administrador de la partida puede usar cheats.";
+constexpr const char* MSG_CHEAT_APLICADO = "Cheat aplicado.";
+constexpr const char* MSG_CHEAT_CENTRO_NO_IMPLEMENTADO = "El centro comunitario todavía no está implementado, no hay set para completar.";
+constexpr const char* MSG_CHEAT_SIN_NIVEL = "Tenés que estar en la mazmorra y no en su último nivel para pasar de nivel.";
+constexpr const char* MSG_CHEAT_FUERA_DE_GRANJA = "Tenés que estar en tu granja para usar este cheat.";
 
 #endif

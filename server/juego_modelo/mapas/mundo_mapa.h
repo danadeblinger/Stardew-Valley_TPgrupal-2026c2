@@ -191,6 +191,8 @@ public:
     bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);
 
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
+    bool pasar_de_nivel();
+    void cuidar_todos(TipoInteractuable tipo, Jugador& jugador, ResultadoAccionCliente& resultado);
 
     const std::string& get_nombre() const;
 

@@ -34,9 +34,13 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_comprar(std::get<ComprarMensaje>(accion));
     } else if (std::holds_alternative<VenderMensaje>(accion)) {
         enviar_vender(std::get<VenderMensaje>(accion));
-    }else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje> (accion)){
+    } else if (std::holds_alternative<ResponderRegaloMensaje>(accion)) {
+        enviar_responder_regalo(std::get<ResponderRegaloMensaje>(accion));
+    } else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(accion)) {
         enviar_generar_codigo_multiplayer();
-    }else {
+    } else if (std::holds_alternative<CheatMensaje>(accion)) {
+        enviar_cheat(std::get<CheatMensaje>(accion));
+    } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
 }
@@ -85,6 +89,19 @@ void ProtocoloCliente::enviar_vender(const VenderMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::VENDER);
     enviar_string(mensaje.item);
     enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar_responder_regalo(const ResponderRegaloMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::RESPONDER_REGALO);
+    enviar_uint32(mensaje.id_objetivo);
+    enviar_bool(mensaje.es_aceptado);
+}
+
+void ProtocoloCliente::enviar_cheat(const CheatMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::CHEAT);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.objetivo));
+    enviar_uint32(mensaje.cantidad);
 }
 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){

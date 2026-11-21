@@ -28,6 +28,7 @@ public:
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
+    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
     std::optional<AnimalDTO> get_animal_dto() const override;
 };

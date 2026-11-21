@@ -5,6 +5,7 @@
 #include <string>
 
 #include "common/common_direccion.h"
+#include "common/common_mensajes.h"
 
 #include "comando.h"
 
@@ -200,6 +201,16 @@ private:
 
 public:
     ComandoVender(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoCheat: public Comando {
+private:
+    const uint32_t id_jugador;
+    const CheatMensaje cheat;
+
+public:
+    ComandoCheat(uint32_t id_jugador, const CheatMensaje& cheat);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 

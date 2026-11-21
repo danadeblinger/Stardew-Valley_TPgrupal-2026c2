@@ -1,5 +1,8 @@
 #include "jugador.h"
 
+#include <algorithm>
+#include <limits>
+
 Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
                  const ConfigJugador& config):
         Personaje(id, config.vida_inicial, config.danio_espada, posicion, ANCHO_HITBOX_JUGADOR,
@@ -91,7 +94,38 @@ bool Jugador::guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantida
     return inventario.guardar(objeto, calidad, cantidad);
 }
 
-void Jugador::agregar_oro(uint32_t cantidad) { oro += cantidad; }
+void Jugador::agregar_oro(uint32_t cantidad) {
+    const uint32_t disponible = std::numeric_limits<uint32_t>::max() - oro;
+    oro += std::min(cantidad, disponible);
+}
+
+void Jugador::quitar_oro(uint32_t cantidad) { oro = (cantidad >= oro) ? 0 : oro - cantidad; }
+
+void Jugador::agregar_vida(uint32_t cantidad) {
+    const uint32_t nueva = static_cast<uint32_t>(vida) + cantidad;
+    vida = static_cast<uint16_t>(std::min<uint32_t>(nueva, std::numeric_limits<uint16_t>::max()));
+}
+
+void Jugador::quitar_vida(uint32_t cantidad) {
+    const uint32_t actual = vida;
+    vida = (cantidad >= actual) ? 0 : static_cast<uint16_t>(actual - cantidad);
+    if (esta_inconsciente()) {
+        detener_movimiento();
+    }
+}
+
+void Jugador::agregar_energia(uint32_t cantidad) {
+    const uint32_t nueva = static_cast<uint32_t>(energia) + cantidad;
+    energia = static_cast<uint16_t>(
+            std::min<uint32_t>(nueva, std::numeric_limits<uint16_t>::max()));
+}
+
+void Jugador::quitar_energia(uint32_t cantidad) {
+    gastar_energia(static_cast<uint16_t>( std::min<uint32_t>(cantidad, std::numeric_limits<uint16_t>::max())));
+    if (esta_inconsciente()) {
+        detener_movimiento();
+    }
+}
 
 Posicion Jugador::calcular_proxima_posicion(float delta_time) {
     if (!esta_moviendo || esta_inconsciente()) {

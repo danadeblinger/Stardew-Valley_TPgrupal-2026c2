@@ -14,6 +14,7 @@ target_sources(taller_client
     renderizador_jugadores.cpp
     renderizador_mapa.cpp
     renderizador_objetos.cpp
+    renderizador_proyectiles.cpp
     renderizador_animales.cpp
     renderizador_sangre.cpp
     PUBLIC
@@ -30,6 +31,7 @@ target_sources(taller_client
     renderizador_items.h
     renderizador_jugadores.h
     renderizador_mapa.h
+    renderizador_proyectiles.h
     renderizador_objetos.h
     renderizador_sangre.h
 )
