@@ -584,5 +584,9 @@ constexpr const char* MSG_CHEAT_APLICADO = "Cheat aplicado.";
 constexpr const char* MSG_CHEAT_CENTRO_NO_IMPLEMENTADO = "El centro comunitario todavía no está implementado, no hay set para completar.";
 constexpr const char* MSG_CHEAT_SIN_NIVEL = "Tenés que estar en la mazmorra y no en su último nivel para pasar de nivel.";
 constexpr const char* MSG_CHEAT_FUERA_DE_GRANJA = "Tenés que estar en tu granja para usar este cheat.";
+constexpr std::uint32_t CANTIDAD_MAXIMA_CHAT = 1000000000;
+constexpr const char* MSG_CANTIDAD_INVALIDA = "La cantidad tiene que ser un número entero mayor que cero.";
+constexpr const char* MSG_CANTIDAD_MAXIMA = "La cantidad máxima permitida es ";
+constexpr const char* MSG_CHEAT_CANTIDAD = "La cantidad del cheat debe estar entre 1 y ";
 
 #endif

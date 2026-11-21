@@ -1,6 +1,9 @@
 #include "parser_chat.h"
 
+#include <algorithm>
+#include <cctype>
 #include <limits>
+#include <stdexcept>
 
 #include "common/common_constantes.h"
 
@@ -34,23 +37,37 @@ bool ParserChat::necesita_cantidad(AccionCheat accion) const {
     return accion == AccionCheat::AGREGAR || accion == AccionCheat::QUITAR;
 }
 
-// Se lee como int64 para rechazar negativos y ceros
-std::optional<std::uint32_t> ParserChat::leer_cantidad(std::istringstream& palabras) const {
-    std::string texto;
+bool ParserChat::es_numero(const std::string& texto) const {
+    return !texto.empty() && std::all_of(texto.begin(), texto.end(), [](unsigned char c) {
+        return std::isdigit(c) != 0;
+    });
+}
 
-    if (!(palabras >> texto)) {
-        return std::nullopt;
+std::uint32_t ParserChat::leer_cantidad(std::istringstream& palabras) const {
+    std::string texto;
+    if (!(palabras >> texto) || !es_numero(texto)) {
+        throw std::invalid_argument(MSG_CANTIDAD_INVALIDA);
     }
-    
-    std::istringstream numero(texto);
-    std::int64_t valor = 0;
-    
-    if (!(numero >> valor) || !numero.eof() || valor <= 0 ||
-        valor > std::numeric_limits<std::uint32_t>::max()) {
-        return std::nullopt;
+
+    const std::size_t inicio = texto.find_first_not_of('0');
+    if (inicio == std::string::npos) {
+        throw std::invalid_argument(MSG_CANTIDAD_INVALIDA);
     }
-    
-    return static_cast<std::uint32_t>(valor);
+
+    const std::string digitos = texto.substr(inicio);
+    const std::string mensaje_maximo =
+            std::string(MSG_CANTIDAD_MAXIMA) + std::to_string(CANTIDAD_MAXIMA_CHAT) + ".";
+
+    if (digitos.size() > std::to_string(CANTIDAD_MAXIMA_CHAT).size()) {
+        throw std::invalid_argument(mensaje_maximo);
+    }
+
+    const std::uint32_t valor = static_cast<std::uint32_t>(std::stoul(digitos));
+    if (valor > CANTIDAD_MAXIMA_CHAT) {
+        throw std::invalid_argument(mensaje_maximo);
+    }
+
+    return valor;
 }
 
 ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::istringstream& palabras) const {
@@ -77,12 +94,12 @@ ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::is
     cheat.objetivo = objetivo->second;
 
     if (necesita_cantidad(cheat.accion)) {
-        const std::optional<std::uint32_t> cantidad = leer_cantidad(palabras);
-        if (!cantidad) {
-            resultado.error = MSG_USO_CHEAT;
+        try {
+            cheat.cantidad = leer_cantidad(palabras);
+        } catch (const std::invalid_argument& error) {
+            resultado.error = error.what();
             return resultado;
         }
-        cheat.cantidad = *cantidad;
     }
 
     resultado.accion = cheat;

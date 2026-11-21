@@ -768,6 +768,12 @@ ResultadoAccionCliente Juego::aplicar_cheat(uint32_t id_jugador, const CheatMens
 }
 
 void Juego::cheat_modificar_recurso(Jugador& jugador, const CheatMensaje& cheat, ResultadoAccionCliente& resultado) {
+    if (cheat.cantidad == 0 || cheat.cantidad > CANTIDAD_MAXIMA_CHAT) {
+        responder_cheat(jugador, TipoChat::ERROR,
+            MSG_CHEAT_CANTIDAD + std::to_string(CANTIDAD_MAXIMA_CHAT) + ".", resultado);
+        return;
+    }
+    
     const bool es_agregado = (cheat.accion == AccionCheat::AGREGAR);
     switch (cheat.objetivo) {
         case ObjetivoCheat::ORO:
