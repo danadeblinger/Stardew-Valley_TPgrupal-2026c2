@@ -38,6 +38,8 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_responder_regalo(std::get<ResponderRegaloMensaje>(accion));
     } else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(accion)) {
         enviar_generar_codigo_multiplayer();
+    } else if (std::holds_alternative<CheatMensaje>(accion)) {
+        enviar_cheat(std::get<CheatMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -93,6 +95,13 @@ void ProtocoloCliente::enviar_responder_regalo(const ResponderRegaloMensaje& men
     enviar_opcode_cs(OpcodeCS::RESPONDER_REGALO);
     enviar_uint32(mensaje.id_objetivo);
     enviar_bool(mensaje.es_aceptado);
+}
+
+void ProtocoloCliente::enviar_cheat(const CheatMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::CHEAT);
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.objetivo));
+    enviar_uint32(mensaje.cantidad);
 }
 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){

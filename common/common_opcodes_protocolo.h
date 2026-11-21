@@ -149,7 +149,10 @@ enum class OpcodeCS : std::uint8_t {
     VENDER = 0x62,
 
 
-    // ---- CHEATS
+    // Cheat del admin (el que creo la partida). Accion y objetivo viajan como enums de 1 byte.
+    // Se envía: CHEAT | uint8_t accion | uint8_t objetivo | uint32_t cantidad
+    // Devuelve: MENSAJE_CHAT tipo SISTEMA si se aplico, o tipo ERROR si no se pudo
+    CHEAT = 0x70,
 };
 
 // ===========================================================================

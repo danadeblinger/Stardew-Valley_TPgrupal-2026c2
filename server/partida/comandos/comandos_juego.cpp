@@ -129,3 +129,9 @@ ResultadoAccionCliente ComandoVender::ejecutar(Juego& juego) {
     return juego.vender_a_npc(id_jugador, item, cantidad);
 }
 
+ComandoCheat::ComandoCheat(uint32_t id_jugador, const CheatMensaje& cheat):
+    id_jugador(id_jugador), cheat(cheat) {}
+
+ResultadoAccionCliente ComandoCheat::ejecutar(Juego& juego) {
+    return juego.aplicar_cheat(id_jugador, cheat);
+}

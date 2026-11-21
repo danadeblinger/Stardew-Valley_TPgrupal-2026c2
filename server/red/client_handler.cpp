@@ -111,8 +111,16 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
             enviar_codigo(sala);
             continue; 
         }
+        if (std::holds_alternative<CheatMensaje>(*accion) && !es_creador) {
+            rechazar_cheat();
+            continue;
+        }
         sala.encolar_accion(AccionDeJugador{id_jugador, *accion});
     }
+}
+
+void ClientHandler::rechazar_cheat() {
+    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CHEAT_SOLO_ADMIN});
 }
 
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {

@@ -92,13 +92,20 @@ struct VenderMensaje {
 };
 
 struct GenerarCodigoMultiplayerMensaje {};
+
+struct CheatMensaje {
+    AccionCheat accion = AccionCheat::AGREGAR;
+    ObjetivoCheat objetivo = ObjetivoCheat::ORO;
+    uint32_t cantidad = 0;
+};
+
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
             ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
             InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
             UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
             ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
-            VenderMensaje, GenerarCodigoMultiplayerMensaje>;
+            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje>;
 
 
 //============================================

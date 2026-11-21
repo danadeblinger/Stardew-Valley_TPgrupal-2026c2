@@ -69,6 +69,12 @@ private:
 
     std::optional<uint32_t> buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const;
 
+    void cheat_modificar_recurso(Jugador& jugador, const CheatMensaje& cheat, ResultadoAccionCliente& resultado);
+    void cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const;
+
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
                    const ConfiguracionJuego& config);
@@ -113,7 +119,8 @@ public:
     ResultadoAccionCliente consultar_catalogo(uint32_t id_jugador);
     ResultadoAccionCliente comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
-
+    ResultadoAccionCliente aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat);
+    
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;
 };

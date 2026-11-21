@@ -112,6 +112,21 @@ enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LIST
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
 
+enum class AccionCheat : uint8_t { AGREGAR, QUITAR, COMPLETAR, CUIDAR };
+
+enum class ObjetivoCheat : uint8_t {
+    ORO,
+    VIDA,
+    ENERGIA,
+    SET_PELEA,
+    SET_MINERALES,
+    SET_CULTIVOS,
+    SET_ANIMALES,
+    NIVEL_MAZMORRA,
+    GRANJA_CULTIVOS,
+    GRANJA_ANIMALES
+};
+
 // Ventana
 constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
 constexpr int ANCHO_VENTANA = 768;
@@ -543,5 +558,31 @@ constexpr int REGALO_LADO_ICONO = 32;
 constexpr int REGALO_LADO_BOTON = 32;
 constexpr int REGALO_SEPARACION_BOTONES = 40;
 constexpr std::uint8_t ALPHA_FONDO_REGALO = 200;
+
+// Cheats
+constexpr char PREFIJO_CHEAT_CHAT = '#';
+constexpr const char* CMD_CHEAT_AGREGAR = "agregar";
+constexpr const char* CMD_CHEAT_QUITAR = "quitar";
+constexpr const char* CMD_CHEAT_COMPLETAR = "completar";
+constexpr const char* CMD_CHEAT_CUIDAR = "cuidar";
+constexpr const char* CHEAT_ORO = "oro";
+constexpr const char* CHEAT_VIDA = "vida";
+constexpr const char* CHEAT_ENERGIA = "energia";
+constexpr const char* CHEAT_ENERGIA_CON_TILDE = "energía";
+constexpr const char* CHEAT_PELEA = "pelea";
+constexpr const char* CHEAT_MINERALES = "minerales";
+constexpr const char* CHEAT_CULTIVOS = "cultivos";
+constexpr const char* CHEAT_ANIMALES = "animales";
+constexpr const char* CHEAT_NIVEL = "nivel";
+constexpr const char* EMISOR_CHEAT = "Cheat";
+constexpr const char* MSG_USO_CHEAT =
+    "Uso: #agregar|#quitar <oro|vida|energia> <cantidad>, #completar "
+    "<pelea|minerales|cultivos|animales|nivel>, #cuidar <cultivos|animales>";
+constexpr const char* MSG_CHEAT_DESCONOCIDO = "Cheat desconocido. Probá con #agregar, #quitar, #completar o #cuidar";
+constexpr const char* MSG_CHEAT_SOLO_ADMIN = "Solo el administrador de la partida puede usar cheats.";
+constexpr const char* MSG_CHEAT_APLICADO = "Cheat aplicado.";
+constexpr const char* MSG_CHEAT_CENTRO_NO_IMPLEMENTADO = "El centro comunitario todavía no está implementado, no hay set para completar.";
+constexpr const char* MSG_CHEAT_SIN_NIVEL = "Tenés que estar en la mazmorra y no en su último nivel para pasar de nivel.";
+constexpr const char* MSG_CHEAT_FUERA_DE_GRANJA = "Tenés que estar en tu granja para usar este cheat.";
 
 #endif

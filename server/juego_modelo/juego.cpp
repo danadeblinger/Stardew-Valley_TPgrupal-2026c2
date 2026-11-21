@@ -739,3 +739,105 @@ std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uin
     }
     return std::nullopt;
 }
+
+void Juego::responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const {
+    resultado.a_jugador(jugador.get_id(), MensajeChat{tipo, EMISOR_CHEAT, texto});
+}
+
+ResultadoAccionCliente Juego::aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+    if (jugador == nullptr) {
+        return resultado;
+    }
+    switch (cheat.accion) {
+        case AccionCheat::AGREGAR:
+        case AccionCheat::QUITAR:
+            cheat_modificar_recurso(*jugador, cheat, resultado);
+            break;
+        case AccionCheat::COMPLETAR:
+            cheat_completar(*jugador, cheat.objetivo, resultado);
+            break;
+        case AccionCheat::CUIDAR:
+            cheat_cuidar(*jugador, cheat.objetivo, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Cheat desconocido");
+    }
+    return resultado;
+}
+
+void Juego::cheat_modificar_recurso(Jugador& jugador, const CheatMensaje& cheat, ResultadoAccionCliente& resultado) {
+    const bool es_agregado = (cheat.accion == AccionCheat::AGREGAR);
+    switch (cheat.objetivo) {
+        case ObjetivoCheat::ORO:
+            if (es_agregado) {
+                jugador.agregar_oro(cheat.cantidad);
+            } else {
+                jugador.quitar_oro(cheat.cantidad);
+            }
+            break;
+        case ObjetivoCheat::VIDA:
+            if (es_agregado) {
+                jugador.agregar_vida(cheat.cantidad);
+            } else {
+                jugador.quitar_vida(cheat.cantidad);
+            }
+            break;
+        case ObjetivoCheat::ENERGIA:
+            if (es_agregado) {
+                jugador.agregar_energia(cheat.cantidad);
+            } else {
+                jugador.quitar_energia(cheat.cantidad);
+            }
+            break;
+        default:
+            throw std::invalid_argument("Recurso invalido para el cheat");
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado) {
+    switch (objetivo) {
+        case ObjetivoCheat::NIVEL_MAZMORRA:
+            cheat_pasar_de_nivel(jugador, resultado);
+            break;
+        case ObjetivoCheat::SET_PELEA:
+        case ObjetivoCheat::SET_MINERALES:
+        case ObjetivoCheat::SET_CULTIVOS:
+        case ObjetivoCheat::SET_ANIMALES:
+            // COMPLETAR CUANDO EXISTA EL SET COMUNITARIO
+            responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_CENTRO_NO_IMPLEMENTADO, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Objetivo invalido para el cheat completar");
+    }
+}
+
+void Juego::cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr || !mundo->pasar_de_nivel()) {
+        responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_SIN_NIVEL, resultado);
+        return;
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado) {
+    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    if (mundo == nullptr || !mundo->get_mapa().es_granja()) {
+        responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_FUERA_DE_GRANJA, resultado);
+        return;
+    }
+    switch (objetivo) {
+        case ObjetivoCheat::GRANJA_CULTIVOS:
+            mundo->cuidar_todos(TipoInteractuable::CULTIVO, jugador, resultado);
+            break;
+        case ObjetivoCheat::GRANJA_ANIMALES:
+            mundo->cuidar_todos(TipoInteractuable::ANIMAL, jugador, resultado);
+            break;
+        default:
+            throw std::invalid_argument("Objetivo invalido para el cheat cuidar");
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}

@@ -51,6 +51,7 @@ public:
     bool necesita_riego() const;
     bool esta_listo() const;
     bool responde_a_herramienta(TipoObjeto herramienta) const override;
+    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     EstadoObjeto get_estado() const override;
 };
 

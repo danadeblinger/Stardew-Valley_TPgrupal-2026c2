@@ -4,6 +4,91 @@
 
 #include "common/common_constantes.h"
 
+ParserChat::ParserChat():
+    acciones_cheat{
+        {CMD_CHEAT_AGREGAR, AccionCheat::AGREGAR},
+        {CMD_CHEAT_QUITAR, AccionCheat::QUITAR},
+        {CMD_CHEAT_COMPLETAR, AccionCheat::COMPLETAR},
+        {CMD_CHEAT_CUIDAR, AccionCheat::CUIDAR}},
+    
+    recursos_cheat{
+        {CHEAT_ORO, ObjetivoCheat::ORO},
+        {CHEAT_VIDA, ObjetivoCheat::VIDA},
+        {CHEAT_ENERGIA, ObjetivoCheat::ENERGIA},
+        {CHEAT_ENERGIA_CON_TILDE, ObjetivoCheat::ENERGIA}},
+    
+    objetivos_cheat{
+        {AccionCheat::AGREGAR, recursos_cheat},
+        {AccionCheat::QUITAR, recursos_cheat},
+        {AccionCheat::COMPLETAR,
+            {{CHEAT_PELEA, ObjetivoCheat::SET_PELEA},
+            {CHEAT_MINERALES, ObjetivoCheat::SET_MINERALES},
+            {CHEAT_CULTIVOS, ObjetivoCheat::SET_CULTIVOS},
+            {CHEAT_ANIMALES, ObjetivoCheat::SET_ANIMALES},
+            {CHEAT_NIVEL, ObjetivoCheat::NIVEL_MAZMORRA}}},
+        {AccionCheat::CUIDAR,
+            {{CHEAT_CULTIVOS, ObjetivoCheat::GRANJA_CULTIVOS},
+            {CHEAT_ANIMALES, ObjetivoCheat::GRANJA_ANIMALES}}}} {}
+
+bool ParserChat::necesita_cantidad(AccionCheat accion) const {
+    return accion == AccionCheat::AGREGAR || accion == AccionCheat::QUITAR;
+}
+
+// Se lee como int64 para rechazar negativos y ceros
+std::optional<std::uint32_t> ParserChat::leer_cantidad(std::istringstream& palabras) const {
+    std::string texto;
+
+    if (!(palabras >> texto)) {
+        return std::nullopt;
+    }
+    
+    std::istringstream numero(texto);
+    std::int64_t valor = 0;
+    
+    if (!(numero >> valor) || !numero.eof() || valor <= 0 ||
+        valor > std::numeric_limits<std::uint32_t>::max()) {
+        return std::nullopt;
+    }
+    
+    return static_cast<std::uint32_t>(valor);
+}
+
+ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::istringstream& palabras) const {
+    ResultadoParseoChat resultado;
+
+    const auto accion = acciones_cheat.find(nombre);
+    if (accion == acciones_cheat.end()) {
+        resultado.error = MSG_CHEAT_DESCONOCIDO;
+        return resultado;
+    }
+
+    std::string nombre_objetivo;
+    palabras >> nombre_objetivo;
+    const std::map<std::string, ObjetivoCheat>& objetivos = objetivos_cheat.at(accion->second);
+    const auto objetivo = objetivos.find(nombre_objetivo);
+
+    if (objetivo == objetivos.end()) {
+        resultado.error = MSG_USO_CHEAT;
+        return resultado;
+    }
+
+    CheatMensaje cheat;
+    cheat.accion = accion->second;
+    cheat.objetivo = objetivo->second;
+
+    if (necesita_cantidad(cheat.accion)) {
+        const std::optional<std::uint32_t> cantidad = leer_cantidad(palabras);
+        if (!cantidad) {
+            resultado.error = MSG_USO_CHEAT;
+            return resultado;
+        }
+        cheat.cantidad = *cantidad;
+    }
+
+    resultado.accion = cheat;
+    return resultado;
+}
+
 ResultadoParseoChat ParserChat::parsear(const std::string& linea) const {
     std::istringstream palabras(linea);
     std::string primera;
@@ -18,6 +103,10 @@ ResultadoParseoChat ParserChat::parsear(const std::string& linea) const {
 
     if (primera.front() == PREFIJO_CHAT_PRIVADO) {
         return parsear_privado(primera.substr(1), palabras);
+    }
+
+    if (primera.front() == PREFIJO_CHEAT_CHAT) {
+        return parsear_cheat(primera.substr(1), palabras);
     }
 
     return parsear_publico(primera, palabras);

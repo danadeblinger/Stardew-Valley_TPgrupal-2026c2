@@ -1041,3 +1041,20 @@ void MundoMapa::registrar_portal(const Portal& portal, const Jugador& jugador) {
         subir_nivel_pendiente = true;
     }
 }
+
+// cheat
+bool MundoMapa::pasar_de_nivel() {
+    if (!mapa.es_caverna() || nivel_actual >= NIVELES_CAVERNA) {
+        return false;
+    }
+    subir_nivel_pendiente = true;
+    return true;
+}
+
+void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        if (interactuable->get_tipo() == tipo) {
+            interactuable->cuidar(jugador, resultado);
+        }
+    }
+}
