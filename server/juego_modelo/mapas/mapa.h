@@ -12,7 +12,7 @@
 #include "server/juego_modelo/mapas/tile.h"
 #include "server/juego_modelo/mapas/spawns.h"
 
-enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANA };
+enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANA, INTERIOR_PUEBLO_CASA };
 
 class Mapa {
 private:
