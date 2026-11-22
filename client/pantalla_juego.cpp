@@ -174,6 +174,7 @@ void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
 }
 
 void PantallaJuego::mostrar_regalo(const RegaloRecibidoMensaje& regalo) {
+    audio.reproducir(EfectoSonido::RECIBIR_REGALO);
     const auto it = nombres_jugadores.find(regalo.id_origen);
     const std::string nombre = (it != nombres_jugadores.end()) ? it->second : NOMBRE_JUGADOR_DESCONOCIDO;
     panel_regalo.mostrar(regalo, nombre);
@@ -192,6 +193,9 @@ void PantallaJuego::mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& m
 }
 
 void PantallaJuego::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado) {
+    if (resultado.aceptado) {
+        audio.reproducir(EfectoSonido::REGALAR);
+    }
     const std::string texto =
         resultado.nombre_destinatario +
         (resultado.aceptado ? MSG_REGALO_ACEPTADO : MSG_REGALO_RECHAZADO);
@@ -202,6 +206,7 @@ void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
     teclas.reiniciar(); 
     panel_fin_dia.mostrar(motivo);
+    audio.pausar_musica();
     audio.reproducir(EfectoSonido::FIN_DIA);
 }
 
@@ -209,6 +214,8 @@ void PantallaJuego::actualizar_dia(std::uint32_t dia) {
     if (dia_actual != 0 && dia > dia_actual) {
         fin_de_dia = false;
         panel_fin_dia.ocultar();
+        audio.detener_fin_dia();
+        audio.reanudar_musica();
     }
 
     dia_actual = dia;
@@ -335,8 +342,9 @@ void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {
 }
 
 void PantallaJuego::seleccionar_slot(int slot) {
-    if (slot >= 0 && slot < INVENTARIO_JUGADOR_CAPACIDAD) {
+    if (slot >= 0 && slot < INVENTARIO_JUGADOR_CAPACIDAD && slot_seleccionado != slot) {
         slot_seleccionado = slot;
+        audio.reproducir(EfectoSonido::CAMBIAR_ITEM_INVENTARIO);
     }
 }
 

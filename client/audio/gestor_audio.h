@@ -13,7 +13,26 @@
 #include "common/common_dtos.h"
 
 enum class EfectoSonido : std::uint8_t {
-    PASOS, ATACAR, DISPARAR, PICAR, REGAR, CAVAR, REVIVIR, RECIBIR_GOLPE, MORIR, FIN_DIA, VICTORIA
+    PASOS,
+    ATACAR,
+    PICAR,
+    REGAR,
+    CAVAR,
+    RECIBIR_GOLPE_CALAVERA,
+    RECIBIR_GOLPE_ENEMIGO,
+    MORIR,
+    FIN_DIA,
+    VICTORIA,
+    ABRIR_COFRE,
+    ABRIR_DIALOGO_TEXTO,
+    CERRAR_DIALOGO_TEXTO,
+    CAMBIAR_ITEM_INVENTARIO,
+    COMPLETAR_UN_SET,
+    COMPRAR,
+    VENDER,
+    RECIBIR_REGALO,
+    REGALAR,
+    MUERTE_ESQUELETO
 };
 
 enum class Musica : std::uint8_t { GRANJA, PUEBLO, CAVERNA };
@@ -29,6 +48,7 @@ private:
 
     int volumen_musica;
     int volumen_efectos;
+    int canal_fin_dia = -1;
     
     void abrir_mixer();
     void cargar_efecto(EfectoSonido efecto, const char* ruta);
@@ -50,6 +70,11 @@ public:
     void set_volumen_musica(int porcentaje);
     void set_volumen_efectos(int porcentaje);
     
+    void pausar_musica();
+    void reanudar_musica();
+
+    void detener_fin_dia();
+
     int get_volumen_musica() const;
     int get_volumen_efectos() const;
 };

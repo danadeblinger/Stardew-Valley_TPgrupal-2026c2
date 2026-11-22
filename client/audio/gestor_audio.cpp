@@ -14,18 +14,29 @@ GestorAudio::GestorAudio(): volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efec
         return;
     }
 
+    cargar_pista(Musica::GRANJA, RUTA_MUSICA_GRANJA);
+    cargar_pista(Musica::PUEBLO, RUTA_MUSICA_PUEBLO);
+    cargar_pista(Musica::CAVERNA, RUTA_MUSICA_CAVERNA);
     cargar_efecto(EfectoSonido::PASOS, RUTA_SFX_PASOS);
     cargar_efecto(EfectoSonido::ATACAR, RUTA_SFX_ATACAR);
     cargar_efecto(EfectoSonido::PICAR, RUTA_SFX_PICAR);
     cargar_efecto(EfectoSonido::REGAR, RUTA_SFX_REGAR);
     cargar_efecto(EfectoSonido::CAVAR, RUTA_SFX_CAVAR);
-    cargar_efecto(EfectoSonido::RECIBIR_GOLPE, RUTA_SFX_RECIBIR_GOLPE);
+    cargar_efecto(EfectoSonido::RECIBIR_GOLPE_CALAVERA, RUTA_SFX_RECIBIR_GOLPE_CALAVERA);
+    cargar_efecto(EfectoSonido::RECIBIR_GOLPE_ENEMIGO, RUTA_SFX_RECIBIR_GOLPE_ENEMIGO);
     cargar_efecto(EfectoSonido::MORIR, RUTA_SFX_MORIR);
     cargar_efecto(EfectoSonido::FIN_DIA, RUTA_SFX_FIN_DIA);
     cargar_efecto(EfectoSonido::VICTORIA, RUTA_SFX_VICTORIA);
-    cargar_pista(Musica::GRANJA, RUTA_MUSICA_GRANJA);
-    cargar_pista(Musica::PUEBLO, RUTA_MUSICA_PUEBLO);
-    cargar_pista(Musica::CAVERNA, RUTA_MUSICA_CAVERNA);
+    cargar_efecto(EfectoSonido::ABRIR_COFRE, RUTA_SFX_ABRIR_COFRE);
+    cargar_efecto(EfectoSonido::ABRIR_DIALOGO_TEXTO, RUTA_SFX_ABRIR_DIALOGO_TEXTO);
+    cargar_efecto(EfectoSonido::CERRAR_DIALOGO_TEXTO, RUTA_SFX_CERRAR_DIALOGO_TEXTO);
+    cargar_efecto(EfectoSonido::CAMBIAR_ITEM_INVENTARIO, RUTA_SFX_CAMBIAR_ITEM_INVENTARIO);
+    cargar_efecto(EfectoSonido::COMPLETAR_UN_SET, RUTA_SFX_COMPLETAR_UN_SET);
+    cargar_efecto(EfectoSonido::COMPRAR, RUTA_SFX_COMPRAR);
+    cargar_efecto(EfectoSonido::VENDER, RUTA_SFX_VENDER);
+    cargar_efecto(EfectoSonido::RECIBIR_REGALO, RUTA_SFX_RECIBIR_REGALO);
+    cargar_efecto(EfectoSonido::REGALAR, RUTA_SFX_REGALAR);
+    cargar_efecto(EfectoSonido::MUERTE_ESQUELETO, RUTA_SFX_MUERTE_ESQUELETO);
 
     musica_de_mapa = {
         {NOMBRE_MAPA_GRANJA, Musica::GRANJA},
@@ -75,21 +86,26 @@ void GestorAudio::aplicar_volumenes() {
 
 EfectoSonido GestorAudio::efecto_de_accion(AccionAnimada accion) const {
     switch (accion) {
-        case AccionAnimada::ATACAR: 
+        case AccionAnimada::ATACAR:
             return EfectoSonido::ATACAR;
-        case AccionAnimada::DISPARAR: 
-            return EfectoSonido::DISPARAR;
-        case AccionAnimada::PICAR: 
+
+        case AccionAnimada::PICAR:
             return EfectoSonido::PICAR;
-        case AccionAnimada::REGAR: 
+
+        case AccionAnimada::REGAR:
             return EfectoSonido::REGAR;
-        case AccionAnimada::CAVAR: 
+
+        case AccionAnimada::CAVAR:
             return EfectoSonido::CAVAR;
-        case AccionAnimada::RECIBIR_GOLPE: 
-            return EfectoSonido::RECIBIR_GOLPE;
-        case AccionAnimada::MORIR: 
+
+        case AccionAnimada::RECIBIR_GOLPE:
+            return EfectoSonido::RECIBIR_GOLPE_ENEMIGO;
+
+        case AccionAnimada::MORIR:
             return EfectoSonido::MORIR;
-        default: throw std::invalid_argument("Accion sin efecto de sonido");
+
+        default:
+            throw std::invalid_argument("Accion sin efecto de sonido");
     }
 }
 
@@ -104,7 +120,12 @@ void GestorAudio::reproducir(EfectoSonido efecto) {
         return;  // el archivo no se pudo cargar
     }
     try {
-        mixer->PlayChannel(CANAL_CUALQUIERA, it->second, SIN_REPETICIONES);
+        int canal = mixer->PlayChannel(CANAL_CUALQUIERA, it->second, SIN_REPETICIONES);
+
+        if (efecto == EfectoSonido::FIN_DIA) {
+            canal_fin_dia = canal;
+        }
+        
     } catch (const std::exception&) {
     }
 }
@@ -149,6 +170,27 @@ void GestorAudio::set_volumen_efectos(int porcentaje) {
     if (mixer) {
         mixer->SetVolume(CANAL_CUALQUIERA, a_volumen_mixer(volumen_efectos));
     }
+}
+
+void GestorAudio::pausar_musica() {
+    if (mixer) {
+        mixer->PauseMusic();
+    }
+}
+
+void GestorAudio::reanudar_musica() {
+    if (mixer) {
+        mixer->ResumeMusic();
+    }
+}
+
+void GestorAudio::detener_fin_dia() {
+    if (!mixer || canal_fin_dia == -1) {
+        return;
+    }
+
+    mixer->HaltChannel(canal_fin_dia);
+    canal_fin_dia = -1;
 }
 
 int GestorAudio::get_volumen_musica() const { return volumen_musica; }
