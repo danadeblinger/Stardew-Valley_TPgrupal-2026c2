@@ -66,6 +66,9 @@ enum class TipoObjeto : std::uint8_t {
     ROCA_LAPISLAZULI = 0x71,
     ROCA_PLATA = 0x72,
     ROCA_ORO = 0x73,
+
+    MUEBLE_SET = 0x80,
+
 };
 
 
@@ -111,6 +114,8 @@ enum class AccionAnimada : uint8_t {
 enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LISTA };
 
 enum class TipoLlama : uint8_t { AZUL, VERDE };
+
+enum class IdSet : uint8_t { CULTIVOS, METALES, ANIMALES, PELEA, DINERO };
 
 enum class AccionCheat : uint8_t { AGREGAR, QUITAR, COMPLETAR, CUIDAR };
 
@@ -590,5 +595,68 @@ constexpr std::uint32_t CANTIDAD_MAXIMA_CHAT = 1000000000;
 constexpr const char* MSG_CANTIDAD_INVALIDA = "La cantidad tiene que ser un número entero mayor que cero.";
 constexpr const char* MSG_CANTIDAD_MAXIMA = "La cantidad máxima permitida es ";
 constexpr const char* MSG_CHEAT_CANTIDAD = "La cantidad del cheat debe estar entre 1 y ";
+
+// Centro comunitario
+constexpr std::size_t CANTIDAD_SETS = 5;
+constexpr std::uint32_t INICIO_ID_MUEBLE_SET = 80000;
+constexpr std::uint32_t DIVISOR_PORCENTAJE = 100;
+constexpr std::uint32_t PORCENTAJE_PRECIO_NORMAL = 100;
+constexpr std::uint32_t PORCENTAJE_DESCUENTO_MERCADO = 50;
+constexpr std::uint32_t PORCENTAJE_VENTA_DOBLE = 200;
+constexpr std::uint32_t PORCENTAJE_MEJORA_PELEA = 25;
+
+// Requisitos de cada set
+constexpr std::uint32_t SET_CULTIVO_REQUERIDO = 3;
+constexpr std::uint32_t SET_CARBON_REQUERIDO = 10;
+constexpr std::uint32_t SET_LAPISLAZULI_REQUERIDO = 7;
+constexpr std::uint32_t SET_PLATA_REQUERIDA = 5;
+constexpr std::uint32_t SET_ORO_REQUERIDO = 3;
+constexpr std::uint32_t SET_LECHE_REQUERIDA = 5;
+constexpr std::uint32_t SET_HUEVOS_REQUERIDOS = 10;
+constexpr std::uint32_t SET_MONEDAS_REQUERIDAS = 10000;
+constexpr std::uint32_t PELEA_ESQUELETOS_REQUERIDOS = 3;
+constexpr std::uint32_t PELEA_VAMPIROS_REQUERIDOS = 2;
+constexpr std::uint32_t PELEA_ORCOS_REQUERIDOS = 4;
+constexpr std::uint32_t PELEA_CALAVERAS_REQUERIDAS = 1;
+
+// Premios
+constexpr std::uint32_t PREMIO_METALES_ORO = 500;
+constexpr std::uint8_t PREMIO_SEMILLAS_POR_TIPO = 5;
+constexpr std::uint8_t PREMIO_VACAS = 1;
+constexpr std::uint8_t PREMIO_GALLINAS = 2;
+
+// Textos
+constexpr const char* NOMBRE_SET_CULTIVOS = "Set de cultivos";
+constexpr const char* NOMBRE_SET_METALES = "Set de metales";
+constexpr const char* NOMBRE_SET_ANIMALES = "Set de productos animales";
+constexpr const char* NOMBRE_SET_PELEA = "Set de pelea";
+constexpr const char* NOMBRE_SET_DINERO = "Set de dinero";
+constexpr const char* REQ_PELEA_ESQUELETOS = "Esqueletos derrotados en salas consecutivas";
+constexpr const char* REQ_PELEA_VAMPIROS = "Vampiros derrotados de la misma pareja";
+constexpr const char* REQ_PELEA_ORCOS = "Orcos derrotados del mismo grupo";
+constexpr const char* REQ_PELEA_CALAVERAS = "Calaveras sobrevividas sin recibir daño";
+constexpr const char* REQ_MONEDAS = "Monedas de oro";
+constexpr const char* SUFIJO_CALIDAD_ALTA = " (increible o perfecta)";
+constexpr const char* SUFIJO_SET_COMPLETO = " (COMPLETADO)";
+constexpr const char* NOMBRE_ITEM_MONEDAS = "monedas";
+constexpr const char* EMISOR_CENTRO = "Centro Comunitario";
+constexpr const char* MSG_MUEBLE_SET = "Mueble del Centro Comunitario. Comandos: /consultar_set, /agregar <item> <cantidad>";
+constexpr const char* MSG_SET_SIN_MUEBLE = "Primero hacé click en un mueble del Centro Comunitario.";
+constexpr const char* MSG_SET_LEJOS = "Estás muy lejos del mueble. Acercate y hacele click.";
+constexpr const char* MSG_SET_YA_COMPLETO = "Este set ya está completo.";
+constexpr const char* MSG_SET_SE_COMPLETA_PELEANDO = "Este set se completa peleando, no se dona.";
+constexpr const char* MSG_SET_NO_SIRVE = "No tenés eso, no sirve para este set o ya está completo ese requisito.";
+constexpr const char* MSG_SET_DONO = " donó ";
+constexpr const char* MSG_SET_COMPLETADO = "Set completado! Todos reciben su premio: ";
+constexpr const char* MSG_USO_AGREGAR_SET = "Uso: /agregar <item> <cantidad> (por ej /agregar papa 3 o /agregar monedas 500)";
+constexpr const char* CMD_AGREGAR_SET = "agregar";
+constexpr const char* CMD_CONSULTAR_SET = "consultar_set";
+
+// Nombres de los sets en los archivos de mapa (.toml)
+constexpr const char* ARCHIVO_SET_CULTIVOS = "cultivos";
+constexpr const char* ARCHIVO_SET_METALES = "metales";
+constexpr const char* ARCHIVO_SET_ANIMALES = "animales";
+constexpr const char* ARCHIVO_SET_PELEA = "pelea";
+constexpr const char* ARCHIVO_SET_DINERO = "dinero";
 
 #endif

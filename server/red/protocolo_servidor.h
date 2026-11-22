@@ -40,6 +40,7 @@ private:
     void enviar(const NotificacionMensaje& mensaje);
     void enviar(const FinDiaMensaje& mensaje);
     void enviar(const CodigoMultiplayerMensaje& mensaje);
+    void enviar(const JuegoCompletadoMensaje& mensaje);
 
     // Recibir acciones de juego
     AccionCliente recibir_cuerpo_accion(OpcodeCS opcode);
@@ -54,6 +55,7 @@ private:
     AccionCliente recibir_comprar();
     AccionCliente recibir_vender();
     AccionCliente recibir_cheat();
+    AccionCliente recibir_agregar_al_set();
 
 public:
     explicit ProtocoloServidor(Socket&& socket);

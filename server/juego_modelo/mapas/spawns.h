@@ -35,6 +35,11 @@ struct SpawnMineral {
     Posicion posicion;
 };
 
+struct SpawnSetComunitario {
+    IdSet id_set;
+    Hitbox zona;
+};
+
 struct Portal {
     Hitbox zona;
     std::string mapa_destino;

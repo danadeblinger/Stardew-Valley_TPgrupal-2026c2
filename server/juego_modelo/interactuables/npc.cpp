@@ -50,7 +50,7 @@ void Npc::consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado
     decir(jugador, mensaje_catalogo, resultado);
 }
 
-void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
+void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
     ResultadoAccionCliente& resultado) {
     
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
@@ -61,7 +61,8 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
     }
     
     const InfoObjeto& info = registro[*objeto];
-    const uint32_t precio_total = static_cast<uint32_t>(info.precio_compra) * cantidad;
+    const uint32_t precio_total = static_cast<uint32_t>(info.precio_compra) * cantidad *
+        mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
     
     if (!jugador.tiene_lugar_para_objeto(*objeto, Calidad::BASE, cantidad)) {
         decir(jugador, "No tenés lugar en el inventario para eso.", resultado);
@@ -81,7 +82,7 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
         std::to_string(precio_total) + " monedas.", resultado);
 }
 
-void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
+void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
     ResultadoAccionCliente& resultado) {
     
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
@@ -103,7 +104,7 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
         return;
     }
 
-    const uint32_t ganancia = retirar_y_cobrar(jugador, *objeto, cantidad);
+    const uint32_t ganancia = retirar_y_cobrar(jugador, *objeto, cantidad, mercado);
     jugador.agregar_oro(ganancia);
     resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     decir(jugador,
@@ -126,13 +127,15 @@ uint32_t Npc::contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) co
 }
 
 // calcula el precio teniendo en cuenta la calidad
-uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad) const {
-    const float precio = registro[objeto].precio_venta * registro.get_multiplicador_calidad(calidad);
+uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const {
+    const float precio = registro[objeto].precio_venta * registro.get_multiplicador_calidad(calidad) *
+        static_cast<float>(mercado.porcentaje_venta) /
+        static_cast<float>(DIVISOR_PORCENTAJE);
     return static_cast<uint32_t>(std::lround(precio));
 }
 
 // Saca la cant pedida de los casilleros que tengan el objeto y suma lo que vale cada uno
-uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad) const {
+uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad, const Mercado& mercado) const {
     uint32_t ganancia = 0;
     uint8_t restante = cantidad;
     
@@ -146,7 +149,7 @@ uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cant
         const uint8_t a_vender = std::min(restante, casillero->cantidad);
         
         jugador.retirar_objeto(i, a_vender);
-        ganancia += precio_de_venta(objeto, casillero->calidad) * a_vender;
+        ganancia += precio_de_venta(objeto, casillero->calidad, mercado) * a_vender;
         restante -= a_vender;
     }
     

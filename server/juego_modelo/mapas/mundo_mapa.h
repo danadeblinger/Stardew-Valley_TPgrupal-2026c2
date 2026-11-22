@@ -78,6 +78,7 @@ private:
     std::string nombre;
     uint32_t id_animal;
     uint32_t id_mineral;
+    uint32_t id_mueble_set;
     uint32_t nivel_actual;
     bool habia_jugadores;
     bool subir_nivel_pendiente;
@@ -167,6 +168,8 @@ private:
     bool hay_jugadores_en_mapa(const Jugadores& jugadores) const;
     
     void notificar_sangre(const Jugadores& jugadores);
+
+    void crear_mueble_set(const SpawnSetComunitario& spawn);
 
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);

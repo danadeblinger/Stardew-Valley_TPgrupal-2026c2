@@ -161,13 +161,33 @@ ResultadoParseoChat ParserChat::parsear_comando(const std::string& nombre,
     if (nombre == CMD_COMPRAR || nombre == CMD_VENDER) {
         return parsear_compra_o_venta(nombre == CMD_COMPRAR, palabras);
     }
-
+    if (nombre == CMD_AGREGAR_SET) {
+        return parsear_agregar_set(palabras);
+    }
     ResultadoParseoChat resultado;
 
     if (nombre == CMD_CONSULTAR_CATALOGO) {
         resultado.accion = ConsultarCatalogoMensaje{};
+    } else if (nombre == CMD_CONSULTAR_SET) {
+        resultado.accion = ConsultarSetMensaje{};
     } else {
         resultado.error = MSG_COMANDO_DESCONOCIDO;
+    }
+    return resultado;
+}
+
+ResultadoParseoChat ParserChat::parsear_agregar_set(std::istringstream& palabras) const {
+    ResultadoParseoChat resultado;
+    std::string item;
+    if (!(palabras >> item)) {
+        resultado.error = MSG_USO_AGREGAR_SET;
+        return resultado;
+    }
+    try {
+        const std::uint32_t cantidad = leer_cantidad(palabras);
+        resultado.accion = AgregarASetMensaje{item, static_cast<std::uint16_t>(cantidad)};
+    } catch (const std::invalid_argument& error) {
+        resultado.error = error.what();
     }
     return resultado;
 }

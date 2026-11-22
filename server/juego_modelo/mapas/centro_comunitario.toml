@@ -75,3 +75,31 @@ alto = 1
 destino = "pueblo"
 destino_x = 34
 destino_y = 26
+
+[[set_comunitario]]
+set = "cultivos"
+x = 64
+y = 25
+ancho = 2
+alto = 1
+
+[[set_comunitario]]
+set = "metales"
+x = 62
+y = 25
+
+
+[[set_comunitario]]
+set = "animales"
+x = 66
+y = 25
+
+[[set_comunitario]]
+set = "pelea"
+x = 68
+y = 25
+
+[[set_comunitario]]
+set = "dinero"
+x = 70
+y = 25

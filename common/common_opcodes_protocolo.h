@@ -148,6 +148,14 @@ enum class OpcodeCS : std::uint8_t {
     // Devuelve: igual que COMPRAR
     VENDER = 0x62,
 
+    // Dona al set del mueble del centro comunitario con el que se hablo
+    // Se envía: AGREGAR_AL_SET | string item | uint16_t cantidad
+    // Devuelve: MENSAJE_CHAT con el resultado, INVENTARIO_ACTUALIZACION si dono algo
+    AGREGAR_AL_SET = 0x63,
+    
+    // Se envía: CONSULTAR_SET |
+    // Devuelve: MENSAJE_CHAT con el progreso del set
+    CONSULTAR_SET = 0x64,
 
     // Cheat del admin (el que creo la partida). Accion y objetivo viajan como enums de 1 byte.
     // Se envía: CHEAT | uint8_t accion | uint8_t objetivo | uint32_t cantidad

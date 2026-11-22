@@ -19,6 +19,7 @@
 #include "server/juego_modelo/interactuables/cofre_mazmorra.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/interactuables/mineral.h"
+#include "server/juego_modelo/interactuables/mueble_set.h"
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 
@@ -36,6 +37,7 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
         nombre(nombre_mundo_mapa),
         id_animal(INICIO_ID_ANIMAL),
         id_mineral(INICIO_ID_MINERAL),
+        id_mueble_set(INICIO_ID_MUEBLE_SET),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
         subir_nivel_pendiente(false) {
@@ -49,6 +51,10 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
     
     for (const SpawnNpc& spawn: mapa.get_spawns_npcs()) {
         crear_npc(spawn);
+    }
+    
+    for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
+        crear_mueble_set(spawn);
     }
 }
 
@@ -1057,4 +1063,10 @@ void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, Resultado
             interactuable->cuidar(jugador, resultado);
         }
     }
+}
+
+void MundoMapa::crear_mueble_set(const SpawnSetComunitario& spawn) {
+    interactuables.emplace(id_mueble_set,
+        std::make_unique<MuebleSet>(id_mueble_set, spawn.id_set, spawn.zona));
+    ++id_mueble_set;
 }
