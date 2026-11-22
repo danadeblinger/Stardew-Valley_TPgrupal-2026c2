@@ -1,0 +1,294 @@
+#include "gestor_persistencia.h"
+
+GestorPersistencia::GestorPersistencia(std::string directorio)
+    : directorio(std::move(directorio)), parser() {}
+
+std::filesystem::path GestorPersistencia::ruta_de(const std::string& nombre_partida) const {
+    return directorio / (nombre_partida + ".toml");
+}
+
+bool GestorPersistencia::existe_partida(const std::string& nombre_partida) const {
+    return std::filesystem::exists(ruta_de(nombre_partida));
+}
+
+toml::array GestorPersistencia::guardar_inventario(const InventarioDTO& inventario) const {
+    toml::array items;
+    for (const CasilleroDTO& casillero: inventario.casilleros) {
+        if (casillero.esta_vacio || casillero.objeto == TipoObjeto::NINGUNO ||
+            casillero.cantidad == 0) {
+            continue;
+        }
+        toml::table tabla;
+        parser.guardar_int64(tabla, "objeto", static_cast<std::int64_t>(casillero.objeto));
+        parser.guardar_int64(tabla, "cantidad", casillero.cantidad);
+        parser.guardar_int64(tabla, "calidad", static_cast<std::int64_t>(casillero.calidad));
+        items.push_back(std::move(tabla));
+    }
+    return items;
+}
+
+InventarioDTO GestorPersistencia::leer_inventario(const toml::table& tabla) const {
+    InventarioDTO inventario;
+    inventario.capacidad_maxima = parser.leer_uint8(tabla, "capacidad_maxima", 0);
+
+    for (const toml::table* item_tabla: parser.leer_tablas(tabla, "inventario")) {
+        CasilleroDTO casillero{};
+        casillero.objeto =
+                static_cast<TipoObjeto>(parser.leer_uint32(*item_tabla, "objeto", 0));
+        casillero.cantidad = parser.leer_uint8(*item_tabla, "cantidad", 0);
+        casillero.calidad =
+                static_cast<Calidad>(parser.leer_uint8(*item_tabla, "calidad", 0));
+        casillero.esta_vacio =(casillero.objeto == TipoObjeto::NINGUNO && casillero.cantidad == 0);
+
+        if (!casillero.esta_vacio) {
+            inventario.casilleros.push_back(casillero);
+        }
+    }
+    return inventario;
+}
+
+toml::table GestorPersistencia::guardar_jugador(const DataJugador& jugador) const {
+    toml::table tabla;
+    parser.guardar_string(tabla, "nombre", jugador.nombre);
+    parser.guardar_string(tabla, "mapa", jugador.mapa);
+    parser.guardar_float(tabla, "x", jugador.x);
+    parser.guardar_float(tabla, "y", jugador.y);
+    parser.guardar_int64(tabla, "oro", jugador.oro);
+    parser.guardar_int64(tabla, "vida", jugador.vida);
+    parser.guardar_int64(tabla, "energia", jugador.energia);
+    parser.guardar_int64(tabla, "capacidad_maxima", jugador.inventario.capacidad_maxima);
+    parser.guardar_array(tabla, "inventario", guardar_inventario(jugador.inventario));
+    return tabla;
+}
+
+DataJugador GestorPersistencia::leer_jugador(const toml::table& tabla) const {
+    DataJugador jugador;
+    jugador.nombre = parser.leer_string(tabla, "nombre", "");
+    jugador.mapa = parser.leer_string(tabla, "mapa", "");
+    jugador.x = parser.leer_float(tabla, "x", 0.0f);
+    jugador.y = parser.leer_float(tabla, "y", 0.0f);
+    jugador.oro = parser.leer_uint32(tabla, "oro", 0);
+    jugador.vida = parser.leer_uint16(tabla, "vida", 0);
+    jugador.energia = parser.leer_uint16(tabla, "energia", 0);
+    jugador.inventario = leer_inventario(tabla);
+    return jugador;
+}
+
+toml::table GestorPersistencia::guardar_tile_modificado(const DataTileModificado& tile) const {
+    toml::table tabla;
+    parser.guardar_int64(tabla, "x_tile", tile.x_tile);
+    parser.guardar_int64(tabla, "y_tile", tile.y_tile);
+    parser.guardar_int64(tabla, "id_suelo", tile.id_suelo);
+    parser.guardar_bool(tabla, "plantable", tile.plantable);
+    return tabla;
+}
+
+DataTileModificado GestorPersistencia::leer_tile_modificado(const toml::table& tabla) const {
+    DataTileModificado tile;
+    tile.x_tile = parser.leer_uint16(tabla, "x_tile", 0);
+    tile.y_tile = parser.leer_uint16(tabla, "y_tile", 0);
+    tile.id_suelo = parser.leer_uint32(tabla, "id_suelo", 0);
+    tile.plantable = parser.leer_bool(tabla, "plantable", false);
+    return tile;
+}
+
+toml::table GestorPersistencia::guardar_item_suelo(const DataItemSuelo& item) const {
+    toml::table tabla;
+    parser.guardar_int64(tabla, "tipo", static_cast<std::int64_t>(item.tipo));
+    parser.guardar_int64(tabla, "cantidad", item.cantidad);
+    parser.guardar_float(tabla, "x", item.x);
+    parser.guardar_float(tabla, "y", item.y);
+    return tabla;
+}
+
+DataItemSuelo GestorPersistencia::leer_item_suelo(const toml::table& tabla) const {
+    DataItemSuelo item;
+    item.tipo = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "tipo", 0));
+    item.cantidad = parser.leer_uint8(tabla, "cantidad", 0);
+    item.x = parser.leer_float(tabla, "x", 0.0f);
+    item.y = parser.leer_float(tabla, "y", 0.0f);
+    return item;
+}
+
+toml::table GestorPersistencia::guardar_cultivo(const DataCultivo& cultivo) const {
+    toml::table tabla;
+    parser.guardar_float(tabla, "x", cultivo.x);
+    parser.guardar_float(tabla, "y", cultivo.y);
+    parser.guardar_int64(tabla, "fruto", static_cast<std::int64_t>(cultivo.fruto));
+    parser.guardar_int64(tabla, "dias_crecimiento", cultivo.dias_crecimiento);
+    parser.guardar_int64(tabla, "dias_actuales", cultivo.dias_actuales);
+    parser.guardar_int64(tabla, "riegos_requeridos", cultivo.riegos_requeridos);
+    parser.guardar_int64(tabla, "riegos_hoy", cultivo.riegos_hoy);
+    parser.guardar_bool(tabla, "tolera_riego", cultivo.tolera_riego);
+    parser.guardar_bool(tabla, "recosechable", cultivo.recosechable);
+    parser.guardar_int64(tabla, "dias_recosecha", cultivo.dias_recosecha);
+    return tabla;
+}
+
+DataCultivo GestorPersistencia::leer_cultivo(const toml::table& tabla) const {
+    DataCultivo cultivo;
+    cultivo.x = parser.leer_float(tabla, "x", 0.0f);
+    cultivo.y = parser.leer_float(tabla, "y", 0.0f);
+    cultivo.fruto = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "fruto", 0));
+    cultivo.dias_crecimiento = parser.leer_uint32(tabla, "dias_crecimiento", 0);
+    cultivo.dias_actuales = parser.leer_uint32(tabla, "dias_actuales", 0);
+    cultivo.riegos_requeridos = parser.leer_uint32(tabla, "riegos_requeridos", 0);
+    cultivo.riegos_hoy = parser.leer_uint32(tabla, "riegos_hoy", 0);
+    cultivo.tolera_riego = parser.leer_bool(tabla, "tolera_riego", false);
+    cultivo.recosechable = parser.leer_bool(tabla, "recosechable", false);
+    cultivo.dias_recosecha = parser.leer_uint32(tabla, "dias_recosecha", 0);
+    return cultivo;
+}
+
+toml::table GestorPersistencia::guardar_animal(const DataAnimal& animal) const {
+    toml::table tabla;
+    parser.guardar_int64(tabla, "tipo", static_cast<std::int64_t>(animal.datos.tipo));
+    parser.guardar_float(tabla, "x", animal.datos.x);
+    parser.guardar_float(tabla, "y", animal.datos.y);
+    parser.guardar_int64(tabla, "dias_sin_producir", animal.dias_sin_producir);
+    parser.guardar_bool(tabla, "producto_listo", animal.producto_listo);
+    parser.guardar_bool(tabla, "aviso_pendiente", animal.aviso_pendiente);
+    return tabla;
+}
+
+DataAnimal GestorPersistencia::leer_animal(const toml::table& tabla) const {
+    DataAnimal animal;
+    animal.datos.tipo = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "tipo", 0));
+    animal.datos.x = parser.leer_float(tabla, "x", 0.0f);
+    animal.datos.y = parser.leer_float(tabla, "y", 0.0f);
+    animal.dias_sin_producir = parser.leer_uint32(tabla, "dias_sin_producir", 0);
+    animal.producto_listo = parser.leer_bool(tabla, "producto_listo", false);
+    animal.aviso_pendiente = parser.leer_bool(tabla, "aviso_pendiente", false);
+    return animal;
+}
+
+toml::table GestorPersistencia::guardar_cofre(const DataCofre& cofre) const {
+    toml::table tabla;
+    parser.guardar_float(tabla, "x", cofre.x);
+    parser.guardar_float(tabla, "y", cofre.y);
+    parser.guardar_string(tabla, "duenio", cofre.duenio);
+    parser.guardar_int64(tabla, "capacidad_maxima", cofre.inventario.capacidad_maxima);
+    parser.guardar_array(tabla, "inventario", guardar_inventario(cofre.inventario));
+    return tabla;
+}
+
+DataCofre GestorPersistencia::leer_cofre(const toml::table& tabla) const {
+    DataCofre cofre;
+    cofre.x = parser.leer_float(tabla, "x", 0.0f);
+    cofre.y = parser.leer_float(tabla, "y", 0.0f);
+    cofre.duenio = parser.leer_string(tabla, "duenio", "");
+    cofre.inventario = leer_inventario(tabla);
+    return cofre;
+}
+
+toml::table GestorPersistencia::guardar_mapa(const DataMapa& mapa) const {
+    toml::table tabla;
+    parser.guardar_string(tabla, "nombre", mapa.nombre);
+
+    toml::array tiles;
+    for (const auto& tile: mapa.tiles_modificados) {
+        tiles.push_back(guardar_tile_modificado(tile));
+    }
+    parser.guardar_array(tabla, "tiles_modificados", std::move(tiles));
+
+    toml::array items;
+    for (const auto& item: mapa.items_suelo) {
+        items.push_back(guardar_item_suelo(item));
+    }
+    parser.guardar_array(tabla, "items_suelo", std::move(items));
+
+    toml::array cultivos;
+    for (const auto& cultivo: mapa.cultivos) {
+        cultivos.push_back(guardar_cultivo(cultivo));
+    }
+    parser.guardar_array(tabla, "cultivos", std::move(cultivos));
+
+    toml::array animales;
+    for (const auto& animal: mapa.animales) {
+        animales.push_back(guardar_animal(animal));
+    }
+    parser.guardar_array(tabla, "animales", std::move(animales));
+
+    toml::array cofres;
+    for (const auto& cofre: mapa.cofres) {
+        cofres.push_back(guardar_cofre(cofre));
+    }
+    parser.guardar_array(tabla, "cofres", std::move(cofres));
+
+    return tabla;
+}
+
+DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
+    DataMapa mapa;
+    mapa.nombre = parser.leer_string(tabla, "nombre", "");
+
+    for (const toml::table* sub: parser.leer_tablas(tabla, "tiles_modificados")) {
+        mapa.tiles_modificados.push_back(leer_tile_modificado(*sub));
+    }
+    for (const toml::table* sub: parser.leer_tablas(tabla, "items_suelo")) {
+        mapa.items_suelo.push_back(leer_item_suelo(*sub));
+    }
+    for (const toml::table* sub: parser.leer_tablas(tabla, "cultivos")) {
+        mapa.cultivos.push_back(leer_cultivo(*sub));
+    }
+    for (const toml::table* sub: parser.leer_tablas(tabla, "animales")) {
+        mapa.animales.push_back(leer_animal(*sub));
+    }
+    for (const toml::table* sub: parser.leer_tablas(tabla, "cofres")) {
+        mapa.cofres.push_back(leer_cofre(*sub));
+    }
+
+    return mapa;
+}
+
+void GestorPersistencia::guardar_partida(const std::string& nombre_partida,
+                                           const DataPartida& datos) const {
+    toml::table tabla_principal;
+    parser.guardar_int64(tabla_principal, "dia_actual", datos.dia_actual);
+    parser.guardar_int64(tabla_principal, "max_jugadores", datos.max_jugadores);
+    if (datos.codigo.has_value()) {
+        parser.guardar_int64(tabla_principal, "codigo", datos.codigo.value());
+    }
+
+    toml::array jugadores;
+    for (const auto& jugador: datos.jugadores) {
+        jugadores.push_back(guardar_jugador(jugador));
+    }
+    parser.guardar_array(tabla_principal, "jugadores", std::move(jugadores));
+
+    toml::array mapas;
+    for (const auto& mapa: datos.mapas) {
+        mapas.push_back(guardar_mapa(mapa));
+    }
+    parser.guardar_array(tabla_principal, "mapas", std::move(mapas));
+
+    parser.guardar_archivo(ruta_de(nombre_partida).string(), tabla_principal);
+}
+
+std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string& nombre_partida) const {
+    const std::filesystem::path ruta = ruta_de(nombre_partida);
+    if (!std::filesystem::exists(ruta)) {
+        return std::nullopt;
+    }
+
+    const toml::table config = parser.parsear_archivo(ruta.string());
+
+    DataPartida datos;
+    datos.dia_actual = parser.leer_uint32(config, "dia_actual", 1);
+    datos.max_jugadores = parser.leer_uint8(config, "max_jugadores", 4);
+
+    if (config.contains("codigo")) {
+        datos.codigo = parser.leer_uint32(config, "codigo", 0);
+    } else {
+        datos.codigo = std::nullopt;
+    }
+
+    for (const toml::table* sub: parser.leer_tablas(config, "jugadores")) {
+        datos.jugadores.push_back(leer_jugador(*sub));
+    }
+    for (const toml::table* sub: parser.leer_tablas(config, "mapas")) {
+        datos.mapas.push_back(leer_mapa(*sub));
+    }
+
+    return datos;
+}
