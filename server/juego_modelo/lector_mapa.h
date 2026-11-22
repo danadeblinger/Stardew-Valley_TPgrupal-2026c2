@@ -22,7 +22,6 @@ private:
     ParserToml parser;
 
     Posicion leer_posicion_tiles(const toml::table& tabla) const;
-    std::vector<const toml::table*> leer_tablas(const toml::table& config,std::string_view clave) const;
 
     std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave,uint16_t ancho, uint16_t alto) const;
     

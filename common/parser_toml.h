@@ -11,8 +11,8 @@ class ParserToml {
 public:
     ParserToml();
 
+    // =========Lectura de archivos==============
     toml::table parsear_archivo(const std::string& ruta) const;
-    void guardar_archivo(const std::string& ruta, const toml::table& tabla) const;
 
     std::string leer_string(const toml::table& tabla, std::string_view clave, const std::string& valor_por_defecto) const;
     bool leer_bool(const toml::table& tabla, std::string_view clave, bool valor_por_defecto) const;
@@ -21,6 +21,9 @@ public:
     uint32_t leer_uint32(const toml::table& tabla, std::string_view clave, uint32_t valor_por_defecto) const;
     uint16_t leer_uint16(const toml::table& tabla, std::string_view clave, uint16_t valor_por_defecto) const;
     uint8_t leer_uint8(const toml::table& tabla, std::string_view clave, uint8_t valor_por_defecto) const;
+    std::vector<const toml::table*> leer_tablas(const toml::table& tabla,std::string_view clave) const;
+
+  
 };
 
 #endif  

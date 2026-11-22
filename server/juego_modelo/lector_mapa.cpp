@@ -1,6 +1,5 @@
 #include "lector_mapa.h"
 
-#include <filesystem>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -15,25 +14,9 @@ Posicion LectorMapa::leer_posicion_tiles(const toml::table& tabla) const {
     return Posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
 }
 
-std::vector<const toml::table*> LectorMapa::leer_tablas(const toml::table& config, std::string_view clave) const {
-    std::vector<const toml::table*> tablas;
-    const toml::array* lista = config[clave].as_array();
-    if (lista == nullptr) {
-        return tablas;
-    }
-
-    for (const toml::node& nodo: *lista) {
-        const toml::table* tabla = nodo.as_table();
-        if (tabla != nullptr) {
-            tablas.push_back(tabla);
-        }
-    }
-    return tablas;
-}
-
 std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) const {
     std::vector<Posicion> apariciones;
-    for (const toml::table* tabla: leer_tablas(config, "aparicion")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "aparicion")) {
         apariciones.push_back(leer_posicion_tiles(*tabla));
     }
     return apariciones;
@@ -41,7 +24,7 @@ std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) co
 
 std::vector<Portal> LectorMapa::leer_portales(const toml::table& config) const {
     std::vector<Portal> portales;
-    for (const toml::table* tabla: leer_tablas(config, "portal")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "portal")) {
         const Posicion pos_portal = leer_posicion_tiles(*tabla);
         const uint8_t ancho = parser.leer_uint8(*tabla, "ancho", 0);
         const uint8_t alto = parser.leer_uint8(*tabla, "alto", 0);
@@ -102,7 +85,7 @@ TipoObjeto LectorMapa::leer_tipo_npc(const std::string& nombre) const {
 
 std::vector<SpawnNpc> LectorMapa::leer_spawns_npcs(const toml::table& config) const {
     std::vector<SpawnNpc> spawns;
-    for (const toml::table* tabla: leer_tablas(config, "npc")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "npc")) {
         const std::string tipo = parser.leer_string(*tabla, "tipo", "");
         spawns.push_back(SpawnNpc{leer_tipo_npc(tipo), leer_posicion_tiles(*tabla)});
     }
@@ -111,7 +94,7 @@ std::vector<SpawnNpc> LectorMapa::leer_spawns_npcs(const toml::table& config) co
 
 std::vector<SpawnEnemigo> LectorMapa::leer_spawns_enemigos(const toml::table& config) const {
     std::vector<SpawnEnemigo> spawns;
-    for (const toml::table* tabla: leer_tablas(config, "enemigo")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "enemigo")) {
         const std::string tipo = parser.leer_string(*tabla, "tipo", "");
         const std::string llama = parser.leer_string(*tabla, "llama", "azul");
         const Posicion pos = leer_posicion_tiles(*tabla);
@@ -140,7 +123,7 @@ TipoObjeto LectorMapa::leer_tipo_trampa(const std::string& nombre) const {
 
 std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& config) const {
     std::vector<SpawnTrampa> spawns;
-    for (const toml::table* tabla: leer_tablas(config, "trampa")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "trampa")) {
         const std::string tipo = parser.leer_string(*tabla, "tipo", "");
         spawns.push_back(SpawnTrampa{leer_tipo_trampa(tipo), leer_posicion_tiles(*tabla)});
     }
@@ -149,7 +132,7 @@ std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& conf
 
 std::vector<SpawnCofre> LectorMapa::leer_spawns_cofres(const toml::table& config) const {
     std::vector<SpawnCofre> spawns;
-    for (const toml::table* tabla: leer_tablas(config, "cofre_oro")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "cofre_oro")) {
         spawns.push_back(SpawnCofre{leer_posicion_tiles(*tabla)});
     }
     return spawns;
@@ -173,7 +156,7 @@ TipoObjeto LectorMapa::leer_tipo_mineral(const std::string& nombre) const {
 
 std::vector<SpawnMineral> LectorMapa::leer_spawns_minerales(const toml::table& config) const {
     std::vector<SpawnMineral> spawns;
-    for (const toml::table* tabla: leer_tablas(config, "mineral")) {
+    for (const toml::table* tabla: parser.leer_tablas(config, "mineral")) {
         const std::string tipo = parser.leer_string(*tabla, "tipo", "");
         spawns.push_back(SpawnMineral{leer_tipo_mineral(tipo), leer_posicion_tiles(*tabla)});
     }
@@ -219,9 +202,7 @@ void LectorMapa::aplicar_info_suelo(Tile& tile, uint32_t id) const {
     tile.tile_al_cavar = info_suelo.al_cavar;
 }
 
-void LectorMapa::aplicar_colision_decoracion(std::vector<Tile>& tiles, uint16_t x, uint16_t y,
-                                             uint32_t id_decoracion, uint16_t ancho,
-                                             uint16_t alto) const {
+void LectorMapa::aplicar_colision_decoracion(std::vector<Tile>& tiles, uint16_t x, uint16_t y, uint32_t id_decoracion, uint16_t ancho,  uint16_t alto) const {
     if (id_decoracion == 0) {
         return;
     }

@@ -8,18 +8,6 @@ toml::table ParserToml::parsear_archivo(const std::string& ruta) const {
     return toml::parse_file(ruta);
 }
 
-void ParserToml::guardar_archivo(const std::string& ruta, const toml::table& tabla) const {
-    const std::filesystem::path ruta_fs(ruta);
-    if (ruta_fs.has_parent_path()) {
-        std::filesystem::create_directories(ruta_fs.parent_path());
-    }
-    std::ofstream archivo(ruta);
-    if (!archivo.is_open()) {
-        throw std::runtime_error("NError del servidor: No se pudo abrir el archivo para escribir " + ruta);
-    }
-    archivo << tabla;
-}
-
 std::string ParserToml::leer_string(const toml::table& tabla, std::string_view clave,
                                    const std::string& valor_por_defecto) const {
     return tabla[clave].value_or(valor_por_defecto);
@@ -57,3 +45,22 @@ uint16_t ParserToml::leer_uint16(const toml::table& tabla, std::string_view clav
 uint8_t ParserToml::leer_uint8(const toml::table& tabla, std::string_view clave,  uint8_t valor_por_defecto) const {
     return static_cast<uint8_t>(  tabla[clave].value_or(static_cast<int64_t>(valor_por_defecto)));
 }
+
+
+std::vector<const toml::table*> ParserToml::leer_tablas(const toml::table& config, std::string_view clave) const {
+    std::vector<const toml::table*> tablas;
+    const toml::array* lista = config[clave].as_array();
+    if (lista == nullptr) {
+        return tablas;
+    }
+
+    for (const toml::node& nodo: *lista) {
+        const toml::table* tabla = nodo.as_table();
+        if (tabla != nullptr) {
+            tablas.push_back(tabla);
+        }
+    }
+    return tablas;
+}
+
+
