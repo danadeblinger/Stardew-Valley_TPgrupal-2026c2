@@ -652,11 +652,23 @@ constexpr const char* MSG_USO_AGREGAR_SET = "Uso: /agregar <item> <cantidad> (po
 constexpr const char* CMD_AGREGAR_SET = "agregar";
 constexpr const char* CMD_CONSULTAR_SET = "consultar_set";
 
-// Nombres de los sets en los archivos de mapa (.toml)
+// Nombres de los sets en los archivos de mapa 
 constexpr const char* ARCHIVO_SET_CULTIVOS = "cultivos";
 constexpr const char* ARCHIVO_SET_METALES = "metales";
 constexpr const char* ARCHIVO_SET_ANIMALES = "animales";
 constexpr const char* ARCHIVO_SET_PELEA = "pelea";
 constexpr const char* ARCHIVO_SET_DINERO = "dinero";
+
+// Pantalla de felicitaciones
+constexpr const char* FELICITACIONES_TITULO = "Felicitaciones!";
+constexpr const char* FELICITACIONES_TEXTO = "Completaron el Centro Comunitario. Fin del juego.";
+constexpr const char* FELICITACIONES_BOTON = "Volver al inicio";
+constexpr int FELICITACIONES_TAMANIO_TITULO = 48;
+constexpr int FELICITACIONES_TAMANIO_TEXTO = 24;
+constexpr int FELICITACIONES_ANCHO_BOTON = 240;
+constexpr int FELICITACIONES_ALTO_BOTON = 52;
+constexpr int FELICITACIONES_DISTANCIA_TITULO = 70;
+constexpr int FELICITACIONES_DISTANCIA_BOTON = 90;
+constexpr std::uint8_t ALPHA_PANTALLA_FELICITACIONES = 235;
 
 #endif

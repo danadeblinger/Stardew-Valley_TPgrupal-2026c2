@@ -15,11 +15,14 @@
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
+        host(hostname),
+        servicio(puerto),
         sdl(SDL_INIT_VIDEO),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
         pantallaActual(),
+        mensajes_recibidos(std::make_unique<Queue<MensajeServidor>>()),
         en_ejecucion(true),
         id_jugador(0) {}
 
@@ -27,7 +30,7 @@ std::queue<MensajeServidor> Cliente::obtener_mensajes() {
     std::queue<MensajeServidor> mensajes;
     try {
         MensajeServidor mensaje;
-        while (mensajes_recibidos.try_pop(mensaje)) {
+        while (mensajes_recibidos->try_pop(mensaje)) {
             mensajes.push(std::move(mensaje));
         }
     } catch (const ClosedQueue&) {
@@ -134,14 +137,17 @@ void Cliente::entrar_a_partida(bool unirse_a_partida) {
         throw std::runtime_error("El ID del jugador no coincide");
     }
 
-    mensajes_recibidos.push(std::move(mensaje.value()));
+    mensajes_recibidos->push(std::move(mensaje.value()));
 
     // A partir de acá, los mensajes siguientes los recibe el hilo receptor
-    receptor = std::make_unique<Receptor>(protocolo, mensajes_recibidos);
+    receptor = std::make_unique<Receptor>(protocolo, *mensajes_recibidos);
     receptor->start();
 }
 
 void Cliente::cambiar_pantalla(TipoPantalla tipo) {
+    if (tipo == TipoPantalla::TITULO && receptor) {
+        reconectar();
+    }
     if (tipo == TipoPantalla::NUEVA_PARTIDA || tipo == TipoPantalla::UNIRSE_PARTIDA) {
         entrar_a_partida(tipo == TipoPantalla::UNIRSE_PARTIDA);
         tipo = TipoPantalla::JUEGO;
@@ -159,6 +165,13 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
         default:
             break;
     }
+}
+
+void Cliente::reconectar() {
+    cerrar_conexion();
+    protocolo = ProtocoloCliente(Socket(host.c_str(), servicio.c_str()));
+    mensajes_recibidos = std::make_unique<Queue<MensajeServidor>>();
+    en_ejecucion = true;
 }
 
 void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }

@@ -5,6 +5,7 @@ target_sources(taller_client
     hud_oro.cpp
     hud_reloj.cpp
     main.cpp
+    panel_felicitaciones.cpp
     panel_fin_dia.cpp
     panel_regalo.cpp
     pantalla_titulo.cpp
@@ -16,6 +17,7 @@ target_sources(taller_client
     contador_cantidades.h
     hud_oro.h
     hud_reloj.h
+    panel_felicitaciones.h
     panel_fin_dia.h
     panel_regalo.h
     pantalla.h

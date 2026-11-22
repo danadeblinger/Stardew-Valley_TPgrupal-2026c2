@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <thread>
 
 #include <SDL2/SDL.h>
@@ -26,6 +27,9 @@ private:
 
     int qt_argc;
 
+    const std::string host;
+    const std::string servicio;
+
     SDL2pp::SDL sdl;
     SDL2pp::SDLTTF ttf;
     QApplication qt;
@@ -34,7 +38,7 @@ private:
 
     std::unique_ptr<Pantalla> pantallaActual;
 
-    Queue<MensajeServidor> mensajes_recibidos;
+    std::unique_ptr<Queue<MensajeServidor>> mensajes_recibidos;
     std::unique_ptr<Receptor> receptor;
 
     std::atomic<bool> en_ejecucion;
@@ -46,6 +50,8 @@ private:
 
     void cerrar_conexion();
     void bucle_principal();
+
+    void reconectar();
 
 public:
     Cliente(int argc, char* argv[], const char* hostname, const char* puerto);
