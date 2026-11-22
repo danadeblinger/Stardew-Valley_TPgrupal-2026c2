@@ -23,7 +23,15 @@ public:
     uint8_t leer_uint8(const toml::table& tabla, std::string_view clave, uint8_t valor_por_defecto) const;
     std::vector<const toml::table*> leer_tablas(const toml::table& tabla,std::string_view clave) const;
 
-  
+    
+   // =========Guardado de valores y archivos==============
+    void guardar_string(toml::table& tabla, std::string_view clave, const std::string& valor) const;
+    void guardar_bool(toml::table& tabla, std::string_view clave, bool valor) const;
+    void guardar_float(toml::table& tabla, std::string_view clave, float valor) const;
+    void guardar_int64(toml::table& tabla, std::string_view clave, int64_t valor) const;
+    void guardar_tabla(toml::table& tabla, std::string_view clave, toml::table&& subtabla) const;
+    void guardar_array(toml::table& tabla, std::string_view clave, toml::array&& array) const;
+    void guardar_archivo(const std::string& ruta, const toml::table& tabla_principal) const;
 };
 
 #endif  

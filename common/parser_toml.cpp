@@ -64,3 +64,38 @@ std::vector<const toml::table*> ParserToml::leer_tablas(const toml::table& confi
 }
 
 
+void ParserToml::guardar_string(toml::table& tabla, std::string_view clave,  const std::string& valor) const {
+    tabla.insert(clave, valor);
+}
+
+void ParserToml::guardar_bool(toml::table& tabla, std::string_view clave, bool valor) const {
+    tabla.insert(clave, valor);
+}
+
+void ParserToml::guardar_float(toml::table& tabla, std::string_view clave, float valor) const {
+    tabla.insert(clave, static_cast<double>(valor));
+}
+
+void ParserToml::guardar_int64(toml::table& tabla, std::string_view clave, int64_t valor) const {
+    tabla.insert(clave, valor);
+}
+
+void ParserToml::guardar_tabla(toml::table& tabla, std::string_view clave, toml::table&& subtabla) const {
+    tabla.insert(clave, std::move(subtabla));
+}
+
+void ParserToml::guardar_array(toml::table& tabla, std::string_view clave,  toml::array&& array) const {
+    tabla.insert(clave, std::move(array));
+}
+
+void ParserToml::guardar_archivo(const std::string& ruta, const toml::table& tabla) const {
+    const std::filesystem::path ruta_fs(ruta);
+    if (ruta_fs.has_parent_path()) {
+        std::filesystem::create_directories(ruta_fs.parent_path());
+    }
+    std::ofstream archivo(ruta);
+    if (!archivo.is_open()) {
+        throw std::runtime_error("Error del servidor: No se pudo abrir el archivo para escribir " + ruta);
+    }
+    archivo << tabla;
+}
