@@ -51,18 +51,17 @@ std::optional<IdSet> Interactuable::get_set() const { return std::nullopt; }
 
 bool Interactuable::responde_a_herramienta(TipoObjeto) const { return false; }
 
-void Interactuable::consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Eso no es un comerciante."});
+void Interactuable::consultar_catalogo(Jugador& jugador, const Mercado&, ResultadoAccionCliente& resultado) {
+    resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::ERROR, "ERROR", "Eso no es un comerciante."});
 }
-
-void Interactuable::comprar(Jugador& jugador, const std::string&, uint8_t, const Mercado&,
-        ResultadoAccionCliente& resultado) {
-                consultar_catalogo(jugador, resultado);
+void Interactuable::comprar(Jugador& jugador, const std::string&, uint8_t,
+        const Mercado& mercado, ResultadoAccionCliente& resultado) {
+                consultar_catalogo(jugador, mercado, resultado);
 }
-
-void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t, const Mercado&,
-        ResultadoAccionCliente& resultado) {
-                consultar_catalogo(jugador, resultado);
+void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t,
+        const Mercado& mercado, ResultadoAccionCliente& resultado) {
+                consultar_catalogo(jugador, mercado, resultado);
 }
 
 TipoObjeto Interactuable::get_tipo_para_cliente() const { return subtipo; }

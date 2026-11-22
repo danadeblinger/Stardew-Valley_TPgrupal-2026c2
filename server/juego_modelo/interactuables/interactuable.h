@@ -73,7 +73,7 @@ public:
     // y si es false, significa interactuar, es decir, abrir, hablar, cosechar
     virtual bool responde_a_herramienta(TipoObjeto herramienta) const;
 
-    virtual void consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado);
+    virtual void consultar_catalogo(Jugador& jugador, const Mercado& mercado, ResultadoAccionCliente& resultado);
     
     virtual void comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
         const Mercado& mercado, ResultadoAccionCliente& resultado);

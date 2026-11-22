@@ -14,10 +14,7 @@ Npc::Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroO
         mensaje_bienvenida(mensaje_bienvenida),
         catalogo_completo(catalogo_completo),
         catalogo_del_dia(catalogo_completo),
-        categorias_comprables(categorias_comprables) {
-
-    armar_mensaje_catalogo();
-}
+        categorias_comprables(categorias_comprables) {}
 
 void Npc::decir(const Jugador& jugador, const std::string& texto,
     ResultadoAccionCliente& resultado) const {
@@ -42,12 +39,13 @@ void Npc::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.gastar_energia(COSTO_ENERGIA_POR_ACCION);
 }
 
-void Npc::consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (catalogo_del_dia.empty()) {
-        decir(jugador, "No vendo nada, solo compro.", resultado);
-        return;
-    }
-    decir(jugador, mensaje_catalogo, resultado);
+uint32_t Npc::precio_de_compra_con_mercado(uint32_t precio_base, const Mercado& mercado) const {
+    return precio_base * mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
+}
+
+void Npc::consultar_catalogo(Jugador& jugador, const Mercado& mercado, ResultadoAccionCliente& resultado) {
+    resultado.a_jugador(jugador.get_id(),
+        MensajeChat{TipoChat::NPC, nombre, armar_mensaje_catalogo(mercado)});
 }
 
 void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
@@ -61,8 +59,8 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad, c
     }
     
     const InfoObjeto& info = registro[*objeto];
-    const uint32_t precio_total = static_cast<uint32_t>(info.precio_compra) * cantidad *
-        mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
+    const uint32_t precio_total =
+        precio_de_compra_con_mercado(info.precio_compra, mercado) * cantidad;
     
     if (!jugador.tiene_lugar_para_objeto(*objeto, Calidad::BASE, cantidad)) {
         decir(jugador, "No tenés lugar en el inventario para eso.", resultado);
@@ -167,19 +165,20 @@ bool Npc::acepta_comprar(CategoriaObjeto categoria_obj) const {
             [categoria_obj](CategoriaObjeto categoria) { return categoria == categoria_obj; });
 }
 
-void Npc::armar_mensaje_catalogo() {
-    mensaje_catalogo = "Catálogo de " + nombre + ":\n";
-    for (TipoObjeto id_item: catalogo_del_dia) {
+std::string Npc::armar_mensaje_catalogo(const Mercado& mercado) const {
+    std::string mensaje = "Catálogo de " + nombre + ":\n";
+
+    for (TipoObjeto id_item : catalogo_del_dia) {
         if (registro.existe(id_item)) {
             const InfoObjeto& info = registro[id_item];
-            mensaje_catalogo += "- " + info.nombre + ": $" + std::to_string(info.precio_compra) + "\n";
+            mensaje += "- " + info.nombre + ": $" +
+                std::to_string(precio_de_compra_con_mercado(info.precio_compra, mercado)) + "\n";
         }
     }
+    return mensaje;
 }
 
 
 const std::string& Npc::get_nombre() const { return nombre; }
 
 const std::string& Npc::get_mensaje_bienvenida() const { return mensaje_bienvenida; }
-
-const std::string& Npc::get_mensaje_catalogo() const { return mensaje_catalogo; }

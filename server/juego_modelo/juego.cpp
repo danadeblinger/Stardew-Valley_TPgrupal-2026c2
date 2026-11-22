@@ -588,7 +588,7 @@ ResultadoAccionCliente Juego::consultar_catalogo(uint32_t id_jugador) {
     Interactuable* npc = buscar_npc_de(*jugador, resultado);
 
     if (npc != nullptr) {
-        npc->consultar_catalogo(*jugador, resultado);
+        npc->consultar_catalogo(*jugador, mercado, resultado);
     }
 
     return resultado;
