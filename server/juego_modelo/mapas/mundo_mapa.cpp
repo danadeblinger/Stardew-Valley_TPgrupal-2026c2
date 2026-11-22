@@ -1058,3 +1058,11 @@ void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, Resultado
         }
     }
 }
+
+void MundoMapa::cargar_datos(const DataMapa& datos) {
+    persistencia.cargar(*this, datos);
+}
+
+DataMapa MundoMapa::obtener_data() const {
+    return persistencia.exportar(*this);
+}

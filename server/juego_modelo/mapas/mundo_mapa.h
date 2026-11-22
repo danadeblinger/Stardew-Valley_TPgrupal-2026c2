@@ -11,7 +11,7 @@
 #include "common/common_dtos.h"
 
 #include "proyectil.h"
-//#include "common/common_estado_objeto.h"
+
 #include "nivel_generado.h"
 #include "server/juego_modelo/RNG.h"
 #include "server/juego_modelo/configuracion_juego.h"
@@ -23,22 +23,8 @@
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/registro_objetos.h"
-
+#include "persistencia_mundo_mapa.h"
 #include "mapa.h"
-/*
-struct StatsEnemigo {
-    uint16_t vida_maxima;
-    float velocidad;
-    uint16_t danio_ataque;
-    ...
-};
-
-struct ConfigEnemigos {
-    StatsEnemigo esqueleto;
-    StatsEnemigo orco;
-    ...
-};
-*/
 
 struct ItemSuelo {
     uint32_t id;
@@ -63,8 +49,9 @@ struct DatosCultivo {
 };
 
 class MundoMapa {
-private:
+    friend class PersistenciaMundoMapa;
     using Jugadores = std::unordered_map<uint32_t, Jugador>;
+private:
     Mapa mapa;
     const ConfiguracionJuego& config;
     const RegistroObjetos& registro;
@@ -82,6 +69,8 @@ private:
     bool habia_jugadores;
     bool subir_nivel_pendiente;
     RNG rng;
+    PersistenciaMundoMapa persistencia;
+
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
@@ -207,6 +196,10 @@ public:
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
+
+
+    void cargar_datos(const DataMapa& datos);
+    DataMapa obtener_data() const;
 
     const Mapa& get_mapa() const;
 
