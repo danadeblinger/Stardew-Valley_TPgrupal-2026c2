@@ -632,6 +632,14 @@ constexpr std::uint32_t PELEA_ESQUELETOS_REQUERIDOS = 3;
 constexpr std::uint32_t PELEA_VAMPIROS_REQUERIDOS = 2;
 constexpr std::uint32_t PELEA_ORCOS_REQUERIDOS = 4;
 constexpr std::uint32_t PELEA_CALAVERAS_REQUERIDAS = 1;
+constexpr std::size_t INDICE_REQ_PELEA_ESQUELETOS = 0;
+constexpr std::size_t INDICE_REQ_PELEA_VAMPIROS = 1;
+constexpr std::size_t INDICE_REQ_PELEA_ORCOS = 2;
+constexpr std::size_t INDICE_REQ_PELEA_CALAVERAS = 3;
+constexpr std::uint32_t SIN_GRUPO = 0;
+constexpr std::uint32_t PRIMER_ID_GRUPO_ORCOS = 1;
+constexpr std::uint32_t INICIO_ID_GRUPO_MANADA = 1000;
+constexpr std::uint32_t SIN_SALA_ESQUELETO = 0; 
 
 // Premios
 constexpr std::uint32_t PREMIO_METALES_ORO = 500;

@@ -1031,3 +1031,11 @@ void Juego::entregar_animales(Jugador& jugador, TipoObjeto especie, uint8_t cant
     }
     jugador.agregar_oro(registro_objetos[especie].precio_compra * cantidad);
 }
+
+void Juego::procesar_avances_pelea(ResultadoAccionCliente& resultado) {
+    for (const AvancePelea& avance: gestor_mundos.recoger_avances_pelea()) {
+        if (centro_comunitario.registrar_maximo(IdSet::PELEA, avance.indice_requisito, avance.valor)) {
+            premiar_set_completado(IdSet::PELEA, resultado);
+        }
+    }
+}

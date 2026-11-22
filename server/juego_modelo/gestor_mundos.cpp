@@ -85,3 +85,13 @@ void GestorMundos::cargar_mapas_de(const std::string& duenio) {
         }
     }
 }
+
+std::vector<AvancePelea> GestorMundos::recoger_avances_pelea() {
+    std::vector<AvancePelea> todos;
+    for (auto& [nombre, mundo]: mapas_activos) {
+        const std::vector<AvancePelea> avances = mundo.get_avances_pelea();
+        todos.insert(todos.end(), avances.begin(), avances.end());
+    }
+    return todos;
+}
+

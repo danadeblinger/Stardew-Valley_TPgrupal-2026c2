@@ -188,3 +188,22 @@ std::string CentroComunitario::describir(IdSet id) const {
     }
     return texto;
 }
+
+bool CentroComunitario::registrar_maximo(IdSet id, std::size_t indice_requisito, std::uint32_t valor) {
+    SetComunitario& set = get_set(id);
+    
+    if (set.completo) {
+        return false;
+    }
+
+    RequisitoSet& requisito = set.requisitos.at(indice_requisito);
+    
+    const std::uint32_t nuevo = std::min(requisito.requerido, valor);
+    if (nuevo <= requisito.progreso) {
+        return false;
+    }
+    
+    requisito.progreso = nuevo;
+    revisar_completo(set);
+    return set.completo;
+}

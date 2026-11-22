@@ -1,7 +1,10 @@
 #ifndef MUNDO_MAPA_H
 #define MUNDO_MAPA_H
+
 #include <cstdint>
+#include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -10,6 +13,7 @@
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 
+#include "avance_pelea.h"
 #include "proyectil.h"
 //#include "common/common_estado_objeto.h"
 #include "nivel_generado.h"
@@ -88,6 +92,15 @@ private:
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
+    std::vector<AvancePelea> avances_pelea_pendientes;
+    std::map<uint32_t, uint32_t> orcos_caidos_por_grupo;
+    std::map<uint32_t, std::set<uint32_t>> vampiros_caidos_por_pareja;
+    uint32_t racha_esqueletos;
+    uint32_t ultima_sala_esqueleto;
+    uint32_t id_grupo_manada;
+    bool sala_con_calavera;
+    bool danio_recibido_en_sala;
+    
     std::optional<Posicion> buscar_posicion_animal() const;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
@@ -152,7 +165,7 @@ private:
     void entregar_mineral(const Interactuable& roca, const Jugador& jugador, ResultadoAccionCliente& resultado);
 
     void invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionCliente& resultado);
-    bool intentar_agregar_orco(const Posicion& posicion);
+    bool intentar_agregar_orco(const Posicion& posicion, uint32_t id_grupo);
 
     EstadoObjeto estado_de_item(TipoObjeto tipo) const;
 
@@ -170,6 +183,14 @@ private:
     void notificar_sangre(const Jugadores& jugadores);
 
     void crear_mueble_set(const SpawnSetComunitario& spawn);
+
+    void registrar_baja_para_set(const Enemigo& enemigo);
+    void registrar_esqueleto_caido();
+    void registrar_vampiro_caido(const Enemigo& vampiro);
+    void registrar_orco_caido(const Enemigo& orco);
+    void registrar_sala_sin_danio();
+    void reiniciar_seguimiento_pelea();
+    bool hay_enemigo_de_tipo(TipoEnemigo tipo) const;
 
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
@@ -210,6 +231,7 @@ public:
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
+    std::vector<AvancePelea> get_avances_pelea();
 
     const Mapa& get_mapa() const;
 

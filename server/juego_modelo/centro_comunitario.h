@@ -62,6 +62,9 @@ public:
     // Para el set de pelea, suma progreso al requisito
     void registrar_progreso(IdSet id, std::size_t indice_requisito, std::uint32_t cantidad);
 
+    // Devuelve true si con este valor el set se completo recien
+    bool registrar_maximo(IdSet id, std::size_t indice_requisito, std::uint32_t valor);
+
     void completar(IdSet id);
     bool esta_completo(IdSet id) const;
     bool todos_completos() const;

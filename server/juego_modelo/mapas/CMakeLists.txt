@@ -6,6 +6,7 @@ target_sources(taller_server
     mundo_mapa.cpp
     PUBLIC
     # .h files
+    avance_pelea.h
     generador_nivel.h
     proyectil.h
     nivel_generado.h

@@ -58,6 +58,9 @@ public:
     // Los enemigos que viven en pareja devuelven el id de la otra
     virtual std::optional<uint32_t> get_id_pareja() const;
 
+     // Los orcos devuelven el grupo al que pertenecen
+    virtual std::optional<uint32_t> get_id_grupo() const;
+
     // Cantidad de oro que suelta si debe_droppear_oro() dio true
     uint8_t sortear_oro();
 };

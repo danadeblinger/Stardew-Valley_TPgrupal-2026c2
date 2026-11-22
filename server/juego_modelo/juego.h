@@ -92,6 +92,8 @@ private:
     void premiar_animales(Jugador& jugador);
     void entregar_animales(Jugador& jugador, TipoObjeto especie, uint8_t cantidad);
 
+    void procesar_avances_pelea(ResultadoAccionCliente& resultado);
+
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
                    const ConfiguracionJuego& config);

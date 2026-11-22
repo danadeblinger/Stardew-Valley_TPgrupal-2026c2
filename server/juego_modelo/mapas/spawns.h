@@ -14,6 +14,7 @@ struct SpawnEnemigo {
     TipoLlama llama;
     Posicion posicion;
     std::optional<Posicion> posicion_pareja; // donde nace el vampiro
+    uint32_t grupo = SIN_GRUPO;
 };
 
 struct SpawnTrampa {
