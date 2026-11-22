@@ -122,6 +122,12 @@ toml::table GestorPersistencia::guardar_cultivo(const DataCultivo& cultivo) cons
     parser.guardar_bool(tabla, "tolera_riego", cultivo.tolera_riego);
     parser.guardar_bool(tabla, "recosechable", cultivo.recosechable);
     parser.guardar_int64(tabla, "dias_recosecha", cultivo.dias_recosecha);
+    parser.guardar_bool(tabla, "salto_riego_ayer", cultivo.salto_riego_ayer);
+    parser.guardar_int64(tabla, "dias_retraso_riego", cultivo.dias_retraso_riego);
+    parser.guardar_int64(tabla, "dias_listo_sin_cosechar", cultivo.dias_listo_sin_cosechar);
+    parser.guardar_float(tabla, "tiempo_sin_regar", cultivo.tiempo_sin_regar);
+    parser.guardar_float(tabla, "tiempo_listo_sin_cosechar", cultivo.tiempo_listo_sin_cosechar);
+
     return tabla;
 }
 
@@ -130,13 +136,18 @@ DataCultivo GestorPersistencia::leer_cultivo(const toml::table& tabla) const {
     cultivo.x = parser.leer_float(tabla, "x", 0.0f);
     cultivo.y = parser.leer_float(tabla, "y", 0.0f);
     cultivo.fruto = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "fruto", 0));
-    cultivo.dias_crecimiento = parser.leer_uint32(tabla, "dias_crecimiento", 0);
-    cultivo.dias_actuales = parser.leer_uint32(tabla, "dias_actuales", 0);
-    cultivo.riegos_requeridos = parser.leer_uint32(tabla, "riegos_requeridos", 0);
-    cultivo.riegos_hoy = parser.leer_uint32(tabla, "riegos_hoy", 0);
+    cultivo.dias_crecimiento = parser.leer_uint8(tabla, "dias_crecimiento", 0);
+    cultivo.dias_actuales = parser.leer_uint8(tabla, "dias_actuales", 0);
+    cultivo.riegos_requeridos = parser.leer_uint8(tabla, "riegos_requeridos", 0);
+    cultivo.riegos_hoy = parser.leer_uint8(tabla, "riegos_hoy", 0);
     cultivo.tolera_riego = parser.leer_bool(tabla, "tolera_riego", false);
     cultivo.recosechable = parser.leer_bool(tabla, "recosechable", false);
-    cultivo.dias_recosecha = parser.leer_uint32(tabla, "dias_recosecha", 0);
+    cultivo.dias_recosecha = parser.leer_uint8(tabla, "dias_recosecha", 0);
+    cultivo.salto_riego_ayer = parser.leer_bool(tabla, "salto_riego_ayer", false);
+    cultivo.dias_retraso_riego = parser.leer_uint32(tabla, "dias_retraso_riego", 0);
+    cultivo.dias_listo_sin_cosechar = parser.leer_uint8(tabla, "dias_listo_sin_cosechar", 0);
+    cultivo.tiempo_sin_regar = parser.leer_float(tabla, "tiempo_sin_regar", 0.0f);
+    cultivo.tiempo_listo_sin_cosechar = parser.leer_float(tabla, "tiempo_listo_sin_cosechar", 0.0f);
     return cultivo;
 }
 
@@ -153,10 +164,10 @@ toml::table GestorPersistencia::guardar_animal(const DataAnimal& animal) const {
 
 DataAnimal GestorPersistencia::leer_animal(const toml::table& tabla) const {
     DataAnimal animal;
-    animal.datos.tipo = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "tipo", 0));
-    animal.datos.x = parser.leer_float(tabla, "x", 0.0f);
-    animal.datos.y = parser.leer_float(tabla, "y", 0.0f);
-    animal.dias_sin_producir = parser.leer_uint32(tabla, "dias_sin_producir", 0);
+    animal.x = parser.leer_float(tabla, "x", 0.0f);
+    animal.y = parser.leer_float(tabla, "y", 0.0f);
+    animal.tipo = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "tipo", 0));
+    animal.dias_sin_producir = parser.leer_uint8(tabla, "dias_sin_producir", 0);
     animal.producto_listo = parser.leer_bool(tabla, "producto_listo", false);
     animal.aviso_pendiente = parser.leer_bool(tabla, "aviso_pendiente", false);
     return animal;

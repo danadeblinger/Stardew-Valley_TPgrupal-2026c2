@@ -40,23 +40,25 @@ struct DataCultivo {
     float x = 0.;
     float y = 0;
     TipoObjeto fruto = TipoObjeto::NINGUNO;
-    uint32_t dias_crecimiento = 0;
-    uint32_t dias_actuales = 0;
-    uint32_t riegos_requeridos = 0;
-    uint32_t riegos_hoy = 0;
+    uint8_t dias_crecimiento = 0;
+    uint8_t dias_actuales = 0;
+    uint8_t riegos_requeridos = 0;
+    uint8_t riegos_hoy = 0;
     bool tolera_riego = false;
     bool recosechable = false;
-    uint32_t dias_recosecha = 0;
+    uint8_t dias_recosecha = 0;
     bool salto_riego_ayer = false;
-    uint32_t dias_retraso_riego = 0;
-    uint32_t dias_listo_sin_cosechar = 0;
+    uint8_t dias_retraso_riego = 0;
+    uint8_t dias_listo_sin_cosechar = 0;
     float tiempo_sin_regar = 0;
     float tiempo_listo_sin_cosechar = 0;
 };
 
 struct DataAnimal{
-    AnimalDTO datos{};
-    uint32_t dias_sin_producir = 0;
+    float x;
+    float y;
+    TipoObjeto tipo;
+    uint8_t dias_sin_producir = 0;
     bool producto_listo = false;
     bool aviso_pendiente = false;
 };
