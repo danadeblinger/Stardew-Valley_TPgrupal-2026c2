@@ -228,6 +228,13 @@ void GestorAudio::reanudar_musica() {
     }
 }
 
+void GestorAudio::detener_musica() {
+    if (mixer) {
+        mixer->HaltMusic();
+    }
+    sonando.reset();
+}
+
 void GestorAudio::detener_fin_dia() {
     if (!mixer || canal_fin_dia == -1) {
         return;

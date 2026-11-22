@@ -192,6 +192,7 @@ void PantallaJuego::mostrar_felicitaciones() {
     teclas.reiniciar();
     acciones_pendientes.push_back(DetenerMovimientoMensaje{});
     panel_felicitaciones.mostrar();
+    audio.detener_musica();
     audio.reproducir(EfectoSonido::VICTORIA);
 }
 

@@ -73,6 +73,7 @@ public:
     
     void pausar_musica();
     void reanudar_musica();
+    void detener_musica();
 
     void detener_fin_dia();
 
