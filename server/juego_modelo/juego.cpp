@@ -494,7 +494,7 @@ ResultadoAccionCliente Juego::actualizar(float delta_time) {
 
     if (!reloj.esta_detenido()) {
         gestor_mundos.actualizar(delta_time, jugadores, resultado);
-
+        procesar_avances_pelea(resultado); 
         if (jugadores_estan_inconscientes()) {
             reloj.detener();
             resultado.a_todos(
