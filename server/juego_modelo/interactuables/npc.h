@@ -29,6 +29,10 @@ private:
     uint32_t precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const;
     uint32_t retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad, const Mercado& mercado) const;
     uint32_t precio_de_compra_con_mercado(uint32_t precio_base, const Mercado& mercado) const;
+    uint32_t precio_de_compra(TipoObjeto objeto, const Mercado& mercado) const;
+
+    const char* nombre_de_categoria(CategoriaObjeto categoria) const;
+    std::string descripcion_categorias_comprables() const;
 
 public:
     Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroObjetos& registro,
