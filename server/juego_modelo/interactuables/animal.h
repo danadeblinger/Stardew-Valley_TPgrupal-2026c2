@@ -31,6 +31,9 @@ public:
     void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 
     std::optional<AnimalDTO> get_animal_dto() const override;
+
+    void cargar_data(const DataAnimal& data);
+    DataAnimal obtener_data() const;
 };
 
 #endif

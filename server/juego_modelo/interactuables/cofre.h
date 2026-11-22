@@ -32,6 +32,9 @@ public:
                                      uint8_t cantidad);
     bool pertenece_a(const std::string& nombre_jugador) const;
     CofreDTO get_dto() const;
+
+    DataCofre obtener_data() const;
+    void cargar_data(const DataCofre& data);
 };
 
 #endif
