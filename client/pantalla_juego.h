@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -62,6 +63,7 @@ private:
 
     std::vector<JugadorDTO> jugadores;
     std::map<std::uint32_t, std::string> nombres_jugadores;
+    std::map<std::uint32_t, TipoEnemigo> tipos_enemigos;
 
     InventarioDTO inventario_local{};
 
@@ -112,6 +114,8 @@ private:
 
     bool jugador_local_se_mueve() const;
     void actualizar_pasos();
+
+    std::optional<TipoEnemigo> tipo_de_enemigo(std::uint32_t id) const;
 
 public:
     PantallaJuego();

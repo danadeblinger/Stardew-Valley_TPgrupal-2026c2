@@ -84,30 +84,47 @@ void GestorAudio::aplicar_volumenes() {
     mixer->SetVolume(CANAL_CUALQUIERA, a_volumen_mixer(volumen_efectos));
 }
 
-EfectoSonido GestorAudio::efecto_de_accion(AccionAnimada accion) const {
+std::optional<EfectoSonido> GestorAudio::efecto_de_accion(
+    AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) const {
     switch (accion) {
         case AccionAnimada::ATACAR:
+            if (enemigo) {
+                return EfectoSonido::RECIBIR_GOLPE_ENEMIGO;
+            }
             return EfectoSonido::ATACAR;
-
+        
+        case AccionAnimada::DISPARAR:
+            return EfectoSonido::RECIBIR_GOLPE_CALAVERA;
+        
         case AccionAnimada::PICAR:
             return EfectoSonido::PICAR;
-
+        
         case AccionAnimada::REGAR:
             return EfectoSonido::REGAR;
-
+        
         case AccionAnimada::CAVAR:
             return EfectoSonido::CAVAR;
-
+        
         case AccionAnimada::RECIBIR_GOLPE:
             return EfectoSonido::RECIBIR_GOLPE_ENEMIGO;
-
+        
         case AccionAnimada::MORIR:
-            return EfectoSonido::MORIR;
-
+            if (!enemigo) {
+                return EfectoSonido::MORIR;
+            }
+            if (*enemigo == TipoEnemigo::ESQUELETO) {
+                return EfectoSonido::MUERTE_ESQUELETO;
+            }
+            return std::nullopt;
+        
+        case AccionAnimada::REVIVIR:
+            return std::nullopt;
+        
         default:
-            throw std::invalid_argument("Accion sin efecto de sonido");
+            throw std::invalid_argument("Accion desconocida");
     }
 }
+
 
 void GestorAudio::reproducir(EfectoSonido efecto) {
     if (!mixer) {
@@ -129,7 +146,34 @@ void GestorAudio::reproducir(EfectoSonido efecto) {
     } catch (const std::exception&) {
     }
 }
-void GestorAudio::reproducir_accion(AccionAnimada accion) { reproducir(efecto_de_accion(accion)); }
+void GestorAudio::reproducir_accion(AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) {
+    if (const std::optional<EfectoSonido> efecto = efecto_de_accion(accion, enemigo)) {
+        reproducir(*efecto);
+    }
+}
+
+std::optional<EfectoSonido> GestorAudio::efecto_de_chat(TipoChat tipo) const {
+    switch (tipo) {
+        case TipoChat::COMPRA:
+            return EfectoSonido::COMPRAR;
+    
+        case TipoChat::VENTA:
+            return EfectoSonido::VENDER;
+    
+        case TipoChat::SET_COMPLETADO:
+            return EfectoSonido::COMPLETAR_UN_SET;
+    
+        case TipoChat::PUBLICO:
+        case TipoChat::PRIVADO:
+        case TipoChat::NPC:
+        case TipoChat::ERROR:
+        case TipoChat::SISTEMA:
+            return std::nullopt;
+    
+        default:
+            throw std::invalid_argument("Tipo de chat desconocido");
+    }
+}
 
 // Si el mapa no esta suena la musica de la granja (para los interiores y eso)
 void GestorAudio::tocar_musica_de_mapa(const std::string& nombre_mapa) {

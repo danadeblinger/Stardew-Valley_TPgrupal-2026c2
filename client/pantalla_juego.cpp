@@ -82,6 +82,8 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
      } else if (const CodigoMultiplayerMensaje* codigo =
         std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
         mostrar_codigo_multiplayer(*codigo);
+    } else if (std::get_if<CofreAbiertoMensaje>(&mensaje) != nullptr) {
+        audio.reproducir(EfectoSonido::ABRIR_COFRE);
     } else if (std::get_if<JuegoCompletadoMensaje>(&mensaje) != nullptr) {
         mostrar_felicitaciones();
     }
@@ -132,18 +134,21 @@ void PantallaJuego::procesar_eventos() {
 bool PantallaJuego::procesar_evento_de_chat(const SDL_Event& evento) {
     
     const bool tenia_el_foco = panel_chat.esta_escribiendo();
-    
-    if (const std::optional<AccionCliente> accion =
-            panel_chat.procesar_evento(evento, !fin_de_dia)) {
+
+    if (const std::optional<AccionCliente> accion = panel_chat.procesar_evento(evento, !fin_de_dia)) {
         acciones_pendientes.push_back(*accion);
     }
+    const bool tiene_el_foco = panel_chat.esta_escribiendo();
 
-    if (!tenia_el_foco && panel_chat.esta_escribiendo()) {
+    if (!tenia_el_foco && tiene_el_foco) {
         teclas.reiniciar();
         acciones_pendientes.push_back(DetenerMovimientoMensaje{});
+        audio.reproducir(EfectoSonido::ABRIR_DIALOGO_TEXTO);
+    } else if (tenia_el_foco && !tiene_el_foco) {
+        audio.reproducir(EfectoSonido::CERRAR_DIALOGO_TEXTO);
     }
 
-    return tenia_el_foco || panel_chat.esta_escribiendo();
+    return tenia_el_foco || tiene_el_foco;
 }
 
 // Actualiza las animaciones y el estado visual de la partida
@@ -169,8 +174,11 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     return acciones;
 }
 
-void PantallaJuego::mostrar_chat(const MensajeChat& chat) { 
-    panel_chat.agregar_mensaje(chat); 
+void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
+    panel_chat.agregar_mensaje(chat);
+    if (const std::optional<EfectoSonido> efecto = audio.efecto_de_chat(chat.tipo)) {
+        audio.reproducir(*efecto);
+    }
 }
 
 void PantallaJuego::mostrar_regalo(const RegaloRecibidoMensaje& regalo) {
@@ -280,8 +288,18 @@ void PantallaJuego::actualizar_jugadores(
 }
 
 void PantallaJuego::actualizar_enemigos(const std::vector<EnemigoDTO>& nuevos) {
-
+    for (const EnemigoDTO& enemigo: nuevos) {
+        tipos_enemigos[enemigo.id] = enemigo.tipo;
+    }
     enemigos.sincronizar(nuevos);
+}
+
+std::optional<TipoEnemigo> PantallaJuego::tipo_de_enemigo(std::uint32_t id) const {
+    const auto it = tipos_enemigos.find(id);
+    if (it == tipos_enemigos.end()) {
+        return std::nullopt; 
+    }
+    return it->second;
 }
 
 void PantallaJuego::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
@@ -296,7 +314,7 @@ void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuev
 void PantallaJuego::registrar_accion(const AccionRealizadaMensaje& accion) {
     enemigos.reaccionar(accion.id, accion.accion);
     jugadores_visuales.reaccionar(accion.id, accion.accion, accion.direccion);
-    audio.reproducir_accion(accion.accion);
+    audio.reproducir_accion(accion.accion, tipo_de_enemigo(accion.id));
 }
 
 void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
@@ -307,6 +325,7 @@ void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
 void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
     establecer_mapa(cambio.mapa);
     enemigos.limpiar();
+    tipos_enemigos.clear();
     animales.sincronizar({});
     objetos.limpiar();
     items.limpiar();

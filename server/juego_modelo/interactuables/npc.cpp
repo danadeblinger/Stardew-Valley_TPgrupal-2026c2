@@ -19,8 +19,8 @@ Npc::Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroO
         categorias_comprables(categorias_comprables) {}
 
 void Npc::decir(const Jugador& jugador, const std::string& texto,
-    ResultadoAccionCliente& resultado) const {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::NPC, nombre, texto});
+    ResultadoAccionCliente& resultado, TipoChat tipo) const {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{tipo, nombre, texto});
 }
 
 // click sobre el comerciante y saluda, dice que comandos entiende y queda hablando con el jugador
@@ -81,7 +81,7 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad, c
     resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     
     decir(jugador, "Compra exitosa: " + std::to_string(cantidad) + " x " + info.nombre + " por " +    
-        std::to_string(precio_total) + " monedas.", resultado);
+        std::to_string(precio_total) + " monedas.", resultado, TipoChat::COMPRA);
 }
 
 void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
@@ -116,7 +116,7 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad, co
     decir(jugador,
         "Venta exitosa: " + std::to_string(cantidad) + " x " + info.nombre + " por " +
             std::to_string(ganancia) + " monedas.",
-        resultado);
+        resultado, TipoChat::VENTA);
 }
 
 uint32_t Npc::contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) const {

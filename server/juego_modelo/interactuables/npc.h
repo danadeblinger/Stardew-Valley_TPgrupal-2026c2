@@ -24,7 +24,7 @@ private:
 
     std::string armar_mensaje_catalogo(const Mercado& mercado) const;
     void decir(const Jugador& jugador, const std::string& texto,
-        ResultadoAccionCliente& resultado) const;
+        ResultadoAccionCliente& resultado, TipoChat tipo = TipoChat::NPC) const;
     uint32_t contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) const;
     uint32_t precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const;
     uint32_t retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad, const Mercado& mercado) const;

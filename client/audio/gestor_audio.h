@@ -11,6 +11,7 @@
 #include <SDL2pp/Music.hh>
 
 #include "common/common_dtos.h"
+#include "common/common_mensajes.h"
 
 enum class EfectoSonido : std::uint8_t {
     PASOS,
@@ -56,7 +57,7 @@ private:
     void aplicar_volumenes();
     int a_volumen_mixer(int porcentaje) const;
     
-    EfectoSonido efecto_de_accion(AccionAnimada accion) const;
+    std::optional<EfectoSonido> efecto_de_accion(AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) const;
 
 public:
     GestorAudio();
@@ -65,7 +66,7 @@ public:
     GestorAudio& operator=(const GestorAudio&) = delete;
 
     void reproducir(EfectoSonido efecto);
-    void reproducir_accion(AccionAnimada accion);
+    void reproducir_accion(AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo);
     void tocar_musica_de_mapa(const std::string& nombre_mapa);
     void set_volumen_musica(int porcentaje);
     void set_volumen_efectos(int porcentaje);
@@ -77,6 +78,8 @@ public:
 
     int get_volumen_musica() const;
     int get_volumen_efectos() const;
+
+    std::optional<EfectoSonido> efecto_de_chat(TipoChat tipo) const;
 };
 
 #endif
