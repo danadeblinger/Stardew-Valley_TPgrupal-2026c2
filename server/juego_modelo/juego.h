@@ -79,6 +79,8 @@ private:
     void cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
     void cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado);
     void cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void cheat_completar_set(Jugador& jugador, IdSet id_set, ResultadoAccionCliente& resultado);
+    void cheat_completar_todos(Jugador& jugador, ResultadoAccionCliente& resultado);
     void responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const;
 
     std::optional<IdSet> buscar_set_de(Jugador& jugador, ResultadoAccionCliente& resultado);

@@ -28,6 +28,8 @@ ParserChat::ParserChat():
             {CHEAT_MINERALES, ObjetivoCheat::SET_MINERALES},
             {CHEAT_CULTIVOS, ObjetivoCheat::SET_CULTIVOS},
             {CHEAT_ANIMALES, ObjetivoCheat::SET_ANIMALES},
+            {CHEAT_DINERO, ObjetivoCheat::SET_DINERO},
+            {CHEAT_TODOS, ObjetivoCheat::TODOS_LOS_SETS},
             {CHEAT_NIVEL, ObjetivoCheat::NIVEL_MAZMORRA}}},
         {AccionCheat::CUIDAR,
             {{CHEAT_CULTIVOS, ObjetivoCheat::GRANJA_CULTIVOS},

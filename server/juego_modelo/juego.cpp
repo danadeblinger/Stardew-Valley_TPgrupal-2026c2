@@ -814,15 +814,47 @@ void Juego::cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoA
             cheat_pasar_de_nivel(jugador, resultado);
             break;
         case ObjetivoCheat::SET_PELEA:
+            cheat_completar_set(jugador, IdSet::PELEA, resultado);
+            break;
         case ObjetivoCheat::SET_MINERALES:
+            cheat_completar_set(jugador, IdSet::METALES, resultado);
+            break;
         case ObjetivoCheat::SET_CULTIVOS:
+            cheat_completar_set(jugador, IdSet::CULTIVOS, resultado);
+            break;
         case ObjetivoCheat::SET_ANIMALES:
-            // COMPLETAR CUANDO EXISTA EL SET COMUNITARIO
-            responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_CENTRO_NO_IMPLEMENTADO, resultado);
+            cheat_completar_set(jugador, IdSet::ANIMALES, resultado);
+            break;
+        case ObjetivoCheat::SET_DINERO:
+            cheat_completar_set(jugador, IdSet::DINERO, resultado);
+            break;
+        case ObjetivoCheat::TODOS_LOS_SETS:
+            cheat_completar_todos(jugador, resultado);
             break;
         default:
             throw std::invalid_argument("Objetivo invalido para el cheat completar");
     }
+}
+
+void Juego::cheat_completar_set(Jugador& jugador, IdSet id_set, ResultadoAccionCliente& resultado) {
+    if (centro_comunitario.esta_completo(id_set)) {
+        responder_cheat(jugador, TipoChat::ERROR, MSG_CHEAT_SET_YA_COMPLETO, resultado);
+        return;
+    }
+    centro_comunitario.completar(id_set);
+    premiar_set_completado(id_set, resultado);
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_completar_todos(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    for (std::size_t i = 0; i < CANTIDAD_SETS; ++i) {
+        const IdSet id_set = static_cast<IdSet>(i);
+        if (!centro_comunitario.esta_completo(id_set)) {
+            centro_comunitario.completar(id_set);
+            premiar_set_completado(id_set, resultado);
+        }
+    }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
 }
 
 void Juego::cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado) {

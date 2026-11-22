@@ -127,6 +127,8 @@ enum class ObjetivoCheat : uint8_t {
     SET_MINERALES,
     SET_CULTIVOS,
     SET_ANIMALES,
+    SET_DINERO,
+    TODOS_LOS_SETS,
     NIVEL_MAZMORRA,
     GRANJA_CULTIVOS,
     GRANJA_ANIMALES
@@ -584,17 +586,19 @@ constexpr const char* CHEAT_NIVEL = "nivel";
 constexpr const char* EMISOR_CHEAT = "Cheat";
 constexpr const char* MSG_USO_CHEAT =
     "Uso: #agregar|#quitar <oro|vida|energia> <cantidad>, #completar "
-    "<pelea|minerales|cultivos|animales|nivel>, #cuidar <cultivos|animales>";
+    "<pelea|minerales|cultivos|animales|dinero|todos|nivel>, #cuidar <cultivos|animales>";
 constexpr const char* MSG_CHEAT_DESCONOCIDO = "Cheat desconocido. Probá con #agregar, #quitar, #completar o #cuidar";
 constexpr const char* MSG_CHEAT_SOLO_ADMIN = "Solo el administrador de la partida puede usar cheats.";
 constexpr const char* MSG_CHEAT_APLICADO = "Cheat aplicado.";
-constexpr const char* MSG_CHEAT_CENTRO_NO_IMPLEMENTADO = "El centro comunitario todavía no está implementado, no hay set para completar.";
+constexpr const char* MSG_CHEAT_SET_YA_COMPLETO = "Ese set ya está completo.";
 constexpr const char* MSG_CHEAT_SIN_NIVEL = "Tenés que estar en la mazmorra y no en su último nivel para pasar de nivel.";
 constexpr const char* MSG_CHEAT_FUERA_DE_GRANJA = "Tenés que estar en tu granja para usar este cheat.";
 constexpr std::uint32_t CANTIDAD_MAXIMA_CHAT = 1000000000;
 constexpr const char* MSG_CANTIDAD_INVALIDA = "La cantidad tiene que ser un número entero mayor que cero.";
 constexpr const char* MSG_CANTIDAD_MAXIMA = "La cantidad máxima permitida es ";
 constexpr const char* MSG_CHEAT_CANTIDAD = "La cantidad del cheat debe estar entre 1 y ";
+constexpr const char* CHEAT_DINERO = "dinero";
+constexpr const char* CHEAT_TODOS = "todos";
 
 // Centro comunitario
 constexpr std::size_t CANTIDAD_SETS = 5;
