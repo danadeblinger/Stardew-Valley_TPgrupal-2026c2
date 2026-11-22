@@ -693,4 +693,12 @@ constexpr int FELICITACIONES_DISTANCIA_TITULO = 70;
 constexpr int FELICITACIONES_DISTANCIA_BOTON = 90;
 constexpr std::uint8_t ALPHA_PANTALLA_FELICITACIONES = 235;
 
+// Lobby
+constexpr const char* MSG_COMENZAR_SIN_EXITO = "No se puede comenzar una partida sin una respuesta exitosa del lobby";
+constexpr const char* MSG_ERROR_CREAR_PARTIDA = "No se pudo crear la partida";
+constexpr const char* MSG_ERROR_UNIRSE_PARTIDA = "No se pudo unir a la partida, revisá el código";
+constexpr const char* MSG_CODIGO_INVALIDO = "Código de partida inválido";
+constexpr const char* TITULO_DIALOGO_CODIGO = "Unirse a partida";
+constexpr const char* ETIQUETA_DIALOGO_CODIGO = "Código de la partida:";
+
 #endif

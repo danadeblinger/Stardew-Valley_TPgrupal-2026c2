@@ -25,6 +25,7 @@ target_sources(taller_client
     pantalla_juego.h
     protocolo_cliente.h
     receptor.h
+    servicio_lobby.h
 )
 
 add_subdirectory(sprites)
