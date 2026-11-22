@@ -181,6 +181,17 @@ void Sala::enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje
 
 void Sala::cerrar() { cola_comandos.close(); }
 
+void Sala::establecer_codigo(std::uint32_t nuevo_codigo) {
+    std::lock_guard<std::mutex> lock(mtx);
+    codigo = nuevo_codigo;
+}
+
+std::optional<std::uint32_t> Sala::obtener_codigo() const {
+    std::lock_guard<std::mutex> lock(mtx);
+    return codigo;
+}
+
+
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);
     return InfoPartida{nombre, static_cast<std::uint8_t>(colas_jugadores.size()), max_jugadores};

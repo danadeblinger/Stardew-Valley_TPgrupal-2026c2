@@ -5,10 +5,8 @@
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa,
-                   const RegistroObjetos& registro_objetos,
-                   const ConfiguracionJuego& configuracion):
-        sala(sala), juego(gestor_mapa, registro_objetos, configuracion), proxima_iteracion(0) {}
+GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion, std::optional<DataPartida> data, const GestorPersistencia& persistencia):
+        sala(sala), juego(gestor_mapa, registro_objetos, configuracion, data),persistencia(persistencia), proxima_iteracion(0) {}
 
 void GameLoop::run() {
     try {
@@ -84,6 +82,13 @@ void GameLoop::publicar_snapshot() {
 void GameLoop::despachar(const ResultadoAccionCliente& resultado) {
     for (const EnvioResultado& envio: resultado.get_envios()) {
         std::visit([&](const auto& destino) { enviar(destino, envio.mensaje); }, envio.destino);
+    }
+    if (resultado.partida_debe_guardarse()) {
+        const InfoPartida info = sala.obtener_info();
+        DataPartida datos = juego.obtener_datos();
+        datos.max_jugadores = info.max_jugadores;
+        datos.codigo = sala.obtener_codigo();
+        persistencia.guardar_partida(info.nombre, datos);
     }
 }
 

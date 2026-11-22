@@ -153,9 +153,9 @@ DataCultivo GestorPersistencia::leer_cultivo(const toml::table& tabla) const {
 
 toml::table GestorPersistencia::guardar_animal(const DataAnimal& animal) const {
     toml::table tabla;
-    parser.guardar_int64(tabla, "tipo", static_cast<std::int64_t>(animal.datos.tipo));
-    parser.guardar_float(tabla, "x", animal.datos.x);
-    parser.guardar_float(tabla, "y", animal.datos.y);
+    parser.guardar_float(tabla, "x", animal.x);
+    parser.guardar_float(tabla, "y", animal.y);
+    parser.guardar_int64(tabla, "tipo", static_cast<std::int64_t>(animal.tipo));
     parser.guardar_int64(tabla, "dias_sin_producir", animal.dias_sin_producir);
     parser.guardar_bool(tabla, "producto_listo", animal.producto_listo);
     parser.guardar_bool(tabla, "aviso_pendiente", animal.aviso_pendiente);

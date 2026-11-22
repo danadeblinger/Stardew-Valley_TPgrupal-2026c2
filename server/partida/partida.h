@@ -6,6 +6,7 @@
 
 #include "common/common_mensajes.h"
 #include "server/juego_modelo/configuracion_juego.h"
+#include "server/persistencia/gestor_persistencia.h"
 #include "server/lobby/sala.h"
 
 #include "game_loop.h"
@@ -16,8 +17,8 @@ private:
     GameLoop game_loop;
 
 public:
-    Partida(const std::string& nombre, std::uint8_t max_jugadores, const GestorMapas& gestor,
-            const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion);
+    Partida(const std::string& nombre, std::uint8_t max_jugadores, const GestorMapas& gestor_mapas,
+            const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion, std::optional<DataPartida> data_guardada_partida, const GestorPersistencia& gestor_persistencia);
 
     Partida(const Partida&) = delete;
     Partida& operator=(const Partida&) = delete;
