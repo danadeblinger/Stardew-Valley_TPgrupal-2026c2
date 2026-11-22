@@ -110,7 +110,7 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
 }
 
 AccionCliente ProtocoloServidor::recibir_iniciar_movimiento() {
-    return IniciarMovimientoMensaje{static_cast<Direccion>(recibir_uint8())};
+    return IniciarMovimientoMensaje{recibir_direccion()};
 }
 
 AccionCliente ProtocoloServidor::recibir_chat_privado() {
@@ -201,6 +201,19 @@ AccionCliente ProtocoloServidor::recibir_agregar_al_set() {
     agregado.item = recibir_string();
     agregado.cantidad = recibir_uint16();
     return agregado;
+}
+
+Direccion ProtocoloServidor::recibir_direccion() {
+    const uint8_t valor = recibir_uint8();
+    switch (static_cast<Direccion>(valor)) {
+        case Direccion::ARRIBA:
+        case Direccion::ABAJO:
+        case Direccion::IZQUIERDA:
+        case Direccion::DERECHA:
+            return static_cast<Direccion>(valor);
+        default:
+            throw std::runtime_error("Direccion invalida recibida del cliente");
+    }
 }
 
 // -------------------------------
