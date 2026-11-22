@@ -6,11 +6,12 @@ target_sources(taller_common
     common_resolver.cpp
     common_resolvererror.cpp
     common_socket.cpp
+    catalogo_tiles.cpp
     posicion.cpp
     PUBLIC
     # .h files
     common_constantes.h
-    common_comandos.h
+    common_direccion.h
     common_opcodes_protocolo.h
     common_dtos.h
     common_liberror.h
@@ -21,5 +22,6 @@ target_sources(taller_common
     common_resolvererror.h
     common_socket.h
     common_thread.h
+    catalogo_tiles.h
     posicion.h
     )

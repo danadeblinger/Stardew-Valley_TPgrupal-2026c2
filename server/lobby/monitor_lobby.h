@@ -8,20 +8,32 @@
 #include <string>
 #include <vector>
 
-#include "cola_actualizacion.h"
 #include "common/common_mensajes.h"
-#include "resultado_union.h"
+#include "server/juego_modelo/configuracion_juego.h"
 #include "server/partida/partida.h"
+
+#include "cola_actualizacion.h"
+#include "resultado_union.h"
+#include "server/juego_modelo/RNG.h"
 
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
-    const GestorMapas& gestor_mapas;       
+    const GestorMapas& gestor_mapas;
+    const RegistroObjetos& registro_objetos;
+    const ConfiguracionJuego& configuracion;
     std::map<std::string, Partida> partidas;
-    std::optional<ResultadoUnion> unir_a(Sala& sala, const ColaActualizacionPtr& cola);
-    
+
+    //Si pide otra vez el codigo de la partida, sera el mismo
+    std::unordered_map<std::string, std::uint32_t> partida_a_codigo;
+    std::unordered_map<std::uint32_t, std::string> codigo_a_partida;
+    RNG rng;
+    std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
+                                         const ColaActualizacionPtr& cola);
+
 public:
-    explicit MonitorLobby(const GestorMapas& gestor_mapas);
+    explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+                          const ConfiguracionJuego& configuracion);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
 
@@ -30,13 +42,20 @@ public:
 
     // crea la partida, arranca su game loop y agrega al creador
     std::optional<ResultadoUnion> crear_partida(const std::string& nombre,
-        std::uint8_t max_jugadores,
-        const ColaActualizacionPtr& cola);
+                                                const std::string& nombre_personaje,
+                                                std::uint8_t max_jugadores,
+                                                const ColaActualizacionPtr& cola);
 
     std::optional<ResultadoUnion> unirse(const std::string& nombre,
-        const ColaActualizacionPtr& cola);
+                                         const std::string& nombre_personaje,
+                                         const ColaActualizacionPtr& cola);
+    
+    std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
 
     std::vector<InfoPartida> listar() const;
+
+
+    std::optional<uint32_t> obtener_codigo(const std::string& nombre_partida);
 };
 
 #endif

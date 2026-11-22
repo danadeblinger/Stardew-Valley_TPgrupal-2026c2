@@ -7,12 +7,13 @@
 #include <optional>
 #include <string>
 
-#include "accion_de_jugador.h"
-#include "cola_actualizacion.h"
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
 #include "common/common_queue.h"
 #include "server/partida/comandos/comando.h"
+
+#include "accion_de_jugador.h"
+#include "cola_actualizacion.h"
 
 class Sala {
 private:
@@ -30,10 +31,11 @@ private:
 public:
     Sala(const std::string& nombre, std::uint8_t max_jugadores);
 
-    std::optional<std::uint32_t> agregar_jugador(const ColaActualizacionPtr& cola);
-    
+    std::optional<std::uint32_t> agregar_jugador(const std::string& nombre_personaje,
+                                                 const ColaActualizacionPtr& cola);
+
     void quitar_jugador(std::uint32_t id);
-    
+
     void encolar_accion(const AccionDeJugador& accion);
 
     std::optional<ComandoPtr> sacar_comando();

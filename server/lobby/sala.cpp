@@ -14,7 +14,8 @@ Sala::Sala(const std::string& nombre, std::uint8_t max_jugadores):
         cola_comandos(MAX_ACCIONES_PENDIENTES) {}
 
 
-std::optional<std::uint32_t> Sala::agregar_jugador(const ColaActualizacionPtr& cola) {
+std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje,
+                                                   const ColaActualizacionPtr& cola) {
     std::uint32_t id = 0;
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -25,7 +26,7 @@ std::optional<std::uint32_t> Sala::agregar_jugador(const ColaActualizacionPtr& c
         colas_jugadores.emplace(id, cola);
     }
     // lo dejo fuera del lock porque push puede bloquear si la cola esta llena
-    cola_comandos.push(std::make_shared<ComandoCrearJugador>(id));
+    cola_comandos.push(std::make_shared<ComandoCrearJugador>(id, nombre_personaje));
     return id;
 }
 
@@ -46,13 +47,94 @@ void Sala::quitar_jugador(std::uint32_t id) {
 }
 
 ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
+    const std::uint32_t id = accion.id_jugador;
+
     if (std::holds_alternative<IniciarMovimientoMensaje>(accion.accion)) {
         const auto& inicio = std::get<IniciarMovimientoMensaje>(accion.accion);
-        return std::make_shared<ComandoIniciarMovimiento>(accion.id_jugador, inicio.direccion);
+        return std::make_shared<ComandoIniciarMovimiento>(id, inicio.direccion);
     }
     if (std::holds_alternative<DetenerMovimientoMensaje>(accion.accion)) {
-        return std::make_shared<ComandoDetenerMovimiento>(accion.id_jugador);
+        return std::make_shared<ComandoDetenerMovimiento>(id);
     }
+    if (std::holds_alternative<ChatPublicoMensaje>(accion.accion)) {
+        const auto& chat = std::get<ChatPublicoMensaje>(accion.accion);
+        return std::make_shared<ComandoChatPublico>(id, chat.texto);
+    }
+    if (std::holds_alternative<ChatPrivadoMensaje>(accion.accion)) {
+        const auto& chat = std::get<ChatPrivadoMensaje>(accion.accion);
+        return std::make_shared<ComandoChatPrivado>(id, chat.destinatario, chat.texto);
+    }
+    if (std::holds_alternative<OfrecerRegaloMensaje>(accion.accion)) {
+        const auto& regalo = std::get<OfrecerRegaloMensaje>(accion.accion);
+        return std::make_shared<ComandoOfrecerRegalo>(id, regalo.id_objetivo, regalo.casillero,
+                                                      regalo.cantidad);
+    }
+    if (std::holds_alternative<ResponderRegaloMensaje>(accion.accion)) {
+        const auto& respuesta = std::get<ResponderRegaloMensaje>(accion.accion);
+        return std::make_shared<ComandoResponderRegalo>(id, respuesta.id_objetivo,
+                                                        respuesta.es_aceptado);
+    }
+    if (std::holds_alternative<InteractuarMensaje>(accion.accion)) {
+        const auto& interactuar = std::get<InteractuarMensaje>(accion.accion);
+        return std::make_shared<ComandoInteractuar>(id, interactuar.x_tile, interactuar.y_tile);
+    }
+    if (std::holds_alternative<DepositarEnCofreMensaje>(accion.accion)) {
+        const auto& deposito = std::get<DepositarEnCofreMensaje>(accion.accion);
+        return std::make_shared<ComandoDepositarEnCofre>(id, deposito.id_cofre, deposito.casillero,
+                                                         deposito.cantidad);
+    }
+    if (std::holds_alternative<RetirarDeCofreMensaje>(accion.accion)) {
+        const auto& retiro = std::get<RetirarDeCofreMensaje>(accion.accion);
+        return std::make_shared<ComandoRetirarDeCofre>(id, retiro.id_cofre, retiro.casillero,
+                                                       retiro.cantidad);
+    }
+
+    if (std::holds_alternative<UsarObjetoMensaje>(accion.accion)) {
+        const auto& usar = std::get<UsarObjetoMensaje>(accion.accion);
+        return std::make_shared<ComandoUsarObjeto>(id, usar.casillero, usar.x_tile, usar.y_tile);
+    }
+
+    if (std::holds_alternative<IniciarDefensaMensaje>(accion.accion)) {
+        const auto& defensa = std::get<IniciarDefensaMensaje>(accion.accion);
+        return std::make_shared<ComandoIniciarDefensa>(id, defensa.casillero);
+    }
+
+    if (std::holds_alternative<DetenerDefensaMensaje>(accion.accion)) {
+        return std::make_shared<ComandoDetenerDefensa>(id);
+    }
+
+    if (std::holds_alternative<ConfirmarFinDiaMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConfirmarFinDia>(id);
+    }
+
+    if (std::holds_alternative<ConsultarCatalogoMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConsultarCatalogo>(id);
+    }
+
+    if (std::holds_alternative<ComprarMensaje>(accion.accion)) {
+        const auto& compra = std::get<ComprarMensaje>(accion.accion);
+        return std::make_shared<ComandoComprar>(id, compra.item, compra.cantidad);
+    }
+    
+    if (std::holds_alternative<VenderMensaje>(accion.accion)) {
+        const auto& venta = std::get<VenderMensaje>(accion.accion);
+        return std::make_shared<ComandoVender>(id, venta.item, venta.cantidad);
+    }
+
+    if (std::holds_alternative<CheatMensaje>(accion.accion)) {
+        const auto& cheat = std::get<CheatMensaje>(accion.accion);
+        return std::make_shared<ComandoCheat>(id, cheat);
+    }
+
+    if (std::holds_alternative<AgregarASetMensaje>(accion.accion)) {
+        const auto& agregado = std::get<AgregarASetMensaje>(accion.accion);
+        return std::make_shared<ComandoAgregarASet>(id, agregado.item, agregado.cantidad);
+    }
+    
+    if (std::holds_alternative<ConsultarSetMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConsultarSet>(id);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 
@@ -89,7 +171,7 @@ void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
 void Sala::enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje) {
     const auto it = colas_jugadores.find(id);
     if (it == colas_jugadores.end()) {
-        return; // el jugador se fue
+        return;  // el jugador se fue
     }
     if (!it->second->try_push(mensaje)) {
         it->second->close();
@@ -102,13 +184,11 @@ void Sala::enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje
     std::lock_guard<std::mutex> lock(mtx);
     const auto it = colas_jugadores.find(id);
     if (it != colas_jugadores.end()) {
-        it->second->try_push(mensaje);  
+        it->second->try_push(mensaje);
     }
 }
 
-void Sala::cerrar() { 
-    cola_comandos.close(); 
-}
+void Sala::cerrar() { cola_comandos.close(); }
 
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);

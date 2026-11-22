@@ -9,9 +9,9 @@
 #include "server/lobby/accion_de_jugador.h"
 
 ClientHandler::ClientHandler(Socket&& socket, MonitorLobby& lobby):
-    protocolo(std::move(socket)),
-    lobby(lobby),
-    cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_MENSAJES_PENDIENTES)) {}
+        protocolo(std::move(socket)),
+        lobby(lobby),
+        cola_actualizacion(std::make_shared<ColaActualizacion>(MAX_MENSAJES_PENDIENTES)) {}
 
 void ClientHandler::run() {
     try {
@@ -44,15 +44,16 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
-        case OpcodeCliente::CREAR_PARTIDA:
-            return responder_ingreso(pedido.tipo, lobby.crear_partida(
-                pedido.nombre_partida, pedido.max_jugadores, cola_actualizacion
-            ));
-        case OpcodeCliente::UNIRSE:
-            return responder_ingreso(pedido.tipo, lobby.unirse(
-                pedido.nombre_partida, cola_actualizacion
-            ));
-        case OpcodeCliente::LISTAR:
+        case OpcodeCS::CREAR_PARTIDA:{ 
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores, cola_actualizacion));
+            es_creador = ingreso.has_value();
+            return ingreso;
+        }
+        case OpcodeCS::UNIRSE:
+            return responder_ingreso(pedido.tipo,
+                                     lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
+                                                  cola_actualizacion));
+        case OpcodeCS::LISTAR:
             responder_listado();
             return std::nullopt;
         default:
@@ -61,7 +62,7 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
 }
 
 std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
-        OpcodeCliente tipo, const std::optional<ResultadoUnion>& ingreso) {
+        OpcodeCS tipo, const std::optional<ResultadoUnion>& ingreso) {
     RespuestaLobby respuesta;
     respuesta.tipo = tipo;
     respuesta.exito = ingreso.has_value();
@@ -81,7 +82,7 @@ std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
 
 void ClientHandler::responder_listado() {
     RespuestaLobby respuesta;
-    respuesta.tipo = OpcodeCliente::LISTAR;
+    respuesta.tipo = OpcodeCS::LISTAR;
     respuesta.exito = true;
     respuesta.partidas = lobby.listar();
     protocolo.enviar_respuesta_lobby(respuesta);
@@ -104,15 +105,38 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
     while (should_keep_running()) {
         const std::optional<AccionCliente> accion = protocolo.recibir_accion();
         if (!accion) {
-            return; 
+            return;
+        }
+        if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(*accion)) {
+            enviar_codigo(sala);
+            continue; 
+        }
+        if (std::holds_alternative<CheatMensaje>(*accion) && !es_creador) {
+            rechazar_cheat();
+            continue;
         }
         sala.encolar_accion(AccionDeJugador{id_jugador, *accion});
     }
 }
 
+void ClientHandler::rechazar_cheat() {
+    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CHEAT_SOLO_ADMIN});
+}
+
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {
     sala.quitar_jugador(id_jugador);  // cierra la cola y despierta al Emisor
     emisor.join();
+}
+
+void ClientHandler::enviar_codigo(Sala& sala) {
+    if (!es_creador) {
+        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CODIGO_SOLO_ADMIN});
+        return;
+    }
+    const auto codigo = lobby.obtener_codigo(sala.obtener_info().nombre);
+    if (codigo) {
+        cola_actualizacion->try_push(CodigoMultiplayerMensaje{*codigo});
+    }
 }
 
 void ClientHandler::matar() {

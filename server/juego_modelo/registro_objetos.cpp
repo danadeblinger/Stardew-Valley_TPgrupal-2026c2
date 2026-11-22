@@ -1,6 +1,9 @@
 #include "registro_objetos.h"
 
+#include <cctype>
 #include <utility>
+
+#include "server/juego_modelo/herramientas/herramientas.h"  // ajustá la ruta
 
 RegistroObjetos::RegistroObjetos() {
     toml::table config = toml::parse_file("server/configuracion/catalogo_objetos.toml");
@@ -14,16 +17,46 @@ RegistroObjetos::RegistroObjetos() {
             {"semillas", CategoriaObjeto::SEMILLA},
             {"decorativos", CategoriaObjeto::DECORATIVO},
             {"muebles", CategoriaObjeto::MUEBLE},
+            {"animales", CategoriaObjeto::ANIMAL},
     };
 
     for (const auto& [grupo, categoria]: grupos) {
         for (auto& info: leer_grupo(config, grupo, categoria)) {
             TipoObjeto id = info.id;
+            if (categoria == CategoriaObjeto::HERRAMIENTA) {
+                auto herramienta = crear_herramienta(id);
+                herramientas.emplace(id, std::move(herramienta));
+            }
+
             items.emplace(id, std::move(info));
             por_categoria[categoria].push_back(id);
         }
     }
 }
+
+std::unique_ptr<Herramienta> RegistroObjetos::crear_herramienta(TipoObjeto id) const {
+    switch (id) {
+        case TipoObjeto::PICO:
+            return std::make_unique<Pico>();
+        case TipoObjeto::REGADERA:
+            return std::make_unique<Regadera>();
+        case TipoObjeto::PALA:
+            return std::make_unique<Pala>();
+        case TipoObjeto::ESPADA:
+            return std::make_unique<Espada>();
+        default:
+            return nullptr;
+    }
+}
+
+const Herramienta* RegistroObjetos::get_herramienta(TipoObjeto id) const {
+    auto it = herramientas.find(id);
+    if (it == herramientas.end()) {
+        return nullptr;
+    }
+    return it->second.get();
+}
+
 void RegistroObjetos::leer_calidades(const toml::table& config) {
     const std::pair<std::string, Calidad> calidades[] = {
             {"base", Calidad::BASE},           {"bueno", Calidad::BUENO},
@@ -52,6 +85,8 @@ std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config,
         info.categoria = categoria;
         info.es_colocable =
                 (categoria == CategoriaObjeto::DECORATIVO || categoria == CategoriaObjeto::MUEBLE);
+        info.es_regalable =
+                (categoria != CategoriaObjeto::HERRAMIENTA && info.id != TipoObjeto::CAMA);
         info.precio_compra = static_cast<uint16_t>((*tabla)["precio_compra"].value_or(int64_t{0}));
         info.precio_venta = static_cast<uint16_t>((*tabla)["precio_venta"].value_or(int64_t{0}));
         info.ancho = static_cast<uint8_t>((*tabla)["ancho"].value_or(int64_t{1}));
@@ -74,13 +109,40 @@ float RegistroObjetos::get_multiplicador_calidad(Calidad calidad) const {
 
 std::vector<const InfoObjeto*> RegistroObjetos::de_categoria(CategoriaObjeto categoria) const {
     std::vector<const InfoObjeto*> resultado;
-
-    auto it = por_categoria.find(categoria);
+    const auto it = por_categoria.find(categoria);
+    if (it == por_categoria.end()) {
+        return resultado;
+    }
     for (TipoObjeto id: it->second) {
         // cppcheck-suppress useStlAlgorithm
         resultado.push_back(&items.at(id));
     }
     return resultado;
+}
+
+// convierte el texto bien, ej mayuscula que sea miniscula o que si hay espacio se lea como _
+std::string RegistroObjetos::normalizar(const std::string& texto) const {
+    std::string resultado;
+    for (const char c: texto) {
+        resultado += (c == ' ') ? '_' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    const std::string prefijo = PREFIJO_ORBE;
+    if (resultado.compare(0, prefijo.size(), prefijo) == 0) {
+        resultado.erase(0, prefijo.size());
+    }
+    return resultado;
+}
+
+// busca un objeto por su nombre y devuelve su identificador (tmb tiene en cuenta los plurales)
+std::optional<TipoObjeto> RegistroObjetos::buscar_por_nombre(const std::string& nombre) const {
+    const std::string buscado = normalizar(nombre);
+    for (const auto& [id, info]: items) {
+        const std::string candidato = normalizar(info.nombre);
+        if (candidato == buscado || candidato + "s" == buscado) {
+            return id;
+        }
+    }
+    return std::nullopt;
 }
 
 RegistroObjetos::~RegistroObjetos() {}

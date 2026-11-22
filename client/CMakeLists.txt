@@ -1,16 +1,34 @@
 target_sources(taller_client
     PRIVATE
     cliente.cpp
-    cliente_evento.cpp
+    contador_cantidades.cpp
+    hud_oro.cpp
+    hud_reloj.cpp
     main.cpp
+    panel_felicitaciones.cpp
+    panel_fin_dia.cpp
+    panel_regalo.cpp
     pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
+    receptor.cpp
     PUBLIC
     cliente.h
-    cliente_evento.h
+    contador_cantidades.h
+    hud_oro.h
+    hud_reloj.h
+    panel_felicitaciones.h
+    panel_fin_dia.h
+    panel_regalo.h
     pantalla.h
     pantalla_titulo.h
     pantalla_juego.h
     protocolo_cliente.h
+    receptor.h
+    servicio_lobby.h
 )
+
+add_subdirectory(sprites)
+add_subdirectory(entrada)
+add_subdirectory(chat)
+add_subdirectory(audio)

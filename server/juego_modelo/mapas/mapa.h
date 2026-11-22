@@ -1,55 +1,82 @@
 #ifndef MAPA_H
 #define MAPA_H
 
+#include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
-#include "server/juego_modelo/hitbox.h"
-
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
+#include "server/juego_modelo/hitbox.h"
+#include "server/juego_modelo/mapas/tile.h"
+#include "server/juego_modelo/mapas/spawns.h"
 
-
-struct Obstaculo {
-    TipoObstaculo tipo;
-    Hitbox hitbox;  // en pixeles.
-};
- 
-// Un Mapa es inmutable una vez construido. Nada que cambie durante el juego (items en el suelo, enemigos, cultivos) vive aca.
+enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANA, INTERIOR_PUEBLO_CASA };
 
 class Mapa {
 private:
     std::string nombre;
-    std::uint16_t ancho_tiles;
-    std::uint16_t alto_tiles;
-    std::vector<TipoTerreno> terreno;  
-    std::vector<Obstaculo> obstaculos;
-    std::vector<Posicion> apariciones;  // en pixeles
- 
-    // TODO portales: struct Portal y std::vector<Portal> y buscar_portal(hitbox)
- 
-    bool es_transitable(TipoTerreno terreno)const;
- 
-    bool esta_dentro_de_los_limites(const Hitbox& hitbox) const;
+    TipoMapa tipo;
+    uint16_t ancho_tiles;
+    uint16_t alto_tiles;
+    std::vector<Tile> tiles;
+    std::vector<Posicion> apariciones;
+    std::vector<SpawnEnemigo> spawns_enemigos;
+    std::vector<Portal> portales;
+    std::vector<SpawnTrampa> spawns_trampas;
+    std::vector<SpawnCofre> spawns_cofres;
+    std::vector<SpawnNpc> spawns_npcs;
+    std::vector<SpawnMineral> spawns_minerales;
+    std::vector<SpawnSetComunitario> spawns_sets;
+
+    bool es_posicion_valida(const Posicion& posicion, float ancho, float alto) const;
     bool tiles_son_transitables(const Hitbox& hitbox) const;
-    bool colisiona_con_obstaculo(const Hitbox& hitbox) const;
-    TipoTerreno terreno_en(int tile_x, int tile_y) const;
- 
+
 public:
-    Mapa(std::string nombre, std::uint16_t ancho_tiles, std::uint16_t alto_tiles,
-         std::vector<TipoTerreno> terreno, std::vector<Obstaculo> obstaculos,
-         std::vector<Posicion> apariciones);
- 
-    const std::string& obtener_nombre() const;
- 
-    // true si la hitbox entra en el mapa, pisa solo terreno transitable y no toca ningun obstaculo
+     Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
+         std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+         std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
+         std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
+         std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
+         std::vector<SpawnSetComunitario> spawns_sets);
+
+    const std::string& get_nombre() const;
+    const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;
+    const std::vector<SpawnTrampa>& get_spawns_trampas() const;
+    const std::vector<SpawnCofre>& get_spawns_cofres() const;
+    const std::vector<SpawnNpc>& get_spawns_npcs() const;
+    const std::vector<SpawnMineral>& get_spawns_minerales() const;
+    const std::vector<SpawnSetComunitario>& get_spawns_sets() const;
+
+    bool es_granja() const;
+    uint16_t get_ancho_tiles() const;
+    uint16_t get_alto_tiles() const;
+
+    bool esta_dentro_de_los_limites(const Hitbox& hitbox) const;
+    bool tile_esta_dentro_de_los_limites(uint16_t tile_x, uint16_t tile_y) const;
+
+    // true si la hitbox entra en el mapa y pisa solo tiles transitables
     bool puede_ocupar(const Hitbox& hitbox) const;
     
-    std::size_t cantidad_de_apariciones() const;
-    Posicion get_aparicion(std::size_t indice) const;
- 
+    //Devuelve un portal si hay un portal en ese tile sino devuelve nullptr
+
+    const Portal* portal_en(const Hitbox& hitbox) const;
+    
+    const Tile& get_tile(uint16_t tile_x, uint16_t tile_y) const;
+    void establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                          bool es_plantable);
 
     MapaDatosDTO get_dto() const;
+
+    bool es_caverna() const;
+
+    std::size_t cantidad_de_apariciones() const;
+    Posicion get_aparicion(std::size_t indice) const;
+    
+    bool es_por_jugador() const; 
+
+    std::optional<Hitbox> get_zona_escalera() const;
 };
- 
+
 #endif

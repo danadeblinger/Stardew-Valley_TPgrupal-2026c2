@@ -3,45 +3,252 @@
 
 #include <cstdint>
 #include <string>
-#include <vector>
 #include <variant>
-#include "common_comandos.h"
+#include <vector>
+
+#include "common_direccion.h"
 #include "common_dtos.h"
-#include "common_opcodes_protocolo.h" 
+#include "common_opcodes_protocolo.h"
 
+// Lo que el cliente le manda al servidor
+
+// ---- Lobby ----
 struct PedidoLobby {
-    OpcodeCliente tipo = OpcodeCliente::LISTAR; 
+    OpcodeCS tipo = OpcodeCS::LISTAR;
     std::string nombre_partida;
-    std::uint8_t max_jugadores = 0;
+    std::string nombre_personaje;
+    uint8_t max_jugadores = 0;
+    uint32_t codigo = 0;
 };
 
-struct InfoPartida {
-    std::string nombre;
-    std::uint8_t jugadores_actuales = 0;
-    std::uint8_t max_jugadores = 0;
-};
-
-struct RespuestaLobby {
-    OpcodeCliente tipo = OpcodeCliente::LISTAR;
-    bool exito = false;
-    std::uint32_t id_jugador = 0; 
-    std::vector<InfoPartida> partidas;
-};
-
+// ---- Juego: lo que arma el cliente para enviar ----
 struct IniciarMovimientoMensaje {
     Direccion direccion = Direccion::ARRIBA;
 };
 
-struct DetenerMovimientoMensaje {
+struct DetenerMovimientoMensaje {};
+
+struct ChatPublicoMensaje {
+    std::string texto;
+};
+
+struct ChatPrivadoMensaje {
+    std::string destinatario;
+    std::string texto;
+};
+
+struct OfrecerRegaloMensaje {
+    uint32_t id_objetivo = 0;
+    uint8_t casillero = 0;
+    uint8_t cantidad = 0;
+};
+
+struct ResponderRegaloMensaje {
+    uint32_t id_objetivo = 0;
+    bool es_aceptado = false;
+};
+
+struct InteractuarMensaje {
+    uint16_t x_tile;
+    uint16_t y_tile;
+};
+
+struct DepositarEnCofreMensaje {
+    uint32_t id_cofre = 0;
+    uint8_t casillero = 0;
+    uint8_t cantidad = 0;
+};
+
+struct RetirarDeCofreMensaje {
+    uint32_t id_cofre = 0;
+    uint8_t casillero = 0;
+    uint8_t cantidad = 0;
+};
+
+struct UsarObjetoMensaje {
+    uint8_t casillero = 0;
+    uint16_t x_tile = 0;
+    uint16_t y_tile = 0;
+};
+
+struct IniciarDefensaMensaje {
+    uint8_t casillero = 0;
+};
+
+struct DetenerDefensaMensaje {};
+
+
+struct ConfirmarFinDiaMensaje {};
+
+struct ConsultarCatalogoMensaje {};
+
+struct ComprarMensaje {
+    std::string item;
+    uint8_t cantidad = 0;
+};
+struct VenderMensaje {
+    std::string item;
+    uint8_t cantidad = 0;
+};
+
+struct GenerarCodigoMultiplayerMensaje {};
+
+struct CheatMensaje {
+    AccionCheat accion = AccionCheat::AGREGAR;
+    ObjetivoCheat objetivo = ObjetivoCheat::ORO;
+    uint32_t cantidad = 0;
+};
+
+struct AgregarASetMensaje {
+    std::string item;
+    uint16_t cantidad = 0;
+};
+
+struct ConsultarSetMensaje {};
+
+using AccionCliente =
+        std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
+            ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
+            InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
+            UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
+            ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
+            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje, 
+            AgregarASetMensaje, ConsultarSetMensaje>;
+
+
+//============================================
+
+// Lo que el servidor le manda a los clientes
+
+// ---- Lobby ----
+struct InfoPartida {
+    std::string nombre;
+    uint8_t jugadores_actuales = 0;
+    uint8_t max_jugadores = 0;
+};
+
+struct RespuestaLobby {
+    OpcodeCS tipo = OpcodeCS::LISTAR;  // a qué pedido responde
+    bool exito = false;
+    uint32_t id_jugador = 0;
+    std::vector<InfoPartida> partidas;
+};
+
+// ---- Juego ----
+struct JuegoSnapshot {
+    uint32_t dia_actual = 0;
+    uint8_t hora_actual = 0;
+    uint8_t minuto_actual = 0;
+    std::vector<JugadorDTO> jugadores;
+    std::vector<EnemigoDTO> enemigos;
+    std::vector<ProyectilDTO> proyectiles;
+    std::vector<AnimalDTO> animales;
+};
+
+enum class TipoChat : uint8_t { PUBLICO, PRIVADO, NPC, ERROR, SISTEMA, COMPRA, VENTA, SET_COMPLETADO };
+
+struct MensajeChat {
+    TipoChat tipo = TipoChat::ERROR;
+    std::string emisor;
+    std::string texto;
 };
 
 struct JugadorCreadoMensaje {
-    std::uint32_t id_jugador = 0;
+    uint32_t id_jugador = 0;
     MapaDatosDTO mapa;
-    InventarioDTO inventario; //Inventario inicial
+    InventarioDTO inventario;  // inventario inicial
 };
 
-using MensajeServidor = std::variant<JuegoSnapshot, JugadorCreadoMensaje>;
-using AccionCliente = std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje>;
+struct InventarioActualizadoMensaje {
+    InventarioDTO inventario;
+};
+
+struct InfoJugadorMensaje {
+    uint32_t id_jugador = 0;
+    std::string nombre;
+};
+
+struct RegaloRecibidoMensaje {
+    uint32_t id_origen = 0;
+    TipoObjeto objeto = TipoObjeto::NINGUNO;
+    Calidad calidad = Calidad::BASE;
+    uint8_t cantidad = 0;
+};
+
+struct ResultadoRegaloMensaje {
+    bool aceptado = false;
+    std::string nombre_destinatario;  // quien respondio el regalo
+};
+
+struct CofreAbiertoMensaje {
+    CofreDTO cofre;
+};
+
+struct ObjetoAgregadoMensaje {
+    uint32_t id;
+    TipoObjeto tipo_objeto = TipoObjeto::NINGUNO;
+    float x;  // en píxeles
+    float y;
+    EstadoObjeto estado = EstadoObjeto::ETAPA_0;
+};
+
+struct ObjetoActualizadoMensaje {
+    uint32_t id_objeto;
+    EstadoObjeto estado;
+};
+struct ObjetoEliminadoMensaje {
+    uint32_t id_objeto;
+};
+
+struct NotificacionMensaje {
+    TipoNotificacion notif;
+    uint32_t id_objeto;
+};
+
+struct TerrenoActualizadoMensaje {
+    uint32_t nuevo_id_suelo;
+    uint16_t tile_x;
+    uint16_t tile_y;
+};
+
+struct JugadorInconscienteMensaje{};
+struct AccionRealizadaMensaje {
+    uint32_t id;           // id del jugador o del enemigo
+    AccionAnimada accion;  // ATACAR, DISPARAR, RECIBIR_GOLPE, MORIR, etc.
+    Direccion direccion;   // hacia dónde mira (en MORIR/REVIVIR el cliente la ignora)
+};
+
+// struct InicioDiaMensaje{}; //Para que el cliente sepa que tiene que poner la pantalla en negro e
+// inicializar todo.
+
+/*
+struct EsperandoJugadoresMensaje {
+    uint8_t confirmados;
+    uint8_t total;
+};
+*/
+struct FinDiaMensaje {
+    std::string motivo;
+};
+
+struct CambioMapaMensaje {
+    MapaDatosDTO mapa;
+    float x; 
+    float y;
+};
+
+struct CodigoMultiplayerMensaje{
+    uint32_t codigo;
+};
+
+struct JuegoCompletadoMensaje {};
+
+using MensajeServidor =
+        std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
+                     InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
+                     CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
+                     ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
+                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, 
+                     CodigoMultiplayerMensaje, JuegoCompletadoMensaje>;
 
 #endif

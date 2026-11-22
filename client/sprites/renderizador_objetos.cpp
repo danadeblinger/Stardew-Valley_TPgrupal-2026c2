@@ -1,0 +1,258 @@
+#include "renderizador_objetos.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <stdexcept>
+
+RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
+        renderizador(renderizador),
+        minerales(minerales),
+        cofre(cargar_frames("chest/chest_open_")),
+        pinches(cargar_frames("peaks/peaks_")),
+        lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
+        cultivos(renderizador, RUTA_CULTIVOS) {
+            cargar_npcs();
+        }
+
+// Carga prefijo1.png ... prefijoN.png.
+std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::string& prefijo) {
+    std::vector<SDL2pp::Texture> frames;
+
+    for (int i = 1; i <= FRAMES_POR_ANIMACION; ++i) {
+        frames.emplace_back(
+                renderizador,
+                std::string(RUTA_ITEMS) + prefijo + std::to_string(i) + ".png");
+    }
+
+    return frames;
+}
+
+bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
+    return tipo == TipoObjeto::COFRE_MAZMORRA || 
+        tipo == TipoObjeto::TRAMPA_PINCHES ||
+        tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
+        es_npc(tipo) ||
+        es_roca(tipo);
+}
+
+bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
+    return tipo == TipoObjeto::FRUTILLA ||
+           tipo == TipoObjeto::CEBOLLA_VERDEO ||
+           tipo == TipoObjeto::PAPA ||
+           tipo == TipoObjeto::CALABAZA;
+}
+
+int RenderizadorObjetos::obtener_fila_cultivo(TipoObjeto tipo) const {
+    switch (tipo) {
+        case TipoObjeto::FRUTILLA:
+            return 0;
+
+        case TipoObjeto::CEBOLLA_VERDEO:
+            return 1;
+
+        case TipoObjeto::PAPA:
+            return 2;
+
+        case TipoObjeto::CALABAZA:
+            return 3;
+
+        default:
+            return -1;
+    }
+}
+
+int RenderizadorObjetos::obtener_cantidad_etapas(TipoObjeto tipo) const {
+    switch (tipo) {
+        case TipoObjeto::FRUTILLA:
+        case TipoObjeto::CEBOLLA_VERDEO:
+        case TipoObjeto::CALABAZA:
+            return ETAPAS_CULTIVO_COMUN;
+
+        case TipoObjeto::PAPA:
+            return ETAPAS_PAPA;
+
+        default:
+            return 0;
+    }
+}
+
+void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
+    if (es_objeto_fijo(mensaje.tipo_objeto) || es_cultivo(mensaje.tipo_objeto)) {
+        objetos.insert_or_assign(
+                mensaje.id,
+                ObjetoVisual{
+                        mensaje.tipo_objeto,
+                        mensaje.x,
+                        mensaje.y,
+                        mensaje.estado});
+    }
+}
+
+void RenderizadorObjetos::actualizar(const ObjetoActualizadoMensaje& mensaje) {
+    const auto it = objetos.find(mensaje.id_objeto);
+    
+    if (it == objetos.end()) {
+        return;
+    }
+
+    const bool cambio_estado = it->second.estado != mensaje.estado;
+
+    if (cambio_estado || es_roca(it->second.tipo)) {
+        it->second.estado = mensaje.estado;
+        it->second.animacion.reiniciar();
+    }
+}
+
+void RenderizadorObjetos::avanzar(float segundos) {
+    for (auto& [id, objeto]: objetos) {
+        objeto.animacion.avanzar(segundos);
+    }
+}
+
+void RenderizadorObjetos::eliminar(std::uint32_t id) {
+    objetos.erase(id);
+}
+// Dibuja el cultivo usando la fila correspondiente y su etapa de crecimiento.
+void RenderizadorObjetos::dibujar_cultivo(const ObjetoVisual& objeto,
+    const SDL2pp::Point& camara) {
+
+    const int fila = obtener_fila_cultivo(objeto.tipo);
+    if (fila < 0) {
+        return;
+    }
+
+    int etapa = static_cast<int>(objeto.estado);
+    
+    const int cantidad_etapas = obtener_cantidad_etapas(objeto.tipo);
+    
+    if (cantidad_etapas == 0) {
+        return;
+    }
+    if (etapa >= cantidad_etapas) {
+        etapa = cantidad_etapas - 1;
+    }
+    if (etapa < 0) {
+        etapa = 0;
+    }
+    
+    const SDL2pp::Rect origen(etapa * ANCHO_SPRITE_CULTIVO, fila * ALTO_SPRITE_CULTIVO,
+        ANCHO_SPRITE_CULTIVO, ALTO_SPRITE_CULTIVO);
+    
+    const int ancho_destino = ANCHO_SPRITE_CULTIVO * ESCALA_MUNDO;
+    const int alto_destino = ALTO_SPRITE_CULTIVO * ESCALA_MUNDO;
+    const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+        static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y - alto_destino / 2,
+        ancho_destino, alto_destino);
+
+    renderizador.Copy(cultivos, origen, destino);
+}
+
+// ETAPA_0 = cofre cerrado / trampa inactiva.
+// ETAPA_1 = cofre abierto / trampa activa.
+SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto) {
+    const int paso = objeto.animacion.frame(FRAMES_POR_ANIMACION, DURACION_FRAME_OBJETO, false);
+    const bool activo = (objeto.estado == EstadoObjeto::ETAPA_1);
+    const int posicion = activo ? paso : FRAMES_POR_ANIMACION - 1 - paso;
+
+    switch (objeto.tipo) {
+        case TipoObjeto::COFRE_MAZMORRA:
+            return cofre[ORDEN_COFRE[posicion]];
+
+        case TipoObjeto::TRAMPA_PINCHES:
+            return pinches[ORDEN_PINCHES[posicion]];
+
+        case TipoObjeto::TRAMPA_LANZALLAMAS:
+            return lanzallamas[ORDEN_LANZALLAMAS[posicion]];
+
+        default:
+            throw std::invalid_argument("Objeto fijo sin sprites");
+    }
+}
+
+bool RenderizadorObjetos::es_npc(TipoObjeto tipo) const {
+    return tipo >= TipoObjeto::NPC_MARNIE && tipo <= TipoObjeto::NPC_ROBIN;
+}
+
+bool RenderizadorObjetos::es_roca(TipoObjeto tipo) const {
+    return tipo >= TipoObjeto::ROCA_CARBON && tipo <= TipoObjeto::ROCA_ORO;
+}
+
+TipoObjeto RenderizadorObjetos::mineral_de_roca(TipoObjeto roca) const {
+    switch (roca) {
+        case TipoObjeto::ROCA_CARBON:
+            return TipoObjeto::CARBON;
+        case TipoObjeto::ROCA_LAPISLAZULI:
+            return TipoObjeto::LAPISLAZULI;
+        case TipoObjeto::ROCA_PLATA:
+            return TipoObjeto::PLATA;
+        case TipoObjeto::ROCA_ORO:
+            return TipoObjeto::ORO;
+        default:
+            throw std::invalid_argument("Roca desconocida");
+    }
+}
+
+void RenderizadorObjetos::cargar_npcs() {
+    
+    const std::pair<TipoObjeto, const char*> archivos[] = {
+            {TipoObjeto::NPC_MARNIE, "NPC_Marnie.png"},
+            {TipoObjeto::NPC_CLINT, "NPC_Clint.png"},
+            {TipoObjeto::NPC_PIERRE, "NPC_Pierre.png"},
+            {TipoObjeto::NPC_ROBIN, "NPC_Robin.png"},
+    };
+    
+    for (const auto& [tipo, archivo]: archivos) {
+        npcs.try_emplace(tipo, renderizador, std::string(RUTA_NPCS) + archivo);
+    }
+}
+
+void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int ancho = ANCHO_SPRITE_NPC * ESCALA_MUNDO;
+    const int alto = ALTO_SPRITE_NPC * ESCALA_MUNDO;
+    const int centro_pies_x = static_cast<int>((objeto.x + NPC_ANCHO_HITBOX / 2) * ESCALA_MUNDO) - camara.x;
+    const int suelo_y = static_cast<int>((objeto.y + NPC_ALTO_HITBOX) * ESCALA_MUNDO) - camara.y;
+
+    const SDL2pp::Rect origen(0, 0, ANCHO_SPRITE_NPC, ALTO_SPRITE_NPC);
+    const SDL2pp::Rect destino(centro_pies_x - ancho / 2, suelo_y - alto, ancho, alto);
+
+    renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
+}
+
+// La roca se va achicando con los golpes y tiembla en el golpe del pico
+void RenderizadorObjetos::dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int etapa = std::min(static_cast<int>(objeto.estado), ETAPAS_MINERAL - 1);
+    const int frame = objeto.animacion.frame(FRAMES_TEMBLOR_ROCA, DURACION_FRAME_TEMBLOR_ROCA, false);
+    const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x + DESPLAZAMIENTO_TEMBLOR_ROCA[frame];
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+    minerales.dibujar_roca(mineral_de_roca(objeto.tipo), etapa, SDL2pp::Rect(x, y, LADO_TILE, LADO_TILE));
+}
+
+void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
+    for (const auto& [id, objeto]: objetos) {
+
+        if (es_cultivo(objeto.tipo)) {
+            dibujar_cultivo(objeto, camara);
+            continue;
+        }
+
+        if (es_npc(objeto.tipo)) {
+            dibujar_npc(objeto, camara);
+            continue;
+        }
+
+        if (es_roca(objeto.tipo)) {
+            dibujar_roca(objeto, camara);
+            continue;
+        }
+
+        const SDL2pp::Rect destino(
+            static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+            static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
+            LADO_TILE,
+            LADO_TILE);
+
+        renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino);
+    }
+}
+
+void RenderizadorObjetos::limpiar() { objetos.clear(); }

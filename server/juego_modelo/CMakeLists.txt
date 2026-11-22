@@ -1,7 +1,9 @@
 target_sources(taller_server
     PRIVATE
     # .cpp files
-    mapas/mapa.cpp
+    casillero.cpp
+    centro_comunitario.cpp
+    configuracion_juego.cpp
     personaje.cpp
     gestor_mapas.cpp
     hitbox.cpp
@@ -10,20 +12,31 @@ target_sources(taller_server
     jugador.cpp
     lector_mapa.cpp
     registro_objetos.cpp
-    resultado_comando.cpp
+    resultado_accion_cliente.cpp
+    RNG.cpp
+    reloj.cpp
+    gestor_mundos.cpp
     PUBLIC
     # .h files
-    mapas/mapa.h
     casillero.h
+    centro_comunitario.h
+    configuracion_juego.h
     personaje.h
-    envio_mensaje.h
+    envio_resultado.h
     gestor_mapas.h
     hitbox.h
     inventario.h
     juego.h
     jugador.h
     lector_mapa.h
+    mercado.h
     registro_objetos.h
-    resultado_comando.h
+    resultado_accion_cliente.h
+    RNG.h
+    reloj.h
+    gestor_mundos.h
 )
-
+add_subdirectory(herramientas)
+add_subdirectory(interactuables)
+add_subdirectory(enemigos)
+add_subdirectory(mapas)

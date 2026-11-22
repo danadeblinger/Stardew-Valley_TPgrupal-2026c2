@@ -1,32 +1,58 @@
 #ifndef PANTALLA_TITULO_H
 #define PANTALLA_TITULO_H
 
-#include <string>
+#include <queue>
 #include <vector>
+#include <QPixmap>
+#include <QPushButton>
+#include <QSize>
+#include <QString>
+#include <QWidget>
 
 #include "pantalla.h"
+#include "servicio_lobby.h"
 
+enum class EstadoBoton { NORMAL, HOVER, PRESS };
 
+struct SpritesBoton {
+    QPixmap normal;
+    QPixmap hover;
+    QPixmap press;
+};
+
+struct Boton {
+    QPushButton* widget;
+    SpritesBoton sprites;
+    EstadoBoton estado;
+};
 
 class PantallaTitulo: public Pantalla {
 private:
-    SDL2pp::Texture fondo;
-    //SDL2pp::Texture titulo;
-    //SDL2pp::Texture boton_cargar;
-    //SDL2pp::Texture boton_nueva;
-    //SDL2pp::Texture boton_unirse;
-    //SDL2pp::Texture boton_salir;
+    ServicioLobby& lobby;
 
-    static constexpr int margen = 10;
-    static constexpr int logo_ancho = 10;
-    static constexpr int logo_alto = 10;
-    static constexpr int boton_ancho = 10;
-    static constexpr int boton_alto = 10;
+    QWidget ventana;
+    QSize tamanio_ventana;
+    QPixmap imagen_fondo_original;
+
+    QPixmap imagen_logo;
+    Boton boton_nueva;
+    Boton boton_cargar;
+    Boton boton_unirse;
+    Boton boton_salir;
+
+    TipoPantalla siguiente = TipoPantalla::NINGUNA;
+
+    QPixmap cargar_pixmap(const QString& ruta) const;
+    Boton crear_boton(const QString& nombre);
+    void actualizar_estado_boton(Boton& boton);
+    void aplicar_fondo();
+    void actualizar_botones();
 
 public:
-    explicit PantallaTitulo(SDL2pp::Renderer& renderizador);
+    explicit PantallaTitulo(ServicioLobby& lobby);
 
-    TipoPantalla manejar_evento(const SDL_Event& evento) override;
+    TipoPantalla pedido_cambio_pantalla() const override;
+    std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;
     void dibujar() override;
 };
 

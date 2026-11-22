@@ -5,16 +5,16 @@
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa):
-    sala(sala), 
-    juego(gestor_mapa),
-    proxima_iteracion(0) {}
+GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa,
+                   const RegistroObjetos& registro_objetos,
+                   const ConfiguracionJuego& configuracion):
+        sala(sala), juego(gestor_mapa, registro_objetos, configuracion), proxima_iteracion(0) {}
 
 void GameLoop::run() {
     try {
         bucle();
     } catch (...) {
-        sala.cerrar(); 
+        sala.cerrar();
         throw;
     }
     sala.cerrar();
@@ -23,14 +23,14 @@ void GameLoop::run() {
 // modularizar el loop y revisar si esta es la mejor manera para el tiempo
 void GameLoop::bucle() {
     const Duracion ritmo =
-        std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_TICK));
-    Reloj::time_point t1 = Reloj::now();
+            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_TICK));
+    RelojSistema::time_point t1 = RelojSistema::now();
     std::uint64_t iteracion = 0;
 
     while (should_keep_running()) {
         tick(iteracion);
 
-        Duracion descanso = ritmo - (Reloj::now() - t1);
+        Duracion descanso = ritmo - (RelojSistema::now() - t1);
         if (descanso < Duracion::zero()) {
             const Duracion atraso = -descanso;
             descanso = ritmo - atraso % ritmo;
@@ -38,7 +38,7 @@ void GameLoop::bucle() {
             t1 += perdido;
             iteracion += static_cast<std::uint64_t>(perdido / ritmo);
         }
-        
+
         std::this_thread::sleep_for(descanso);
         t1 += ritmo;
         ++iteracion;
@@ -50,7 +50,6 @@ void GameLoop::tick(std::uint64_t iteracion) {
     avanzar_juego(iteracion);
     publicar_snapshot();
 }
-
 
 
 void GameLoop::procesar_comandos() {
@@ -70,14 +69,20 @@ void GameLoop::avanzar_juego(std::uint64_t iteracion) {
     proxima_iteracion = iteracion + 1;
 }
 void GameLoop::publicar_snapshot() {
-    const MensajeServidor snapshot = juego.get_snapshot();
-    for (const std::uint32_t id: juego.ids_jugadores()) {
-        sala.enviar_descartable_a(id, snapshot);
+    for (const std::string& nombre: juego.nombres_mapas()) {
+        const std::vector<std::uint32_t> ids = juego.ids_en_mapa(nombre);
+        if (ids.empty()) {
+            continue;  // asi no armamos snapshot de un mapa vacio
+        }
+        const MensajeServidor snapshot = juego.get_snapshot(nombre);
+        for (const std::uint32_t id: ids) {
+            sala.enviar_descartable_a(id, snapshot);
+        }
     }
 }
 
-void GameLoop::despachar(const ResultadoComando& resultado) {
-    for (const EnvioMensaje& envio: resultado.get_envios()) {
+void GameLoop::despachar(const ResultadoAccionCliente& resultado) {
+    for (const EnvioResultado& envio: resultado.get_envios()) {
         std::visit([&](const auto& destino) { enviar(destino, envio.mensaje); }, envio.destino);
     }
 }

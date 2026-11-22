@@ -5,70 +5,96 @@
 #include <stdexcept>
 #include <utility>
 
-Mapa::Mapa(std::string nombre, std::uint16_t ancho_tiles, std::uint16_t alto_tiles,
-           std::vector<TipoTerreno> terreno, std::vector<Obstaculo> obstaculos,
-           std::vector<Posicion> apariciones):
+Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alto_tiles,
+           std::vector<Tile> tiles, std::vector<Posicion> apariciones,
+           std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
+           std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
+           std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
+           std::vector<SpawnSetComunitario> spawns_sets):
         nombre(std::move(nombre)),
+        tipo(tipo),
         ancho_tiles(ancho_tiles),
         alto_tiles(alto_tiles),
-        terreno(std::move(terreno)),
-        obstaculos(std::move(obstaculos)),
-        apariciones(std::move(apariciones)) {
-    if (this->terreno.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
-        throw std::invalid_argument("Mapa '" + this->nombre +
-                                    "': la cantidad de tiles no coincide con ancho x alto");
+        tiles(std::move(tiles)),
+        apariciones(std::move(apariciones)),
+        spawns_enemigos(std::move(spawns_enemigos)),
+        portales(std::move(portales)),
+        spawns_trampas(std::move(spawns_trampas)),
+        spawns_cofres(std::move(spawns_cofres)),
+        spawns_npcs(std::move(spawns_npcs)),
+        spawns_minerales(std::move(spawns_minerales)),
+        spawns_sets(std::move(spawns_sets)) {
+    if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
+        throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
     }
-    if (this->apariciones.empty()) {
-        throw std::invalid_argument("Mapa '" + this->nombre + "': no tiene puntos de aparicion");
-    }
+    
 }
 
-bool Mapa::es_transitable(TipoTerreno terreno) const {
-    switch (terreno) {
-        case TipoTerreno::AGUA:
-        case TipoTerreno::PARED_CABANIA:
-        case TipoTerreno::PARED_CAVERNA:
-            return false;
-        default:
-            return true;
-    }
-}
+const std::string& Mapa::get_nombre() const { return nombre; }
 
-const std::string& Mapa::obtener_nombre() const { return nombre; }
+const std::vector<SpawnEnemigo>& Mapa::get_spawns_enemigos() const { return spawns_enemigos; }
 
-TipoTerreno Mapa::terreno_en(int tile_x, int tile_y) const {
-    return terreno[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)];
-}
+const std::vector<SpawnTrampa>& Mapa::get_spawns_trampas() const { return spawns_trampas; }
 
-bool Mapa::esta_dentro_de_los_limites(const Hitbox& hitbox) const {
-    const Posicion& posicion = hitbox.get_posicion();
+const std::vector<SpawnCofre>& Mapa::get_spawns_cofres() const { return spawns_cofres; }
 
+const std::vector<SpawnNpc>& Mapa::get_spawns_npcs() const { return spawns_npcs; }
+
+const std::vector<SpawnMineral>& Mapa::get_spawns_minerales() const { return spawns_minerales; }
+
+const std::vector<SpawnSetComunitario>& Mapa::get_spawns_sets() const { return spawns_sets; }
+
+bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
+
+uint16_t Mapa::get_ancho_tiles() const { return ancho_tiles; }
+
+uint16_t Mapa::get_alto_tiles() const { return alto_tiles; }
+
+bool Mapa::es_posicion_valida(const Posicion& posicion, float ancho, float alto) const {
     const float ancho_mapa = static_cast<float>(ancho_tiles * TAMANIO_TILE);
     const float alto_mapa = static_cast<float>(alto_tiles * TAMANIO_TILE);
 
     return posicion.get_x() >= 0 && posicion.get_y() >= 0 &&
-           posicion.get_x() + hitbox.get_ancho() <= ancho_mapa &&
-           posicion.get_y() + hitbox.get_alto() <= alto_mapa;
+           posicion.get_x() + ancho <= ancho_mapa && posicion.get_y() + alto <= alto_mapa;
 }
 
-// Comprueba que todos los tiles que ocupa la hitbox sean transitables.
-// Hay que llamarla despues de esta_dentro_de_los_limites (asi los indices son validos).
+bool Mapa::esta_dentro_de_los_limites(const Hitbox& hitbox) const {
+    return es_posicion_valida(hitbox.get_posicion(), hitbox.get_ancho(), hitbox.get_alto());
+}
+
+bool Mapa::tile_esta_dentro_de_los_limites(uint16_t tile_x, uint16_t tile_y) const {
+    return tile_x < ancho_tiles && tile_y < alto_tiles;
+}
+
+const Tile& Mapa::get_tile(uint16_t tile_x, uint16_t tile_y) const {
+    return tiles[static_cast<std::size_t>(tile_y) * ancho_tiles + static_cast<std::size_t>(tile_x)];
+}
+
+void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                            bool es_plantable) {
+    Tile& tile = tiles[static_cast<std::size_t>(tile_y) * ancho_tiles +
+                       static_cast<std::size_t>(tile_x)];
+    tile.id_suelo_detalles = nuevo_id_suelo;
+    tile.plantable = es_plantable;
+}
+
+// Comprueba que todos los tiles que ocupa la hitbox no tengan colisión.
 bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
     const Posicion& posicion = hitbox.get_posicion();
 
-    const int tile_x_inicial = static_cast<int>(posicion.get_x() / TAMANIO_TILE);
-    const int tile_y_inicial = static_cast<int>(posicion.get_y() / TAMANIO_TILE);
+    const uint16_t tile_x_inicial = static_cast<uint16_t>(posicion.get_x() / TAMANIO_TILE);
+    const uint16_t tile_y_inicial = static_cast<uint16_t>(posicion.get_y() / TAMANIO_TILE);
 
-    // Ultimo tile ocupado. El -1 evita contar el tile siguiente cuando el borde de la hitbox
-    // coincide justo con el comienzo de ese tile.
-    const int tile_x_final =
-            static_cast<int>(std::ceil((posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) - 1;
-    const int tile_y_final =
-            static_cast<int>(std::ceil((posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) - 1;
+    const uint16_t tile_x_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) -
+                                  1;
+    const uint16_t tile_y_final = static_cast<uint16_t>(std::ceil(
+                                          (posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) -
+                                  1;
 
-    for (int tile_y = tile_y_inicial; tile_y <= tile_y_final; ++tile_y) {
-        for (int tile_x = tile_x_inicial; tile_x <= tile_x_final; ++tile_x) {
-            if (!es_transitable(terreno_en(tile_x, tile_y))) {
+    for (uint16_t tile_y = tile_y_inicial; tile_y <= tile_y_final; ++tile_y) {
+        for (uint16_t tile_x = tile_x_inicial; tile_x <= tile_x_final; ++tile_x) {
+            if (get_tile(tile_x, tile_y).colision) {
                 return false;
             }
         }
@@ -76,32 +102,56 @@ bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
     return true;
 }
 
-bool Mapa::colisiona_con_obstaculo(const Hitbox& hitbox) const {
-    return std::any_of(obstaculos.begin(), obstaculos.end(), [&hitbox](const Obstaculo& obstaculo) {
-        return hitbox.colisiona_con(obstaculo.hitbox);
-    });
-}
-
 bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
-    return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox) &&
-           !colisiona_con_obstaculo(hitbox);
+    return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox);
 }
 
-std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
+const Portal* Mapa::portal_en(const Hitbox& hitbox) const {
+    for (const Portal& portal: portales) {
+        if (hitbox.colisiona_con(portal.zona)) {
+            return &portal;
+        }
+    }
+    return nullptr;
+}
 
-Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
+bool Mapa::es_por_jugador() const {
+    return tipo == TipoMapa::GRANJA || tipo == TipoMapa::INTERIOR_CABANA;
+}
 
 MapaDatosDTO Mapa::get_dto() const {
     MapaDatosDTO dto;
     dto.nombre = nombre;
     dto.ancho_tiles = ancho_tiles;
     dto.alto_tiles = alto_tiles;
-    dto.terreno = terreno;
-    dto.objetos.reserve(obstaculos.size());
-    for (const Obstaculo& obstaculo: obstaculos) {
-        const Posicion& posicion = obstaculo.hitbox.get_posicion();
-        ObjetoMapaDTO objDTO{static_cast<std::uint8_t>(obstaculo.tipo), posicion.get_x(), posicion.get_y()};
-        dto.objetos.push_back(objDTO);
+
+    dto.suelo.reserve(tiles.size());
+    dto.suelo_detalles.reserve(tiles.size());
+    dto.decoracion.reserve(tiles.size());
+    dto.techo.reserve(tiles.size());
+
+    for (const auto& tile: tiles) {
+        dto.suelo.push_back(tile.id_suelo);
+        dto.suelo_detalles.push_back(tile.id_suelo_detalles);
+        dto.decoracion.push_back(tile.id_decoracion);
+        dto.techo.push_back(tile.id_techos);
     }
+
     return dto;
 }
+bool Mapa::es_caverna() const { return tipo == TipoMapa::CAVERNA; }
+
+std::optional<Hitbox> Mapa::get_zona_escalera() const {
+    const auto it = std::find_if(portales.begin(), portales.end(),
+    [](const Portal& portal) { 
+        return portal.es_escalera; 
+    });
+    if (it == portales.end()) {
+    return std::nullopt;
+    }
+    return it->zona;
+}
+
+std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
+
+Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }

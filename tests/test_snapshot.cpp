@@ -6,9 +6,7 @@
 
 TEST_F(ClienteYServidor, snapshot_con_jugador) {
     JuegoSnapshot snapshot;
-    snapshot.jugadores.push_back(JugadorDTO{
-        3, 1.5F, 32.25F, Direccion::ARRIBA, true
-    });
+    snapshot.jugadores.push_back(JugadorDTO{3, 1.5F, 32.25F, Direccion::ARRIBA, true});
 
     servidor.enviar_mensaje(snapshot);
     const auto recibido = cliente.recibir_mensaje();
@@ -42,16 +40,10 @@ TEST_F(ClienteYServidor, snapshot_con_enemigo_e_item) {
 
 TEST_F(ClienteYServidor, snapshots_seguidos) {
     JuegoSnapshot con_jugador;
-    con_jugador.jugadores.push_back(JugadorDTO{
-        1, 0.0F, 0.0F, Direccion::ABAJO, false
-    });
+    con_jugador.jugadores.push_back(JugadorDTO{1, 0.0F, 0.0F, Direccion::ABAJO, false});
     JuegoSnapshot con_enemigo_e_item;
-    con_enemigo_e_item.enemigos.push_back(EnemigoDTO{
-        8, 3.0F, 4.0F
-    });
-    con_enemigo_e_item.items.push_back(ObjetoDTO{
-        9, TipoObjeto::CARBON, 1.0F, 2.0F
-    });
+    con_enemigo_e_item.enemigos.push_back(EnemigoDTO{8, 3.0F, 4.0F});
+    con_enemigo_e_item.items.push_back(ObjetoDTO{9, TipoObjeto::CARBON, 1.0F, 2.0F});
 
     servidor.enviar_mensaje(con_jugador);
     servidor.enviar_mensaje(con_enemigo_e_item);
@@ -68,7 +60,6 @@ TEST_F(ClienteYServidor, snapshots_seguidos) {
     const JuegoSnapshot& s1 = std::get<JuegoSnapshot>(*primero);
     const JuegoSnapshot& s2 = std::get<JuegoSnapshot>(*segundo);
     const JuegoSnapshot& s3 = std::get<JuegoSnapshot>(*tercero);
-    
     EXPECT_EQ(s1.jugadores.size(), 1U);
     EXPECT_EQ(s1.enemigos.size(), 0U);
     EXPECT_EQ(s2.jugadores.size(), 0U);
@@ -95,15 +86,14 @@ TEST_F(SktYServidor, snapshot_con_jugador) {
     servidor.apagar();
     // 1.5F = 0x3FC00000 y 2.0F = 0x40000000 (IEEE-754, big endian)
     const Bytes esperado = {
-        OP_SNAPSHOT,
-        0x00, 0x01, // cant de jugadores
-        0x00, 0x00, 0x00, 0x03, // id
-        0x3F, 0xC0, 0x00, 0x00, // x
-        0x40, 0x00, 0x00, 0x00, // y
-        BYTE_ABAJO, // direccion
-        BYTE_VERDADERO, // se esta moviendo
-        0x00, 0x00, // cant de enemigos
-        0x00, 0x00 // cant de items
-    }; 
+            OP_SNAPSHOT,    0x00, 0x01,        // cant de jugadores
+            0x00,           0x00, 0x00, 0x03,  // id
+            0x3F,           0xC0, 0x00, 0x00,  // x
+            0x40,           0x00, 0x00, 0x00,  // y
+            BYTE_ABAJO,                        // direccion
+            BYTE_VERDADERO,                    // se esta moviendo
+            0x00,           0x00,              // cant de enemigos
+            0x00,           0x00               // cant de items
+    };
     EXPECT_EQ(skt.leer_todo(), esperado);
 }

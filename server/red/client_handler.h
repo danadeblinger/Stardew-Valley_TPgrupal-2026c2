@@ -7,31 +7,36 @@
 #include "common/common_mensajes.h"
 #include "common/common_socket.h"
 #include "common/common_thread.h"
-#include "emisor.h"
-#include "protocolo_servidor.h"
 #include "server/lobby/cola_actualizacion.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/lobby/resultado_union.h"
 #include "server/lobby/sala.h"
+
+#include "emisor.h"
+#include "protocolo_servidor.h"
+
+#include <variant>
 
 class ClientHandler: public Thread {
 private:
     ProtocoloServidor protocolo;
     MonitorLobby& lobby;
     ColaActualizacionPtr cola_actualizacion;
-
+    bool es_creador = false; //Si es creador de una partida
+   
     void run() override;
 
     std::optional<ResultadoUnion> atender_lobby();
     std::optional<ResultadoUnion> atender_pedido(const PedidoLobby& pedido);
-    std::optional<ResultadoUnion> responder_ingreso(OpcodeCliente tipo,
-        const std::optional<ResultadoUnion>& ingreso);
+    std::optional<ResultadoUnion> responder_ingreso(OpcodeCS tipo,
+                                                    const std::optional<ResultadoUnion>& ingreso);
 
     void responder_listado();
     void jugar(Sala& sala, std::uint32_t id_jugador);
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);
-
+    void rechazar_cheat();
+    void enviar_codigo(Sala& sala);
 public:
     ClientHandler(Socket&& socket, MonitorLobby& lobby);
     void matar();

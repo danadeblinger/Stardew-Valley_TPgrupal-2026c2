@@ -92,7 +92,7 @@ precio_compra = 25
 
 # ---------- Muebles ----------
 [[objetos.muebles]]
-id = 31
+id = 25
 nombre = "Cama"
 ancho = 2
 alto = 2
@@ -152,6 +152,19 @@ nombre = "Estatua"
 precio_compra = 300
 ancho = 2
 alto = 2
+
+# Animales Marnie
+[[objetos.animales]]
+id = 48
+nombre = "Vaca"
+precio_compra = 80
+precio_venta = 80
+
+[[objetos.animales]]
+id = 49
+nombre = "Gallina"
+precio_compra = 20
+precio_venta = 20
 
 [calidades]
 base = 1.0

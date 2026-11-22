@@ -1,22 +1,26 @@
 #include <exception>
 #include <iostream>
+#include <string>
 
 #include "common/common_constantes.h"
+
 #include "cliente.h"
 
 int main(int argc, char* argv[]) {
-    if (argc != ARGC_CLIENTE) {
-        std::cerr << "Uso: " << argv[0] << "\n";
+    if (argc != CLIENTE_ARGC) {
+        std::cerr << "Uso: " << argv[0] << " <hostname> <servicename>\n";
         return 1;
     }
     try {
-        Cliente Cliente("localhost", "8080");
-        Cliente.ejecutar();
+        Cliente cliente(argc, argv, argv[1], argv[2]);
+        cliente.ejecutar();
+
     } catch (const std::exception& error) {
-        std::cerr << "Error del servidor: " << error.what() << "\n";
+        std::cerr << "Error del cliente: " << error.what() << '\n';
         return 1;
+
     } catch (...) {
-        std::cerr << "Error desconocido del servidor\n";
+        std::cerr << "Error desconocido del cliente\n";
         return 1;
     }
     return 0;
