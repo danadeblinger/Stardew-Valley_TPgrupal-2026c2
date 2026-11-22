@@ -9,6 +9,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
 
+#include "client/audio/gestor_audio.h"
 #include "client/chat/panel_chat.h"
 #include "client/contador_cantidades.h"
 #include "client/entrada/teclas_movimiento.h"
@@ -56,6 +57,7 @@ private:
     PanelFinDia panel_fin_dia;
     PanelRegalo panel_regalo;
     PanelFelicitaciones panel_felicitaciones;
+    GestorAudio audio;
     HudReloj hud_reloj;
 
     std::vector<JugadorDTO> jugadores;
@@ -74,6 +76,7 @@ private:
     TraductorClick traductor;
     std::vector<AccionCliente> acciones_pendientes;
     TipoPantalla siguiente = TipoPantalla::NINGUNA;
+    float segundos_hasta_paso = 0;
 
     // Entrada: mensajes del servidor y eventos SDL de la propia ventana
     void procesar_mensaje(const MensajeServidor& mensaje);
@@ -106,6 +109,9 @@ private:
     void dibujar_barras();
     void dibujar_inventario();
     void dibujar_fin_de_dia();
+
+    bool jugador_local_se_mueve() const;
+    void actualizar_pasos();
 
 public:
     PantallaJuego();

@@ -158,6 +158,7 @@ std::vector<AccionCliente> PantallaJuego::actualizar(std::queue<MensajeServidor>
     enemigos.avanzar(SEGUNDOS_POR_FRAME);
     animales.avanzar(SEGUNDOS_POR_FRAME);
     jugadores_visuales.avanzar(SEGUNDOS_POR_FRAME);
+    actualizar_pasos();
     items.avanzar(SEGUNDOS_POR_FRAME);
     objetos.avanzar(SEGUNDOS_POR_FRAME);
     renderizador_mapa.avanzar(SEGUNDOS_POR_FRAME);
@@ -182,6 +183,7 @@ void PantallaJuego::mostrar_felicitaciones() {
     teclas.reiniciar();
     acciones_pendientes.push_back(DetenerMovimientoMensaje{});
     panel_felicitaciones.mostrar();
+    audio.reproducir(EfectoSonido::VICTORIA);
 }
 
 void PantallaJuego::mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje) {
@@ -200,6 +202,7 @@ void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     fin_de_dia = true;
     teclas.reiniciar(); 
     panel_fin_dia.mostrar(motivo);
+    audio.reproducir(EfectoSonido::FIN_DIA);
 }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
@@ -284,14 +287,14 @@ void PantallaJuego::actualizar_proyectiles(const std::vector<ProyectilDTO>& nuev
 
 // El id puede ser de un jugador o de un enemigo.
 void PantallaJuego::registrar_accion(const AccionRealizadaMensaje& accion) {
-
     enemigos.reaccionar(accion.id, accion.accion);
-
     jugadores_visuales.reaccionar(accion.id, accion.accion, accion.direccion);
+    audio.reproducir_accion(accion.accion);
 }
 
 void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
     renderizador_mapa.establecer_mapa(nuevo);
+    audio.tocar_musica_de_mapa(nuevo.nombre);
 }
 
 void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
@@ -301,6 +304,29 @@ void PantallaJuego::cambiar_mapa(const CambioMapaMensaje& cambio) {
     objetos.limpiar();
     items.limpiar();
     llamas.limpiar();
+}
+
+bool PantallaJuego::jugador_local_se_mueve() const {
+    const auto it = std::find_if(jugadores.begin(), jugadores.end(),
+        [this](const JugadorDTO& jugador) { 
+            return jugador.id == id_jugador_local; 
+        }
+    );
+    return it != jugadores.end() && it->esta_moviendose && !it->esta_inconsciente;
+}
+
+void PantallaJuego::actualizar_pasos() {
+    if (!jugador_local_se_mueve()) {
+        segundos_hasta_paso = 0;
+        return;
+    }
+
+    segundos_hasta_paso -= SEGUNDOS_POR_FRAME;
+    if (segundos_hasta_paso <= 0) {
+        audio.reproducir(EfectoSonido::PASOS);
+        segundos_hasta_paso = SEGUNDOS_ENTRE_PASOS;
+    }
+
 }
 
 void PantallaJuego::actualizar_inventario(const InventarioDTO& inventario) {

@@ -705,4 +705,34 @@ constexpr const char* MSG_CODIGO_MULTIPLAYER = "Código para invitar jugadores: 
 constexpr const char* CMD_CODIGO = "codigo";
 constexpr const char* MSG_CODIGO_SOLO_ADMIN = "Solo quien creó la partida puede ver el código.";
 
+// Audio
+constexpr const char* RUTA_MUSICA_GRANJA = "client/Assets/Audio/Musica/granja.ogg";
+constexpr const char* RUTA_MUSICA_PUEBLO = "client/Assets/Audio/Musica/pueblo.ogg";
+constexpr const char* RUTA_MUSICA_CAVERNA = "client/Assets/Audio/Musica/caverna.ogg";
+constexpr const char* RUTA_SFX_PASOS = "client/Assets/Audio/Efectos/pasos.wav";
+constexpr const char* RUTA_SFX_ATACAR = "client/Assets/Audio/Efectos/atacar.wav";
+constexpr const char* RUTA_SFX_PICAR = "client/Assets/Audio/Efectos/picar.wav";
+constexpr const char* RUTA_SFX_REGAR = "client/Assets/Audio/Efectos/regar.wav";
+constexpr const char* RUTA_SFX_CAVAR = "client/Assets/Audio/Efectos/cavar.wav";
+constexpr const char* RUTA_SFX_RECIBIR_GOLPE = "client/Assets/Audio/Efectos/recibir_golpe.wav";
+constexpr const char* RUTA_SFX_MORIR = "client/Assets/Audio/Efectos/morir.wav";
+constexpr const char* RUTA_SFX_FIN_DIA = "client/Assets/Audio/Efectos/fin_dia.wav";
+constexpr const char* RUTA_SFX_VICTORIA = "client/Assets/Audio/Efectos/victoria.wav";
+constexpr const char* NOMBRE_MAPA_GRANJA = "granja";
+constexpr const char* NOMBRE_MAPA_INTERIOR_CABANA = "interior_cabana";
+constexpr const char* NOMBRE_MAPA_PUEBLO = "pueblo";
+constexpr const char* NOMBRE_MAPA_CENTRO_COMUNITARIO = "centro_comunitario";
+constexpr const char* NOMBRE_MAPA_CAVERNA = "caverna";
+constexpr int AUDIO_TAMANIO_BUFFER = 2048;
+constexpr int AUDIO_CANALES_MEZCLA = 16;
+constexpr int CANAL_CUALQUIERA = -1;
+constexpr int SIN_REPETICIONES = 0;
+constexpr int REPETIR_INFINITAMENTE = -1;
+constexpr int VOLUMEN_MAXIMO_PORCENTAJE = 100;
+constexpr int VOLUMEN_INICIAL_MUSICA = 50;
+constexpr int VOLUMEN_INICIAL_EFECTOS = 70;
+constexpr float SEGUNDOS_ENTRE_PASOS = 0.35f;
+constexpr const char* MSG_AUDIO_NO_DISPONIBLE = "Audio desactivado: ";
+constexpr const char* MSG_AUDIO_NO_CARGO = "No se pudo cargar el sonido ";
+
 #endif
