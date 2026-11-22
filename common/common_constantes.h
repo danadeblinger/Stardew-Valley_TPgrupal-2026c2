@@ -700,5 +700,9 @@ constexpr const char* MSG_ERROR_UNIRSE_PARTIDA = "No se pudo unir a la partida, 
 constexpr const char* MSG_CODIGO_INVALIDO = "Código de partida inválido";
 constexpr const char* TITULO_DIALOGO_CODIGO = "Unirse a partida";
 constexpr const char* ETIQUETA_DIALOGO_CODIGO = "Código de la partida:";
+constexpr const char* EMISOR_MULTIPLAYER = "Multiplayer";
+constexpr const char* MSG_CODIGO_MULTIPLAYER = "Código para invitar jugadores: ";
+constexpr const char* CMD_CODIGO = "codigo";
+constexpr const char* MSG_CODIGO_SOLO_ADMIN = "Solo quien creó la partida puede ver el código.";
 
 #endif

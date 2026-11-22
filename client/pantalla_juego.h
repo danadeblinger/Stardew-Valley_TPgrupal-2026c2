@@ -96,6 +96,7 @@ private:
     void mostrar_fin_de_dia(const std::string& motivo);
     void mostrar_chat(const MensajeChat& chat);
     void mostrar_felicitaciones();
+    void mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje);
     void mostrar_regalo(const RegaloRecibidoMensaje& regalo);
     void mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado);
 

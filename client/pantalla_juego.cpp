@@ -79,6 +79,9 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (const ResultadoRegaloMensaje* resultado =
         std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
         mostrar_resultado_regalo(*resultado);
+     } else if (const CodigoMultiplayerMensaje* codigo =
+        std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
+        mostrar_codigo_multiplayer(*codigo);
     } else if (std::get_if<JuegoCompletadoMensaje>(&mensaje) != nullptr) {
         mostrar_felicitaciones();
     }
@@ -179,6 +182,11 @@ void PantallaJuego::mostrar_felicitaciones() {
     teclas.reiniciar();
     acciones_pendientes.push_back(DetenerMovimientoMensaje{});
     panel_felicitaciones.mostrar();
+}
+
+void PantallaJuego::mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje) {
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, EMISOR_MULTIPLAYER,
+        MSG_CODIGO_MULTIPLAYER + std::to_string(mensaje.codigo)});
 }
 
 void PantallaJuego::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado) {

@@ -170,6 +170,8 @@ ResultadoParseoChat ParserChat::parsear_comando(const std::string& nombre,
 
     if (nombre == CMD_CONSULTAR_CATALOGO) {
         resultado.accion = ConsultarCatalogoMensaje{};
+    } else if (nombre == CMD_CODIGO) {
+        resultado.accion = GenerarCodigoMultiplayerMensaje{};
     } else if (nombre == CMD_CONSULTAR_SET) {
         resultado.accion = ConsultarSetMensaje{};
     } else {
