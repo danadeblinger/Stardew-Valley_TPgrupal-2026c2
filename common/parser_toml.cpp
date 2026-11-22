@@ -1,0 +1,59 @@
+#include "parser_toml.h"
+
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+
+toml::table ParserToml::parsear_archivo(const std::string& ruta) const {
+    return toml::parse_file(ruta);
+}
+
+void ParserToml::guardar_archivo(const std::string& ruta, const toml::table& tabla) const {
+    const std::filesystem::path ruta_fs(ruta);
+    if (ruta_fs.has_parent_path()) {
+        std::filesystem::create_directories(ruta_fs.parent_path());
+    }
+    std::ofstream archivo(ruta);
+    if (!archivo.is_open()) {
+        throw std::runtime_error("NError del servidor: No se pudo abrir el archivo para escribir " + ruta);
+    }
+    archivo << tabla;
+}
+
+std::string ParserToml::leer_string(const toml::table& tabla, std::string_view clave,
+                                   const std::string& valor_por_defecto) const {
+    return tabla[clave].value_or(valor_por_defecto);
+}
+
+bool ParserToml::leer_bool(const toml::table& tabla, std::string_view clave,
+                           bool valor_por_defecto) const {
+    return tabla[clave].value_or(valor_por_defecto);
+}
+
+float ParserToml::leer_float(const toml::table& tabla, std::string_view clave, float valor_por_defecto) const {
+    if (const auto val = tabla[clave].value<double>()) {
+        return static_cast<float>(*val);
+    }
+    if (const auto val = tabla[clave].value<std::int64_t>()) {
+        return static_cast<float>(*val);
+    }
+    return valor_por_defecto;
+}
+
+int8_t ParserToml::leer_int8(const toml::table& tabla, std::string_view clave,  int64_t valor_por_defecto) const {
+    return static_cast<int8_t>(tabla[clave].value_or(valor_por_defecto));
+}
+
+uint32_t ParserToml::leer_uint32(const toml::table& tabla, std::string_view clave,uint32_t valor_por_defecto) const {
+    return static_cast<uint32_t>(
+            tabla[clave].value_or(static_cast<std::int64_t>(valor_por_defecto)));
+}
+
+uint16_t ParserToml::leer_uint16(const toml::table& tabla, std::string_view clave,
+                                    std::uint16_t valor_por_defecto) const {
+    return static_cast<uint16_t>( tabla[clave].value_or(static_cast<int64_t>(valor_por_defecto)));
+}
+
+uint8_t ParserToml::leer_uint8(const toml::table& tabla, std::string_view clave,  uint8_t valor_por_defecto) const {
+    return static_cast<uint8_t>(  tabla[clave].value_or(static_cast<int64_t>(valor_por_defecto)));
+}

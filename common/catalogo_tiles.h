@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 #include "common_constantes.h"
+#include "parser_toml.h"
 
 struct InfoTile {
     uint32_t id = 0;
@@ -24,6 +25,7 @@ struct InfoTile {
 
 class CatalogoTiles {
 private:
+    ParserToml parser;
     std::unordered_map<uint32_t, InfoTile> suelos;
     std::unordered_map<uint32_t, InfoTile> decoraciones;
 

@@ -13,7 +13,6 @@
 
 class Servidor {
 private:
-    CatalogoTiles catalogo_tiles;
     GestorMapas gestor_mapas;
     RegistroObjetos registro_objetos;
     ConfiguracionJuego configuracion;

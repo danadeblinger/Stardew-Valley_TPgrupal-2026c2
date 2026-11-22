@@ -4,8 +4,7 @@
 #include "common/common_socket.h"
 
 Servidor::Servidor(const std::string& puerto):
-        catalogo_tiles(),
-        gestor_mapas(RUTA_DIRECTORIO_MAPAS, catalogo_tiles),
+        gestor_mapas(RUTA_DIRECTORIO_MAPAS),
         registro_objetos(),
         configuracion(RUTA_CONFIG_JUEGO),
         lobby(gestor_mapas, registro_objetos, configuracion),

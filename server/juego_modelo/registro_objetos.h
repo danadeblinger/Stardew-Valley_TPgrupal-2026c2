@@ -8,9 +8,10 @@
 #include <unordered_map>
 #include <vector>
 
-#include <toml++/toml.hpp>
-
+#include "server/juego_modelo/herramientas/herramientas.h"  
 #include "common/common_constantes.h"
+#include "common/parser_toml.h"
+
 
 class Herramienta;
 
@@ -30,6 +31,7 @@ struct InfoObjeto {
 
 class RegistroObjetos {
 private:
+    ParserToml parser;
     std::unordered_map<TipoObjeto, InfoObjeto> items;
     std::unordered_map<CategoriaObjeto, std::vector<TipoObjeto>> por_categoria;
 

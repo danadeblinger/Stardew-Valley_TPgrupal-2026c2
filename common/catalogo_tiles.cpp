@@ -2,33 +2,30 @@
 
 #include <toml++/toml.hpp>
 
-CatalogoTiles::CatalogoTiles() {
+CatalogoTiles::CatalogoTiles():parser() {
     suelos = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/tileset.toml", "tile");
     decoraciones = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/decoraciones_ambiente.toml",
                                 "decoracion_ambiente");
 }
 
-std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,
-                                                                   const std::string& clave) {
+std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,  const std::string& clave) {
     std::unordered_map<uint32_t, InfoTile> resultado;
 
-
-    toml::table config = toml::parse_file(ruta);
+    toml::table config = parser.parsear_archivo(ruta);
     if (const toml::array* lista = config[clave].as_array()) {
-        for (const auto& nodo: *lista) {
-            const auto& t = *nodo.as_table();
+        for (const auto& nodo : *lista) {
+            const auto* tabla = nodo.as_table();
             InfoTile info_tile;
-
-            info_tile.id = static_cast<uint32_t>(t["id"].value_or(0));
-            info_tile.nombre = t["nombre"].value_or("");
-            info_tile.imagen = t["imagen"].value_or("");
-            info_tile.colisiona = t["colisiona"].value_or(false);
-            info_tile.plantable = t["plantable"].value_or(false);
-            info_tile.al_cavar = static_cast<uint32_t>(t["al_cavar"].value_or(0));
-            info_tile.ancho_tile = static_cast<uint16_t>(t["ancho_tile"].value_or(1));
-            info_tile.alto_tile = static_cast<uint16_t>(t["alto_tile"].value_or(1));
-            info_tile.offset_x = static_cast<int8_t>(t["offset_x"].value_or(0));
-            info_tile.offset_y = static_cast<int8_t>(t["offset_y"].value_or(0));
+            info_tile.id = parser.leer_uint32(*tabla, "id", 0);
+            info_tile.nombre = parser.leer_string(*tabla, "nombre", "");
+            info_tile.imagen = parser.leer_string(*tabla, "imagen", "");
+            info_tile.colisiona = parser.leer_bool(*tabla, "colisiona", false);
+            info_tile.plantable = parser.leer_bool(*tabla, "plantable", false);
+            info_tile.al_cavar = parser.leer_uint32(*tabla, "al_cavar", 0);
+            info_tile.ancho_tile = parser.leer_uint16(*tabla, "ancho_tile", 1);
+            info_tile.alto_tile = parser.leer_uint16(*tabla, "alto_tile", 1);
+            info_tile.offset_x = parser.leer_int8(*tabla, "offset_x", 0);
+            info_tile.offset_y = parser.leer_int8(*tabla, "offset_y", 0));
 
             resultado.emplace(info_tile.id, info_tile);
         }

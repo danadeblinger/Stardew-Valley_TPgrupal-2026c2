@@ -9,13 +9,13 @@
 #include "lector_mapa.h"
 
 
-GestorMapas::GestorMapas(const std::string& directorio, const CatalogoTiles& catalogo):
-        mapas(), catalogo(catalogo) {
+GestorMapas::GestorMapas(const std::string& directorio) {
     cargar_mapas(directorio);
 }
 
 void GestorMapas::cargar_mapas(const std::string& directorio) {
-    const LectorMapa lector(catalogo);
+    CatalogoTiles catalogo;
+    LectorMapa lector(catalogo);
 
     for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
         if (entrada.path().extension() != ".toml") {
