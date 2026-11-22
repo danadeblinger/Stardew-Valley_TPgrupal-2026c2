@@ -257,27 +257,29 @@ void PantallaJuego::dibujar_fin_de_dia() {
     panel_fin_dia.dibujar();
 }
 
-// La cámara centra al jugador local en la ventana sin salirse del mapa
+// Si el mapa es mas chico que la ventana, la camara queda negativa y el mapa se ve centrado
+// Si es mas grande, sigue al jugador sin salirse del mapa
+int PantallaJuego::eje_de_camara(int centro_jugador, int tamanio_ventana, int tamanio_mundo) const {
+    if (tamanio_mundo <= tamanio_ventana) {
+        return (tamanio_mundo - tamanio_ventana) / 2;
+    }
+    return std::clamp(centro_jugador - tamanio_ventana / 2, 0, tamanio_mundo - tamanio_ventana);
+}
+
 SDL2pp::Point PantallaJuego::get_camara() const {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
     const SDL2pp::Point mundo = renderizador_mapa.tamanio_en_pixeles();
-
-    SDL2pp::Point camara(0, 0);
+    SDL2pp::Point centro(mundo.x / 2, mundo.y / 2);
 
     for (const JugadorDTO& jugador: jugadores) {
         if (jugador.id == id_jugador_local) {
-            // El hitbox del servidor es de 12x14.
-            // El centro está en (x + 6, y + 7).
-            camara.x = static_cast<int>((jugador.x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO) - ventana.x / 2;
-
-            camara.y = static_cast<int>((jugador.y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO) - ventana.y / 2;
+            // El hitbox del server es de 12x14, el centro esta en (x + 6, y + 7)
+            centro.x = static_cast<int>((jugador.x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO);
+            centro.y = static_cast<int>((jugador.y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO);
         }
     }
-
-    camara.x = std::clamp(camara.x, 0, std::max(0, mundo.x - ventana.x));
-    camara.y = std::clamp(camara.y, 0, std::max(0, mundo.y - ventana.y));
-
-    return camara;
+    return SDL2pp::Point(eje_de_camara(centro.x, ventana.x, mundo.x),
+        eje_de_camara(centro.y, ventana.y, mundo.y));
 }
 
 void PantallaJuego::actualizar_jugadores(

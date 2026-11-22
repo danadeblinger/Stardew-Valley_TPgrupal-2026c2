@@ -115,6 +115,8 @@ private:
     bool jugador_local_se_mueve() const;
     void actualizar_pasos();
 
+    int eje_de_camara(int centro_jugador, int tamanio_ventana, int tamanio_mundo) const;
+
     std::optional<TipoEnemigo> tipo_de_enemigo(std::uint32_t id) const;
 
 public:

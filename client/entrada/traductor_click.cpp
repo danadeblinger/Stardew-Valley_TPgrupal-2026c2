@@ -30,6 +30,10 @@ std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento,
     const int mundo_x = evento.button.x + camara.x;
     const int mundo_y = evento.button.y + camara.y;
 
+    if (mundo_x < 0 || mundo_y < 0) {
+        return std::nullopt;  // click fuera del mapa
+    }
+
     UsarObjetoMensaje mensaje;
     mensaje.casillero = casillero_seleccionado;
     mensaje.x_tile = a_tile(mundo_x);
