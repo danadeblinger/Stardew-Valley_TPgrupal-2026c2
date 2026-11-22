@@ -10,6 +10,7 @@
 #include <QWidget>
 
 #include "pantalla.h"
+#include "servicio_lobby.h"
 
 enum class EstadoBoton { NORMAL, HOVER, PRESS };
 
@@ -27,6 +28,8 @@ struct Boton {
 
 class PantallaTitulo: public Pantalla {
 private:
+    ServicioLobby& lobby;
+
     QWidget ventana;
     QSize tamanio_ventana;
     QPixmap imagen_fondo_original;
@@ -46,7 +49,7 @@ private:
     void actualizar_botones();
 
 public:
-    PantallaTitulo();
+    explicit PantallaTitulo(ServicioLobby& lobby);
 
     TipoPantalla pedido_cambio_pantalla() const override;
     std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;

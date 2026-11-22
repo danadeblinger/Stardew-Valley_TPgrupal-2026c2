@@ -42,6 +42,7 @@ public:
     void agregar_oro(uint32_t cantidad);
     void quitar_oro(uint32_t cantidad);
     void agregar_vida(uint32_t cantidad);
+    void mejorar_vida_y_energia();
     void quitar_vida(uint32_t cantidad);
     void agregar_energia(uint32_t cantidad);
     void quitar_energia(uint32_t cantidad);

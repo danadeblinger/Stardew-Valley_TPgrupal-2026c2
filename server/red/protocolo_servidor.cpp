@@ -100,6 +100,10 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
             return GenerarCodigoMultiplayerMensaje{};
         case OpcodeCS::CHEAT:
             return recibir_cheat();
+        case OpcodeCS::AGREGAR_AL_SET:
+            return recibir_agregar_al_set();
+        case OpcodeCS::CONSULTAR_SET:
+            return ConsultarSetMensaje{};
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -190,6 +194,13 @@ AccionCliente ProtocoloServidor::recibir_cheat() {
     cheat.objetivo = static_cast<ObjetivoCheat>(objetivo);
     cheat.cantidad = recibir_uint32();
     return cheat;
+}
+
+AccionCliente ProtocoloServidor::recibir_agregar_al_set() {
+    AgregarASetMensaje agregado;
+    agregado.item = recibir_string();
+    agregado.cantidad = recibir_uint16();
+    return agregado;
 }
 
 // -------------------------------
@@ -431,4 +442,8 @@ void ProtocoloServidor::enviar(const JugadorInconscienteMensaje& /*mensaje*/) {
 void ProtocoloServidor::enviar(const CodigoMultiplayerMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::CODIGO_MULTIPLAYER);
     enviar_uint32(mensaje.codigo);
+}
+
+void ProtocoloServidor::enviar(const JuegoCompletadoMensaje& /*mensaje*/) {
+    enviar_opcode_sc(OpcodeSC::JUEGO_COMPLETADO);
 }

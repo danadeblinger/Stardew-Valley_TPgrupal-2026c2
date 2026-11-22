@@ -4,7 +4,7 @@
 
 #include "common/common_constantes.h"
 
-GeneradorNivel::GeneradorNivel(const Mapa& mapa): mapa(mapa) {
+GeneradorNivel::GeneradorNivel(const Mapa& mapa): mapa(mapa), proximo_grupo_orcos(PRIMER_ID_GRUPO_ORCOS) {
     buscar_baldosas();
     armar_zonas_seguras();
 }
@@ -129,10 +129,10 @@ std::vector<Posicion> GeneradorNivel::reservar_grupo(float ancho, float alto,
 }
 
 void GeneradorNivel::agregar_enemigos(NivelGenerado& nivel, TipoEnemigo tipo, float ancho,
-    float alto, std::size_t cantidad) {
+    float alto, std::size_t cantidad, std::uint32_t grupo) {
     
     for (const Posicion& posicion: reservar_grupo(ancho, alto, cantidad)) {
-        nivel.enemigos.push_back(SpawnEnemigo{tipo, TipoLlama::AZUL, posicion, std::nullopt});
+        nivel.enemigos.push_back(SpawnEnemigo{tipo, TipoLlama::AZUL, posicion, std::nullopt, grupo});
     }
 }
 
@@ -148,7 +148,8 @@ void GeneradorNivel::generar_orcos(NivelGenerado& nivel, std::uint32_t numero_ni
     const int grupos = rng.obtener_entre(GRUPOS_ORCOS_MIN, maximo);
     for (int i = 0; i < grupos; ++i) {
         const int cantidad = rng.obtener_entre(ORCOS_POR_GRUPO_MIN, ORCOS_POR_GRUPO_MAX);
-        agregar_enemigos(nivel, TipoEnemigo::ORCO, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO, static_cast<std::size_t>(cantidad));
+        agregar_enemigos(nivel, TipoEnemigo::ORCO, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO,
+            static_cast<std::size_t>(cantidad), proximo_grupo_orcos++);
     }
 }
 
@@ -228,6 +229,7 @@ void GeneradorNivel::generar_minerales(NivelGenerado& nivel, std::uint32_t numer
 NivelGenerado GeneradorNivel::generar(std::uint32_t numero_nivel) {
     NivelGenerado nivel;
     ocupados.clear();
+    proximo_grupo_orcos = PRIMER_ID_GRUPO_ORCOS;
     generar_orcos(nivel, numero_nivel);
     generar_vampiros(nivel, numero_nivel);
     generar_esqueletos(nivel);

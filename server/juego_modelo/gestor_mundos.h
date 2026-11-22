@@ -36,6 +36,8 @@ public:
 
     void cargar_mapas_de(const std::string& jugador);
 
+    std::vector<AvancePelea> recoger_avances_pelea();
+
     GestorMundos(const GestorMundos&) = delete;                 
     GestorMundos& operator=(const GestorMundos&) = delete;
 };

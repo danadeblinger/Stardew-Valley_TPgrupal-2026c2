@@ -225,6 +225,46 @@ std::vector<SpawnMineral> LectorMapa::leer_spawns_minerales(const toml::table& c
     return spawns;
 }
 
+IdSet LectorMapa::leer_id_set(const std::string& nombre) const {
+    if (nombre == ARCHIVO_SET_CULTIVOS) {
+        return IdSet::CULTIVOS;
+    }
+    if (nombre == ARCHIVO_SET_METALES) {
+        return IdSet::METALES;
+    }
+    if (nombre == ARCHIVO_SET_ANIMALES) {
+        return IdSet::ANIMALES;
+    }
+    if (nombre == ARCHIVO_SET_PELEA) {
+        return IdSet::PELEA;
+    }
+    if (nombre == ARCHIVO_SET_DINERO) {
+        return IdSet::DINERO;
+    }
+    throw std::invalid_argument("Set comunitario desconocido en el mapa: " + nombre);
+}
+
+std::vector<SpawnSetComunitario> LectorMapa::leer_spawns_sets(const toml::table& config) const {
+    std::vector<SpawnSetComunitario> spawns;
+    const toml::array* lista = config["set_comunitario"].as_array();
+    
+    if (lista == nullptr) {
+        return spawns;
+    }
+    
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const std::string set = tabla["set"].value_or(std::string());
+        const float ancho = static_cast<float>(tabla["ancho"].value_or(1.0));
+        const float alto = static_cast<float>(tabla["alto"].value_or(1.0));
+        const Posicion posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
+            leer_numero(tabla, "y") * TAMANIO_TILE);
+        spawns.push_back(SpawnSetComunitario{
+            leer_id_set(set), Hitbox(posicion, ancho * TAMANIO_TILE, alto * TAMANIO_TILE)});
+    }
+    return spawns;
+}
+
 std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std::string_view clave,
                                                  std::uint16_t ancho, std::uint16_t alto) const {
     std::vector<std::uint32_t> ids(static_cast<size_t>(ancho) * alto, 0);
@@ -341,8 +381,10 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<SpawnCofre> spawns_cofres = leer_spawns_cofres(config);
     std::vector<SpawnNpc> spawns_npcs = leer_spawns_npcs(config);
     std::vector<SpawnMineral> spawns_minerales = leer_spawns_minerales(config);
+    std::vector<SpawnSetComunitario> spawns_sets = leer_spawns_sets(config);
 
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
         std::move(spawns), std::move(portales), std::move(spawns_trampas),
-        std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales));
+        std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales),
+        std::move(spawns_sets));
 }

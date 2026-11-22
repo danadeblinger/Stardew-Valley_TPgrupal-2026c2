@@ -1,9 +1,12 @@
 #include "orco.h"
 
-Orco::Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config):
-        Enemigo(id, TipoEnemigo::ORCO, config.vida, config.danio, pos, 
-            ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO, config.velocidad,
-            config.rango_vision, config.rango_ataque, config.cooldown) {}
+Orco::Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config, uint32_t id_grupo):
+    Enemigo(id, TipoEnemigo::ORCO, config.vida, config.danio, pos,
+        ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO, config.velocidad,
+        config.rango_vision, config.rango_ataque, config.cooldown),
+            id_grupo(id_grupo) {}
+
+std::optional<uint32_t> Orco::get_id_grupo() const { return id_grupo; }
 
 void Orco::recibir_danio(uint16_t cantidad) {
     if (!vivo)

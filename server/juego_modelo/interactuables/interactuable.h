@@ -9,6 +9,7 @@
 #include "common/common_dtos.h"
 #include "server/juego_modelo/hitbox.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
+#include "server/juego_modelo/mercado.h"
 
 class Jugador;
 class MundoMapa;
@@ -22,7 +23,8 @@ enum class TipoInteractuable : std::uint8_t {
     ANIMAL,
     MINERAL,
     TRAMPA,
-    COFRE_MAZMORRA
+    COFRE_MAZMORRA,
+    SET_COMUNITARIO
 };
 
 class Interactuable {
@@ -62,19 +64,22 @@ public:
     // true si es la primera vez que este objeto golpea al jugador
     virtual bool registrar_golpe(uint32_t id_jugador);
     virtual std::optional<AnimalDTO> get_animal_dto() const;
+
+    virtual std::optional<IdSet> get_set() const;
+
     virtual EstadoObjeto get_estado() const;
 
     // true si este objeto se ve afectado por la herramienta que el jugador tiene en la mano
     // y si es false, significa interactuar, es decir, abrir, hablar, cosechar
     virtual bool responde_a_herramienta(TipoObjeto herramienta) const;
 
-    virtual void consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado);
+    virtual void consultar_catalogo(Jugador& jugador, const Mercado& mercado, ResultadoAccionCliente& resultado);
     
     virtual void comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
-        ResultadoAccionCliente& resultado);
-    
+        const Mercado& mercado, ResultadoAccionCliente& resultado);
+
     virtual void vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
-        ResultadoAccionCliente& resultado);
+        const Mercado& mercado, ResultadoAccionCliente& resultado);
 
     Interactuable(const Interactuable&) = delete;
     Interactuable& operator=(const Interactuable&) = delete;

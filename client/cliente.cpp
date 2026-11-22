@@ -1,6 +1,9 @@
 #include "cliente.h"
 
 #include <QCoreApplication>
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QString>
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -15,11 +18,14 @@
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
+        host(hostname),
+        servicio(puerto),
         sdl(SDL_INIT_VIDEO),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
         pantallaActual(),
+        mensajes_recibidos(std::make_unique<Queue<MensajeServidor>>()),
         en_ejecucion(true),
         id_jugador(0) {}
 
@@ -27,7 +33,7 @@ std::queue<MensajeServidor> Cliente::obtener_mensajes() {
     std::queue<MensajeServidor> mensajes;
     try {
         MensajeServidor mensaje;
-        while (mensajes_recibidos.try_pop(mensaje)) {
+        while (mensajes_recibidos->try_pop(mensaje)) {
             mensajes.push(std::move(mensaje));
         }
     } catch (const ClosedQueue&) {
@@ -87,33 +93,40 @@ void Cliente::bucle_principal() {
     }
 }
 
-void Cliente::entrar_a_partida(bool unirse_a_partida) {
-    PedidoLobby pedido;
-    pedido.nombre_partida = NOMBRE_PARTIDA_PRUEBA;
-    if (unirse_a_partida) {
-        pedido.tipo = OpcodeCS::UNIRSE;
-        pedido.nombre_personaje = NOMBRE_PERSONAJE_INVITADO;
-        std::cout << "Intentando unirse a la partida: " << pedido.nombre_partida << '\n';
-    } else {
-        pedido.tipo = OpcodeCS::CREAR_PARTIDA;
-        pedido.nombre_personaje = NOMBRE_PERSONAJE_CREADOR;
-        pedido.max_jugadores = MAX_JUGADORES_PRUEBA;
-        std::cout << "Creando partida: " << pedido.nombre_partida << '\n';
-    }
+RespuestaLobby Cliente::pedir_al_lobby(const PedidoLobby& pedido) {
+    protocolo.enviar_pedido(pedido);
+    return protocolo.recibir_respuesta_lobby();
+}
+RespuestaLobby Cliente::crear_partida(const std::string& nombre_partida,
+    const std::string& nombre_personaje, std::uint8_t max_jugadores) {
     
-    enviar_pedido(pedido);
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::CREAR_PARTIDA;
+    pedido.nombre_partida = nombre_partida;
+    pedido.nombre_personaje = nombre_personaje;
+    pedido.max_jugadores = max_jugadores;
+    return pedir_al_lobby(pedido);
+}
 
-    RespuestaLobby respuesta = protocolo.recibir_respuesta_lobby();
+RespuestaLobby Cliente::unirse(std::uint32_t codigo, const std::string& nombre_personaje) {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::UNIRSE;
+    pedido.codigo = codigo;
+    pedido.nombre_personaje = nombre_personaje;
+    return pedir_al_lobby(pedido);
+}
+
+RespuestaLobby Cliente::listar_partidas() {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::LISTAR;
+    return pedir_al_lobby(pedido);
+}
+
+void Cliente::comenzar_partida(const RespuestaLobby& respuesta) {
 
     if (!respuesta.exito) {
-        if (unirse_a_partida) {
-            throw std::runtime_error("No se pudo unir a la partida de prueba");
-        }
-
-        throw std::runtime_error("No se pudo crear la partida de prueba");
+        throw std::invalid_argument(MSG_COMENZAR_SIN_EXITO);
     }
-
-    std::cout << "Ingreso correcto. ID de jugador: " << respuesta.id_jugador << '\n';
 
     id_jugador = respuesta.id_jugador;
 
@@ -123,9 +136,7 @@ void Cliente::entrar_a_partida(bool unirse_a_partida) {
         throw std::runtime_error("No se recibio ningun mensaje del servidor");
     }
 
-    const JugadorCreadoMensaje* jugador_creado =
-            std::get_if<JugadorCreadoMensaje>(&mensaje.value());
-
+    const JugadorCreadoMensaje* jugador_creado = std::get_if<JugadorCreadoMensaje>(&mensaje.value());
     if (jugador_creado == nullptr) {
         throw std::runtime_error("El primer mensaje no es JUGADOR_CREADO");
     }
@@ -134,14 +145,44 @@ void Cliente::entrar_a_partida(bool unirse_a_partida) {
         throw std::runtime_error("El ID del jugador no coincide");
     }
 
-    mensajes_recibidos.push(std::move(mensaje.value()));
+    mensajes_recibidos->push(std::move(mensaje.value()));
 
     // A partir de acá, los mensajes siguientes los recibe el hilo receptor
-    receptor = std::make_unique<Receptor>(protocolo, mensajes_recibidos);
+    receptor = std::make_unique<Receptor>(protocolo, *mensajes_recibidos);
     receptor->start();
 }
 
+// Para test hasta que aparezca en pantalla para ingresar bien con los textos
+void Cliente::entrar_a_partida(bool unirse_a_partida) {
+    RespuestaLobby respuesta;
+    if (unirse_a_partida) {
+        respuesta = unirse(pedir_codigo_de_prueba(), NOMBRE_PERSONAJE_INVITADO);
+    } else {
+        respuesta = crear_partida(NOMBRE_PARTIDA_PRUEBA, NOMBRE_PERSONAJE_CREADOR, MAX_JUGADORES_PRUEBA);
+    }
+    if (!respuesta.exito) {
+        throw std::runtime_error(unirse_a_partida ? MSG_ERROR_UNIRSE_PARTIDA : MSG_ERROR_CREAR_PARTIDA);
+    }
+    comenzar_partida(respuesta);
+}
+
+// Hasta que no este el lobby pongo un cuadrodo para escribir el codigo
+std::uint32_t Cliente::pedir_codigo_de_prueba() const {
+    bool acepto = false;
+    const QString texto = QInputDialog::getText(nullptr, TITULO_DIALOGO_CODIGO,
+        ETIQUETA_DIALOGO_CODIGO, QLineEdit::Normal, QString(), &acepto);
+    bool es_numero = false;
+    const std::uint32_t codigo = texto.toUInt(&es_numero);
+    if (!acepto || !es_numero) {
+        throw std::runtime_error(MSG_CODIGO_INVALIDO);
+    }
+    return codigo;
+}
+
 void Cliente::cambiar_pantalla(TipoPantalla tipo) {
+    if (tipo == TipoPantalla::TITULO && receptor) {
+        reconectar();
+    }
     if (tipo == TipoPantalla::NUEVA_PARTIDA || tipo == TipoPantalla::UNIRSE_PARTIDA) {
         entrar_a_partida(tipo == TipoPantalla::UNIRSE_PARTIDA);
         tipo = TipoPantalla::JUEGO;
@@ -151,7 +192,7 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
 
     switch (tipo) {
         case TipoPantalla::TITULO:
-            pantallaActual = std::make_unique<PantallaTitulo>();
+            pantallaActual = std::make_unique<PantallaTitulo>(*this);
             break;
         case TipoPantalla::JUEGO:
             pantallaActual = std::make_unique<PantallaJuego>();
@@ -159,6 +200,13 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
         default:
             break;
     }
+}
+
+void Cliente::reconectar() {
+    cerrar_conexion();
+    protocolo = ProtocoloCliente(Socket(host.c_str(), servicio.c_str()));
+    mensajes_recibidos = std::make_unique<Queue<MensajeServidor>>();
+    en_ejecucion = true;
 }
 
 void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }

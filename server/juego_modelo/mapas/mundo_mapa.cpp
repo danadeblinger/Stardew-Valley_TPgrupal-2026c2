@@ -19,6 +19,7 @@
 #include "server/juego_modelo/interactuables/cofre_mazmorra.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/interactuables/mineral.h"
+#include "server/juego_modelo/interactuables/mueble_set.h"
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 
@@ -36,9 +37,15 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
         nombre(nombre_mundo_mapa),
         id_animal(INICIO_ID_ANIMAL),
         id_mineral(INICIO_ID_MINERAL),
+        id_mueble_set(INICIO_ID_MUEBLE_SET),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
-        subir_nivel_pendiente(false) {
+        subir_nivel_pendiente(false),  
+        racha_esqueletos(0),
+        ultima_sala_esqueleto(SIN_SALA_ESQUELETO),
+        id_grupo_manada(INICIO_ID_GRUPO_MANADA),
+        sala_con_calavera(false),
+        danio_recibido_en_sala(false) {
           
     if (mapa.es_caverna()) {
         cargar_nivel();
@@ -50,6 +57,10 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
     for (const SpawnNpc& spawn: mapa.get_spawns_npcs()) {
         crear_npc(spawn);
     }
+    
+    for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
+        crear_mueble_set(spawn);
+    }
 }
 
 void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
@@ -59,8 +70,8 @@ void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
                                                         config.get_enemigos().esqueleto));
             break;
         case TipoEnemigo::ORCO:
-            agregar_enemigo(
-                    std::make_unique<Orco>(id_enemigo, spawn.posicion, config.get_enemigos().orco));
+            agregar_enemigo(std::make_unique<Orco>(id_enemigo, spawn.posicion,
+                config.get_enemigos().orco, spawn.grupo));
             break;
         case TipoEnemigo::CALAVERA:
             agregar_enemigo(std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama,
@@ -187,6 +198,7 @@ void MundoMapa::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
                 }
                 if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
                     jugador.recibir_danio(proyectil.danio);
+                    danio_recibido_en_sala = true;
                     enviar_accion(jugador.get_id(), AccionAnimada::RECIBIR_GOLPE,
                                   jugador.get_direccion(), resultado);
                     eliminar = true;
@@ -293,6 +305,7 @@ void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
             if (enemigo->debe_droppear_plata()) {
                 soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
             }
+            registrar_baja_para_set(*enemigo);
             enemigo->recompensa_ya_entregada();
         }
 
@@ -345,7 +358,7 @@ void MundoMapa::atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAcc
     if (!enemigo.atacar(objetivo)) {
         return;
     }
-
+    danio_recibido_en_sala = true;
     enviar_accion(enemigo.get_id(), AccionAnimada::ATACAR, enemigo.get_direccion(), resultado);
     enviar_accion(objetivo.get_id(), AccionAnimada::RECIBIR_GOLPE, objetivo.get_direccion(), resultado);
 }
@@ -909,12 +922,13 @@ void MundoMapa::invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionClie
     const int cantidad = rng.obtener_entre(ORCOS_POR_GRUPO_MIN, ORCOS_POR_GRUPO_MAX);
     const Posicion centro = cerca_de.get_posicion();
     int invocados = 0;
+    const uint32_t id_grupo = ++id_grupo_manada;
     
     for (std::size_t i = 0; i < VECINOS_GRUPO.size() && invocados < cantidad; ++i) {
         const Posicion candidata(centro.get_x() + VECINOS_GRUPO[i].first * DISTANCIA_MANADA,
         centro.get_y() + VECINOS_GRUPO[i].second * DISTANCIA_MANADA);
     
-        if (intentar_agregar_orco(candidata)) {
+        if (intentar_agregar_orco(candidata, id_grupo)) {
             ++invocados;
         }
     }
@@ -923,7 +937,7 @@ void MundoMapa::invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionClie
     MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_MANADA_ORCOS});
 }
 
-bool MundoMapa::intentar_agregar_orco(const Posicion& posicion) {
+bool MundoMapa::intentar_agregar_orco(const Posicion& posicion, uint32_t id_grupo) {
     const Hitbox hitbox(posicion, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO);
     
     if (!mapa.puede_ocupar(hitbox) || colisiona_con_interactuables(hitbox) ||
@@ -931,7 +945,7 @@ bool MundoMapa::intentar_agregar_orco(const Posicion& posicion) {
         return false;
     }
     
-    agregar_enemigo(std::make_unique<Orco>(id_enemigo, posicion, config.get_enemigos().orco));
+    agregar_enemigo(std::make_unique<Orco>(id_enemigo, posicion, config.get_enemigos().orco, id_grupo));
     return true;
 }
 
@@ -971,10 +985,13 @@ void MundoMapa::cargar_nivel() {
     vaciar_nivel();
     GeneradorNivel generador(mapa);
     instanciar(generador.generar(nivel_actual));
+    sala_con_calavera = hay_enemigo_de_tipo(TipoEnemigo::CALAVERA);
+    danio_recibido_en_sala = false;
 }
 
 void MundoMapa::reiniciar_caverna() {
     nivel_actual = NIVEL_INICIAL_CAVERNA;
+    reiniciar_seguimiento_pelea();
     cargar_nivel();
 }
 
@@ -995,6 +1012,7 @@ void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
 
 // sube el nivel de todos los que estan en la caverna y los vuelve a poner en la entrada
 void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
+    registrar_sala_sin_danio();
     ++nivel_actual;
     cargar_nivel();
     std::size_t indice = 0;
@@ -1057,4 +1075,92 @@ void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, Resultado
             interactuable->cuidar(jugador, resultado);
         }
     }
+}
+
+void MundoMapa::crear_mueble_set(const SpawnSetComunitario& spawn) {
+    interactuables.emplace(id_mueble_set,
+        std::make_unique<MuebleSet>(id_mueble_set, spawn.id_set, spawn.zona));
+    ++id_mueble_set;
+}
+
+void MundoMapa::registrar_baja_para_set(const Enemigo& enemigo) {
+    switch (enemigo.get_tipo()) {
+        case TipoEnemigo::ESQUELETO:
+            registrar_esqueleto_caido();
+            break;
+        case TipoEnemigo::VAMPIRO:
+            registrar_vampiro_caido(enemigo);
+            break;
+        case TipoEnemigo::ORCO:
+            registrar_orco_caido(enemigo);
+            break;
+        default:
+            break; 
+    }
+}
+
+void MundoMapa::registrar_esqueleto_caido() {
+    if (nivel_actual == ultima_sala_esqueleto) {
+        return;  // otro de la misma sala no suma
+    }
+
+    const bool es_consecutiva = ultima_sala_esqueleto != SIN_SALA_ESQUELETO && nivel_actual == ultima_sala_esqueleto + 1;
+
+    racha_esqueletos = es_consecutiva ? racha_esqueletos + 1 : 1;
+    ultima_sala_esqueleto = nivel_actual;
+    avances_pelea_pendientes.push_back(AvancePelea{INDICE_REQ_PELEA_ESQUELETOS, racha_esqueletos});
+}
+
+// Vampiros distintos de la misma pareja
+void MundoMapa::registrar_vampiro_caido(const Enemigo& vampiro) {
+    const std::optional<uint32_t> id_pareja = vampiro.get_id_pareja();
+
+    if (!id_pareja) {
+        return;
+    }
+
+    std::set<uint32_t>& caidos = vampiros_caidos_por_pareja[std::min(vampiro.get_id(), *id_pareja)];
+    caidos.insert(vampiro.get_id());
+    avances_pelea_pendientes.push_back(
+        AvancePelea{INDICE_REQ_PELEA_VAMPIROS, static_cast<uint32_t>(caidos.size())});
+}
+
+// Orcos del mismo grupo
+void MundoMapa::registrar_orco_caido(const Enemigo& orco) {
+    const std::optional<uint32_t> grupo = orco.get_id_grupo();
+
+    if (!grupo) {
+        return;
+    }
+
+    avances_pelea_pendientes.push_back(
+        AvancePelea{INDICE_REQ_PELEA_ORCOS, ++orcos_caidos_por_grupo[*grupo]});
+}
+
+// Se llama al dejar una sala por la escalera
+void MundoMapa::registrar_sala_sin_danio() {
+    if (sala_con_calavera && !danio_recibido_en_sala) {
+        avances_pelea_pendientes.push_back(
+            AvancePelea{INDICE_REQ_PELEA_CALAVERAS, PELEA_CALAVERAS_REQUERIDAS});
+    }
+}
+
+void MundoMapa::reiniciar_seguimiento_pelea() {
+    racha_esqueletos = 0;
+    ultima_sala_esqueleto = SIN_SALA_ESQUELETO;
+    orcos_caidos_por_grupo.clear();
+    vampiros_caidos_por_pareja.clear();
+}
+
+bool MundoMapa::hay_enemigo_de_tipo(TipoEnemigo tipo) const {
+    return std::any_of(enemigos.begin(), enemigos.end(),
+        [tipo](const auto& entrada) { 
+            return entrada.second->get_tipo() == tipo; }
+        );
+}
+
+std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
+    std::vector<AvancePelea> pendientes = std::move(avances_pelea_pendientes);
+    avances_pelea_pendientes.clear();
+    return pendientes;
 }

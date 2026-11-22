@@ -135,3 +135,17 @@ ComandoCheat::ComandoCheat(uint32_t id_jugador, const CheatMensaje& cheat):
 ResultadoAccionCliente ComandoCheat::ejecutar(Juego& juego) {
     return juego.aplicar_cheat(id_jugador, cheat);
 }
+
+ComandoAgregarASet::ComandoAgregarASet(uint32_t id_jugador, const std::string& item, uint16_t cantidad):
+        id_jugador(id_jugador), item(item), cantidad(cantidad) {}
+
+ResultadoAccionCliente ComandoAgregarASet::ejecutar(Juego& juego) {
+    return juego.agregar_a_set(id_jugador, item, cantidad);
+}
+
+ComandoConsultarSet::ComandoConsultarSet(uint32_t id_jugador): id_jugador(id_jugador) {}
+
+ResultadoAccionCliente ComandoConsultarSet::ejecutar(Juego& juego) {
+    return juego.consultar_set(id_jugador);
+}
+

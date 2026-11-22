@@ -27,6 +27,7 @@ PantallaJuego::PantallaJuego():
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
     panel_regalo(renderizador, iconos),
+    panel_felicitaciones(renderizador),
     hud_reloj(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -78,6 +79,11 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (const ResultadoRegaloMensaje* resultado =
         std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
         mostrar_resultado_regalo(*resultado);
+     } else if (const CodigoMultiplayerMensaje* codigo =
+        std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
+        mostrar_codigo_multiplayer(*codigo);
+    } else if (std::get_if<JuegoCompletadoMensaje>(&mensaje) != nullptr) {
+        mostrar_felicitaciones();
     }
 }
 
@@ -87,6 +93,13 @@ void PantallaJuego::procesar_eventos() {
         if (evento.type == SDL_QUIT) {
             siguiente = TipoPantalla::SALIR;
             return;
+        }
+        if (panel_felicitaciones.esta_visible()) {
+            if (panel_felicitaciones.procesar_evento(evento)) {
+                siguiente = TipoPantalla::TITULO;
+                return;
+            }
+            continue;  // con la pantalla final no se juega
         }
         if (procesar_evento_de_chat(evento)) {
             continue; 
@@ -163,6 +176,17 @@ void PantallaJuego::mostrar_regalo(const RegaloRecibidoMensaje& regalo) {
     const auto it = nombres_jugadores.find(regalo.id_origen);
     const std::string nombre = (it != nombres_jugadores.end()) ? it->second : NOMBRE_JUGADOR_DESCONOCIDO;
     panel_regalo.mostrar(regalo, nombre);
+}
+
+void PantallaJuego::mostrar_felicitaciones() {
+    teclas.reiniciar();
+    acciones_pendientes.push_back(DetenerMovimientoMensaje{});
+    panel_felicitaciones.mostrar();
+}
+
+void PantallaJuego::mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje) {
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, EMISOR_MULTIPLAYER,
+        MSG_CODIGO_MULTIPLAYER + std::to_string(mensaje.codigo)});
 }
 
 void PantallaJuego::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado) {
@@ -420,6 +444,7 @@ void PantallaJuego::dibujar() {
     dibujar_inventario();
     panel_regalo.dibujar();
     dibujar_fin_de_dia();
+    panel_felicitaciones.dibujar();
 
     renderizador.Present();
 }

@@ -21,7 +21,8 @@ QPixmap PantallaTitulo::cargar_pixmap(const QString& ruta) const {
     return pixmap;
 }
 
-PantallaTitulo::PantallaTitulo():
+PantallaTitulo::PantallaTitulo(ServicioLobby& lobby):
+    lobby(lobby),
     imagen_fondo_original(cargar_pixmap(QString(RUTA_PANTALLA_TITULO) + ARCHIVO_FONDO_TITULO)),
     imagen_logo(cargar_pixmap(QString(RUTA_PANTALLA_TITULO) + ARCHIVO_LOGO_TITULO)),
     boton_nueva(this->crear_boton(BOTON_NUEVA_PARTIDA)),

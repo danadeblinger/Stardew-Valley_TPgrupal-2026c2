@@ -17,6 +17,8 @@
 #include "reloj.h"
 #include "resultado_accion_cliente.h"
 #include "gestor_mundos.h"
+#include "centro_comunitario.h"
+#include "mercado.h"
 
 // Para los regalos pendientes
 struct RegaloPendiente {
@@ -39,6 +41,10 @@ private:
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
+
+    CentroComunitario centro_comunitario;
+    Mercado mercado;
+    bool beneficio_dinero_pendiente = false;
 
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
@@ -73,7 +79,20 @@ private:
     void cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
     void cheat_pasar_de_nivel(Jugador& jugador, ResultadoAccionCliente& resultado);
     void cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAccionCliente& resultado);
+    void cheat_completar_set(Jugador& jugador, IdSet id_set, ResultadoAccionCliente& resultado);
+    void cheat_completar_todos(Jugador& jugador, ResultadoAccionCliente& resultado);
     void responder_cheat(const Jugador& jugador, TipoChat tipo, const std::string& texto, ResultadoAccionCliente& resultado) const;
+
+    std::optional<IdSet> buscar_set_de(Jugador& jugador, ResultadoAccionCliente& resultado);
+    uint32_t donar_al_set(Jugador& jugador, IdSet id_set, const std::string& item, uint32_t cantidad);
+
+    void premiar_set_completado(IdSet id_set, ResultadoAccionCliente& resultado);
+    void entregar_premio(IdSet id_set, Jugador& jugador, ResultadoAccionCliente& resultado);
+    void premiar_semillas(Jugador& jugador);
+    void premiar_animales(Jugador& jugador);
+    void entregar_animales(Jugador& jugador, TipoObjeto especie, uint8_t cantidad);
+
+    void procesar_avances_pelea(ResultadoAccionCliente& resultado);
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
@@ -120,7 +139,9 @@ public:
     ResultadoAccionCliente comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat);
-    
+    ResultadoAccionCliente agregar_a_set(uint32_t id_jugador, const std::string& item, uint16_t cantidad);
+    ResultadoAccionCliente consultar_set(uint32_t id_jugador);
+
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;
 };

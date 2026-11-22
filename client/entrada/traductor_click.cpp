@@ -35,6 +35,8 @@ std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento,
     mensaje.x_tile = a_tile(mundo_x);
     mensaje.y_tile = a_tile(mundo_y);
 
+    std::cout << "tile clickeado: " << mensaje.x_tile << ", " << mensaje.y_tile << std::endl;
+
     return mensaje;
 }
 

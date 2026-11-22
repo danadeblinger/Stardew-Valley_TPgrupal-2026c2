@@ -106,6 +106,18 @@ void Jugador::agregar_vida(uint32_t cantidad) {
     vida = static_cast<uint16_t>(std::min<uint32_t>(nueva, std::numeric_limits<uint16_t>::max()));
 }
 
+// Premio del set de pelea, sube un 25% la vida y la energia maximas
+void Jugador::mejorar_vida_y_energia() {
+    const std::uint32_t mas_vida =
+        static_cast<std::uint32_t>(max_vida) * PORCENTAJE_MEJORA_PELEA / DIVISOR_PORCENTAJE;
+    const std::uint32_t mas_energia =
+        static_cast<std::uint32_t>(max_energia) * PORCENTAJE_MEJORA_PELEA / DIVISOR_PORCENTAJE;
+    max_vida = static_cast<std::uint16_t>(max_vida + mas_vida);
+    vida = static_cast<std::uint16_t>(vida + mas_vida);
+    max_energia = static_cast<std::uint16_t>(max_energia + mas_energia);
+    energia = static_cast<std::uint16_t>(energia + mas_energia);
+}
+
 void Jugador::quitar_vida(uint32_t cantidad) {
     const uint32_t actual = vida;
     vida = (cantidad >= actual) ? 0 : static_cast<uint16_t>(actual - cantidad);

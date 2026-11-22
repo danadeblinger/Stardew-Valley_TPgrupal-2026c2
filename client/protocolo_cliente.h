@@ -77,6 +77,8 @@ private:
 
     void enviar_generar_codigo_multiplayer();
 
+    void enviar_agregar_al_set(const AgregarASetMensaje& mensaje);
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 

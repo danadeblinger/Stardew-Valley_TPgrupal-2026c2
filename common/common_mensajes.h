@@ -99,13 +99,21 @@ struct CheatMensaje {
     uint32_t cantidad = 0;
 };
 
+struct AgregarASetMensaje {
+    std::string item;
+    uint16_t cantidad = 0;
+};
+
+struct ConsultarSetMensaje {};
+
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
             ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
             InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
             UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
             ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
-            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje>;
+            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje, 
+            AgregarASetMensaje, ConsultarSetMensaje>;
 
 
 //============================================
@@ -232,11 +240,15 @@ struct CambioMapaMensaje {
 struct CodigoMultiplayerMensaje{
     uint32_t codigo;
 };
+
+struct JuegoCompletadoMensaje {};
+
 using MensajeServidor =
         std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, CodigoMultiplayerMensaje>;
+                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, 
+                     CodigoMultiplayerMensaje, JuegoCompletadoMensaje>;
 
 #endif

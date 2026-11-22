@@ -55,7 +55,11 @@ void IconosObjetos::dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino) {
         case TipoObjeto::LAPISLAZULI:
         case TipoObjeto::PLATA:
         case TipoObjeto::ORO:
-            minerales.dibujar(objeto, destino);
+            minerales.dibujar(
+                objeto, SDL2pp::Rect(destino.x + MARGEN_ICONO_MINERAL,
+                    destino.y + MARGEN_ICONO_MINERAL,
+                    destino.w - 2 * MARGEN_ICONO_MINERAL,
+                    destino.h - 2 * MARGEN_ICONO_MINERAL));
             break;
         default:
             break;
