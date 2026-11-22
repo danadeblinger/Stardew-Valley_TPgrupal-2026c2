@@ -6,10 +6,33 @@
 #include "server/juego_modelo/interactuables/cofre.h"
 #include "server/juego_modelo/interactuables/npc.h"
 
-Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config):
-    gestor_mundos(gestor_mapas, config, registro_objetos), registro_objetos(registro_objetos), config(config),
-        reloj(config.get_minutos_por_dia()) {}
+Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config, std::optional<DataPartida> data):
+    gestor_mundos(gestor_mapas, config, registro_objetos, data ? data->mapas : std::vector<DataMapa>{}), registro_objetos(registro_objetos), config(config),
+        reloj(config.get_minutos_por_dia()), partida_guardada(std::move(data)) {
+    if (partida_guardada.has_value()) {
+        reloj.establecer_dia(partida_guardada->dia_actual);
+    }
+}
 
+Jugador& Juego::cargar_jugador(uint32_t id_jugador, const DataJugador& guardado) {
+    const bool mapa_valido = gestor_mundos.get_mundo(guardado.mapa) != nullptr;
+    const std::string nombre_mapa = mapa_valido ? guardado.mapa : std::string(NOMBRE_MAPA_INICIAL);
+    const Posicion posicion = mapa_valido ? Posicion(guardado.x, guardado.y) : elegir_spawn(*gestor_mundos.get_mundo(nombre_mapa));
+
+    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, posicion,  guardado.nombre, guardado.oro, config.get_jugador());
+    Jugador& jugador = insercion.first->second;
+    jugador.cargar_datos(guardado);
+    return jugador;
+}
+
+Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje) {
+    const MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_INICIAL);
+
+    const uint32_t oro_inicial = static_cast<uint32_t>( rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO));
+
+    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, mundo->get_nombre(), elegir_spawn(*mundo), nombre_personaje, oro_inicial, config.get_jugador());
+    return insercion.first->second;
+}
 
 std::optional<uint32_t> Juego::buscar_id_por_nombre(const std::string& nombre) const {
     for (const auto& [id, jugador]: jugadores) {
@@ -31,8 +54,6 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
         if (it_emisor != jugadores.end()) {
             auto& emisor = it_emisor->second;
             emisor.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
-
-            // Podriamos notificar al emisor por chat que el regalo fue devuelto??
         }
         regalos_pendientes.erase(it_destinatario);
     }
@@ -41,9 +62,8 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
     for (auto it = regalos_pendientes.begin(); it != regalos_pendientes.end();) {
         if (it->second.id_emisor == id_jugador) {
             it = regalos_pendientes.erase(it);
-            // Por ahora cuando se desconecta pierde tambien el objeto que queria regalar
-            // asi que cuando implementemos persistencia tendriamos que persistirlo y que se guarde
-            // en el inventario cuando se desconecte
+            // Como la partida solo se guarda al terminar el día y no al desconectarse,
+            // se descarta el regalo pendiente y el emisor queda en el estado del ultimo guardado, conservando el objeto que queria regalar
         } else {
             ++it;
         }
@@ -68,35 +88,22 @@ bool Juego::todos_confirmaron() const {
 }
 
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
-    gestor_mundos.cargar_mapas_de(nombre_personaje);
-    const std::string nombre_mapa =
-            gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, nombre_personaje);
-    const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);
-    if (mundo == nullptr) {
-        throw std::runtime_error("No existe el mapa inicial: " + nombre_mapa);
+    const DataJugador* guardado = nullptr;
+    if (partida_guardada.has_value()) {
+        guardado = partida_guardada->buscar_jugador(nombre_personaje);
     }
-    const Mapa& mapa = mundo->get_mapa();
 
-    auto insercion = jugadores.try_emplace(
-            id_jugador, id_jugador, nombre_mapa, elegir_spawn(*mundo), nombre_personaje,
-            static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO)),
-            config.get_jugador());
+    Jugador& jugador = (guardado != nullptr) ? cargar_jugador(id_jugador, *guardado) : crear_jugador_nuevo(id_jugador, nombre_personaje);
+    
+    const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
 
-    Jugador& jugador = insercion.first->second;
     ResultadoAccionCliente resultado;
-    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mapa.get_dto(),
-         jugador.get_inventario_dto()});
+    resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mundo->get_mapa().get_dto(),  jugador.get_inventario_dto()});
+
     for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
         resultado.a_jugador(id_jugador, objeto);
     }
 
-    for (const auto& [otro_id_jugador, otro]: jugadores) {
-        if (otro_id_jugador == id_jugador) {
-            continue;
-        }
-        resultado.a_jugador(id_jugador, InfoJugadorMensaje{otro_id_jugador, otro.get_nombre()});
-        resultado.a_jugador(otro_id_jugador, InfoJugadorMensaje{id_jugador, nombre_personaje});
-    }
     if (reloj.esta_detenido()) {
         resultado.a_jugador(
             id_jugador,
@@ -527,22 +534,24 @@ void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
     }
     confirmaron_fin_dia.clear();
     reloj.empezar_nuevo_dia();
+    confirmaron_fin_dia.clear();
+    reloj.empezar_nuevo_dia();
+    resultado.realizar_guardado_partida();
 }
+
 
 void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.despertar();
-    const std::string destino =
-            gestor_mundos.nombre_para(NOMBRE_MAPA_DESPERTAR, jugador.get_nombre());
-    const MundoMapa* mundo = gestor_mundos.get_mundo(destino);
+    const MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_DESPERTAR);
     if (mundo == nullptr) {
         return;
     }
     const Posicion spawn = elegir_spawn(*mundo);
-    if (jugador.get_mapa() == destino) {
+    if (jugador.get_mapa() == NOMBRE_MAPA_DESPERTAR) {
         jugador.mover_a(spawn);
         return;
     }
-    jugador.cambiar_mapa(destino, spawn);
+    jugador.cambiar_mapa(NOMBRE_MAPA_DESPERTAR, spawn);
     mundo->presentar_a(jugador.get_id(), spawn, resultado);
 }
 
@@ -840,4 +849,31 @@ void Juego::cheat_cuidar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoAcci
             throw std::invalid_argument("Objetivo invalido para el cheat cuidar");
     }
     responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+
+DataPartida Juego::obtener_datos() const {
+    DataPartida data;
+    if (partida_guardada.has_value()) {
+        data = *partida_guardada; 
+    }
+    data.dia_actual = reloj.get_dia();
+    data.mapas = gestor_mundos.obtener_datos_mapas();
+
+    for (const auto& [id, jugador] : jugadores) {
+        DataJugador data_actual = jugador.obtener_data();
+        bool actualizado = false;
+        for (DataJugador& guardado : data.jugadores) {
+            if (guardado.nombre == data_actual.nombre) {
+                guardado = data_actual;
+                actualizado = true;
+                break;
+            }
+        }
+        if (!actualizado) {
+            data.jugadores.push_back(std::move(data_actual));
+        }
+    }
+
+    return data;
 }

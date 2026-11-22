@@ -16,3 +16,7 @@ void ResultadoAccionCliente::a_mapa(const std::string& nombre_mapa, MensajeServi
 }
 
 const std::vector<EnvioResultado>& ResultadoAccionCliente::get_envios() const { return envios; }
+
+void ResultadoAccionCliente::realizar_guardado_partida(){ guardar_partida = true ;}
+
+bool ResultadoAccionCliente::partida_debe_guardarse() const {return guardar_partida; }

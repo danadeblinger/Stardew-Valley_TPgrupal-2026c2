@@ -12,6 +12,7 @@
 class ResultadoAccionCliente {
 private:
     std::vector<EnvioResultado> envios;
+    bool guardar_partida = false;
 
 public:
     void a_jugador(std::uint32_t id, MensajeServidor mensaje);
@@ -19,6 +20,8 @@ public:
     void a_mapa(const std::string& nombre_mapa, MensajeServidor mensaje);
 
     const std::vector<EnvioResultado>& get_envios() const;
+    void realizar_guardado_partida() ;
+    bool partida_debe_guardarse() const;
 };
 
 #endif

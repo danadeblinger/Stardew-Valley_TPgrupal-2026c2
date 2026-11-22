@@ -100,3 +100,15 @@ std::optional<Casillero> Inventario::obtener(uint8_t indice) const {
     }
     return casilleros[indice];
 }
+
+void Inventario::cargar_desde(const InventarioDTO& dto) {
+    casilleros.clear();
+    casilleros.resize(capacidad_maxima);
+
+    for (uint8_t i = 0; i < dto.casilleros.size(); ++i) {
+        const CasilleroDTO& c = dto.casilleros[i];
+        if (!c.esta_vacio && c.objeto != TipoObjeto::NINGUNO && c.cantidad > 0) {
+            casilleros[i] = Casillero{c.objeto, c.calidad,c.cantidad};
+        }
+    }
+}

@@ -7,7 +7,7 @@
 #include "common/common_dtos.h"
 #include "server/juego_modelo/herramientas/herramientas.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
-
+#include "server/persistencia/datos_persistencia.h"
 #include "inventario.h"
 #include "personaje.h"
 #include "resultado_accion_cliente.h"
@@ -69,6 +69,9 @@ public:
     void hablar_con(uint32_t id_npc);
     void dejar_de_hablar();
     std::optional<uint32_t> get_npc_actual() const;
+
+    void cargar_datos(const DataJugador& datos);
+    DataJugador obtener_data() const;
 };
 
 #endif

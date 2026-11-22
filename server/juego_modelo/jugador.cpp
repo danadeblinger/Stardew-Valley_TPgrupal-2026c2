@@ -213,3 +213,14 @@ void Jugador::despertar() {
     detener_movimiento();
     npc_actual.reset();
 }
+
+void Jugador::cargar_datos(const DataJugador& datos) {
+    vida = datos.vida;
+    energia = datos.energia;
+    inventario.cargar_desde(datos.inventario);
+}
+
+DataJugador Jugador::obtener_data() const {
+    const Posicion pos = hitbox.get_posicion();
+    return DataJugador{nombre,mapa_actual, pos.get_x(), pos.get_y(), oro, vida, energia, inventario.get_dto()};
+}
