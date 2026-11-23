@@ -38,6 +38,7 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
         id_animal(INICIO_ID_ANIMAL),
         id_mineral(INICIO_ID_MINERAL),
         id_mueble_set(INICIO_ID_MUEBLE_SET),
+        id_decoracion(INICIO_ID_DECORACION),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
         subir_nivel_pendiente(false),  
@@ -574,6 +575,69 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
     return crear_cultivo(jugador, casillero, zona, *datos, resultado);
 }
 
+bool MundoMapa::es_cuadro(TipoObjeto tipo) const {
+    return tipo == TipoObjeto::DECO_CUADRO_1 || tipo == TipoObjeto::DECO_CUADRO_2 || tipo == TipoObjeto::DECO_CUADRO_3 || tipo == TipoObjeto::DECO_CUADRO_CALAMAR;
+}
+
+bool MundoMapa::hay_objetos_en_lugar(const Hitbox& zona) {
+    if (interactuable_en(zona) != nullptr) {
+        return true;
+    }
+    for (const auto& [id, item]: items_en_suelo) {
+        if (item.hitbox.colisiona_con(zona)) {
+            return true;
+        }
+    }
+    for (const auto& [id, decoracion]: decoraciones) {
+        if (decoracion.hitbox.colisiona_con(zona)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, const Hitbox& zona) {
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+        return false;
+    }
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
+    const bool cuadro = es_cuadro(tipo);
+    const bool pared = tile.id_suelo >= 186 && tile.id_suelo <= 246;
+    if (cuadro) {
+        return pared;
+    }
+    return !tile.colision && !pared && !hay_objetos_en_lugar(zona);
+}
+
+bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {    
+    if (nombre != "interior_cabana_A") {
+        return false;
+    }
+    const Hitbox zona(Posicion(tile_x * TAMANIO_TILE, tile_y * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
+
+    if (!ubicacion_valida(tipo, tile_x, tile_y, zona)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "No podes colocar esa decoracion en ese lugar."});
+        return false;
+    }
+    if (!jugador.esta_al_alcance(zona)) {
+        return false;
+    }
+    if (hay_objetos_en_lugar(zona)) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay un objeto en ese lugar."});
+        return false;
+    }
+    if (!jugador.retirar_objeto(casillero, 1)) {
+        return false;
+    }
+    const uint32_t id = id_decoracion++;
+    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    const Posicion& posicion = zona.get_posicion();
+    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(), EstadoObjeto::ETAPA_0});
+
+    return true;
+}
+
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                                 ResultadoAccionCliente& resultado) {
     const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
@@ -750,6 +814,11 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
         objetos.push_back(
         ObjetoAgregadoMensaje{id, item.tipo, pos.get_x(), pos.get_y(), estado_de_item(item.tipo)});
     }
+
+    for (const auto& [id, decoracion]: decoraciones) {
+    const Posicion& pos = decoracion.hitbox.get_posicion();
+    objetos.push_back(ObjetoAgregadoMensaje{id, decoracion.tipo, pos.get_x(), pos.get_y(), EstadoObjeto::ETAPA_0});
+    }
     return objetos;
 }
 
@@ -819,7 +888,6 @@ std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo
                 std::vector<CategoriaObjeto>{CategoriaObjeto::PRODUCTO_GRANJA});
         case TipoObjeto::NPC_ROBIN: {
             std::vector<TipoObjeto> catalogo = ids_de(CategoriaObjeto::DECORATIVO);
-            catalogo.push_back(TipoObjeto::COFRE);
             return std::make_unique<Npc>(id, tipo, hitbox, registro, "Robin",
                 "Hola, soy Robin, la carpintera. Mirá mi catálogo.",
                 catalogo, std::vector<CategoriaObjeto>{});
@@ -829,30 +897,45 @@ std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo
     }
 }
 
+bool MundoMapa::esta_en_sector_animal(
+    const Hitbox& hitbox, TipoObjeto especie) const {
+    const Posicion& posicion = hitbox.get_posicion();
+    float x_min;
+    float x_max;
 
-std::optional<Posicion> MundoMapa::buscar_posicion_animal() const {
-    const float tamanio = static_cast<float>(TAMANIO_TILE);
-    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
-        const Posicion origen = mapa.get_aparicion(i);
-        for (int radio = 1; radio <= 4; ++radio) {
-            for (int dy = -radio; dy <= radio; ++dy) {
-                for (int dx = -radio; dx <= radio; ++dx) {
-                    if (std::abs(dx) != radio && std::abs(dy) != radio) {
-                        continue;
-                    }
-                    const Posicion posicion(
-                        origen.get_x() + dx * tamanio,
-                        origen.get_y() + dy * tamanio
-                    );
-                    const Hitbox hitbox(posicion, tamanio, tamanio);
-                    if (!mapa.puede_ocupar(hitbox) ||
-                        colisiona_con_interactuables(hitbox) ||
-                        colisiona_con_enemigos(hitbox, nullptr)) {
-                        continue;
-                    }
-                    return posicion;
-                }
+    if (especie == TipoObjeto::GALLINA) {
+        x_min = 3 * TAMANIO_TILE;
+        x_max = 14 * TAMANIO_TILE;    
+    } else {
+        x_min = 17 * TAMANIO_TILE;
+        x_max = 34 * TAMANIO_TILE;
+    }
+
+    const float y_min = 32 * TAMANIO_TILE;
+    const float y_max = 42 * TAMANIO_TILE;
+    return posicion.get_x() >= x_min && posicion.get_y() >= y_min && posicion.get_x() + hitbox.get_ancho() <= x_max &&
+           posicion.get_y() + hitbox.get_alto() <= y_max;
+}
+
+std::optional<Posicion> MundoMapa::buscar_posicion_animal(TipoObjeto especie) const {
+    uint16_t x_inicial;
+    uint16_t x_final;
+    if (especie == TipoObjeto::GALLINA) {
+        x_inicial = 3;
+        x_final = 14;
+    } else {
+        x_inicial = 17;
+        x_final = 34;
+    }
+
+    for (uint16_t y = 39; y < 43; ++y) {
+        for (uint16_t x = x_inicial; x < x_final; ++x) {
+            const Posicion posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
+            const Hitbox hitbox(posicion, TAMANIO_TILE, TAMANIO_TILE);
+            if (!mapa.puede_ocupar(hitbox) || colisiona_con_interactuables(hitbox)) {
+                continue;
             }
+            return posicion;
         }
     }
     return std::nullopt;
@@ -865,7 +948,7 @@ bool MundoMapa::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
     }
     std::vector<uint32_t> ids_creados;
     for (uint8_t i = 0; i < cantidad; ++i) {
-        const auto posicion = buscar_posicion_animal();
+        const auto posicion = buscar_posicion_animal(especie);
         if (!posicion.has_value()) {
             for (uint32_t id : ids_creados) {
                 interactuables.erase(id);

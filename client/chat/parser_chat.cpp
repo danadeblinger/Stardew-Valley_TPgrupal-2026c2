@@ -216,28 +216,26 @@ ResultadoParseoChat ParserChat::parsear_compra_o_venta(bool es_compra,
     return resultado;
 }
 
-std::optional<std::pair<std::string, std::uint8_t>> ParserChat::leer_item_y_cantidad(
-        std::istringstream& palabras) const {
-    
-    std::string item;
-    
-    if (!(palabras >> item)) {
+std::optional<std::pair<std::string, std::uint8_t>> ParserChat::leer_item_y_cantidad(std::istringstream& palabras) const {
+    std::string texto;
+    std::getline(palabras >> std::ws, texto);
+    if (texto.empty()) {
         return std::nullopt;
     }
-
     unsigned int cantidad = CANTIDAD_POR_DEFECTO;
-    std::string texto_cantidad;
-    
-    if (palabras >> texto_cantidad) {
-        std::istringstream numero(texto_cantidad);
-        if (!(numero >> cantidad) || !numero.eof()) {
-            return std::nullopt;
+    std::string item = texto;
+    const std::size_t posicion = texto.find_last_of(' ');
+    if (posicion != std::string::npos) {
+        const std::string posible_cantidad = texto.substr(posicion + 1);
+        std::istringstream numero(posible_cantidad);
+
+        if (numero >> cantidad && numero.eof()) {
+            item = texto.substr(0, posicion);
         }
     }
-
-    if (cantidad == 0 || cantidad > std::numeric_limits<std::uint8_t>::max()) {
+    if (item.empty() || cantidad == 0 ||
+        cantidad > std::numeric_limits<std::uint8_t>::max()) {
         return std::nullopt;
     }
-
     return std::make_pair(item, static_cast<std::uint8_t>(cantidad));
 }

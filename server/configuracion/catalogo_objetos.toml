@@ -106,52 +106,58 @@ precio_compra = 100
 # ---------- Decorativos----------
 [[objetos.decorativos]]
 id = 33
-nombre = "Silla"
-precio_compra = 50
-
-[[objetos.decorativos]]
-id = 34
-nombre = "Barril de agua"
-precio_compra = 60
-
-[[objetos.decorativos]]
-id = 35
 nombre = "Barril de armas"
 precio_compra = 60
 
 [[objetos.decorativos]]
-id = 36
+id = 34
 nombre = "Flor 1"
 precio_compra = 20
 
 [[objetos.decorativos]]
-id = 37
+id = 35
 nombre = "Flor 2"
 precio_compra = 20
 
 [[objetos.decorativos]]
-id = 38
+id = 36
 nombre = "Cuadro 1"
 precio_compra = 100
 
 [[objetos.decorativos]]
-id = 39
+id = 37
 nombre = "Cuadro 2"
 precio_compra = 100
 
 [[objetos.decorativos]]
-id = 40
-nombre = "Pozo"
+id = 38
+nombre = "Pino"
+precio_compra = 100
+
+[[objetos.decorativos]]
+id = 39
+nombre = "Estatua de esqueleto"
 precio_compra = 200
-ancho = 2
-alto = 2
+
+[[objetos.decorativos]]
+id = 40
+nombre = "Cuadro 3"
+precio_compra = 100
 
 [[objetos.decorativos]]
 id = 41
+nombre = "Estatua de gato"
+precio_compra = 200
+
+[[objetos.decorativos]]
+id = 42
+nombre = "Cuadro de calamar"
+precio_compra = 100
+
+[[objetos.decorativos]]
+id = 43
 nombre = "Estatua"
 precio_compra = 300
-ancho = 2
-alto = 2
 
 # Animales Marnie
 [[objetos.animales]]

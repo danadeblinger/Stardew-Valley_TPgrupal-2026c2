@@ -51,6 +51,12 @@ struct ItemSuelo {
     Hitbox hitbox;
 };
 
+struct ItemDecoracion {
+    uint32_t id;
+    TipoObjeto tipo;
+    Hitbox hitbox;
+};
+
 struct CambioPortalPendiente {
     uint32_t id_jugador;
     std::string mapa_origen;
@@ -83,6 +89,7 @@ private:
     uint32_t id_animal;
     uint32_t id_mineral;
     uint32_t id_mueble_set;
+    uint32_t id_decoracion;
     uint32_t nivel_actual;
     bool habia_jugadores;
     bool subir_nivel_pendiente;
@@ -91,6 +98,7 @@ private:
     std::unordered_map<uint32_t, std::unique_ptr<Enemigo>> enemigos;
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
+    std::unordered_map<uint32_t, ItemDecoracion> decoraciones;
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
     std::vector<AvancePelea> avances_pelea_pendientes;
     std::map<uint32_t, uint32_t> orcos_caidos_por_grupo;
@@ -101,7 +109,8 @@ private:
     bool sala_con_calavera;
     bool danio_recibido_en_sala;
     
-    std::optional<Posicion> buscar_posicion_animal() const;
+    std::optional<Posicion> buscar_posicion_animal(TipoObjeto especie) const;
+    bool esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
     void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
@@ -191,6 +200,9 @@ private:
     void registrar_sala_sin_danio();
     void reiniciar_seguimiento_pelea();
     bool hay_enemigo_de_tipo(TipoEnemigo tipo) const;
+    bool es_cuadro(TipoObjeto tipo) const;
+    bool ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, const Hitbox& zona);
+    bool hay_objetos_en_lugar(const Hitbox& zona);
 
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
@@ -202,6 +214,7 @@ public:
     bool picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool cavar_en(const Hitbox& hitbox, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado);
+    bool colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado);
 
     void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                          ResultadoAccionCliente& resultado);
