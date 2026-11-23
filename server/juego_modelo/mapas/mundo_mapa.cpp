@@ -610,7 +610,8 @@ bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile
 }
 
 bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {    
-    if (nombre != "interior_cabana_A") {
+    if (!mapa.es_interior_cabana()) {
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", MSG_DECORAR_SOLO_CABANA});
         return false;
     }
     const Hitbox zona(Posicion(tile_x * TAMANIO_TILE, tile_y * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);

@@ -144,10 +144,8 @@ ResultadoAccionCliente Juego::iniciar_defensa_jugador(uint32_t id_jugador, uint8
         return resultado;
     }
     const std::optional<Casillero> objeto = jugador.get_objeto_usado(casillero);
-        if (!objeto || objeto->objeto != TipoObjeto::ESPADA) {
-        resultado.a_jugador(id_jugador, MensajeChat{TipoChat::ERROR, "ERROR",
-                                                    "Necesitas tener la espada seleccionada."});
-        return resultado;
+    if (!objeto || objeto->objeto != TipoObjeto::ESPADA) {
+        return resultado; 
     }
     jugador.iniciar_defensa();
     return resultado;

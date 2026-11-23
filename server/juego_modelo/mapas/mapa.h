@@ -71,6 +71,8 @@ public:
 
     bool es_caverna() const;
 
+    bool es_interior_cabana() const;
+
     std::size_t cantidad_de_apariciones() const;
     Posicion get_aparicion(std::size_t indice) const;
     

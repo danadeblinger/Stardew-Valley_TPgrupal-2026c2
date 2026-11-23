@@ -573,6 +573,7 @@ constexpr const char* MSG_REGALO_RESPONDER = ". Presioná Y para aceptar o N par
 constexpr const char* MSG_REGALO_ESPERANDO = "Esperando la respuesta de ";
 constexpr const char* MSG_REGALO_ACEPTADO = " aceptó tu regalo.";
 constexpr const char* MSG_REGALO_RECHAZADO = " rechazó tu regalo.";
+constexpr const char* MSG_DECORAR_SOLO_CABANA = "Solo podés decorar el interior de tu cabaña.";
 
 // Panel de regalo (cliente)
 constexpr const char* RUTA_ICONO_ACEPTAR = "client/Assets/Misc/confirm.png";

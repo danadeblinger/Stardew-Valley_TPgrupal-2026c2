@@ -141,6 +141,8 @@ MapaDatosDTO Mapa::get_dto() const {
 }
 bool Mapa::es_caverna() const { return tipo == TipoMapa::CAVERNA; }
 
+bool Mapa::es_interior_cabana() const { return tipo == TipoMapa::INTERIOR_CABANA; }
+
 std::optional<Hitbox> Mapa::get_zona_escalera() const {
     const auto it = std::find_if(portales.begin(), portales.end(),
     [](const Portal& portal) { 
