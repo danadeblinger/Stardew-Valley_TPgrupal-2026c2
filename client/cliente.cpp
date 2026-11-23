@@ -13,7 +13,9 @@
 #include <utility>
 
 #include "pantalla_juego.h"
-#include "pantalla_titulo.h"
+#include "client/pantallas/pantalla_titulo.h"
+#include "client/pantallas/pantalla_crear_partida.h"
+#include "client/pantallas/pantalla_unirse_a_partida.h"
 #include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
@@ -196,6 +198,12 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
             break;
         case TipoPantalla::JUEGO:
             pantallaActual = std::make_unique<PantallaJuego>();
+            break;
+        case TipoPantalla::CREAR_PARTIDA:
+            pantallaActual = std::make_unique<PantallaCrearPartida>(*this);
+            break;
+        case TipoPantalla::UNIRSE_A_PARTIDA:
+            pantallaActual = std::make_unique<PantallaUnirseAPartida>(*this);
             break;
         default:
             break;
