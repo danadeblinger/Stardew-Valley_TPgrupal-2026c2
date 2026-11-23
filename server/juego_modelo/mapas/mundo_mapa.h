@@ -192,6 +192,8 @@ private:
     void reiniciar_seguimiento_pelea();
     bool hay_enemigo_de_tipo(TipoEnemigo tipo) const;
 
+    Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
+
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 

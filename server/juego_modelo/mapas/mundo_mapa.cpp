@@ -585,7 +585,7 @@ void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_ti
         return;
     }
 
-    Interactuable* objeto = interactuable_en(zona);
+        Interactuable* objeto = interactuable_en_tile(x_tile, y_tile);
     if (!objeto) {
         return;
     }
@@ -753,11 +753,22 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
     return objetos;
 }
 
+Hitbox MundoMapa::zona_de_tile(uint16_t x_tile, uint16_t y_tile) const {
+    return Hitbox(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,TAMANIO_TILE);
+}
+
 Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
-    const Hitbox zona(Posicion
-        (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
-        TAMANIO_TILE, TAMANIO_TILE);
-    return interactuable_en(zona);
+    Interactuable* objeto = interactuable_en(zona_de_tile(x_tile, y_tile));
+    if (objeto != nullptr) {
+        return objeto;
+    }
+    // La cabeza de un npc esta en el tile de arriba
+    const uint16_t tile_de_abajo = static_cast<uint16_t>(y_tile + 1);
+    Interactuable* debajo = interactuable_en(zona_de_tile(x_tile, tile_de_abajo));
+    if (debajo != nullptr && debajo->get_tipo() == TipoInteractuable::NPC) {
+        return debajo;
+    }
+    return nullptr;
 }
 
 void MundoMapa::crear_npc(const SpawnNpc& spawn) {
