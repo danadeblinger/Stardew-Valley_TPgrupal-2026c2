@@ -20,7 +20,7 @@ PantallaJuego::PantallaJuego():
     renderizador_mapa(renderizador),
     jugadores_visuales(renderizador),
     items(renderizador, hoja_minerales),
-    objetos(renderizador, hoja_minerales),
+    objetos(renderizador, hoja_minerales, iconos),
     sangre(renderizador),
     llamas(renderizador),
     icono_vida(renderizador, RUTA_ICONO_VIDA),

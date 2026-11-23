@@ -40,15 +40,17 @@ enum class TipoObjeto : std::uint8_t {
     CAMA = 0x19,
     COFRE = 0x20,
 
-    DECO_SILLA = 0x21,
-    DECO_BARRIL_AGUA = 0x22,
-    DECO_BARRIL_ARMAS = 0x23,
-    DECO_FLOR_1 = 0x24,
-    DECO_FLOR_2 = 0x25,
-    DECO_CUADRO_1 = 0x26,
-    DECO_CUADRO_2 = 0x27,
-    DECO_POZO = 0x28,
-    DECO_ESTATUA = 0x29,
+    DECO_BARRIL_ARMAS = 33,
+    DECO_FLOR_1 = 34,
+    DECO_FLOR_2 = 35,
+    DECO_CUADRO_1 = 36,
+    DECO_CUADRO_2 = 37,
+    DECO_PINO = 38,
+    DECO_ESTATUA_ESQUELETO = 39,
+    DECO_CUADRO_3 = 40,
+    DECO_ESTATUA_GATO = 41,
+    DECO_CUADRO_CALAMAR = 42,
+    DECO_ESTATUA = 43,
 
     VACA = 0x30,
     GALLINA = 0x31,
@@ -445,6 +447,12 @@ constexpr std::uint8_t PAPA_RIEGOS = 2;
 constexpr std::uint8_t CALABAZA_DIAS = 7;
 constexpr std::uint8_t CALABAZA_RIEGOS = 1;
 
+constexpr int ICONO_COSECHA_X = 128;
+constexpr int ICONO_COSECHA_Y_FRUTILLA = 16;
+constexpr int ICONO_COSECHA_Y_CEBOLLA = 48;
+constexpr int ICONO_COSECHA_Y_PAPA = 80;
+constexpr int ICONO_COSECHA_Y_CALABAZA = 112;
+
 // Calidad de cosecha
 constexpr int CALIDAD_PUNTOS_INICIALES = 5;
 constexpr int CALIDAD_PUNTOS_ALTOS = 4;
@@ -749,5 +757,19 @@ constexpr int VOLUMEN_INICIAL_EFECTOS = 70;
 constexpr float SEGUNDOS_ENTRE_PASOS = 0.35f;
 constexpr const char* MSG_AUDIO_NO_DISPONIBLE = "Audio desactivado: ";
 constexpr const char* MSG_AUDIO_NO_CARGO = "No se pudo cargar el sonido ";
+
+//decoraciones
+constexpr std::uint32_t INICIO_ID_DECORACION = 90000;
+constexpr const char* RUTA_DECO_BARRIL_ARMAS = "client/Assets/Decoraciones_catalogo/spr_deco_barrel_swords.png";
+constexpr const char* RUTA_DECO_FLOR_1 = "client/Assets/Decoraciones_catalogo/spr_deco_flowers_house_01.png";
+constexpr const char* RUTA_DECO_FLOR_2 = "client/Assets/Decoraciones_catalogo/spr_deco_flowers_house_02.png";
+constexpr const char* RUTA_DECO_CUADRO_1 = "client/Assets/Decoraciones_catalogo/spr_deco_picture_01.png";
+constexpr const char* RUTA_DECO_CUADRO_2 = "client/Assets/Decoraciones_catalogo/spr_deco_picture_02.png";
+constexpr const char* RUTA_DECO_PINO = "client/Assets/Decoraciones_catalogo/sprite_256_639.png";
+constexpr const char* RUTA_DECO_ESTATUA_ESQUELETO = "client/Assets/Decoraciones_catalogo/sprite_385_639.png";
+constexpr const char* RUTA_DECO_CUADRO_3 = "client/Assets/Decoraciones_catalogo/sprite_480_918.png";
+constexpr const char* RUTA_DECO_ESTATUA_GATO = "client/Assets/Decoraciones_catalogo/sprite_514_31.png";
+constexpr const char* RUTA_DECO_CUADRO_CALAMAR = "client/Assets/Decoraciones_catalogo/sprite_564_145.png";
+constexpr const char* RUTA_DECO_ESTATUA = "client/Assets/Decoraciones_catalogo/statue.png";
 
 #endif

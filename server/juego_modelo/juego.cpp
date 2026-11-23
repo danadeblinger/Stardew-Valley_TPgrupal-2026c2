@@ -380,6 +380,19 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         case TipoObjeto::SEMILLA_CALABAZA:
             mundo->plantar_en(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
             return resultado;
+        case TipoObjeto::DECO_BARRIL_ARMAS:
+        case TipoObjeto::DECO_FLOR_1:
+        case TipoObjeto::DECO_FLOR_2:
+        case TipoObjeto::DECO_CUADRO_1:
+        case TipoObjeto::DECO_CUADRO_2:
+        case TipoObjeto::DECO_PINO:
+        case TipoObjeto::DECO_ESTATUA_ESQUELETO:
+        case TipoObjeto::DECO_CUADRO_3:
+        case TipoObjeto::DECO_ESTATUA_GATO:
+        case TipoObjeto::DECO_CUADRO_CALAMAR:
+        case TipoObjeto::DECO_ESTATUA:
+            mundo->colocar_decoracion(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
+            return resultado;
         default:
             return resultado;  // cualquier otro objeto en la mano no tiene acción
     }
@@ -600,7 +613,8 @@ void Juego::comprar_animales_a_marnie(Jugador& jugador, TipoObjeto animal, uint8
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "La cantidad debe ser mayor que cero."});
         return;
     }
-    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    const std::string nombre_granja = gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, jugador.get_nombre());
+    MundoMapa* mundo = gestor_mundos.get_mundo(nombre_granja);
     if (mundo == nullptr || !mundo->puede_agregar_animales(animal, cantidad)) {
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "No podes comprar esa cantidad. Revisa el limite de animales de tu granja."});
         return;
@@ -659,7 +673,8 @@ void Juego::vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoO
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "Marnie", "La cantidad debe ser mayor que cero."});
         return;
     }
-    MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
+    const std::string nombre_granja = gestor_mundos.nombre_para(NOMBRE_MAPA_INICIAL, jugador.get_nombre());
+    MundoMapa* mundo = gestor_mundos.get_mundo(nombre_granja);
     if (mundo == nullptr) {
         return;
     }

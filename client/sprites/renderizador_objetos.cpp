@@ -4,7 +4,8 @@
 #include <cstdint>
 #include <stdexcept>
 
-RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
+RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales, IconosObjetos& iconos):
+        iconos(iconos),
         renderizador(renderizador),
         minerales(minerales),
         cofre(cargar_frames("chest/chest_open_")),
@@ -28,12 +29,17 @@ std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::strin
     return frames;
 }
 
+bool RenderizadorObjetos::es_decoracion(TipoObjeto tipo) const {
+    return tipo >= TipoObjeto::DECO_BARRIL_ARMAS && tipo <= TipoObjeto::DECO_ESTATUA;
+}
+
 bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
     return tipo == TipoObjeto::COFRE_MAZMORRA || 
         tipo == TipoObjeto::TRAMPA_PINCHES ||
         tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
         es_npc(tipo) ||
-        es_roca(tipo);
+        es_roca(tipo) ||
+        es_decoracion(tipo);
 }
 
 bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
@@ -280,7 +286,11 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
             LADO_TILE,
             LADO_TILE);
-
+        
+        if (es_decoracion(objeto.tipo)) {
+            iconos.dibujar(objeto.tipo, destino);
+            continue;
+        }
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,
             SDL2pp::NullOpt, espejado_de(objeto.orientacion));
     }

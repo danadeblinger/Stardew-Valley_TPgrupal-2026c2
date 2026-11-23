@@ -11,3 +11,7 @@ bool RNG::evaluar_probabilidad(int porcentaje) {
     int tirada = obtener_entre(0, 99);
     return tirada < porcentaje;
 }
+
+void RNG::mezclar(std::vector<TipoObjeto>& elementos) {
+    std::shuffle(elementos.begin(), elementos.end(), generador);
+}
