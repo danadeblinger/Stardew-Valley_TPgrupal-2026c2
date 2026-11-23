@@ -14,7 +14,8 @@ Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion
         energia(config.energia_inicial),
         max_energia(config.energia_inicial),
         esta_defendiendo(false),
-        tiempo_acumulado_defensa(0.0) {
+        tiempo_acumulado_defensa(0.0),
+        durmiendo(false) {
     inventario.guardar(TipoObjeto::PICO, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::REGADERA, Calidad::BASE, 1);
     inventario.guardar(TipoObjeto::PALA, Calidad::BASE, 1);
@@ -214,12 +215,12 @@ bool Jugador::gastar_oro(uint32_t cantidad) {
     return true;
 }
 
-// Como no tenemos cama por ahora si muere inconsciente despierta con la mitad, si no con todo
-// Cuando exista la cama debería ser la mitad salvo que duerma en la cama
+// Recupera todo solo si durmio en la cama. Si cayo inconsciente o no durmio, la mitad
 void Jugador::despertar() {
-    const bool cayo = esta_inconsciente();
-    vida = cayo ? max_vida / DIVISOR_RECUPERACION_INCONSCIENTE : max_vida;
-    energia = cayo ? max_energia / DIVISOR_RECUPERACION_INCONSCIENTE : max_energia;
+    const bool descanso_completo = durmiendo && !esta_inconsciente();
+    vida = descanso_completo ? max_vida : max_vida / DIVISOR_RECUPERACION_INCONSCIENTE;
+    energia = descanso_completo ? max_energia : max_energia / DIVISOR_RECUPERACION_INCONSCIENTE;
+    durmiendo = false;
     esta_defendiendo = false;
     tiempo_acumulado_defensa = 0.0;
     detener_movimiento();
@@ -236,3 +237,10 @@ DataJugador Jugador::obtener_data() const {
     const Posicion pos = hitbox.get_posicion();
     return DataJugador{nombre,mapa_actual, pos.get_x(), pos.get_y(), oro, vida, energia, inventario.get_dto()};
 }
+void Jugador::dormir() {
+    durmiendo = true;
+    detener_movimiento();
+    detener_defensa();
+}
+
+bool Jugador::esta_durmiendo() const { return durmiendo; }

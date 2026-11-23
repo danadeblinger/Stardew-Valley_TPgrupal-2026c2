@@ -41,6 +41,7 @@ private:
     void enviar(const FinDiaMensaje& mensaje);
     void enviar(const CodigoMultiplayerMensaje& mensaje);
     void enviar(const JuegoCompletadoMensaje& mensaje);
+    void enviar(const OfrecerDormirMensaje& mensaje);
 
     // Recibir acciones de juego
     AccionCliente recibir_cuerpo_accion(OpcodeCS opcode);

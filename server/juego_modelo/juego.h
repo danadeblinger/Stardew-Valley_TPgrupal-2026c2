@@ -66,6 +66,8 @@ private:
 
    
     bool jugadores_estan_inconscientes() const;
+    bool todos_terminaron_el_dia() const;
+
     bool todos_confirmaron() const;
   
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
@@ -145,6 +147,7 @@ public:
     ResultadoAccionCliente consultar_set(uint32_t id_jugador);
 
     DataPartida obtener_datos() const;
+    ResultadoAccionCliente dormir(uint32_t id_jugador);
 
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;

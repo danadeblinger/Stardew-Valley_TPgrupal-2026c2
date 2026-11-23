@@ -9,6 +9,7 @@ target_sources(taller_tests
         test_snapshot.cpp
         test_jugador_creado.cpp
         test_errores.cpp
+        test_dormir.cpp
         ../client/protocolo_cliente.cpp
         ../server/red/protocolo_servidor.cpp
     PUBLIC

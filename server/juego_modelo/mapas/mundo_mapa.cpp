@@ -40,6 +40,10 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
     for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
         agregar_interactuable(fabrica.crear_mueble_set(spawn));
     }
+
+    for (const SpawnCama& spawn: mapa.get_spawns_camas()) {
+        agregar_interactuable(fabrica.crear_cama(spawn));
+    }
 }
 
 
@@ -403,7 +407,7 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
 bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo,
                                    uint16_t tile_x, uint16_t tile_y,
                                    ResultadoAccionCliente& resultado) {
-    if (nombre != "interior_cabana_A") {
+    if (!mapa.es_interior_cabana()) {
         return false;
     }
     const Hitbox zona = zona_de_tile(tile_x, tile_y);

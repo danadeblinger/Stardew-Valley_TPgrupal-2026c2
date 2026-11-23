@@ -49,7 +49,7 @@ private:
 
     int volumen_musica;
     int volumen_efectos;
-    int canal_fin_dia = -1;
+    int canal_fin_dia = SIN_CANAL;
     
     void abrir_mixer();
     void cargar_efecto(EfectoSonido efecto, const char* ruta);
@@ -74,7 +74,8 @@ public:
     void pausar_musica();
     void reanudar_musica();
     void detener_musica();
-
+    
+    void iniciar_fin_dia();
     void detener_fin_dia();
 
     int get_volumen_musica() const;

@@ -8,6 +8,7 @@
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 #include "server/juego_modelo/interactuables/mueble_set.h"
+#include "server/juego_modelo/interactuables/cama.h"
 
 CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
                                                const RegistroObjetos& registro, RNG& rng):
@@ -18,7 +19,8 @@ CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
         id_cofre(INICIO_ID_COFRE),
         id_trampa(INICIO_ID_TRAMPA),
         id_mineral(INICIO_ID_MINERAL),
-        id_mueble_set(INICIO_ID_MUEBLE_SET) {}
+        id_mueble_set(INICIO_ID_MUEBLE_SET),
+        id_cama(INICIO_ID_CAMA) {}
 
 std::vector<TipoObjeto> CreacionInteractuables::ids_de(CategoriaObjeto categoria) const {
     std::vector<TipoObjeto> ids;
@@ -91,4 +93,8 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_cofre_guardado(cons
 }
 std::unique_ptr<Interactuable> CreacionInteractuables::crear_mueble_set(const SpawnSetComunitario& spawn) {
     return std::make_unique<MuebleSet>(id_mueble_set++, spawn.id_set, spawn.zona);
+}
+
+std::unique_ptr<Interactuable> CreacionInteractuables::crear_cama(const SpawnCama& spawn) {
+    return std::make_unique<Cama>(id_cama++, spawn.zona);
 }

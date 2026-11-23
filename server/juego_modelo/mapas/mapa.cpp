@@ -10,7 +10,7 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
            std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
            std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
            std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
-           std::vector<SpawnSetComunitario> spawns_sets):
+           std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
@@ -23,7 +23,8 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
         spawns_cofres(std::move(spawns_cofres)),
         spawns_npcs(std::move(spawns_npcs)),
         spawns_minerales(std::move(spawns_minerales)),
-        spawns_sets(std::move(spawns_sets)) {
+        spawns_sets(std::move(spawns_sets)),
+        spawns_camas(std::move(spawns_camas)) {
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
     }
@@ -43,6 +44,8 @@ const std::vector<SpawnNpc>& Mapa::get_spawns_npcs() const { return spawns_npcs;
 const std::vector<SpawnMineral>& Mapa::get_spawns_minerales() const { return spawns_minerales; }
 
 const std::vector<SpawnSetComunitario>& Mapa::get_spawns_sets() const { return spawns_sets; }
+
+const std::vector<SpawnCama>& Mapa::get_spawns_camas() const { return spawns_camas; }
 
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
 
@@ -139,6 +142,8 @@ MapaDatosDTO Mapa::get_dto() const {
     return dto;
 }
 bool Mapa::es_caverna() const { return tipo == TipoMapa::CAVERNA; }
+
+bool Mapa::es_interior_cabana() const { return tipo == TipoMapa::INTERIOR_CABANA; }
 
 std::optional<Hitbox> Mapa::get_zona_escalera() const {
     const auto it = std::find_if(portales.begin(), portales.end(),

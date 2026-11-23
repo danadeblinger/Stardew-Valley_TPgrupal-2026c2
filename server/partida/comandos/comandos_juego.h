@@ -234,4 +234,13 @@ public:
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
+class ComandoDormir: public Comando {
+private:
+    const uint32_t id_jugador;
+
+public:
+explicit ComandoDormir(uint32_t id_jugador);
+ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
 #endif

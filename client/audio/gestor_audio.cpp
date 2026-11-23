@@ -125,7 +125,6 @@ std::optional<EfectoSonido> GestorAudio::efecto_de_accion(
     }
 }
 
-
 void GestorAudio::reproducir(EfectoSonido efecto) {
     if (!mixer) {
         return;
@@ -134,18 +133,32 @@ void GestorAudio::reproducir(EfectoSonido efecto) {
     const auto it = efectos.find(efecto);
 
     if (it == efectos.end()) {
-        return;  // el archivo no se pudo cargar
+        return; // el archivo no se pudo cargar
     }
+ 
     try {
-        int canal = mixer->PlayChannel(CANAL_CUALQUIERA, it->second, SIN_REPETICIONES);
-
-        if (efecto == EfectoSonido::FIN_DIA) {
-            canal_fin_dia = canal;
-        }
-        
+        mixer->PlayChannel(CANAL_CUALQUIERA, it->second, SIN_REPETICIONES);
     } catch (const std::exception&) {
     }
 }
+
+// Suena en loop y guardamos el canal para poder frenarlo cuando el jugador da el ok
+void GestorAudio::iniciar_fin_dia() {
+    if (!mixer || canal_fin_dia != SIN_CANAL) {
+        return;
+    }
+    
+    const auto it = efectos.find(EfectoSonido::FIN_DIA);
+    if (it == efectos.end()) {
+        return;
+    }
+
+    try {
+        canal_fin_dia = mixer->PlayChannel(CANAL_CUALQUIERA, it->second, REPETIR_INFINITAMENTE);
+    } catch (const std::exception&) {
+    }
+}
+
 void GestorAudio::reproducir_accion(AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) {
     if (const std::optional<EfectoSonido> efecto = efecto_de_accion(accion, enemigo)) {
         reproducir(*efecto);
@@ -236,12 +249,12 @@ void GestorAudio::detener_musica() {
 }
 
 void GestorAudio::detener_fin_dia() {
-    if (!mixer || canal_fin_dia == -1) {
+    if (!mixer || canal_fin_dia == SIN_CANAL) {
         return;
     }
 
     mixer->HaltChannel(canal_fin_dia);
-    canal_fin_dia = -1;
+    canal_fin_dia = SIN_CANAL;
 }
 
 int GestorAudio::get_volumen_musica() const { return volumen_musica; }

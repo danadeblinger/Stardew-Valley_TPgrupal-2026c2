@@ -44,6 +44,8 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_agregar_al_set(std::get<AgregarASetMensaje>(accion));
     } else if (std::holds_alternative<ConsultarSetMensaje>(accion)) {
         enviar_opcode_cs(OpcodeCS::CONSULTAR_SET);
+    } else if (std::holds_alternative<DormirMensaje>(accion)) {
+        enviar_opcode_cs(OpcodeCS::DORMIR);
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -278,6 +280,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_codigo_multiplayer();
         case OpcodeSC::JUEGO_COMPLETADO:
             return JuegoCompletadoMensaje{};
+        case OpcodeSC::OFRECER_DORMIR:
+            return OfrecerDormirMensaje{};
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }

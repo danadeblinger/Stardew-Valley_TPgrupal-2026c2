@@ -174,7 +174,7 @@ constexpr float FACTOR_COORDENADA_RED = 100.0F;
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
 constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";
-constexpr const char* NOMBRE_MAPA_DESPERTAR = "granja";
+constexpr const char* NOMBRE_MAPA_DESPERTAR = "interior_cabana";
 constexpr const char* RUTA_CONFIG_TILES = "common/config";
 constexpr const char* RUTA_CONFIG_JUEGO = "server/configuracion/configuracion_juego.toml";
 constexpr const char* RUTA_ENEMIGOS = "client/Assets/Caverns/Enemies/";
@@ -575,6 +575,25 @@ constexpr const char* MSG_REGALO_RESPONDER = ". Presioná Y para aceptar o N par
 constexpr const char* MSG_REGALO_ESPERANDO = "Esperando la respuesta de ";
 constexpr const char* MSG_REGALO_ACEPTADO = " aceptó tu regalo.";
 constexpr const char* MSG_REGALO_RECHAZADO = " rechazó tu regalo.";
+constexpr const char* MSG_DECORAR_SOLO_CABANA = "Solo podés decorar el interior de tu cabaña.";
+
+// Dormir
+constexpr std::uint32_t INICIO_ID_CAMA = 100000;
+constexpr const char* EMISOR_CABANA = "Cabaña";
+constexpr const char* MSG_DORMIR_ACOSTADO = "Te acostaste a dormir. El día terminará cuando todos hayan terminado el suyo.";
+constexpr const char* MSG_FIN_DIA_TODOS_DESCANSAN =
+    "El día terminó porque todos los jugadores están durmiendo. "
+    "Cliquea OK para empezar un nuevo día.";
+// Panel de dormir (cliente)
+constexpr const char* DORMIR_TEXTO_TITULO = "Querés dormir hasta mañana?";
+constexpr int DORMIR_TAMANIO_FUENTE = 18;
+constexpr int DORMIR_ANCHO_PANEL = 360;
+constexpr int DORMIR_ALTO_PANEL = 100;
+constexpr int DORMIR_MARGEN_SUPERIOR = 60;
+constexpr int DORMIR_RELLENO = 10;
+constexpr int DORMIR_LADO_BOTON = 32;
+constexpr int DORMIR_SEPARACION_BOTONES = 40;
+constexpr std::uint8_t ALPHA_FONDO_DORMIR = 200;
 
 // Panel de regalo (cliente)
 constexpr const char* RUTA_ICONO_ACEPTAR = "client/Assets/Misc/confirm.png";
@@ -752,6 +771,7 @@ constexpr int AUDIO_TAMANIO_BUFFER = 2048;
 constexpr int AUDIO_CANALES_MEZCLA = 16;
 constexpr int CANAL_CUALQUIERA = -1;
 constexpr int SIN_REPETICIONES = 0;
+constexpr int SIN_CANAL = -1;
 constexpr int REPETIR_INFINITAMENTE = -1;
 constexpr int VOLUMEN_MAXIMO_PORCENTAJE = 100;
 constexpr int VOLUMEN_INICIAL_MUSICA = 50;

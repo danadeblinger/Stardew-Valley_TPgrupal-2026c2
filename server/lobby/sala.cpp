@@ -135,6 +135,10 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         return std::make_shared<ComandoConsultarSet>(id);
     }
 
+    if (std::holds_alternative<DormirMensaje>(accion.accion)) {
+        return std::make_shared<ComandoDormir>(id);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 

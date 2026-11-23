@@ -55,6 +55,7 @@ private:
 
     uint32_t id_item;
     uint32_t id_decoracion;
+
     uint32_t nivel_actual;
     bool habia_jugadores;
     bool subir_nivel_pendiente;

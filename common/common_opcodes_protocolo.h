@@ -81,6 +81,10 @@ enum class OpcodeCS : std::uint8_t {
     // Devuelve: ESPERANDO_JUGADORES a todos; cuando están todos: INICIO_DIA
     CONFIRMAR_FIN_DIA = 0x15,
 
+    // El jugador acepta irse a dormir en su cama.
+    // Se envía: DORMIR |
+    DORMIR = 0x17,
+
     // Se envía: DEPOSITAR_EN_COFRE | uint32_t id_cofre | uint8_t casillero_inventario |uint8_t
     // cantidad
     // Devuelve: INVENTARIO_COFRE + INVENTARIO_ACTUALIZACION
@@ -273,6 +277,11 @@ enum class OpcodeSC : std::uint8_t {
 
 
     JUGADOR_INCONSCIENTE =0x24,
+
+    // Le ofrece al jugador irse a dormir (clickeo su cama).
+    // Se envía: OFRECER_DORMIR |
+    OFRECER_DORMIR = 0x25,
+
     // Línea de chat: público, privado, respuesta de NPC o aviso del ERROR
     // (inventario lleno, oro insuficiente, herramienta incorrecta...).
     // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR) | string emisor |string
