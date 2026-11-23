@@ -19,6 +19,7 @@
 #include "server/juego_modelo/interactuables/cofre_mazmorra.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/interactuables/mineral.h"
+#include "server/juego_modelo/interactuables/mueble_set.h"
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 
@@ -45,6 +46,10 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
 
     for (const SpawnNpc& spawn: mapa.get_spawns_npcs()) {
         agregar_interactuable(fabrica.crear_npc(spawn));
+    }
+
+    for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
+        agregar_interactuable(fabrica.crear_mueble_set(spawn));
     }
 }
 
@@ -169,6 +174,7 @@ bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jug
         if (&jugador == jugador_a_comparar || jugador.get_mapa() != nombre) {
             continue;
         }
+        // Si aparecieron en el mismo punto, los dejamos
         if (jugador_a_comparar != nullptr &&
             jugador_a_comparar->get_hitbox().colisiona_con(jugador.get_hitbox())) {
             continue;
@@ -201,13 +207,13 @@ Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
 }
 
 void MundoMapa::entregar_mineral(const Interactuable& roca, const Jugador& jugador,
-        ResultadoAccionCliente& resultado) {
+                                 ResultadoAccionCliente& resultado) {
     const TipoObjeto mineral = roca.get_subtipo();
 
     if (mineral == TipoObjeto::LAPISLAZULI &&
         rng.evaluar_probabilidad(PROBABILIDAD_ROTURA_LAPISLAZULI)) {
         resultado.a_jugador(jugador.get_id(),
-        MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_LAPISLAZULI_ROTO});
+                            MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_LAPISLAZULI_ROTO});
         return;
     }
 
@@ -241,6 +247,7 @@ void MundoMapa::cargar_nivel() {
     vaciar_nivel();
     GeneradorNivel generador(mapa);
     instanciar(generador.generar(nivel_actual));
+    combate.cargar_nivel();
 }
 
 void MundoMapa::vaciar_nivel() {
@@ -251,10 +258,13 @@ void MundoMapa::vaciar_nivel() {
 
 void MundoMapa::reiniciar_caverna() {
     nivel_actual = NIVEL_INICIAL_CAVERNA;
+    combate.reiniciar_caverna();
     cargar_nivel();
 }
 
+// sube el nivel de todos los que estan en la caverna y los vuelve a poner en la entrada
 void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
+    combate.subir_nivel();
     ++nivel_actual;
     cargar_nivel();
     std::size_t indice = 0;
@@ -269,9 +279,12 @@ void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& result
         ++indice;
     }
 
-    resultado.a_mapa(nombre,MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,  MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
+    resultado.a_mapa(nombre,
+                     MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
+                                 MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
 }
 
+// si queda vacia se reinicia y si alguien pisa la escalera se sube de nivel
 void MundoMapa::resolver_nivel_caverna(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
     if (!mapa.es_caverna()) {
         return;
@@ -312,8 +325,7 @@ uint32_t MundoMapa::agregar_item_suelo(TipoObjeto tipo, uint8_t cantidad, const 
     return id;
 }
 
-
-//===========METODOS PUBLICOS===============
+// ======== METODOS PUBLICOS ==================
 
 void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
                            ResultadoAccionCliente& resultado) {
@@ -430,6 +442,7 @@ void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     limpiar_eliminados(resultado);
 }
 
+// cheat
 bool MundoMapa::pasar_de_nivel() {
     if (!mapa.es_caverna() || nivel_actual >= NIVELES_CAVERNA) {
         return false;
@@ -438,13 +451,16 @@ bool MundoMapa::pasar_de_nivel() {
     return true;
 }
 
-void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, ResultadoAccionCliente& resultado) {
+void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador,
+                             ResultadoAccionCliente& resultado) {
     granja.cuidar_todos(tipo, jugador, resultado);
 }
 
 const std::string& MundoMapa::get_nombre() const { return nombre; }
 
 const Mapa& MundoMapa::get_mapa() const { return mapa; }
+
+uint32_t MundoMapa::get_nivel_actual() const { return nivel_actual; }
 
 const std::unordered_map<uint32_t, ItemSuelo>& MundoMapa::get_items_suelo() const {
     return items_en_suelo;
@@ -467,7 +483,6 @@ void MundoMapa::cargar_item_suelo(const DataItemSuelo& item) {
     agregar_item_suelo(item.tipo, item.cantidad, Posicion(item.x, item.y));
 }
 
-
 void MundoMapa::cargar_cultivo(const DataCultivo& data) {
     granja.cargar_cultivo(data);
 }
@@ -480,15 +495,20 @@ void MundoMapa::cargar_cofre(const DataCofre& data) {
     agregar_interactuable(fabrica.crear_cofre_guardado(data));
 }
 
-void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,  ResultadoAccionCliente& resultado) const {
-    resultado.a_jugador(id_jugador,  CambioMapaMensaje{mapa.get_dto(), llegada.get_x(), llegada.get_y()});
+void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
+                            ResultadoAccionCliente& resultado) const {
+    resultado.a_jugador(id_jugador,
+                        CambioMapaMensaje{mapa.get_dto(), llegada.get_x(), llegada.get_y()});
     for (const ObjetoAgregadoMensaje& objeto: get_objetos_agregados()) {
         resultado.a_jugador(id_jugador, objeto);
     }
 }
-void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos, ResultadoAccionCliente& resultado) {
+
+void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
+                            ResultadoAccionCliente& resultado) {
     const uint32_t id = agregar_item_suelo(tipo, cantidad, pos);
-    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(), estado_de_item(tipo)});
+    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(),
+                                                   estado_de_item(tipo)});
 }
 
 std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
@@ -525,4 +545,8 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
                                                 estado_de_item(item.tipo)});
     }
     return objetos;
+}
+
+std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
+    return combate.get_avances_pelea();
 }

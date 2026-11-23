@@ -8,6 +8,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "avance_pelea.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "creacion_interactuables.h"
@@ -111,7 +112,8 @@ public:
     bool plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x,
                     uint16_t tile_y, ResultadoAccionCliente& resultado);
 
-    void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile, ResultadoAccionCliente& resultado);
+    void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
+                         ResultadoAccionCliente& resultado);
 
     void agregar_interactuable(std::unique_ptr<Interactuable> objeto);
     void eliminar_interactuable(uint32_t id);
@@ -133,6 +135,7 @@ public:
 
     const std::string& get_nombre() const;
     const Mapa& get_mapa() const;
+    uint32_t get_nivel_actual() const;
     const std::unordered_map<uint32_t, ItemSuelo>& get_items_suelo() const;
     const std::unordered_map<uint32_t, std::unique_ptr<Interactuable>>& get_interactuables() const;
 
@@ -156,7 +159,8 @@ public:
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
-    
+    std::vector<AvancePelea> get_avances_pelea();
+
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;
 };
