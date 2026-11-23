@@ -119,19 +119,22 @@ void ProtocoloCliente::enviar_agregar_al_set(const AgregarASetMensaje& mensaje) 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
     enviar_opcode_cs(OpcodeCS::PEDIR_CODIGO_MULTIPLAYER);
 }
+
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
     std::vector<InfoPartida> partidas;
-    std::uint16_t cantidad = recibir_uint16();
+    const std::uint16_t cantidad = recibir_uint16();
 
     for (std::uint16_t i = 0; i < cantidad; i++) {
         InfoPartida partida;
         partida.nombre = recibir_string();
         partida.jugadores_actuales = recibir_uint8();
         partida.max_jugadores = recibir_uint8();
-        partidas.push_back(partida);
+        partida.es_multiplayer = recibir_bool();
+        partidas.push_back(std::move(partida));
     }
     return partidas;
 }
+
 
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     const std::uint8_t opcode = recibir_uint8();
@@ -150,12 +153,8 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
 
     switch (respuesta.tipo) {
         case OpcodeCS::CREAR_PARTIDA:
-            if (respuesta.exito) {
-                respuesta.id_jugador = recibir_uint32();
-            }
-            break;
-
         case OpcodeCS::UNIRSE:
+        case OpcodeCS::RETOMAR_PARTIDA:
             if (respuesta.exito) {
                 respuesta.id_jugador = recibir_uint32();
             }
@@ -188,6 +187,13 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             break;
 
         case OpcodeCS::LISTAR:
+            enviar_opcode_cs(OpcodeCS::LISTAR);
+            enviar_string(pedido.nombre_personaje);
+            break;
+        case OpcodeCS::RETOMAR_PARTIDA:
+            enviar_opcode_cs(OpcodeCS::RETOMAR_PARTIDA);
+            enviar_string(pedido.nombre_partida);
+            enviar_string(pedido.nombre_personaje);
             break;
 
         default:

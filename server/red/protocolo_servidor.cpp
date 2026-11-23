@@ -43,6 +43,14 @@ std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
         case OpcodeCS::LISTAR: {
             PedidoLobby pedido;
             pedido.tipo = OpcodeCS::LISTAR;
+            pedido.nombre_personaje = recibir_string();
+            return pedido;
+        }
+        case OpcodeCS::RETOMAR_PARTIDA: {
+            PedidoLobby pedido;
+            pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
+            pedido.nombre_partida = recibir_string();
+            pedido.nombre_personaje = recibir_string();
             return pedido;
         }
         default:
@@ -227,8 +235,7 @@ void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) 
     enviar_uint8(static_cast<std::uint8_t>(respuesta.tipo));
     enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
 
-    // Dependiendo del tipo de pedido, enviamos su payload correspondiente
-    if (respuesta.tipo == OpcodeCS::CREAR_PARTIDA || respuesta.tipo == OpcodeCS::UNIRSE) {
+    if (respuesta.tipo == OpcodeCS::CREAR_PARTIDA || respuesta.tipo == OpcodeCS::UNIRSE || respuesta.tipo == OpcodeCS::RETOMAR_PARTIDA) {
         if (respuesta.exito) {
             enviar_uint32(respuesta.id_jugador);
         }
@@ -248,6 +255,7 @@ void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas
         enviar_string(partida.nombre);
         enviar_uint8(partida.jugadores_actuales);
         enviar_uint8(partida.max_jugadores);
+        enviar_bool(partida.es_multiplayer);
     }
 }
 

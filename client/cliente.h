@@ -73,7 +73,9 @@ public:
  
     RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje) override;
  
-    RespuestaLobby listar_partidas() override;
+    RespuestaLobby listar_partidas(const std::string& nombre_personaje) override;
+
+    RespuestaLobby retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) override;
  
     void comenzar_partida(const RespuestaLobby& respuesta) override;
 

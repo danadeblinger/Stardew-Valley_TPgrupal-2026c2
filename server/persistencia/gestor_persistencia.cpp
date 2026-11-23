@@ -337,3 +337,61 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string
     return datos;
     
 }
+
+std::optional<InfoPartida> GestorPersistencia::leer_info_de(  const std::string& nombre_partida, const std::string& nombre_personaje) const {
+    if (!existe_partida(nombre_partida)) {
+        return std::nullopt;
+    }
+   
+    const toml::table tabla = parser.parsear_archivo(ruta_de(nombre_partida).string());
+    for (const toml::table* jug_tabla: parser.leer_tablas(tabla, "jugadores")) {
+        const std::string nombre = parser.leer_string(*jug_tabla, "nombre", "");
+        if (nombre != nombre_personaje) {
+            continue;
+        }
+
+        const uint8_t max_jugadores = parser.leer_uint8(tabla, "max_jugadores", 1);
+        const uint32_t codigo = parser.leer_uint32(tabla, "codigo", 0);
+        const bool es_multiplayer = (codigo != 0);
+        return InfoPartida{nombre_partida, 0, max_jugadores, es_multiplayer};
+    }
+    return std::nullopt;
+}
+
+std::vector<InfoPartida> GestorPersistencia::listar_partidas_de(const std::string& nombre_personaje) const {
+    std::vector<InfoPartida> resultado;
+    if (!std::filesystem::exists(directorio)) {
+        return resultado;
+    }
+
+    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
+        if (!entrada.is_regular_file() || entrada.path().extension() != ".toml") {
+            continue;
+        }
+
+        const std::string nombre_partida = entrada.path().stem().string();
+        std::optional<InfoPartida> info = leer_info_de(nombre_partida, nombre_personaje);
+        if (info.has_value()) {
+            resultado.push_back(std::move(*info));
+        }
+    }
+    return resultado;
+}
+
+std::optional<std::string> GestorPersistencia::buscar_partida_por_codigo(uint32_t codigo) const {
+    if (codigo == 0) {
+        return std::nullopt;
+    }
+
+    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
+        if (!entrada.is_regular_file() || entrada.path().extension() != ".toml") {
+            continue;
+        }
+
+        const toml::table tabla = parser.parsear_archivo(entrada.path().string());
+        if (parser.leer_uint32(tabla, "codigo", 0) == codigo) {
+            return entrada.path().stem().string();
+        }
+    }
+    return std::nullopt;
+}

@@ -54,8 +54,13 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
                                      lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
                                                   cola_actualizacion));
         case OpcodeCS::LISTAR:
-            responder_listado();
+            responder_listado(pedido.nombre_personaje);
             return std::nullopt;
+        case OpcodeCS::RETOMAR_PARTIDA: {
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.retomar_partida(pedido.nombre_partida, pedido.nombre_personaje,cola_actualizacion));
+            es_creador = ingreso.has_value();
+            return ingreso;
+        }
         default:
             throw std::invalid_argument("Pedido de lobby desconocido");
     }
@@ -80,11 +85,11 @@ std::optional<ResultadoUnion> ClientHandler::responder_ingreso(
     return ingreso;
 }
 
-void ClientHandler::responder_listado() {
+void ClientHandler::responder_listado(const std::string& nombre_personaje) {
     RespuestaLobby respuesta;
     respuesta.tipo = OpcodeCS::LISTAR;
     respuesta.exito = true;
-    respuesta.partidas = lobby.listar();
+    respuesta.partidas = lobby.listar(nombre_personaje);
     protocolo.enviar_respuesta_lobby(respuesta);
 }
 

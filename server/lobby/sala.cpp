@@ -207,5 +207,6 @@ std::optional<std::uint32_t> Sala::obtener_codigo() const {
 
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);
-    return InfoPartida{nombre, static_cast<std::uint8_t>(colas_jugadores.size()), max_jugadores};
+    bool es_multiplayer = (codigo.has_value());
+    return InfoPartida{nombre, static_cast<std::uint8_t>(colas_jugadores.size()), max_jugadores, es_multiplayer};
 }

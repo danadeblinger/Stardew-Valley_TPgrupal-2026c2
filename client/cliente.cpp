@@ -119,9 +119,18 @@ RespuestaLobby Cliente::unirse(std::uint32_t codigo, const std::string& nombre_p
     return pedir_al_lobby(pedido);
 }
 
-RespuestaLobby Cliente::listar_partidas() {
+RespuestaLobby Cliente::listar_partidas(const std::string& nombre_personaje) {
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::LISTAR;
+    pedido.nombre_personaje = nombre_personaje;
+    return pedir_al_lobby(pedido);
+}
+
+RespuestaLobby Cliente::retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
+    pedido.nombre_partida = nombre_partida;
+    pedido.nombre_personaje = nombre_personaje;
     return pedir_al_lobby(pedido);
 }
 

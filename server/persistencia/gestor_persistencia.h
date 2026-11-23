@@ -8,6 +8,7 @@
 
 #include <toml++/toml.hpp>
 
+#include "common/common_mensajes.h"
 #include "common/common_dtos.h"
 #include "common/parser_toml.h"
 #include "datos_persistencia.h"
@@ -46,6 +47,8 @@ private:
     toml::array guardar_sets_comunitarios(const std::vector<DataSetComunitario>& sets) const;
     std::vector<DataSetComunitario> leer_sets_comunitarios(const toml::table& tabla) const;
 
+    std::optional<InfoPartida> leer_info_de(const std::string& nombre_partida, const std::string& nombre_personaje) const;
+
 
 public:
     explicit GestorPersistencia(std::string directorio);
@@ -54,6 +57,10 @@ public:
     bool existe_partida(const std::string& nombre_partida) const;
     void guardar_partida(const std::string& nombre_partida, const DataPartida& datos) const;
     std::optional<DataPartida> cargar_partida(const std::string& nombre_partida) const;
+
+    std::vector<InfoPartida> listar_partidas_de(const std::string& nombre_personaje) const;
+
+    std::optional<std::string> buscar_partida_por_codigo(uint32_t codigo) const;
 
     GestorPersistencia(const GestorPersistencia&) = delete;
     GestorPersistencia& operator=(const GestorPersistencia&) = delete;
