@@ -149,3 +149,8 @@ ResultadoAccionCliente ComandoConsultarSet::ejecutar(Juego& juego) {
     return juego.consultar_set(id_jugador);
 }
 
+ComandoDormir::ComandoDormir(uint32_t id_jugador): id_jugador(id_jugador) {}
+
+ResultadoAccionCliente ComandoDormir::ejecutar(Juego& juego) { 
+    return juego.dormir(id_jugador); 
+}

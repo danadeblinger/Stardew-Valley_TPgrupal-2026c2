@@ -97,3 +97,9 @@ destino_y = 14
 [[aparicion]]
 x = 11
 y = 11
+
+[[cama]]
+x = 12
+y = 9
+ancho = 2
+alto = 4

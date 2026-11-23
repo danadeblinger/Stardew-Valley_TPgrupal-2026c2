@@ -15,6 +15,7 @@
 #include "server/juego_modelo/enemigos/orco.h"
 #include "server/juego_modelo/enemigos/vampiro.h"
 #include "server/juego_modelo/interactuables/animal.h"
+#include "server/juego_modelo/interactuables/cama.h"
 #include "server/juego_modelo/interactuables/cofre.h"
 #include "server/juego_modelo/interactuables/cofre_mazmorra.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
@@ -39,6 +40,7 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
         id_mineral(INICIO_ID_MINERAL),
         id_mueble_set(INICIO_ID_MUEBLE_SET),
         id_decoracion(INICIO_ID_DECORACION),
+        id_cama(INICIO_ID_CAMA),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
         subir_nivel_pendiente(false),  
@@ -61,6 +63,10 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, con
     
     for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
         crear_mueble_set(spawn);
+    }
+
+    for (const SpawnCama& spawn: mapa.get_spawns_camas()) {
+        crear_cama(spawn);
     }
 }
 
@@ -848,6 +854,11 @@ void MundoMapa::crear_npc(const SpawnNpc& spawn) {
     const Hitbox hitbox(pies, NPC_ANCHO_HITBOX, NPC_ALTO_HITBOX);
     interactuables.emplace(id_npc, armar_npc(id_npc, spawn.tipo, hitbox));
     ++id_npc;
+}
+
+void MundoMapa::crear_cama(const SpawnCama& spawn) {
+    interactuables.emplace(id_cama, std::make_unique<Cama>(id_cama, spawn.zona));
+    ++id_cama;
 }
 
 std::vector<TipoObjeto> MundoMapa::ids_de(CategoriaObjeto categoria) const {

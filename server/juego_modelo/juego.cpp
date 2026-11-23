@@ -1,5 +1,6 @@
 #include "juego.h"
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -49,18 +50,14 @@ void Juego::manejo_desconexion_jugador_regalo(std::uint32_t id_jugador) {
     }
 }
 
-bool Juego::jugadores_estan_inconscientes() const {
+bool Juego::todos_terminaron_el_dia() const {
     if (jugadores.empty()) {
         return false;
     }
-    for (const auto& [id, jugador]: jugadores) {
-        if (!jugador.esta_inconsciente()) {
-            return false;
-        }
-    }
-    return true;
+    return std::all_of(jugadores.begin(), jugadores.end(), [](const auto& entrada) {
+        return entrada.second.esta_inconsciente() || entrada.second.esta_durmiendo();
+    });
 }
-
 
 bool Juego::todos_confirmaron() const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
@@ -120,8 +117,8 @@ ResultadoAccionCliente Juego::remover_jugador(uint32_t id) {
 void Juego::iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion) {
     auto jugador = jugadores.find(id_jugador);
 
-    if (jugador != jugadores.end()) {
-        jugador->second.iniciar_movimiento(direccion);
+    if (jugador != jugadores.end() && !jugador->second.esta_durmiendo()) {
+       jugador->second.iniciar_movimiento(direccion);
     }
 }
 
@@ -336,7 +333,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
     
     Jugador& jugador = it->second;
     MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
-    if (!mundo || jugador.esta_inconsciente()) {
+    if (!mundo || jugador.esta_inconsciente() || jugador.esta_durmiendo()) {
         return resultado;
     }
     const std::optional<Casillero> slot = jugador.get_objeto_usado(casillero);
@@ -506,11 +503,9 @@ ResultadoAccionCliente Juego::actualizar(float delta_time) {
     if (!reloj.esta_detenido()) {
         gestor_mundos.actualizar(delta_time, jugadores, resultado);
         procesar_avances_pelea(resultado); 
-        if (jugadores_estan_inconscientes()) {
+        if (todos_terminaron_el_dia()) {
             reloj.detener();
-            resultado.a_todos(
-                    FinDiaMensaje{"El día terminó porque todos los jugadores están inconscientes. "
-                                  "Cliquee OK para empezar un nuevo día."});
+            resultado.a_todos(FinDiaMensaje{MSG_FIN_DIA_TODOS_DESCANSAN});
         }
     }
 
@@ -558,6 +553,26 @@ void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultad
     }
     jugador.cambiar_mapa(destino, spawn);
     mundo->presentar_a(jugador.get_id(), spawn, resultado);
+}
+
+// Solo se duerme de dia, con vida y dentro de la cabaña (el server no confia en el cliente)
+ResultadoAccionCliente Juego::dormir(uint32_t id_jugador) {
+    ResultadoAccionCliente resultado;
+    Jugador* jugador = buscar_jugador(id_jugador);
+    
+    if (jugador == nullptr || jugador->esta_inconsciente() || reloj.esta_detenido()) {
+        return resultado;
+    }
+    
+    const MundoMapa* mundo = gestor_mundos.get_mundo(jugador->get_mapa());
+    
+    if (mundo == nullptr || !mundo->get_mapa().es_interior_cabana()) {
+        return resultado;
+    }
+    
+    jugador->dormir();
+    resultado.a_jugador(id_jugador, MensajeChat{TipoChat::SISTEMA, EMISOR_CABANA, MSG_DORMIR_ACOSTADO});
+    return resultado;
 }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {

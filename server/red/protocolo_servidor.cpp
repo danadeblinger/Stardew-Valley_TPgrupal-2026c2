@@ -104,6 +104,8 @@ AccionCliente ProtocoloServidor::recibir_cuerpo_accion(OpcodeCS opcode) {
             return recibir_agregar_al_set();
         case OpcodeCS::CONSULTAR_SET:
             return ConsultarSetMensaje{};
+        case OpcodeCS::DORMIR:
+            return DormirMensaje{};
         default:
             throw std::invalid_argument("Opcode de accion de juego desconocido recibido");
     }
@@ -460,4 +462,8 @@ void ProtocoloServidor::enviar(const CodigoMultiplayerMensaje& mensaje) {
 
 void ProtocoloServidor::enviar(const JuegoCompletadoMensaje& /*mensaje*/) {
     enviar_opcode_sc(OpcodeSC::JUEGO_COMPLETADO);
+}
+
+void ProtocoloServidor::enviar(const OfrecerDormirMensaje& /*mensaje*/) {
+ enviar_opcode_sc(OpcodeSC::OFRECER_DORMIR);
 }

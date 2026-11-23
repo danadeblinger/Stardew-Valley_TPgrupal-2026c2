@@ -64,7 +64,7 @@ private:
     // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
     // uint16_t x, uint16_t y, ResultadoAccionCliente&);
     // void terminar_dia(ResultadoAccionCliente& resultado);
-    bool jugadores_estan_inconscientes() const;
+    bool todos_terminaron_el_dia() const;
     bool todos_confirmaron() const;
   
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
@@ -141,6 +141,8 @@ public:
     ResultadoAccionCliente aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat);
     ResultadoAccionCliente agregar_a_set(uint32_t id_jugador, const std::string& item, uint16_t cantidad);
     ResultadoAccionCliente consultar_set(uint32_t id_jugador);
+
+    ResultadoAccionCliente dormir(uint32_t id_jugador);
 
     Juego(const Juego&) = delete;
     Juego& operator=(const Juego&) = delete;

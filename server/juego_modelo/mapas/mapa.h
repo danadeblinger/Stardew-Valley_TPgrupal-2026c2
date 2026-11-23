@@ -29,6 +29,7 @@ private:
     std::vector<SpawnNpc> spawns_npcs;
     std::vector<SpawnMineral> spawns_minerales;
     std::vector<SpawnSetComunitario> spawns_sets;
+    std::vector<SpawnCama> spawns_camas;
 
     bool es_posicion_valida(const Posicion& posicion, float ancho, float alto) const;
     bool tiles_son_transitables(const Hitbox& hitbox) const;
@@ -39,7 +40,7 @@ public:
          std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
          std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
          std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
-         std::vector<SpawnSetComunitario> spawns_sets);
+         std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas);
 
     const std::string& get_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;
@@ -48,6 +49,7 @@ public:
     const std::vector<SpawnNpc>& get_spawns_npcs() const;
     const std::vector<SpawnMineral>& get_spawns_minerales() const;
     const std::vector<SpawnSetComunitario>& get_spawns_sets() const;
+    const std::vector<SpawnCama>& get_spawns_camas() const;
 
     bool es_granja() const;
     uint16_t get_ancho_tiles() const;

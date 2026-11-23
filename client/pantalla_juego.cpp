@@ -30,6 +30,7 @@ PantallaJuego::PantallaJuego():
     panel_fin_dia(renderizador),
     panel_regalo(renderizador, iconos),
     panel_felicitaciones(renderizador),
+    panel_dormir(renderizador),
     hud_reloj(renderizador),
     id_jugador_local(0),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -88,6 +89,8 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         audio.reproducir(EfectoSonido::ABRIR_COFRE);
     } else if (std::get_if<JuegoCompletadoMensaje>(&mensaje) != nullptr) {
         mostrar_felicitaciones();
+    } else if (std::get_if<OfrecerDormirMensaje>(&mensaje) != nullptr) {
+        mostrar_oferta_dormir();
     }
 }
 
@@ -107,6 +110,12 @@ void PantallaJuego::procesar_eventos() {
         }
         if (procesar_evento_de_chat(evento)) {
             continue; 
+        }
+        if (panel_dormir.esta_visible()) {
+            if (const std::optional<AccionCliente> accion = panel_dormir.procesar_evento(evento)) {
+               acciones_pendientes.push_back(*accion);
+            }
+            continue; // mientras pregunta no se juega
         }
         if (evento.type == SDL_KEYDOWN && evento.key.keysym.sym == SDLK_ESCAPE) {
             siguiente = TipoPantalla::SALIR;
@@ -220,6 +229,12 @@ void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     panel_fin_dia.mostrar(motivo);
     audio.pausar_musica();
     audio.iniciar_fin_dia();
+}
+
+void PantallaJuego::mostrar_oferta_dormir() {
+    teclas.reiniciar();
+    acciones_pendientes.push_back(DetenerMovimientoMensaje{});
+    panel_dormir.mostrar();
 }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
@@ -507,6 +522,7 @@ void PantallaJuego::dibujar() {
     panel_chat.dibujar();
     dibujar_inventario();
     panel_regalo.dibujar();
+    panel_dormir.dibujar();
     dibujar_fin_de_dia();
     panel_felicitaciones.dibujar();
 

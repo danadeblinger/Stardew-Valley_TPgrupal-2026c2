@@ -90,6 +90,7 @@ private:
     uint32_t id_mineral;
     uint32_t id_mueble_set;
     uint32_t id_decoracion;
+    uint32_t id_cama;
     uint32_t nivel_actual;
     bool habia_jugadores;
     bool subir_nivel_pendiente;
@@ -135,6 +136,9 @@ private:
     void crear_cofre_mazmorra(const SpawnCofre& spawn);
 
     void crear_npc(const SpawnNpc& spawn);
+
+    void crear_cama(const SpawnCama& spawn);
+
     uint8_t contar_animales(TipoObjeto especie) const;
 
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;

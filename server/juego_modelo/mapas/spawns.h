@@ -42,6 +42,10 @@ struct SpawnSetComunitario {
     Hitbox zona;
 };
 
+struct SpawnCama {
+    Hitbox zona;
+};
+
 struct Portal {
     Hitbox zona;
     std::string mapa_destino;

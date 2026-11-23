@@ -6,6 +6,7 @@ target_sources(taller_server
     mineral.cpp
     mueble_set.cpp
     cultivo.cpp
+    cama.cpp
     cofre.cpp
     cofre_mazmorra.cpp
     animal.cpp
@@ -16,6 +17,7 @@ target_sources(taller_server
     npc.h
     mineral.h
     mueble_set.h
+    cama.h
     cultivo.h
     cofre.h
     cofre_mazmorra.h

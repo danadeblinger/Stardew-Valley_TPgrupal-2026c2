@@ -22,6 +22,7 @@ private:
     uint16_t max_energia;
     bool esta_defendiendo;
     float tiempo_acumulado_defensa;
+    bool durmiendo;
     std::optional<uint32_t> npc_actual;
 
 public:
@@ -66,6 +67,9 @@ public:
     void actualizar_defensa(float tiempo_transcurrido);
 
     void despertar();
+
+    void dormir();
+    bool esta_durmiendo() const;
 
     void hablar_con(uint32_t id_npc);
     void dejar_de_hablar();

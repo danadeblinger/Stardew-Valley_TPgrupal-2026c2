@@ -106,6 +106,8 @@ struct AgregarASetMensaje {
 
 struct ConsultarSetMensaje {};
 
+struct DormirMensaje {};
+
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
             ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
@@ -113,7 +115,7 @@ using AccionCliente =
             UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
             ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
             VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje, 
-            AgregarASetMensaje, ConsultarSetMensaje>;
+            AgregarASetMensaje, ConsultarSetMensaje, DormirMensaje>;
 
 
 //============================================
@@ -244,12 +246,14 @@ struct CodigoMultiplayerMensaje{
 
 struct JuegoCompletadoMensaje {};
 
+struct OfrecerDormirMensaje {};
+
 using MensajeServidor =
         std::variant<JuegoSnapshot, JugadorCreadoMensaje, InventarioActualizadoMensaje, MensajeChat,
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
                      AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, 
-                     CodigoMultiplayerMensaje, JuegoCompletadoMensaje>;
+                     CodigoMultiplayerMensaje, JuegoCompletadoMensaje, OfrecerDormirMensaje>;
 
 #endif

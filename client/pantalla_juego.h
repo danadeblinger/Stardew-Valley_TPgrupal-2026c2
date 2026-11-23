@@ -32,6 +32,7 @@
 #include "hud_reloj.h"
 #include "hud_oro.h"
 #include "pantalla.h"
+#include "panel_dormir.h"
 #include "panel_felicitaciones.h"
 
 class PantallaJuego: public Pantalla {
@@ -61,6 +62,7 @@ private:
     PanelFinDia panel_fin_dia;
     PanelRegalo panel_regalo;
     PanelFelicitaciones panel_felicitaciones;
+    PanelDormir panel_dormir;
     GestorAudio audio;
     HudReloj hud_reloj;
 
@@ -107,6 +109,7 @@ private:
     void mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje);
     void mostrar_regalo(const RegaloRecibidoMensaje& regalo);
     void mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado);
+    void mostrar_oferta_dormir();
 
     void seleccionar_slot(int slot);
     SDL2pp::Point get_camara() const;

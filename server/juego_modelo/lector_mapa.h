@@ -36,6 +36,7 @@ private:
     std::vector<SpawnNpc> leer_spawns_npcs(const toml::table& config) const;
     std::vector<SpawnMineral> leer_spawns_minerales(const toml::table& config) const;
     std::vector<SpawnSetComunitario> leer_spawns_sets(const toml::table& config) const;
+    std::vector<SpawnCama> leer_spawns_camas(const toml::table& config) const;
     IdSet leer_id_set(const std::string& nombre) const;
 
     TipoObjeto leer_tipo_trampa(const std::string& nombre) const;

@@ -227,6 +227,25 @@ std::vector<SpawnMineral> LectorMapa::leer_spawns_minerales(const toml::table& c
     return spawns;
 }
 
+std::vector<SpawnCama> LectorMapa::leer_spawns_camas(const toml::table& config) const {
+    std::vector<SpawnCama> spawns;
+    const toml::array* lista = config["cama"].as_array();
+    if (lista == nullptr) {
+        return spawns;
+    }
+    
+    for (const toml::node& nodo: *lista) {
+        const toml::table& tabla = *nodo.as_table();
+        const float ancho = static_cast<float>(tabla["ancho"].value_or(1.0));
+        const float alto = static_cast<float>(tabla["alto"].value_or(1.0));
+        const Posicion posicion(leer_numero(tabla, "x") * TAMANIO_TILE, leer_numero(tabla, "y") * TAMANIO_TILE);
+        spawns.push_back(
+            SpawnCama{Hitbox(posicion, ancho * TAMANIO_TILE, alto * TAMANIO_TILE)});
+    }
+
+    return spawns;
+}
+
 IdSet LectorMapa::leer_id_set(const std::string& nombre) const {
     if (nombre == ARCHIVO_SET_CULTIVOS) {
         return IdSet::CULTIVOS;
@@ -384,9 +403,10 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     std::vector<SpawnNpc> spawns_npcs = leer_spawns_npcs(config);
     std::vector<SpawnMineral> spawns_minerales = leer_spawns_minerales(config);
     std::vector<SpawnSetComunitario> spawns_sets = leer_spawns_sets(config);
+    std::vector<SpawnCama> spawns_camas = leer_spawns_camas(config);
 
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
         std::move(spawns), std::move(portales), std::move(spawns_trampas),
         std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales),
-        std::move(spawns_sets));
+        std::move(spawns_sets), std::move(spawns_camas));
 }
