@@ -63,9 +63,6 @@ void Cliente::bucle_principal() {
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();
 
-        // Eventos de las ventanas y controles Qt
-        QCoreApplication::processEvents();
-
         std::queue<MensajeServidor> mensajes = obtener_mensajes();
         if (!en_ejecucion) {
             break;
@@ -77,6 +74,9 @@ void Cliente::bucle_principal() {
             enviar_accion(accion);
         }
 
+        // Eventos de las ventanas y controles Qt
+        QCoreApplication::processEvents();
+        
         const TipoPantalla pedido = pantallaActual->pedido_cambio_pantalla();
         if (pedido == TipoPantalla::SALIR) {
             break;
