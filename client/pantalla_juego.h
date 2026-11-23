@@ -52,6 +52,9 @@ private:
     RenderizadorObjetos objetos;
     RenderizadorSangre sangre;
     RenderizadorProyectiles llamas;
+
+    SDL2pp::Texture icono_vida;
+    SDL2pp::Texture icono_energia;
     
     HudOro hud_oro;
     PanelChat panel_chat;

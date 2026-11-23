@@ -23,6 +23,8 @@ PantallaJuego::PantallaJuego():
     objetos(renderizador, hoja_minerales),
     sangre(renderizador),
     llamas(renderizador),
+    icono_vida(renderizador, RUTA_ICONO_VIDA),
+    icono_energia(renderizador, RUTA_ICONO_ENERGIA),
     hud_oro(renderizador),
     panel_chat(renderizador),
     panel_fin_dia(renderizador),
@@ -406,6 +408,9 @@ void PantallaJuego::dibujar_barras() {
         renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_ENERGIA, ALPHA_OPACO));
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_ENERGIA_Y, ancho_energia, BARRA_ALTO));
         
+        renderizador.Copy(icono_vida, SDL2pp::NullOpt, SDL2pp::Rect(BARRA_ICONO_X, BARRA_VIDA_Y, BARRA_ALTO, BARRA_ALTO));
+        renderizador.Copy(icono_energia, SDL2pp::NullOpt, SDL2pp::Rect(BARRA_ICONO_X, BARRA_ENERGIA_Y, BARRA_ALTO, BARRA_ALTO));
+
         hud_oro.dibujar(jugador.oro);
     }
 }

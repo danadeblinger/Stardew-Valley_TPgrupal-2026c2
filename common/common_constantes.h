@@ -182,6 +182,9 @@ constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
 constexpr const char* RUTA_NPCS = "client/Assets/Market/NPCs/";
 constexpr const char* RUTA_HUEVOS = "client/Assets/Farm/Animals/egg.png";
 constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
+constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
+constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
+constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -298,17 +301,18 @@ constexpr int HUD_ORO_POSICION_Y = 42;
 constexpr int HUD_ORO_LADO_ICONO = 20;
 constexpr int HUD_ORO_SEPARACION = 6;
 constexpr int HUD_ORO_TAMANIO_FUENTE = 20;
-constexpr int BARRA_X = 10;
+constexpr int BARRA_ALTO = 12;
+constexpr int BARRA_ICONO_X = 10;
+constexpr int BARRA_ICONO_SEPARACION = 4;
+constexpr int BARRA_X = BARRA_ICONO_X + BARRA_ALTO + BARRA_ICONO_SEPARACION;
 constexpr int BARRA_VIDA_Y = 10;
 constexpr int BARRA_ENERGIA_Y = 26;
-constexpr int BARRA_ALTO = 12;
 constexpr int INVENTARIO_TAMANIO_CASILLERO = 48;
 constexpr int INVENTARIO_SEPARACION = 4;
 constexpr int INVENTARIO_MARGEN = 8;
 constexpr int INVENTARIO_RELLENO_ICONO = 8;
 constexpr int INVENTARIO_LADO_ICONO = 32;
 constexpr int LADO_PROYECTIL_PANTALLA = 18;
-constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 
 // Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
