@@ -43,6 +43,10 @@ private:
     toml::table guardar_mapa(const DataMapa& mapa) const;
     DataMapa leer_mapa(const toml::table& tabla) const;
 
+    toml::array guardar_sets_comunitarios(const std::vector<DataSetComunitario>& sets) const;
+    std::vector<DataSetComunitario> leer_sets_comunitarios(const toml::table& tabla) const;
+
+
 public:
     explicit GestorPersistencia(std::string directorio);
 

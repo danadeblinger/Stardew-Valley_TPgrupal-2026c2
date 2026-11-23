@@ -252,8 +252,38 @@ DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
     return mapa;
 }
 
-void GestorPersistencia::guardar_partida(const std::string& nombre_partida,
-                                           const DataPartida& datos) const {
+toml::array GestorPersistencia::guardar_sets_comunitarios(const std::vector<DataSetComunitario>& sets) const {
+    toml::array sets_arr;
+    for (const DataSetComunitario& set: sets) {
+        toml::table set_tabla;
+        parser.guardar_int64(set_tabla, "id", static_cast<std::int64_t>(set.id));
+
+        toml::array progresos_arr;
+        for (uint32_t progreso: set.progresos) {
+            toml::table prog_tabla;
+            parser.guardar_int64(prog_tabla, "valor", progreso);
+            progresos_arr.push_back(std::move(prog_tabla));
+        }
+        parser.guardar_array(set_tabla, "progresos", std::move(progresos_arr));
+        sets_arr.push_back(std::move(set_tabla));
+    }
+    return sets_arr;
+}
+
+std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(const toml::table& tabla) const {
+    std::vector<DataSetComunitario> sets;
+    for (const toml::table* set_tabla: parser.leer_tablas(tabla, "sets_comunitarios")) {
+        DataSetComunitario set;
+        set.id = static_cast<IdSet>(parser.leer_uint8(*set_tabla, "id", 0));
+        for (const toml::table* prog_tabla: parser.leer_tablas(*set_tabla, "progresos")) {
+            set.progresos.push_back(parser.leer_uint32(*prog_tabla, "valor", 0));
+        }
+        sets.push_back(std::move(set));
+    }
+    return sets;
+}
+
+void GestorPersistencia::guardar_partida(const std::string& nombre_partida, const DataPartida& datos) const {
     toml::table tabla_principal;
     parser.guardar_int64(tabla_principal, "dia_actual", datos.dia_actual);
     parser.guardar_int64(tabla_principal, "max_jugadores", datos.max_jugadores);
@@ -271,7 +301,9 @@ void GestorPersistencia::guardar_partida(const std::string& nombre_partida,
     for (const auto& mapa: datos.mapas) {
         mapas.push_back(guardar_mapa(mapa));
     }
+    
     parser.guardar_array(tabla_principal, "mapas", std::move(mapas));
+    parser.guardar_array(tabla_principal, "sets_comunitarios", guardar_sets_comunitarios(datos.sets_comunitarios));
 
     parser.guardar_archivo(ruta_de(nombre_partida).string(), tabla_principal);
 }
@@ -294,12 +326,14 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string
         datos.codigo = std::nullopt;
     }
 
-    for (const toml::table* sub: parser.leer_tablas(config, "jugadores")) {
-        datos.jugadores.push_back(leer_jugador(*sub));
+    for (const toml::table* t: parser.leer_tablas(config, "jugadores")) {
+        datos.jugadores.push_back(leer_jugador(*t));
     }
-    for (const toml::table* sub: parser.leer_tablas(config, "mapas")) {
-        datos.mapas.push_back(leer_mapa(*sub));
+    for (const toml::table* t: parser.leer_tablas(config, "mapas")) {
+        datos.mapas.push_back(leer_mapa(*t));
     }
+    datos.sets_comunitarios = leer_sets_comunitarios(config);
 
     return datos;
+    
 }

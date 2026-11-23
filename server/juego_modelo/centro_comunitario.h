@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "common/common_constantes.h"
-
+#include "server/persistencia/datos_persistencia.h"
 #include "registro_objetos.h"
 
 class Jugador;
@@ -71,6 +71,10 @@ public:
 
     const std::string& get_nombre(IdSet id) const;
     std::string describir(IdSet id) const;
+
+    std::vector<DataSetComunitario> obtener_datos() const;
+    void cargar_datos(const std::vector<DataSetComunitario>& datos);
+    
 };
 
 #endif

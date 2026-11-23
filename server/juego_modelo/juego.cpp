@@ -10,8 +10,13 @@
 Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& config, std::optional<DataPartida> data):
     gestor_mundos(gestor_mapas, config, registro_objetos, data ? data->mapas : std::vector<DataMapa>{}), registro_objetos(registro_objetos), config(config),
         reloj(config.get_minutos_por_dia()), partida_guardada(std::move(data)), centro_comunitario(registro_objetos) {
+
     if (partida_guardada.has_value()) {
         reloj.establecer_dia(partida_guardada->dia_actual);
+        centro_comunitario.cargar_datos(partida_guardada->sets_comunitarios);
+        if (centro_comunitario.esta_completo(IdSet::DINERO)) {
+            mercado = Mercado{PORCENTAJE_DESCUENTO_MERCADO, PORCENTAJE_VENTA_DOBLE};
+        }
     }
 }
 
@@ -539,8 +544,6 @@ void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
         beneficio_dinero_pendiente = false;
     }
     reloj.empezar_nuevo_dia();
-    confirmaron_fin_dia.clear();
-    reloj.empezar_nuevo_dia();
     resultado.realizar_guardado_partida();
 }
 
@@ -904,6 +907,7 @@ DataPartida Juego::obtener_datos() const {
     }
     data.dia_actual = reloj.get_dia();
     data.mapas = gestor_mundos.obtener_datos_mapas();
+    data.sets_comunitarios = centro_comunitario.obtener_datos();
 
     for (const auto& [id, jugador] : jugadores) {
         DataJugador data_actual = jugador.obtener_data();

@@ -79,11 +79,17 @@ struct DataMapa {
     std::vector<DataCofre> cofres;
 };
 
+struct DataSetComunitario {
+    IdSet id;
+    std::vector<uint32_t> progresos;
+};
+
 struct DataPartida{
     uint32_t dia_actual = 1;
     uint8_t max_jugadores = 4;
     std::optional<uint32_t> codigo = std::nullopt; 
     std::vector<DataJugador> jugadores;
+    std::vector<DataSetComunitario> sets_comunitarios;
     std::vector<DataMapa> mapas;
     
     const DataJugador* buscar_jugador(const std::string& nombre) const {
