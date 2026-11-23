@@ -6,9 +6,9 @@
 
 // no usamos los enums del protocolo para que el
 // test falle si se cambian por error
-#define OP_CREAR 0x01
-#define OP_UNIRSE 0x02
-#define OP_LISTAR 0x03
+#define OP_CREAR 0x02
+#define OP_UNIRSE 0x03
+#define OP_LISTAR 0x04
 #define OP_INICIAR_MOVIMIENTO 0x10
 #define OP_DETENER_MOVIMIENTO 0x11
 #define OP_RESPUESTA_LOBBY 0x01

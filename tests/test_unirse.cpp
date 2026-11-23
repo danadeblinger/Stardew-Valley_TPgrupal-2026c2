@@ -3,32 +3,45 @@
 #include "tests/fixtures.h"
 
 TEST_F(ClienteYServidor, unirse) {
-    cliente.enviar_pedido({OpcodeCliente::UNIRSE, "mina", 0});
+    PedidoLobby enviado;
+    enviado.tipo = OpcodeCS::UNIRSE;
+    enviado.codigo = 258;
+    enviado.nombre_personaje = "dana";
+    cliente.enviar_pedido(enviado);
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
-    EXPECT_EQ(pedido->tipo, OpcodeCliente::UNIRSE);
-    EXPECT_EQ(pedido->nombre_partida, "mina");
+    EXPECT_EQ(pedido->tipo, OpcodeCS::UNIRSE);
+    EXPECT_EQ(pedido->codigo, 258U);
+    EXPECT_EQ(pedido->nombre_personaje, "dana");
 }
 
 TEST_F(ClienteYSkt, unirse) {
-    cliente.enviar_pedido({OpcodeCliente::UNIRSE, "mina", 0});
+    PedidoLobby enviado;
+    enviado.tipo = OpcodeCS::UNIRSE;
+    enviado.codigo = 258;
+    enviado.nombre_personaje = "dana";
+    cliente.enviar_pedido(enviado);
     cliente.apagar();
-    // UNIRSE | largo del nombre (2 bytes) | "mina"
-    const Bytes esperado = {OP_UNIRSE, 0x00, 0x04, 'm', 'i', 'n', 'a'};
+    // UNIRSE | codigo (4 bytes) | largo (2 bytes) + "dana"
+    const Bytes esperado = {OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a'};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
 TEST_F(SktYServidor, unirse) {
-    skt.escribir({OP_UNIRSE, 0x00, 0x04, 'm', 'i', 'n', 'a'});
+    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a'});
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
-    EXPECT_EQ(pedido->tipo, OpcodeCliente::UNIRSE);
-    EXPECT_EQ(pedido->nombre_partida, "mina");
+    EXPECT_EQ(pedido->tipo, OpcodeCS::UNIRSE);
+    EXPECT_EQ(pedido->codigo, 258U);
+    EXPECT_EQ(pedido->nombre_personaje, "dana");
 }
 
 TEST_F(SktYServidor, respuesta_unirse_fallida) {
     // Si falla, no viaja el id
-    servidor.enviar_respuesta_lobby({OpcodeCliente::UNIRSE, false, 0, {}});
+    RespuestaLobby respuesta;
+    respuesta.tipo = OpcodeCS::UNIRSE;
+    respuesta.exito = false;
+    servidor.enviar_respuesta_lobby(respuesta);
     servidor.apagar();
     const Bytes esperado = {OP_RESPUESTA_LOBBY, OP_UNIRSE, BYTE_FALLO};
     EXPECT_EQ(skt.leer_todo(), esperado);
@@ -39,6 +52,6 @@ TEST_F(ClienteYSkt, respuesta_unirse_fallida) {
     skt.escribir({OP_RESPUESTA_LOBBY, OP_UNIRSE, BYTE_FALLO});
     skt.cerrar();
     const RespuestaLobby respuesta = cliente.recibir_respuesta_lobby();
-    EXPECT_EQ(respuesta.tipo, OpcodeCliente::UNIRSE);
+    EXPECT_EQ(respuesta.tipo, OpcodeCS::UNIRSE);
     EXPECT_FALSE(respuesta.exito);
 }
