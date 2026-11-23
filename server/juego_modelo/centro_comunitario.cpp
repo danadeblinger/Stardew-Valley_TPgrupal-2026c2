@@ -200,3 +200,30 @@ bool CentroComunitario::registrar_maximo(IdSet id, std::size_t indice_requisito,
     revisar_completo(set);
     return set.completo;
 }
+
+std::vector<DataSetComunitario> CentroComunitario::obtener_datos() const {
+    std::vector<DataSetComunitario> datos;
+    datos.reserve(sets.size());
+
+    for (const SetComunitario& set: sets) {
+        DataSetComunitario data_set;
+        data_set.id = set.id;
+
+        for (const RequisitoSet& req: set.requisitos) {
+            data_set.progresos.push_back(req.progreso);
+        }
+        datos.push_back(std::move(data_set));
+    }
+    return datos;
+}
+
+void CentroComunitario::cargar_datos(const std::vector<DataSetComunitario>& datos) {
+    for (const DataSetComunitario& data_set: datos) {
+        SetComunitario& set = get_set(data_set.id);
+
+        for (uint8_t i = 0; i < data_set.progresos.size() && i < set.requisitos.size(); ++i) {
+            set.requisitos[i].progreso = data_set.progresos[i];
+        }
+        revisar_completo(set);
+    }
+}

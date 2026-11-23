@@ -15,6 +15,7 @@
 #include "cola_actualizacion.h"
 #include "resultado_union.h"
 #include "server/juego_modelo/RNG.h"
+#include "server/persistencia/gestor_persistencia.h"
 
 class MonitorLobby {
 private:
@@ -22,12 +23,15 @@ private:
     const GestorMapas& gestor_mapas;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& configuracion;
+    GestorPersistencia persistencia;
     std::map<std::string, Partida> partidas;
 
     //Si pide otra vez el codigo de la partida, sera el mismo
     std::unordered_map<std::string, std::uint32_t> partida_a_codigo;
     std::unordered_map<std::uint32_t, std::string> codigo_a_partida;
     RNG rng;
+
+
     std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
                                          const ColaActualizacionPtr& cola);
 

@@ -34,6 +34,8 @@ public:
     std::optional<Casillero> obtener(uint8_t indice) const;
 
     const Casillero& operator[](uint8_t indice) const;
+
+    void cargar_desde(const InventarioDTO& dto);
     InventarioDTO get_dto() const;
 };
 

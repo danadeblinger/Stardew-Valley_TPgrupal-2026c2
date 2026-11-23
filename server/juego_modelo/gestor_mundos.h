@@ -9,6 +9,7 @@
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 #include "server/juego_modelo/gestor_mapas.h"
 #include "server/juego_modelo/registro_objetos.h"
+#include "server/persistencia/datos_persistencia.h"
 
 class GestorMundos {
 private:
@@ -22,7 +23,7 @@ private:
     void aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio,std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
 
 public:
-    GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config, const RegistroObjetos& registro);
+    GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config, const RegistroObjetos& registro,  const std::vector<DataMapa>& datos_mapa);
 
     void actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,  ResultadoAccionCliente& resultado);
     
@@ -32,9 +33,8 @@ public:
     MundoMapa* get_mundo(const std::string& nombre_mapa);
     std::vector<std::string> nombres_mapas() const;
     
-    std::string nombre_para(const std::string& mapa, const std::string& nombre_jugador) const;
 
-    void cargar_mapas_de(const std::string& jugador);
+    std::vector<DataMapa> obtener_datos_mapas() const;
 
     std::vector<AvancePelea> recoger_avances_pelea();
 

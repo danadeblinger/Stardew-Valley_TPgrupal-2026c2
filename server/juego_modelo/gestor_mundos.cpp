@@ -1,14 +1,20 @@
 #include "gestor_mundos.h"
 
 GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config,
-    const RegistroObjetos& registro):
+    const RegistroObjetos& registro,  const std::vector<DataMapa>& data_mapa):
     gestor_mapas(gestor_mapas), config(config), registro(registro) {
         for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
-        if (!mapa.es_por_jugador()) {
             mapas_activos.try_emplace(nombre_mapa, mapa, nombre_mapa, config, registro);
+        }
+
+        for (const DataMapa& datos: data_mapa) {
+        MundoMapa* mundo = get_mundo(datos.nombre);
+        if (mundo != nullptr) {
+            mundo->cargar_datos(datos);
         }
     }
 }
+
 
 void GestorMundos::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
         ResultadoAccionCliente& resultado) {
@@ -29,13 +35,12 @@ void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio, s
     }
     
     Jugador& jugador = it->second;
-    std::string clave = nombre_para(cambio.mapa_destino, jugador.get_nombre());
-    const MundoMapa* mundo_destino = get_mundo(clave);
+    const MundoMapa* mundo_destino = get_mundo(cambio.mapa_destino);
     if (mundo_destino == nullptr) {
         return;  // si no existe el mapa, se queda donde esta
     }
 
-    jugador.cambiar_mapa(clave, cambio.llegada);
+    jugador.cambiar_mapa(cambio.mapa_destino, cambio.llegada);
     resultado.a_jugador(cambio.id_jugador,CambioMapaMensaje{mundo_destino->get_mapa().get_dto(), cambio.llegada.get_x(), cambio.llegada.get_y()});
     
     mundo_destino->presentar_a(cambio.id_jugador, cambio.llegada, resultado);
@@ -73,17 +78,16 @@ std::vector<std::string> GestorMundos::nombres_mapas() const {
     return nombres;
 }
 
-std::string GestorMundos::nombre_para(const std::string& mapa, const std::string& nombre_jugador) const {
-    return gestor_mapas.obtener_mapa(mapa).es_por_jugador() ? mapa + "_" + nombre_jugador: mapa;
-}
 
-void GestorMundos::cargar_mapas_de(const std::string& duenio) {
-    for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
-        if (mapa.es_por_jugador()) {
-            const std::string clave = nombre_para(nombre_mapa, duenio);
-            mapas_activos.try_emplace(clave, mapa, clave, config, registro);
+
+std::vector<DataMapa> GestorMundos::obtener_datos_mapas() const {
+    std::vector<DataMapa> datos;
+    for (const auto& [nombre, mundo]: mapas_activos) {
+        if (mundo.get_mapa().es_persistente()) {
+            datos.push_back(mundo.obtener_datos());
         }
     }
+    return datos;
 }
 
 std::vector<AvancePelea> GestorMundos::recoger_avances_pelea() {

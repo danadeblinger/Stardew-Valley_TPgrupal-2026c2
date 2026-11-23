@@ -6,6 +6,8 @@
 
 #include "server/juego_modelo/inventario.h"
 #include "server/juego_modelo/jugador.h"
+#include "server/persistencia/datos_persistencia.h"
+
 
 #include "interactuable.h"
 
@@ -32,6 +34,9 @@ public:
                                      uint8_t cantidad);
     bool pertenece_a(const std::string& nombre_jugador) const;
     CofreDTO get_dto() const;
+
+    DataCofre obtener_data() const;
+    void cargar_data(const DataCofre& data);
 };
 
 #endif

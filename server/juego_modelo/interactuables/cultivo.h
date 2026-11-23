@@ -4,6 +4,7 @@
 #include <cstdint>
 
 #include "common/common_constantes.h"
+#include "server/persistencia/datos_persistencia.h"
 
 #include "interactuable.h"
 
@@ -53,6 +54,9 @@ public:
     bool responde_a_herramienta(TipoObjeto herramienta) const override;
     void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
     EstadoObjeto get_estado() const override;
+
+    void cargar_data(const DataCultivo& data);
+    DataCultivo obtener_data() const;
 };
 
 #endif

@@ -5,7 +5,8 @@ MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjeto
                            const ConfiguracionJuego& configuracion):
         gestor_mapas(gestor_mapas),
         registro_objetos(registro_objetos),
-        configuracion(configuracion) {}
+        configuracion(configuracion),
+        persistencia(RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA) {}
 
 MonitorLobby::~MonitorLobby() {
     for (auto& entrada: partidas) {
@@ -22,7 +23,8 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string
     return ResultadoUnion{sala, *id};
 }
 
-// modularizar
+// Por ahora, como no tenemos para cargar/listar partidas,
+// al crear una partida revisamos si ya existe para retomar la unica existente.
 std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,
                                                           const std::string& nombre_personaje,
                                                           std::uint8_t max_jugadores,
@@ -32,14 +34,35 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
         return std::nullopt;
     }
     std::unique_lock<std::mutex> lock(mtx);
-    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas,
-                                                registro_objetos, configuracion);
+
+    if (partidas.find(nombre) != partidas.end()) {
+        return std::nullopt;
+    }
+
+    std::optional<DataPartida> partida_guardada = persistencia.cargar_partida(nombre);
+    std::uint8_t cant_max_jugadores = max_jugadores;
+    std::optional<std::uint32_t> codigo_guardado = std::nullopt;
+
+    if (partida_guardada.has_value()) {
+        cant_max_jugadores = partida_guardada->max_jugadores;
+        codigo_guardado = partida_guardada->codigo;
+        if (codigo_guardado.has_value()) {
+            partida_a_codigo[nombre] = *codigo_guardado;
+            codigo_a_partida[*codigo_guardado] = nombre;
+        }
+    }
+
+    const auto resultado = partidas.try_emplace(nombre, nombre, cant_max_jugadores, gestor_mapas,registro_objetos, configuracion, std::move(partida_guardada), persistencia);
 
     if (!resultado.second) {
         return std::nullopt;
     }
 
     Partida& partida = resultado.first->second;
+    if (codigo_guardado.has_value()) {
+        partida.obtener_sala().establecer_codigo(*codigo_guardado);
+    }
+
     lock.unlock();
     partida.iniciar();
     return unir_a(partida.obtener_sala(), nombre_personaje, cola);
@@ -119,7 +142,8 @@ std::vector<InfoPartida> MonitorLobby::listar() const {
 std::optional<uint32_t> MonitorLobby::obtener_codigo(const std::string& nombre_partida){
     std::unique_lock <std::mutex> lock(mtx);
 
-    if( partidas.find(nombre_partida) == partidas.end()){
+    const auto it_partida = partidas.find(nombre_partida);
+    if (it_partida == partidas.end()) {
         return std::nullopt;
     }
 
@@ -137,6 +161,8 @@ std::optional<uint32_t> MonitorLobby::obtener_codigo(const std::string& nombre_p
 
     partida_a_codigo.emplace(nombre_partida, codigo);
     codigo_a_partida.emplace(codigo, nombre_partida);
+    it_partida->second.obtener_sala().establecer_codigo(codigo);
+    lock.unlock();
     return codigo;
 }
 

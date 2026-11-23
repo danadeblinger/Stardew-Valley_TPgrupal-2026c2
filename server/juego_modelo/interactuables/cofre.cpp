@@ -91,3 +91,16 @@ void Cofre::entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantida
     InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 }
 
+DataCofre Cofre::obtener_data() const {
+    const Posicion pos = get_hitbox().get_posicion();
+    DataCofre data;
+    data.x = pos.get_x();
+    data.y = pos.get_y();
+    data.duenio = nombre_duenio;
+    data.inventario = inventario_cofre.get_dto();
+    return data;
+}
+
+void Cofre::cargar_data(const DataCofre& data) {
+    inventario_cofre.cargar_desde(data.inventario);
+}

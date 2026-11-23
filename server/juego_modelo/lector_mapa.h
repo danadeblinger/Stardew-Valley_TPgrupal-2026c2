@@ -10,6 +10,7 @@
 
 #include "common/catalogo_tiles.h"
 #include "common/common_constantes.h"
+#include "common/parser_toml.h"
 #include "mapas/mapa.h"
 
 // En el archivo las coordenadas y medidas estan en tiles; el Mapa trabaja en pixeles, realizamos la
@@ -18,16 +19,17 @@
 class LectorMapa {
 private:
     const CatalogoTiles& catalogo;
-    float leer_numero(const toml::table& tabla, std::string_view clave) const;
+    ParserToml parser;
 
-    std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave,
-                                    uint16_t ancho, uint16_t alto) const;
-    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& suelo_detalles,
-                                  const std::vector<uint32_t>& decoracion, 
-                                  const std::vector<uint32_t>& techo, uint16_t ancho,
-                                  uint16_t alto) const;
+    Posicion leer_posicion_tiles(const toml::table& tabla) const;
 
-    std::vector<Portal> leer_portales(const toml::table& config) const ;
+    std::vector<uint32_t> leer_capa(const toml::table& config, std::string_view clave,uint16_t ancho, uint16_t alto) const;
+    
+    void aplicar_info_suelo(Tile& tile, uint32_t id) const;
+    void aplicar_colision_decoracion(std::vector<Tile>& tiles, uint16_t x, uint16_t y,  uint32_t id_decoracion, uint16_t ancho, uint16_t alto) const;
+    std::vector<Tile> armar_tiles(const std::vector<uint32_t>& suelo,  const std::vector<uint32_t>& suelo_detalles, const std::vector<uint32_t>& decoracion,  const std::vector<uint32_t>& techo, uint16_t ancho,  uint16_t alto) const;
+
+    std::vector<Portal> leer_portales(const toml::table& config) const;
     std::vector<Posicion> leer_apariciones(const toml::table& config) const;
 
     std::vector<SpawnEnemigo> leer_spawns_enemigos(const toml::table& config) const;
@@ -50,4 +52,4 @@ public:
     Mapa leer(const std::string& ruta) const;
 };
 
-#endif
+#endif  

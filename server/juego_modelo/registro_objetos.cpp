@@ -3,10 +3,8 @@
 #include <cctype>
 #include <utility>
 
-#include "server/juego_modelo/herramientas/herramientas.h"  // ajustá la ruta
-
 RegistroObjetos::RegistroObjetos() {
-    toml::table config = toml::parse_file("server/configuracion/catalogo_objetos.toml");
+    toml::table config = parser.parsear_archivo("server/configuracion/catalogo_objetos.toml");
 
     leer_calidades(config);
 
@@ -64,38 +62,43 @@ void RegistroObjetos::leer_calidades(const toml::table& config) {
             {"perfecta", Calidad::PERFECTA},
     };
 
+    const toml::table* tabla_calidades = config["calidades"].as_table();
+
     for (const auto& [nombre, calidad]: calidades) {
-        multiplicadores_calidad[calidad] = config["calidades"][nombre].value_or(1.0f);
+        multiplicadores_calidad[calidad] = tabla_calidades ? parser.leer_float(*tabla_calidades, nombre, 1.0f) : 1.0f;
     }
 }
 
-std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config,
-                                                    const std::string& grupo,
-                                                    CategoriaObjeto categoria) const {
+
+std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config, const std::string& grupo,  CategoriaObjeto categoria) const {
     std::vector<InfoObjeto> resultado;
 
     const toml::array* lista = config["objetos"][grupo].as_array();
+    if (lista == nullptr) {
+        return resultado;
+    }
 
     for (const auto& nodo: *lista) {
         const toml::table* tabla = nodo.as_table();
-
+    
         InfoObjeto info;
-        info.id = static_cast<TipoObjeto>((*tabla)["id"].value_or(int64_t{0}));
-        info.nombre = (*tabla)["nombre"].value_or(std::string("Desconocido"));
+        info.id = static_cast<TipoObjeto>(parser.leer_uint32(*tabla, "id", 0));
+        info.nombre = parser.leer_string(*tabla, "nombre", "");
         info.categoria = categoria;
         info.es_colocable =
                 (categoria == CategoriaObjeto::DECORATIVO || categoria == CategoriaObjeto::MUEBLE);
         info.es_regalable =
                 (categoria != CategoriaObjeto::HERRAMIENTA && info.id != TipoObjeto::CAMA);
-        info.precio_compra = static_cast<uint16_t>((*tabla)["precio_compra"].value_or(int64_t{0}));
-        info.precio_venta = static_cast<uint16_t>((*tabla)["precio_venta"].value_or(int64_t{0}));
-        info.ancho = static_cast<uint8_t>((*tabla)["ancho"].value_or(int64_t{1}));
-        info.alto = static_cast<uint8_t>((*tabla)["alto"].value_or(int64_t{1}));
+        info.precio_compra = parser.leer_uint16(*tabla, "precio_compra", 0);
+        info.precio_venta = parser.leer_uint16(*tabla, "precio_venta", 0);
+        info.ancho = parser.leer_uint8(*tabla, "ancho", 1);
+        info.alto = parser.leer_uint8(*tabla, "alto", 1);
 
-        resultado.push_back(std::move(info));
+        resultado.push_back(info);
     }
     return resultado;
 }
+
 
 const InfoObjeto& RegistroObjetos::operator[](TipoObjeto id) const { return items.at(id); }
 

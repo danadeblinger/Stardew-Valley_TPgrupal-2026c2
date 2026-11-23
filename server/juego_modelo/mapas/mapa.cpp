@@ -79,6 +79,7 @@ void Mapa::establecer_suelo(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_
                        static_cast<std::size_t>(tile_x)];
     tile.id_suelo_detalles = nuevo_id_suelo;
     tile.plantable = es_plantable;
+    tiles_modificados.insert({tile_x, tile_y});
 }
 
 // Comprueba que todos los tiles que ocupa la hitbox no tengan colisión.
@@ -118,9 +119,7 @@ const Portal* Mapa::portal_en(const Hitbox& hitbox) const {
     return nullptr;
 }
 
-bool Mapa::es_por_jugador() const {
-    return tipo == TipoMapa::GRANJA || tipo == TipoMapa::INTERIOR_CABANA;
-}
+bool Mapa::es_persistente() const {return tipo == TipoMapa::GRANJA || tipo == TipoMapa::INTERIOR_CABANA;}
 
 MapaDatosDTO Mapa::get_dto() const {
     MapaDatosDTO dto;
@@ -160,3 +159,15 @@ std::optional<Hitbox> Mapa::get_zona_escalera() const {
 std::size_t Mapa::cantidad_de_apariciones() const { return apariciones.size(); }
 
 Posicion Mapa::get_aparicion(std::size_t indice) const { return apariciones.at(indice); }
+
+
+std::vector<DataTileModificado> Mapa::obtener_tiles_modificados() const {
+    std::vector<DataTileModificado> resultado;
+    resultado.reserve(tiles_modificados.size());
+
+    for (const auto& [x, y] : tiles_modificados) {
+        const Tile& tile = get_tile(x, y);
+        resultado.push_back(DataTileModificado{x, y, tile.id_suelo_detalles, tile.plantable});
+    }
+    return resultado;
+}

@@ -8,6 +8,7 @@ target_sources(taller_common
     common_socket.cpp
     catalogo_tiles.cpp
     posicion.cpp
+    parser_toml.cpp
     PUBLIC
     # .h files
     common_constantes.h
@@ -24,4 +25,5 @@ target_sources(taller_common
     common_thread.h
     catalogo_tiles.h
     posicion.h
+    parser_toml.h
     )

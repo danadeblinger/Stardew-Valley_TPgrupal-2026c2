@@ -38,6 +38,7 @@ private:
     RNG rng;
     std::unordered_set<uint32_t> confirmaron_fin_dia;  // ids jugadores que dieron ok
     // std::unordered_set<uint32_t> durmieron_en_cama;    // ids de jugadores que estan en la cama    
+    std::optional<DataPartida> partida_guardada;
 
     // Mapea al receptor con el regalo que tiene pendiente de aceptar/rechazar
     std::unordered_map<uint32_t, RegaloPendiente> regalos_pendientes;
@@ -46,6 +47,9 @@ private:
     Mercado mercado;
     bool beneficio_dinero_pendiente = false;
 
+    Jugador& cargar_jugador(uint32_t id_jugador, const DataJugador& guardado);
+    Jugador& crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje);
+    
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
     void vender_animales_a_marnie(Jugador& jugador, Interactuable& npc, TipoObjeto animal, uint8_t cantidad, ResultadoAccionCliente& resultado);
@@ -60,11 +64,10 @@ private:
     void empezar_nuevo_dia(ResultadoAccionCliente& resultado);
     void despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultado);
 
-    // void colocar_objeto(Jugador&, MundoMapa&, uint8_t casillero, uint16_t x, uint16_t y,
-    // ResultadoAccionCliente&); void plantar_semilla(Jugador&, MundoMapa&, uint8_t casillero,
-    // uint16_t x, uint16_t y, ResultadoAccionCliente&);
-    // void terminar_dia(ResultadoAccionCliente& resultado);
+   
+    bool jugadores_estan_inconscientes() const;
     bool todos_terminaron_el_dia() const;
+
     bool todos_confirmaron() const;
   
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
@@ -96,7 +99,7 @@ private:
 
 public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
-                   const ConfiguracionJuego& config);
+                   const ConfiguracionJuego& config, std::optional<DataPartida> data);
 
     ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
 
@@ -139,9 +142,11 @@ public:
     ResultadoAccionCliente comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad);
     ResultadoAccionCliente aplicar_cheat(uint32_t id_jugador, const CheatMensaje& cheat);
+    
     ResultadoAccionCliente agregar_a_set(uint32_t id_jugador, const std::string& item, uint16_t cantidad);
     ResultadoAccionCliente consultar_set(uint32_t id_jugador);
 
+    DataPartida obtener_datos() const;
     ResultadoAccionCliente dormir(uint32_t id_jugador);
 
     Juego(const Juego&) = delete;

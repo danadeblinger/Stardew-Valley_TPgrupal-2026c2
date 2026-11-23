@@ -172,6 +172,7 @@ constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
+constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";
 constexpr const char* NOMBRE_MAPA_DESPERTAR = "interior_cabana";
 constexpr const char* RUTA_CONFIG_TILES = "common/config";
@@ -187,6 +188,7 @@ constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
 constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
+
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;

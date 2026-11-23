@@ -121,3 +121,21 @@ std::optional<AnimalDTO> Animal::get_animal_dto() const {
     const Posicion pos = hitbox.get_posicion();
     return AnimalDTO{id, subtipo, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
 }
+
+DataAnimal Animal::obtener_data() const {
+    DataAnimal data;
+    const Posicion pos = hitbox.get_posicion();
+    data.x = pos.get_x();
+    data.y = pos.get_y();
+    data.tipo = subtipo;
+    data.dias_sin_producir = dias_sin_producir;
+    data.producto_listo = producto_listo;
+    data.aviso_pendiente = aviso_pendiente;
+    return data;
+}
+
+void Animal::cargar_data(const DataAnimal& data) {
+    dias_sin_producir = data.dias_sin_producir;
+    producto_listo = data.producto_listo;
+    aviso_pendiente = data.aviso_pendiente;
+}

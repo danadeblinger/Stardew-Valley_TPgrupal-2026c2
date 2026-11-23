@@ -11,4 +11,5 @@ target_sources(taller_server
 add_subdirectory(lobby)
 add_subdirectory(partida)
 add_subdirectory(red)
+add_subdirectory(persistencia)
 add_subdirectory(juego_modelo)

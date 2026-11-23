@@ -2,9 +2,9 @@
 
 Partida::Partida(const std::string& nombre, std::uint8_t max_jugadores,
                  const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
-                 const ConfiguracionJuego& configuracion):
+                 const ConfiguracionJuego& configuracion, std::optional<DataPartida> data_partida_guardada, const GestorPersistencia& gestor_persistencia):
         sala(nombre, max_jugadores),
-        game_loop(sala, gestor_mapas, registro_objetos, configuracion) {}
+        game_loop(sala, gestor_mapas, registro_objetos, configuracion, std::move(data_partida_guardada), gestor_persistencia) {}
 
 Sala& Partida::obtener_sala() { return sala; }
 

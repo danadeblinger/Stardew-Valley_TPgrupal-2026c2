@@ -5,12 +5,13 @@
 #include <optional>
 #include <string>
 #include <vector>
-
+#include <set>
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "server/juego_modelo/hitbox.h"
 #include "server/juego_modelo/mapas/tile.h"
 #include "server/juego_modelo/mapas/spawns.h"
+#include "server/persistencia/datos_persistencia.h"
 
 enum class TipoMapa : uint8_t { GRANJA, PUEBLO, CAVERNA, INTERIOR_CABANA, INTERIOR_PUEBLO_CASA };
 
@@ -30,6 +31,8 @@ private:
     std::vector<SpawnMineral> spawns_minerales;
     std::vector<SpawnSetComunitario> spawns_sets;
     std::vector<SpawnCama> spawns_camas;
+
+    std::set<std::pair<uint16_t, uint16_t>> tiles_modificados; //Sirve para la persistencia
 
     bool es_posicion_valida(const Posicion& posicion, float ancho, float alto) const;
     bool tiles_son_transitables(const Hitbox& hitbox) const;
@@ -62,7 +65,6 @@ public:
     bool puede_ocupar(const Hitbox& hitbox) const;
     
     //Devuelve un portal si hay un portal en ese tile sino devuelve nullptr
-
     const Portal* portal_en(const Hitbox& hitbox) const;
     
     const Tile& get_tile(uint16_t tile_x, uint16_t tile_y) const;
@@ -77,10 +79,10 @@ public:
 
     std::size_t cantidad_de_apariciones() const;
     Posicion get_aparicion(std::size_t indice) const;
-    
-    bool es_por_jugador() const; 
+    bool es_persistente() const;
 
     std::optional<Hitbox> get_zona_escalera() const;
+    std::vector<DataTileModificado> obtener_tiles_modificados() const;
 };
 
 #endif

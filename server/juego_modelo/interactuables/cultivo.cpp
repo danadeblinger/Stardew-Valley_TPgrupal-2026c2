@@ -217,3 +217,34 @@ bool Cultivo::debe_ser_eliminado() const { return cosechado; }
 bool Cultivo::responde_a_herramienta(TipoObjeto herramienta) const {
     return herramienta == TipoObjeto::REGADERA && !esta_listo();
 }
+
+void Cultivo::cargar_data(const DataCultivo& data) {
+    dias_crecimiento = data.dias_actuales;
+    riegos_actuales = data.riegos_hoy;
+    salto_riego_ayer = data.salto_riego_ayer;
+    dias_retraso_riego = data.dias_retraso_riego;
+    dias_listo_sin_cosechar = data.dias_listo_sin_cosechar;
+    tiempo_sin_regar = data.tiempo_sin_regar;
+    tiempo_listo_sin_cosechar = data.tiempo_listo_sin_cosechar;
+}
+
+DataCultivo Cultivo::obtener_data() const {
+    const Posicion pos = get_hitbox().get_posicion();
+    DataCultivo data;
+    data.x = pos.get_x();
+    data.y = pos.get_y();
+    data.fruto = tipo_fruto;
+    data.dias_crecimiento = dias_totales;
+    data.dias_actuales = dias_crecimiento;
+    data.riegos_requeridos = riegos_por_dia;
+    data.riegos_hoy = riegos_actuales;
+    data.tolera_riego = tolera_saltear_riego;
+    data.recosechable = es_recosechable;
+    data.dias_recosecha = dias_recosecha_extra;
+    data.salto_riego_ayer = salto_riego_ayer;
+    data.dias_retraso_riego = dias_retraso_riego;
+    data.dias_listo_sin_cosechar = dias_listo_sin_cosechar;
+    data.tiempo_sin_regar = tiempo_sin_regar;
+    data.tiempo_listo_sin_cosechar = tiempo_listo_sin_cosechar;
+    return data;
+}

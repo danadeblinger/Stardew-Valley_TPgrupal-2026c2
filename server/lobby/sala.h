@@ -21,6 +21,7 @@ private:
     const std::uint8_t max_jugadores;
     mutable std::mutex mtx;
     std::uint32_t proximo_id;
+    std::optional<std::uint32_t> codigo;
     std::map<std::uint32_t, ColaActualizacionPtr> colas_jugadores;
     Queue<ComandoPtr> cola_comandos;
 
@@ -47,6 +48,10 @@ public:
     void enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje);
 
     void cerrar();
+
+    void establecer_codigo(std::uint32_t codigo);
+
+    std::optional<std::uint32_t> obtener_codigo() const;
 
     InfoPartida obtener_info() const;
 };

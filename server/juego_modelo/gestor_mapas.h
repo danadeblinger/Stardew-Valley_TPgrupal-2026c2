@@ -11,13 +11,12 @@
 class GestorMapas {
 private:
     std::unordered_map<std::string, Mapa> mapas;
-    const CatalogoTiles& catalogo;
 
     void cargar_mapas(const std::string& directorio);
 
 public:
     // Carga todos los .toml del directorio
-    GestorMapas(const std::string& directorio, const CatalogoTiles& catalogo);
+    explicit GestorMapas(const std::string& directorio);
 
     GestorMapas(const GestorMapas&) = delete;
     GestorMapas& operator=(const GestorMapas&) = delete;
