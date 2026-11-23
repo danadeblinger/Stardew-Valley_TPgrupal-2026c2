@@ -7,7 +7,7 @@
 #include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
-#include "server/juego_modelo/interactuables/mueble_set"
+#include "server/juego_modelo/interactuables/mueble_set.h"
 
 CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
                                                const RegistroObjetos& registro, RNG& rng):

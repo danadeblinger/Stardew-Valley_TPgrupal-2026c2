@@ -237,26 +237,6 @@ void GestorCombate::actualizar_proyectiles(float delta_time, Jugadores& jugadore
     }
 }
 
-Jugador* GestorCombate::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
-    const std::string& nombre_mapa = mundo.get_nombre();
-    Jugador* elegido = nullptr;
-    float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
-
-    for (auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != nombre_mapa || jugador.esta_inconsciente()) {
-            continue;
-        }
-        if (!enemigo.ve_a(jugador.get_hitbox())) {
-            continue;
-        }
-        const float distancia = enemigo.get_hitbox().distancia_a(jugador.get_hitbox());
-        if (!elegido || distancia < menor_distancia) {
-            elegido = &jugador;
-            menor_distancia = distancia;
-        }
-    }
-    return elegido;
-}
 
 Jugador* GestorCombate::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
     const std::string& nombre_mapa = mundo.get_nombre();
