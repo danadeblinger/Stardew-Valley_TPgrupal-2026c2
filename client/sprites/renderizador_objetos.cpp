@@ -10,6 +10,7 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
         cofre(cargar_frames("chest/chest_open_")),
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
+        lanzallamas_horizontal(cargar_frames("flamethrower/flamethrower_2_")),
         cultivos(renderizador, RUTA_CULTIVOS) {
             cargar_npcs();
         }
@@ -84,7 +85,24 @@ void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
                         mensaje.tipo_objeto,
                         mensaje.x,
                         mensaje.y,
-                        mensaje.estado});
+                        mensaje.estado,
+                        mensaje.orientacion
+                    });
+    }
+}
+
+SDL_RendererFlip RenderizadorObjetos::espejado_de(Direccion orientacion) const {
+    switch (orientacion) {
+        case Direccion::ARRIBA:
+            return SDL_FLIP_NONE;
+        case Direccion::ABAJO:
+            return SDL_FLIP_VERTICAL;
+        case Direccion::DERECHA:
+            return LANZALLAMAS_HORIZONTAL_MIRA_A_DERECHA ? SDL_FLIP_NONE : SDL_FLIP_HORIZONTAL;
+        case Direccion::IZQUIERDA:
+            return LANZALLAMAS_HORIZONTAL_MIRA_A_DERECHA ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
+        default:
+            throw std::invalid_argument("Orientacion desconocida");
     }
 }
 
@@ -161,8 +179,13 @@ SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto)
         case TipoObjeto::TRAMPA_PINCHES:
             return pinches[ORDEN_PINCHES[posicion]];
 
-        case TipoObjeto::TRAMPA_LANZALLAMAS:
-            return lanzallamas[ORDEN_LANZALLAMAS[posicion]];
+        case TipoObjeto::TRAMPA_LANZALLAMAS: {
+            const bool es_horizontal = objeto.orientacion == Direccion::IZQUIERDA ||
+                objeto.orientacion == Direccion::DERECHA;
+            std::vector<SDL2pp::Texture>& frames =
+                es_horizontal ? lanzallamas_horizontal : lanzallamas;
+            return frames[ORDEN_LANZALLAMAS[posicion]];
+        }
 
         default:
             throw std::invalid_argument("Objeto fijo sin sprites");
@@ -258,7 +281,8 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             LADO_TILE,
             LADO_TILE);
 
-        renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino);
+        renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,
+            SDL2pp::NullOpt, espejado_de(objeto.orientacion));
     }
 }
 

@@ -290,6 +290,8 @@ constexpr float ALTO_HITBOX_CALAVERA = 14.0F;
 constexpr float VELOCIDAD_CALAVERA = 0.0F;  // no camina
 constexpr float RANGO_ACCION_CALAVERA = 2.0F;
 constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llamas
+constexpr double ANGULO_SIN_GIRO = 0.0;
+constexpr bool LANZALLAMAS_HORIZONTAL_MIRA_A_DERECHA = true;
 
 // Vampiros
 constexpr std::uint16_t MULTIPLICADOR_FRENESI = 2;
@@ -515,10 +517,10 @@ constexpr int PAREJAS_VAMPIROS_MAX = 1;
 constexpr std::size_t CANTIDAD_PAREJA_VAMPIROS = 2;
 constexpr int CALAVERAS_POR_NIVEL = 1;
 constexpr int PROBABILIDAD_CALAVERA_VERDE = 50;
-constexpr int PINCHES_MIN = 1;
-constexpr int PINCHES_MAX = 3;
-constexpr int LANZALLAMAS_MIN = 1;
-constexpr int LANZALLAMAS_MAX = 3;
+constexpr int PINCHES_MIN = 5;
+constexpr int PINCHES_MAX = 10;
+constexpr int LANZALLAMAS_MIN = 5;
+constexpr int LANZALLAMAS_MAX = 10;
 constexpr int COFRES_ORO_MIN = 1;
 constexpr int COFRES_ORO_MAX = 2;
 constexpr int CARBON_MIN = 6;
@@ -538,7 +540,6 @@ constexpr int RADIO_ZONA_SEGURA_TILES = 6;
 constexpr int RADIO_ZONA_ESCALERA_TILES = 3;
 constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
 constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
-constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
 
 // Sangre
 constexpr std::uint8_t ALPHA_SANGRE = 220;

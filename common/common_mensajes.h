@@ -190,6 +190,7 @@ struct ObjetoAgregadoMensaje {
     float x;  // en píxeles
     float y;
     EstadoObjeto estado = EstadoObjeto::ETAPA_0;
+    Direccion orientacion = Direccion::ARRIBA;  // hacia donde apunta
 };
 
 struct ObjetoActualizadoMensaje {

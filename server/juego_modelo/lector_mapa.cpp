@@ -169,9 +169,11 @@ std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& conf
     for (const toml::node& nodo: *lista) {
         const toml::table& tabla = *nodo.as_table();
         const std::string tipo = tabla["tipo"].value_or(std::string());
-        spawns.push_back(SpawnTrampa{leer_tipo_trampa(tipo),
-                                     Posicion(leer_numero(tabla, "x") * TAMANIO_TILE,
-                                              leer_numero(tabla, "y") * TAMANIO_TILE)});
+        spawns.push_back(SpawnTrampa{
+            leer_tipo_trampa(tipo),
+            Posicion(leer_numero(tabla, "x") * TAMANIO_TILE, leer_numero(tabla, "y") * TAMANIO_TILE),
+            Direccion::ARRIBA
+        });
     }
     return spawns;
 }

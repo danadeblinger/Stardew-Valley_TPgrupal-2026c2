@@ -403,6 +403,7 @@ ObjetoAgregadoMensaje ProtocoloCliente::recibir_objeto_agregado() {
     mensaje.x = recibir_coordenada();
     mensaje.y = recibir_coordenada();
     mensaje.estado = static_cast<EstadoObjeto>(recibir_uint8());
+    mensaje.orientacion = static_cast<Direccion>(recibir_uint8());
     return mensaje;
 }
 

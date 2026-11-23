@@ -410,6 +410,7 @@ void ProtocoloServidor::enviar(const ObjetoAgregadoMensaje& mensaje) {
     enviar_coordenada(mensaje.x);
     enviar_coordenada(mensaje.y);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.estado));
+    enviar_uint8(static_cast<std::uint8_t>(mensaje.orientacion));
 }
 
 void ProtocoloServidor::enviar(const ObjetoActualizadoMensaje& mensaje) {

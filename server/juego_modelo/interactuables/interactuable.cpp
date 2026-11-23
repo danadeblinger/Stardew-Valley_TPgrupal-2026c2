@@ -65,3 +65,5 @@ void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t,
 }
 
 TipoObjeto Interactuable::get_tipo_para_cliente() const { return subtipo; }
+
+Direccion Interactuable::get_orientacion() const { return Direccion::ARRIBA; }

@@ -11,21 +11,34 @@ GeneradorNivel::GeneradorNivel(const Mapa& mapa): mapa(mapa), proximo_grupo_orco
 
 bool GeneradorNivel::es_baldosa_libre(uint16_t x, uint16_t y) const {
     const Tile& tile = mapa.get_tile(x, y);
-    return tile.id_suelo != 0 && !tile.colision;
+    return tile.id_suelo != 0 && !tile.colision && tile.id_decoracion == 0;
 }
 
-bool GeneradorNivel::tiene_pared_vecina(uint16_t x, uint16_t y) const {
-    for (const auto& [dx, dy]: VECINOS_CRUZ) {
-        const int vecino_x = x + dx;
-        const int vecino_y = y + dy;
-        const bool dentro = vecino_x >= 0 && vecino_y >= 0 && vecino_x < mapa.get_ancho_tiles() &&
-        vecino_y < mapa.get_alto_tiles();
-        if (dentro && mapa.get_tile(static_cast<uint16_t>(vecino_x),
-            static_cast<uint16_t>(vecino_y)).colision) {
-            return true;
-        }
+bool GeneradorNivel::es_pared(int x, int y) const {
+    const bool dentro = x >= 0 && y >= 0 && x < mapa.get_ancho_tiles() && y < mapa.get_alto_tiles();
+    return dentro && mapa.get_tile(static_cast<uint16_t>(x), static_cast<uint16_t>(y)).colision;
+}
+
+// Los lanzallamas solo van en paredes de los costados
+bool GeneradorNivel::tiene_pared_lateral(uint16_t x, uint16_t y) const {
+    return es_pared(x - 1, y) || es_pared(x + 1, y);
+}
+
+// El lanzallamas dispara hacia el lado contrario a la pared en la que esta apoyado
+Direccion GeneradorNivel::orientacion_contra_pared(const Posicion& posicion) const {
+    const int x = static_cast<int>(posicion.get_x()) / TAMANIO_TILE;
+    const int y = static_cast<int>(posicion.get_y()) / TAMANIO_TILE;
+    if (es_pared(x - 1, y)) {
+        return Direccion::DERECHA;
     }
-    return false;
+    return Direccion::IZQUIERDA;  // la pared esta a la derecha
+}
+
+Direccion GeneradorNivel::orientacion_de_trampa(TipoObjeto tipo, const Posicion& posicion) const {
+    if (tipo == TipoObjeto::TRAMPA_LANZALLAMAS) {
+        return orientacion_contra_pared(posicion);
+    }
+    return Direccion::ARRIBA;
 }
 
 void GeneradorNivel::buscar_baldosas() {
@@ -36,8 +49,8 @@ void GeneradorNivel::buscar_baldosas() {
             }
             const Posicion posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
             baldosas_libres.push_back(posicion);
-            if (tiene_pared_vecina(x, y)) {
-                baldosas_junto_a_pared.push_back(posicion);
+            if (tiene_pared_lateral(x, y)) {
+                baldosas_junto_a_pared_lateral.push_back(posicion);
             }
         }
     }
@@ -184,16 +197,16 @@ void GeneradorNivel::colocar_trampas(NivelGenerado& nivel, TipoObjeto tipo,
     for (int i = 0; i < cantidad; ++i) {
         const std::optional<Posicion> posicion = reservar_baldosa(baldosas);
         if (posicion) {
-            nivel.trampas.push_back(SpawnTrampa{tipo, *posicion});
+            nivel.trampas.push_back(
+                SpawnTrampa{tipo, *posicion, orientacion_de_trampa(tipo, *posicion)}
+            );
         }
     }
 }
 
 void GeneradorNivel::generar_trampas(NivelGenerado& nivel) {
-    colocar_trampas(nivel, TipoObjeto::TRAMPA_PINCHES, baldosas_libres,
-    rng.obtener_entre(PINCHES_MIN, PINCHES_MAX));
-    colocar_trampas(nivel, TipoObjeto::TRAMPA_LANZALLAMAS, baldosas_junto_a_pared,
-    rng.obtener_entre(LANZALLAMAS_MIN, LANZALLAMAS_MAX));
+    colocar_trampas(nivel, TipoObjeto::TRAMPA_PINCHES, baldosas_libres, rng.obtener_entre(PINCHES_MIN, PINCHES_MAX));
+    colocar_trampas(nivel, TipoObjeto::TRAMPA_LANZALLAMAS, baldosas_junto_a_pared_lateral, rng.obtener_entre(LANZALLAMAS_MIN, LANZALLAMAS_MAX));
 }
 
 void GeneradorNivel::generar_cofres(NivelGenerado& nivel) {

@@ -722,7 +722,7 @@ void MundoMapa::crear_trampa(const SpawnTrampa& spawn) {
             (spawn.tipo == TipoObjeto::TRAMPA_PINCHES) ? cfg.pinches : cfg.lanzallamas;
     const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
     interactuables.emplace(id_trampa,
-                           std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa));
+                           std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa, spawn.orientacion));
     ++id_trampa;
 }
 
@@ -742,7 +742,8 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
         const Posicion& pos = interactuable->get_hitbox().get_posicion();
         objetos.push_back(ObjetoAgregadoMensaje{id, interactuable->get_tipo_para_cliente(),
         pos.get_x(), pos.get_y(),
-        interactuable->get_estado()});
+        interactuable->get_estado(), 
+        interactuable->get_orientacion()});
     }
  
     for (const auto& [id, item]: items_en_suelo) {
