@@ -28,6 +28,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         protocolo(Socket(hostname, puerto)),
         pantallaActual(),
         mensajes_recibidos(std::make_unique<Queue<MensajeServidor>>()),
+        acciones_a_enviar(std::make_unique<Queue<AccionCliente>>()),
         en_ejecucion(true),
         id_jugador(0) {}
 
@@ -152,6 +153,10 @@ void Cliente::comenzar_partida(const RespuestaLobby& respuesta) {
     // A partir de acá, los mensajes siguientes los recibe el hilo receptor
     receptor = std::make_unique<Receptor>(protocolo, *mensajes_recibidos);
     receptor->start();
+
+    // y las acciones del jugador las manda el hilo emisor
+    emisor = std::make_unique<Emisor>(protocolo, *acciones_a_enviar);
+    emisor->start();
 }
 
 // Para test hasta que aparezca en pantalla para ingresar bien con los textos
@@ -214,16 +219,22 @@ void Cliente::reconectar() {
     cerrar_conexion();
     protocolo = ProtocoloCliente(Socket(host.c_str(), servicio.c_str()));
     mensajes_recibidos = std::make_unique<Queue<MensajeServidor>>();
+    acciones_a_enviar = std::make_unique<Queue<AccionCliente>>();
     en_ejecucion = true;
 }
 
 void Cliente::enviar_pedido(const PedidoLobby& pedido) { protocolo.enviar_pedido(pedido); }
 
-void Cliente::enviar_accion(const AccionCliente& accion) { protocolo.enviar_accion(accion); }
+void Cliente::enviar_accion(const AccionCliente& accion) { acciones_a_enviar->push(accion); }
 
 void Cliente::cerrar_conexion() {
     en_ejecucion = false;
-    protocolo.apagar();
+    acciones_a_enviar->close();  // despierta al emisor si esta esperando en pop
+    protocolo.apagar(); // despierta al emisor/receptor si estan bloqueados en el socket
+    if (emisor) {
+        emisor->join();
+        emisor.reset();
+    }
     if (receptor) {
         receptor->join();
         receptor.reset();
