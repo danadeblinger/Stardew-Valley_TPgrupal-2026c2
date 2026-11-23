@@ -40,6 +40,10 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_generar_codigo_multiplayer();
     } else if (std::holds_alternative<CheatMensaje>(accion)) {
         enviar_cheat(std::get<CheatMensaje>(accion));
+    } else if (std::holds_alternative<AgregarASetMensaje>(accion)) {
+        enviar_agregar_al_set(std::get<AgregarASetMensaje>(accion));
+    } else if (std::holds_alternative<ConsultarSetMensaje>(accion)) {
+        enviar_opcode_cs(OpcodeCS::CONSULTAR_SET);
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -102,6 +106,12 @@ void ProtocoloCliente::enviar_cheat(const CheatMensaje& mensaje) {
     enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
     enviar_uint8(static_cast<std::uint8_t>(mensaje.objetivo));
     enviar_uint32(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar_agregar_al_set(const AgregarASetMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::AGREGAR_AL_SET);
+    enviar_string(mensaje.item);
+    enviar_uint16(mensaje.cantidad);
 }
 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
@@ -266,6 +276,8 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return recibir_fin_dia_mensaje();
         case OpcodeSC::CODIGO_MULTIPLAYER:
             return recibir_codigo_multiplayer();
+        case OpcodeSC::JUEGO_COMPLETADO:
+            return JuegoCompletadoMensaje{};
         default:
             throw std::runtime_error("Opcode de servidor desconocido");
     }

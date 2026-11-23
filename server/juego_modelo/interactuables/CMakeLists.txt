@@ -4,6 +4,7 @@ target_sources(taller_server
     interactuable.cpp
     npc.cpp
     mineral.cpp
+    mueble_set.cpp
     cultivo.cpp
     cofre.cpp
     cofre_mazmorra.cpp
@@ -14,6 +15,7 @@ target_sources(taller_server
     interactuable.h
     npc.h
     mineral.h
+    mueble_set.h
     cultivo.h
     cofre.h
     cofre_mazmorra.h

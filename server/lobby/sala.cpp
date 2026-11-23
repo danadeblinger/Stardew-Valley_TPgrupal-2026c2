@@ -126,6 +126,15 @@ ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
         return std::make_shared<ComandoCheat>(id, cheat);
     }
 
+    if (std::holds_alternative<AgregarASetMensaje>(accion.accion)) {
+        const auto& agregado = std::get<AgregarASetMensaje>(accion.accion);
+        return std::make_shared<ComandoAgregarASet>(id, agregado.item, agregado.cantidad);
+    }
+    
+    if (std::holds_alternative<ConsultarSetMensaje>(accion.accion)) {
+        return std::make_shared<ComandoConsultarSet>(id);
+    }
+
     throw std::invalid_argument("Accion desconocida");
 }
 

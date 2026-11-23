@@ -7,6 +7,7 @@
 #include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
+#include "server/juego_modelo/interactuables/mueble_set"
 
 CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
                                                const RegistroObjetos& registro, RNG& rng):
@@ -16,7 +17,8 @@ CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
         id_npc(INICIO_ID_NPC),
         id_cofre(INICIO_ID_COFRE),
         id_trampa(INICIO_ID_TRAMPA),
-        id_mineral(INICIO_ID_MINERAL) {}
+        id_mineral(INICIO_ID_MINERAL),
+        id_mueble_set(INICIO_ID_MUEBLE_SET) {}
 
 std::vector<TipoObjeto> CreacionInteractuables::ids_de(CategoriaObjeto categoria) const {
     std::vector<TipoObjeto> ids;
@@ -86,4 +88,7 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_cofre_guardado(cons
     auto cofre = std::make_unique<Cofre>(id_cofre++, hitbox, data.duenio);
     cofre->cargar_data(data);
     return cofre;
+}
+std::unique_ptr<Interactuable> CreacionInteractuables::crear_mueble_set(const SpawnSetComunitario& spawn) {
+    return std::make_unique<MuebleSet>(id_mueble_set++, spawn.id_set, spawn.zona);
 }

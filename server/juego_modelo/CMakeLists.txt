@@ -2,6 +2,7 @@ target_sources(taller_server
     PRIVATE
     # .cpp files
     casillero.cpp
+    centro_comunitario.cpp
     configuracion_juego.cpp
     personaje.cpp
     gestor_mapas.cpp
@@ -18,6 +19,7 @@ target_sources(taller_server
     PUBLIC
     # .h files
     casillero.h
+    centro_comunitario.h
     configuracion_juego.h
     personaje.h
     envio_resultado.h
@@ -27,6 +29,7 @@ target_sources(taller_server
     juego.h
     jugador.h
     lector_mapa.h
+    mercado.h
     registro_objetos.h
     resultado_accion_cliente.h
     RNG.h

@@ -128,15 +128,17 @@ void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emiso
     emisor.join();
 }
 
-void ClientHandler::enviar_codigo(Sala& sala){
-    if(!es_creador){
-        return; 
+void ClientHandler::enviar_codigo(Sala& sala) {
+    if (!es_creador) {
+        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CODIGO_SOLO_ADMIN});
+        return;
     }
     const auto codigo = lobby.obtener_codigo(sala.obtener_info().nombre);
     if (codigo) {
         cola_actualizacion->try_push(CodigoMultiplayerMensaje{*codigo});
     }
 }
+
 void ClientHandler::matar() {
     stop();
     protocolo.apagar();

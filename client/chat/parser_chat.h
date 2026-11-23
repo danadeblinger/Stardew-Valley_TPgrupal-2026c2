@@ -37,11 +37,15 @@ private:
     std::optional<std::pair<std::string, std::uint8_t>> leer_item_y_cantidad(
         std::istringstream& palabras) const;
 
+    ResultadoParseoChat parsear_agregar_set(std::istringstream& palabras) const;
+
     ResultadoParseoChat parsear_cheat(const std::string& nombre, std::istringstream& palabras) const;
     
     bool necesita_cantidad(AccionCheat accion) const;
-    
-    std::optional<std::uint32_t> leer_cantidad(std::istringstream& palabras) const;
+
+    bool es_numero(const std::string& texto) const;
+
+    std::uint32_t leer_cantidad(std::istringstream& palabras) const;
 
 public:
     ParserChat();

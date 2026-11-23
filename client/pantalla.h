@@ -29,8 +29,6 @@ public:
 
     virtual std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) = 0;
 
-    virtual std::vector<PedidoLobby> obtener_pedidos() { return {}; }
-
     virtual void dibujar() = 0;
 
     virtual void actualizar_animales(const std::vector<AnimalDTO>&) {}

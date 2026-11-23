@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <stdexcept>
+#include <string>
 
 Npc::Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroObjetos& registro,
          const std::string& nombre, const std::string& mensaje_bienvenida,
@@ -14,10 +16,7 @@ Npc::Npc(uint32_t id, TipoObjeto tipo_npc, const Hitbox& hitbox, const RegistroO
         mensaje_bienvenida(mensaje_bienvenida),
         catalogo_completo(catalogo_completo),
         catalogo_del_dia(catalogo_completo),
-        categorias_comprables(categorias_comprables) {
-
-    armar_mensaje_catalogo();
-}
+        categorias_comprables(categorias_comprables) {}
 
 void Npc::decir(const Jugador& jugador, const std::string& texto,
     ResultadoAccionCliente& resultado) const {
@@ -42,15 +41,19 @@ void Npc::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.gastar_energia(COSTO_ENERGIA_POR_ACCION);
 }
 
-void Npc::consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado) {
+uint32_t Npc::precio_de_compra_con_mercado(uint32_t precio_base, const Mercado& mercado) const {
+    return precio_base * mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
+}
+
+void Npc::consultar_catalogo(Jugador& jugador, const Mercado& mercado, ResultadoAccionCliente& resultado) {
     if (catalogo_del_dia.empty()) {
         decir(jugador, "No vendo nada, solo compro.", resultado);
         return;
     }
-    decir(jugador, mensaje_catalogo, resultado);
+    decir(jugador, armar_mensaje_catalogo(mercado), resultado);
 }
 
-void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
+void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
     ResultadoAccionCliente& resultado) {
     
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
@@ -61,7 +64,7 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
     }
     
     const InfoObjeto& info = registro[*objeto];
-    const uint32_t precio_total = static_cast<uint32_t>(info.precio_compra) * cantidad;
+    const uint32_t precio_total = precio_de_compra(*objeto, mercado) * cantidad;
     
     if (!jugador.tiene_lugar_para_objeto(*objeto, Calidad::BASE, cantidad)) {
         decir(jugador, "No tenés lugar en el inventario para eso.", resultado);
@@ -81,7 +84,7 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
         std::to_string(precio_total) + " monedas.", resultado);
 }
 
-void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
+void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado, 
     ResultadoAccionCliente& resultado) {
     
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
@@ -93,7 +96,11 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
     const InfoObjeto& info = registro[*objeto];
     
     if (!acepta_comprar(info.categoria)) {
-        decir(jugador, "No estoy dispuesto a comprar eso.", resultado);
+        if (categorias_comprables.empty()) {
+            decir(jugador, MSG_NPC_NO_COMPRA_NADA, resultado);
+        } else {
+            decir(jugador, MSG_NPC_NO_COMPRA + descripcion_categorias_comprables() + ".", resultado);
+        }
         return;
     }
 
@@ -103,7 +110,7 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
         return;
     }
 
-    const uint32_t ganancia = retirar_y_cobrar(jugador, *objeto, cantidad);
+    const uint32_t ganancia = retirar_y_cobrar(jugador, *objeto, cantidad, mercado);
     jugador.agregar_oro(ganancia);
     resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     decir(jugador,
@@ -126,13 +133,15 @@ uint32_t Npc::contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) co
 }
 
 // calcula el precio teniendo en cuenta la calidad
-uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad) const {
-    const float precio = registro[objeto].precio_venta * registro.get_multiplicador_calidad(calidad);
+uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const {
+    const float precio = registro[objeto].precio_venta * registro.get_multiplicador_calidad(calidad) *
+        static_cast<float>(mercado.porcentaje_venta) /
+        static_cast<float>(DIVISOR_PORCENTAJE);
     return static_cast<uint32_t>(std::lround(precio));
 }
 
 // Saca la cant pedida de los casilleros que tengan el objeto y suma lo que vale cada uno
-uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad) const {
+uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad, const Mercado& mercado) const {
     uint32_t ganancia = 0;
     uint8_t restante = cantidad;
     
@@ -146,7 +155,7 @@ uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cant
         const uint8_t a_vender = std::min(restante, casillero->cantidad);
         
         jugador.retirar_objeto(i, a_vender);
-        ganancia += precio_de_venta(objeto, casillero->calidad) * a_vender;
+        ganancia += precio_de_venta(objeto, casillero->calidad, mercado) * a_vender;
         restante -= a_vender;
     }
     
@@ -164,19 +173,53 @@ bool Npc::acepta_comprar(CategoriaObjeto categoria_obj) const {
             [categoria_obj](CategoriaObjeto categoria) { return categoria == categoria_obj; });
 }
 
-void Npc::armar_mensaje_catalogo() {
-    mensaje_catalogo = "Catálogo de " + nombre + ":\n";
+uint32_t Npc::precio_de_compra(TipoObjeto objeto, const Mercado& mercado) const {
+    return static_cast<uint32_t>(registro[objeto].precio_compra) * mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
+}
+std::string Npc::armar_mensaje_catalogo(const Mercado& mercado) const {
+    std::string mensaje = "Catálogo de " + nombre + ":\n";
+
     for (TipoObjeto id_item: catalogo_del_dia) {
         if (registro.existe(id_item)) {
-            const InfoObjeto& info = registro[id_item];
-            mensaje_catalogo += "- " + info.nombre + ": $" + std::to_string(info.precio_compra) + "\n";
+            mensaje += "- " + registro[id_item].nombre + ": $" +
+                std::to_string(precio_de_compra(id_item, mercado)) + "\n";
         }
+    }
+    return mensaje;
+}
+
+const char* Npc::nombre_de_categoria(CategoriaObjeto categoria) const {
+    switch (categoria) {
+        case CategoriaObjeto::HERRAMIENTA: 
+            return NOMBRE_CATEGORIA_HERRAMIENTA;
+        case CategoriaObjeto::MINERAL: 
+            return NOMBRE_CATEGORIA_MINERAL;
+        case CategoriaObjeto::PRODUCTO_GRANJA: 
+            return NOMBRE_CATEGORIA_PRODUCTO_GRANJA;
+        case CategoriaObjeto::SEMILLA: 
+            return NOMBRE_CATEGORIA_SEMILLA;
+        case CategoriaObjeto::DECORATIVO: 
+            return NOMBRE_CATEGORIA_DECORATIVO;
+        case CategoriaObjeto::MUEBLE: 
+            return NOMBRE_CATEGORIA_MUEBLE;
+        case CategoriaObjeto::ANIMAL: 
+            return NOMBRE_CATEGORIA_ANIMAL;
+        default: 
+            throw std::invalid_argument("Categoria de objeto desconocida");
     }
 }
 
+std::string Npc::descripcion_categorias_comprables() const {
+    std::string texto;
+    for (std::size_t i = 0; i < categorias_comprables.size(); ++i) {
+        if (i > 0) {
+            texto += SEPARADOR_CATEGORIAS;
+        }
+        texto += nombre_de_categoria(categorias_comprables[i]);
+    }
+    return texto;
+}
 
 const std::string& Npc::get_nombre() const { return nombre; }
 
 const std::string& Npc::get_mensaje_bienvenida() const { return mensaje_bienvenida; }
-
-const std::string& Npc::get_mensaje_catalogo() const { return mensaje_catalogo; }

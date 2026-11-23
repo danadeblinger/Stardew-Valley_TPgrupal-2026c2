@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <thread>
 
 #include <SDL2/SDL.h>
@@ -14,17 +15,21 @@
 #include <QApplication>
 
 #include "common/common_queue.h"
+#include "servicio_lobby.h"
 
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
 
-class Cliente {
+class Cliente: public ServicioLobby  {
 private:
     using RelojSistema = std::chrono::steady_clock;
     using Duracion = RelojSistema::duration;
 
     int qt_argc;
+
+    const std::string host;
+    const std::string servicio;
 
     SDL2pp::SDL sdl;
     SDL2pp::SDLTTF ttf;
@@ -34,18 +39,22 @@ private:
 
     std::unique_ptr<Pantalla> pantallaActual;
 
-    Queue<MensajeServidor> mensajes_recibidos;
+    std::unique_ptr<Queue<MensajeServidor>> mensajes_recibidos;
     std::unique_ptr<Receptor> receptor;
 
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;
 
-    void entrar_a_partida(bool unirse_a_partida);
+    void entrar_a_partida(bool unirse_a_partida);  // para test
+    RespuestaLobby pedir_al_lobby(const PedidoLobby& pedido);
+    std::uint32_t pedir_codigo_de_prueba() const;
     void cambiar_pantalla(TipoPantalla tipo);
     std::queue<MensajeServidor> obtener_mensajes();
 
     void cerrar_conexion();
     void bucle_principal();
+
+    void reconectar();
 
 public:
     Cliente(int argc, char* argv[], const char* hostname, const char* puerto);
@@ -54,6 +63,15 @@ public:
     Cliente& operator=(const Cliente&) = delete;
 
     void ejecutar();
+
+    RespuestaLobby crear_partida(const std::string& nombre_partida,
+        const std::string& nombre_personaje, std::uint8_t max_jugadores) override;
+ 
+    RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje) override;
+ 
+    RespuestaLobby listar_partidas() override;
+ 
+    void comenzar_partida(const RespuestaLobby& respuesta) override;
 
     void enviar_pedido(const PedidoLobby& pedido);
     void enviar_accion(const AccionCliente& accion);

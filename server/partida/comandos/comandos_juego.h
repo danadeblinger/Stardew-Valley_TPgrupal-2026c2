@@ -214,4 +214,24 @@ public:
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
+class ComandoAgregarASet: public Comando {
+private:
+    const uint32_t id_jugador;
+    const std::string item;
+    const uint16_t cantidad;
+
+public:
+    ComandoAgregarASet(uint32_t id_jugador, const std::string& item, uint16_t cantidad);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
+class ComandoConsultarSet: public Comando {
+private:
+    const uint32_t id_jugador;
+
+public:
+    explicit ComandoConsultarSet(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
+};
+
 #endif

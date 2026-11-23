@@ -36,6 +36,8 @@ public:
 
     std::vector<DataMapa> obtener_datos_mapas() const;
 
+    std::vector<AvancePelea> recoger_avances_pelea();
+
     GestorMundos(const GestorMundos&) = delete;                 
     GestorMundos& operator=(const GestorMundos&) = delete;
 };

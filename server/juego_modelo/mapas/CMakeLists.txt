@@ -10,6 +10,7 @@ target_sources(taller_server
     creacion_interactuables.cpp
     PUBLIC
     # .h files
+    avance_pelea.h
     generador_nivel.h
     proyectil.h
     nivel_generado.h

@@ -22,6 +22,8 @@ private:
     std::vector<Hitbox> zonas_seguras; // donde no se pone nada (entrada y escalera)
     std::vector<Hitbox> ocupados;
 
+    std::uint32_t proximo_grupo_orcos;
+
     void buscar_baldosas();
     void armar_zonas_seguras();
     bool es_baldosa_libre(uint16_t x, uint16_t y) const;
@@ -37,7 +39,8 @@ private:
     std::vector<Posicion> completar_grupo(const Posicion& centro, float ancho, float alto, std::size_t cantidad) const;
     std::vector<Posicion> reservar_grupo(float ancho, float alto, std::size_t cantidad);
 
-    void agregar_enemigos(NivelGenerado& nivel, TipoEnemigo tipo, float ancho, float alto, std::size_t cantidad);
+    void agregar_enemigos(NivelGenerado& nivel, TipoEnemigo tipo, float ancho, float alto,
+        std::size_t cantidad, std::uint32_t grupo = SIN_GRUPO);
     void generar_esqueletos(NivelGenerado& nivel);
     void generar_orcos(NivelGenerado& nivel, std::uint32_t numero_nivel);
     void generar_vampiros(NivelGenerado& nivel, std::uint32_t numero_nivel);
