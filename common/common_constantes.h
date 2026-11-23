@@ -750,6 +750,7 @@ constexpr int AUDIO_TAMANIO_BUFFER = 2048;
 constexpr int AUDIO_CANALES_MEZCLA = 16;
 constexpr int CANAL_CUALQUIERA = -1;
 constexpr int SIN_REPETICIONES = 0;
+constexpr int SIN_CANAL = -1;
 constexpr int REPETIR_INFINITAMENTE = -1;
 constexpr int VOLUMEN_MAXIMO_PORCENTAJE = 100;
 constexpr int VOLUMEN_INICIAL_MUSICA = 50;

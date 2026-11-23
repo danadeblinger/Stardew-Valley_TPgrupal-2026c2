@@ -119,6 +119,7 @@ void PantallaJuego::procesar_eventos() {
         if (fin_de_dia) {
             if (const std::optional<AccionCliente> accion = panel_fin_dia.procesar_evento(evento)) {
                 acciones_pendientes.push_back(*accion);
+                audio.detener_fin_dia();
             }
             continue;
         }
@@ -218,7 +219,7 @@ void PantallaJuego::mostrar_fin_de_dia(const std::string& motivo) {
     teclas.reiniciar(); 
     panel_fin_dia.mostrar(motivo);
     audio.pausar_musica();
-    audio.reproducir(EfectoSonido::FIN_DIA);
+    audio.iniciar_fin_dia();
 }
 
 void PantallaJuego::actualizar_dia(std::uint32_t dia) {
