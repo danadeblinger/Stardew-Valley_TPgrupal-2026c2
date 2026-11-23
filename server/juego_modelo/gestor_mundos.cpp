@@ -84,7 +84,7 @@ std::vector<DataMapa> GestorMundos::obtener_datos_mapas() const {
     std::vector<DataMapa> datos;
     for (const auto& [nombre, mundo]: mapas_activos) {
         if (mundo.get_mapa().es_persistente()) {
-            datos.push_back(mundo.obtener_data());
+            datos.push_back(mundo.obtener_datos());
         }
     }
     return datos;
