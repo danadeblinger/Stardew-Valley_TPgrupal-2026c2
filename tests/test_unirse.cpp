@@ -23,12 +23,12 @@ TEST_F(ClienteYSkt, unirse) {
     cliente.enviar_pedido(enviado);
     cliente.apagar();
     // UNIRSE | codigo (4 bytes) | largo (2 bytes) + "dana"
-    const Bytes esperado = {OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a'};
+    const Bytes esperado = {OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x04, 'd', 'a', 'n', 'a'};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
 TEST_F(SktYServidor, unirse) {
-    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a'});
+    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x04, 'd', 'a', 'n', 'a'});
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
     EXPECT_EQ(pedido->tipo, OpcodeCS::UNIRSE);

@@ -6,7 +6,7 @@ target_sources(taller_tests
         test_unirse.cpp
         test_listar.cpp
         test_movimiento.cpp
-        #test_snapshot.cpp
+        test_snapshot.cpp
         test_jugador_creado.cpp
         test_errores.cpp
         ../client/protocolo_cliente.cpp
