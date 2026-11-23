@@ -24,6 +24,7 @@ private:
     uint32_t id_trampa;
     uint32_t id_mineral;
     uint32_t id_mueble_set;
+    uint32_t id_cama;
 
     std::vector<TipoObjeto> ids_de(CategoriaObjeto categoria) const;
 
@@ -36,6 +37,7 @@ public:
     std::unique_ptr<Interactuable> crear_npc(const SpawnNpc& spawn);
     std::unique_ptr<Interactuable> crear_cofre_guardado(const DataCofre& data);
     std::unique_ptr<Interactuable> crear_mueble_set(const SpawnSetComunitario& spawn);
+    std::unique_ptr<Interactuable> crear_cama(const SpawnCama& spawn);
  
 };
 
