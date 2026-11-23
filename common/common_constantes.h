@@ -287,8 +287,6 @@ constexpr float ALTO_HITBOX_CALAVERA = 14.0F;
 constexpr float VELOCIDAD_CALAVERA = 0.0F;  // no camina
 constexpr float RANGO_ACCION_CALAVERA = 2.0F;
 constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llamas
-constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
-constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
 
 // Vampiros
 constexpr std::uint16_t MULTIPLICADOR_FRENESI = 2;
