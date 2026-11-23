@@ -93,9 +93,15 @@ void ParserToml::guardar_archivo(const std::string& ruta, const toml::table& tab
     if (ruta_fs.has_parent_path()) {
         std::filesystem::create_directories(ruta_fs.parent_path());
     }
-    std::ofstream archivo(ruta);
+      // Se escribe primero en un archivo temporal y luego se reemplaza el original
+    // para que el archivo de la partida guardada no quede a medias si se cierra el server abruptamente.
+    const std::filesystem::path ruta_temporal = ruta + ".tmp";
+    std::ofstream archivo(ruta_temporal);
     if (!archivo.is_open()) {
-        throw std::runtime_error("Error del servidor: No se pudo abrir el archivo para escribir " + ruta);
+        throw std::runtime_error("Error del servidor: No se pudo abrir el archivo para escribir " + ruta_temporal.string());
     }
     archivo << tabla;
+    archivo.close();
+
+    std::filesystem::rename(ruta_temporal, ruta_fs);
 }

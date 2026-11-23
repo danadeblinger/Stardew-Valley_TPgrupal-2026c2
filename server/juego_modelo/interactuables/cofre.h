@@ -6,6 +6,8 @@
 
 #include "server/juego_modelo/inventario.h"
 #include "server/juego_modelo/jugador.h"
+#include "server/persistencia/datos_persistencia.h"
+
 
 #include "interactuable.h"
 

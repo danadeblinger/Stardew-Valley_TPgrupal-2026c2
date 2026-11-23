@@ -2,7 +2,7 @@
 
 #include <toml++/toml.hpp>
 
-CatalogoTiles::CatalogoTiles():parser() {
+CatalogoTiles::CatalogoTiles() {
     suelos = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/tileset.toml", "tile");
     decoraciones = cargar_tiles(std::string(RUTA_CONFIG_TILES) + "/decoraciones_ambiente.toml",
                                 "decoracion_ambiente");

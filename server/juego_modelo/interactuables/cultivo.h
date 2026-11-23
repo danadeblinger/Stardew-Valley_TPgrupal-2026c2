@@ -4,6 +4,7 @@
 #include <cstdint>
 
 #include "common/common_constantes.h"
+#include "server/persistencia/datos_persistencia.h"
 
 #include "interactuable.h"
 

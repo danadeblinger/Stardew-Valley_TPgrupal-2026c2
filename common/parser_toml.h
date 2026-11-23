@@ -9,9 +9,7 @@
 
 class ParserToml {
 public:
-    ParserToml();
-
-    // =========Lectura de archivos==============
+     // =========Lectura de archivos==============
     toml::table parsear_archivo(const std::string& ruta) const;
 
     std::string leer_string(const toml::table& tabla, std::string_view clave, const std::string& valor_por_defecto) const;

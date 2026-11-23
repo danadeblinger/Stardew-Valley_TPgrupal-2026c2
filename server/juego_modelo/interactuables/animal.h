@@ -3,6 +3,8 @@
 
 #include "common/common_direccion.h"
 #include "server/juego_modelo/RNG.h"
+#include "server/persistencia/datos_persistencia.h"
+
 
 #include "interactuable.h"
 class Animal: public Interactuable {

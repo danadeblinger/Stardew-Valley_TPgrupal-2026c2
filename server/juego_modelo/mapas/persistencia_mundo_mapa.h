@@ -14,8 +14,6 @@ private:
     void cargar_cofres(MundoMapa& mundo, const std::vector<DataCofre>& cofres) const;
 
 public:
-    PersistenciaMundoMapa();
-
     void cargar(MundoMapa& mundo, const DataMapa& datos) const;
     DataMapa exportar(const MundoMapa& mundo) const;
 };
