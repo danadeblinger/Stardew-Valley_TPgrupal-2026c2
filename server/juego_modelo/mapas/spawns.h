@@ -20,6 +20,7 @@ struct SpawnEnemigo {
 struct SpawnTrampa {
     TipoObjeto tipo;
     Posicion posicion;
+    Direccion orientacion;
 };
 
 struct SpawnCofre {

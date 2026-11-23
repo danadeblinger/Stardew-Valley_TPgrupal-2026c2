@@ -204,6 +204,8 @@ private:
     bool ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y, const Hitbox& zona);
     bool hay_objetos_en_lugar(const Hitbox& zona);
 
+    Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
+
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro);
 

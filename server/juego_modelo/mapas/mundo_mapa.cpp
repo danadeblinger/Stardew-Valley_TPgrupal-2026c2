@@ -649,7 +649,7 @@ void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_ti
         return;
     }
 
-    Interactuable* objeto = interactuable_en(zona);
+        Interactuable* objeto = interactuable_en_tile(x_tile, y_tile);
     if (!objeto) {
         return;
     }
@@ -786,7 +786,7 @@ void MundoMapa::crear_trampa(const SpawnTrampa& spawn) {
             (spawn.tipo == TipoObjeto::TRAMPA_PINCHES) ? cfg.pinches : cfg.lanzallamas;
     const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
     interactuables.emplace(id_trampa,
-                           std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa));
+                           std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa, spawn.orientacion));
     ++id_trampa;
 }
 
@@ -806,7 +806,8 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
         const Posicion& pos = interactuable->get_hitbox().get_posicion();
         objetos.push_back(ObjetoAgregadoMensaje{id, interactuable->get_tipo_para_cliente(),
         pos.get_x(), pos.get_y(),
-        interactuable->get_estado()});
+        interactuable->get_estado(), 
+        interactuable->get_orientacion()});
     }
  
     for (const auto& [id, item]: items_en_suelo) {
@@ -822,11 +823,22 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
     return objetos;
 }
 
+Hitbox MundoMapa::zona_de_tile(uint16_t x_tile, uint16_t y_tile) const {
+    return Hitbox(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,TAMANIO_TILE);
+}
+
 Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
-    const Hitbox zona(Posicion
-        (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
-        TAMANIO_TILE, TAMANIO_TILE);
-    return interactuable_en(zona);
+    Interactuable* objeto = interactuable_en(zona_de_tile(x_tile, y_tile));
+    if (objeto != nullptr) {
+        return objeto;
+    }
+    // La cabeza de un npc esta en el tile de arriba
+    const uint16_t tile_de_abajo = static_cast<uint16_t>(y_tile + 1);
+    Interactuable* debajo = interactuable_en(zona_de_tile(x_tile, tile_de_abajo));
+    if (debajo != nullptr && debajo->get_tipo() == TipoInteractuable::NPC) {
+        return debajo;
+    }
+    return nullptr;
 }
 
 void MundoMapa::crear_npc(const SpawnNpc& spawn) {

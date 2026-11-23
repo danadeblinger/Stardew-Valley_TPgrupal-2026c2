@@ -24,9 +24,10 @@ private:
         float y;
         EstadoObjeto estado;
         Animacion animacion;
+        Direccion orientacion;
 
-        ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado):
-            tipo(tipo), x(x), y(y), estado(estado), animacion() {
+        ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado, Direccion orientacion):
+            tipo(tipo), x(x), y(y), estado(estado), animacion(), orientacion(orientacion) {
             animacion.avanzar(SEGUNDOS_ANIMACION_TERMINADA);
         }
     };
@@ -36,6 +37,7 @@ private:
     std::vector<SDL2pp::Texture> cofre;
     std::vector<SDL2pp::Texture> pinches;
     std::vector<SDL2pp::Texture> lanzallamas;
+    std::vector<SDL2pp::Texture> lanzallamas_horizontal;
     std::map<std::uint32_t, ObjetoVisual> objetos;
     SDL2pp::Texture cultivos;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
@@ -60,6 +62,8 @@ private:
 
     TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 
+    SDL_RendererFlip espejado_de(Direccion orientacion) const;
+
 public:
     RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales, IconosObjetos& iconos);
  
@@ -72,6 +76,8 @@ public:
     void limpiar();
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
+
+    bool abre_un_cofre(const ObjetoActualizadoMensaje& mensaje) const;
 };
 
 #endif

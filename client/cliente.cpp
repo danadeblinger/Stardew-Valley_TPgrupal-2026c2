@@ -22,7 +22,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         qt_argc(argc),
         host(hostname),
         servicio(puerto),
-        sdl(SDL_INIT_VIDEO),
+        sdl(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),

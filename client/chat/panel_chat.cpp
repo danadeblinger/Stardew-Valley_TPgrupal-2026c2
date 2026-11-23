@@ -18,10 +18,13 @@ SDL2pp::Color PanelChat::color_de(TipoChat tipo) const {
         case TipoChat::PRIVADO:
             return SDL2pp::Color(COLOR_CHAT_PRIVADO, ALPHA_OPACO);
         case TipoChat::NPC:
+        case TipoChat::COMPRA:
+        case TipoChat::VENTA:
             return SDL2pp::Color(COLOR_CHAT_NPC, ALPHA_OPACO);
         case TipoChat::ERROR:
             return SDL2pp::Color(COLOR_CHAT_ERROR, ALPHA_OPACO);
         case TipoChat::SISTEMA:
+        case TipoChat::SET_COMPLETADO:
             return SDL2pp::Color(COLOR_CHAT_SISTEMA, ALPHA_OPACO);
         default:
             throw std::invalid_argument("Tipo de chat desconocido");

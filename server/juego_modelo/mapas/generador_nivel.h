@@ -18,7 +18,7 @@ private:
     const Mapa& mapa;
     RNG rng;
     std::vector<Posicion> baldosas_libres;
-    std::vector<Posicion> baldosas_junto_a_pared;
+    std::vector<Posicion> baldosas_junto_a_pared_lateral;
     std::vector<Hitbox> zonas_seguras; // donde no se pone nada (entrada y escalera)
     std::vector<Hitbox> ocupados;
 
@@ -27,7 +27,7 @@ private:
     void buscar_baldosas();
     void armar_zonas_seguras();
     bool es_baldosa_libre(uint16_t x, uint16_t y) const;
-    bool tiene_pared_vecina(uint16_t x, uint16_t y) const;
+    bool tiene_pared_lateral(uint16_t x, uint16_t y) const;
     
     Hitbox zona_alrededor(const Posicion& centro, int radio_tiles) const;
     Hitbox con_margen(const Posicion& posicion, float ancho, float alto) const;
@@ -50,6 +50,13 @@ private:
     void generar_cofres(NivelGenerado& nivel);
     void generar_minerales(NivelGenerado& nivel, std::uint32_t numero_nivel);
     void colocar_minerales(NivelGenerado& nivel, TipoObjeto tipo, int cantidad);
+
+    bool es_pared(int x, int y) const;
+    Direccion orientacion_contra_pared(const Posicion& posicion) const;
+    Direccion orientacion_de_trampa(TipoObjeto tipo, const Posicion& posicion) const;
+
+    bool tiene_suelo_bajo(const Hitbox& hitbox) const;
+    bool lejos_de_paredes(const Posicion& posicion, float ancho, float alto) const;
 
 public:
     explicit GeneradorNivel(const Mapa& mapa);

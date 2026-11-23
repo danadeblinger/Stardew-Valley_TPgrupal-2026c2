@@ -137,7 +137,6 @@ std::optional<uint32_t> MonitorLobby::obtener_codigo(const std::string& nombre_p
 
     partida_a_codigo.emplace(nombre_partida, codigo);
     codigo_a_partida.emplace(codigo, nombre_partida);
-    lock.unlock();
     return codigo;
 }
 

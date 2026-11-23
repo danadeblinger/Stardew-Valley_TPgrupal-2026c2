@@ -184,6 +184,9 @@ constexpr const char* RUTA_MINERALES = "client/Assets/Caverns/Mining/ore.png";
 constexpr const char* RUTA_NPCS = "client/Assets/Market/NPCs/";
 constexpr const char* RUTA_HUEVOS = "client/Assets/Farm/Animals/egg.png";
 constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
+constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
+constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
+constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -289,8 +292,8 @@ constexpr float ALTO_HITBOX_CALAVERA = 14.0F;
 constexpr float VELOCIDAD_CALAVERA = 0.0F;  // no camina
 constexpr float RANGO_ACCION_CALAVERA = 2.0F;
 constexpr std::uint16_t DANIO_CONTACTO_CALAVERA = 0;  // solo daña con las llamas
-constexpr float MITAD_ANCHO_SPRITE_ENEMIGO = 8; // Desplazamiento del enemigo respecto de su posición
-constexpr float MITAD_ALTO_SPRITE_ENEMIGO = 10;
+constexpr double ANGULO_SIN_GIRO = 0.0;
+constexpr bool LANZALLAMAS_HORIZONTAL_MIRA_A_DERECHA = true;
 
 // Vampiros
 constexpr std::uint16_t MULTIPLICADOR_FRENESI = 2;
@@ -302,17 +305,18 @@ constexpr int HUD_ORO_POSICION_Y = 42;
 constexpr int HUD_ORO_LADO_ICONO = 20;
 constexpr int HUD_ORO_SEPARACION = 6;
 constexpr int HUD_ORO_TAMANIO_FUENTE = 20;
-constexpr int BARRA_X = 10;
+constexpr int BARRA_ALTO = 12;
+constexpr int BARRA_ICONO_X = 10;
+constexpr int BARRA_ICONO_SEPARACION = 4;
+constexpr int BARRA_X = BARRA_ICONO_X + BARRA_ALTO + BARRA_ICONO_SEPARACION;
 constexpr int BARRA_VIDA_Y = 10;
 constexpr int BARRA_ENERGIA_Y = 26;
-constexpr int BARRA_ALTO = 12;
 constexpr int INVENTARIO_TAMANIO_CASILLERO = 48;
 constexpr int INVENTARIO_SEPARACION = 4;
 constexpr int INVENTARIO_MARGEN = 8;
 constexpr int INVENTARIO_RELLENO_ICONO = 8;
 constexpr int INVENTARIO_LADO_ICONO = 32;
 constexpr int LADO_PROYECTIL_PANTALLA = 18;
-constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 
 // Animaciones / sprites
 constexpr float DURACION_FRAME_ANIMACION = 0.1F;
@@ -521,10 +525,10 @@ constexpr int PAREJAS_VAMPIROS_MAX = 1;
 constexpr std::size_t CANTIDAD_PAREJA_VAMPIROS = 2;
 constexpr int CALAVERAS_POR_NIVEL = 1;
 constexpr int PROBABILIDAD_CALAVERA_VERDE = 50;
-constexpr int PINCHES_MIN = 1;
-constexpr int PINCHES_MAX = 3;
-constexpr int LANZALLAMAS_MIN = 1;
-constexpr int LANZALLAMAS_MAX = 3;
+constexpr int PINCHES_MIN = 5;
+constexpr int PINCHES_MAX = 10;
+constexpr int LANZALLAMAS_MIN = 5;
+constexpr int LANZALLAMAS_MAX = 10;
 constexpr int COFRES_ORO_MIN = 1;
 constexpr int COFRES_ORO_MAX = 2;
 constexpr int CARBON_MIN = 6;
@@ -544,7 +548,7 @@ constexpr int RADIO_ZONA_SEGURA_TILES = 6;
 constexpr int RADIO_ZONA_ESCALERA_TILES = 3;
 constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
 constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
-constexpr std::array<std::pair<int, int>, 4> VECINOS_CRUZ{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+constexpr float MARGEN_CONTRA_PARED = 8.0F;
 
 // Sangre
 constexpr std::uint8_t ALPHA_SANGRE = 220;
@@ -712,6 +716,47 @@ constexpr const char* EMISOR_MULTIPLAYER = "Multiplayer";
 constexpr const char* MSG_CODIGO_MULTIPLAYER = "Código para invitar jugadores: ";
 constexpr const char* CMD_CODIGO = "codigo";
 constexpr const char* MSG_CODIGO_SOLO_ADMIN = "Solo quien creó la partida puede ver el código.";
+
+// Audio
+constexpr const char* RUTA_MUSICA_GRANJA = "client/Assets/Audio/Musica/granja.ogg";
+constexpr const char* RUTA_MUSICA_PUEBLO = "client/Assets/Audio/Musica/pueblo.ogg";
+constexpr const char* RUTA_MUSICA_CAVERNA = "client/Assets/Audio/Musica/caverna.ogg";
+constexpr const char* RUTA_SFX_PASOS = "client/Assets/Audio/Efectos/pasos.wav";
+constexpr const char* RUTA_SFX_ATACAR = "client/Assets/Audio/Efectos/atacar.wav";
+constexpr const char* RUTA_SFX_PICAR = "client/Assets/Audio/Efectos/picar.wav";
+constexpr const char* RUTA_SFX_REGAR = "client/Assets/Audio/Efectos/regar.wav";
+constexpr const char* RUTA_SFX_CAVAR = "client/Assets/Audio/Efectos/cavar.wav";
+constexpr const char* RUTA_SFX_RECIBIR_GOLPE_CALAVERA = "client/Assets/Audio/Efectos/recibir_golpe_calavera.wav";
+constexpr const char* RUTA_SFX_RECIBIR_GOLPE_ENEMIGO = "client/Assets/Audio/Efectos/recibir_golpe_enemigo.wav";
+constexpr const char* RUTA_SFX_MORIR = "client/Assets/Audio/Efectos/morir.wav";
+constexpr const char* RUTA_SFX_FIN_DIA = "client/Assets/Audio/Efectos/fin_dia.wav";
+constexpr const char* RUTA_SFX_VICTORIA = "client/Assets/Audio/Efectos/victoria.wav";
+constexpr const char* RUTA_SFX_ABRIR_COFRE = "client/Assets/Audio/Efectos/abrir_cofre.wav";
+constexpr const char* RUTA_SFX_ABRIR_DIALOGO_TEXTO = "client/Assets/Audio/Efectos/abrir_dialogo_texto.wav";
+constexpr const char* RUTA_SFX_CERRAR_DIALOGO_TEXTO = "client/Assets/Audio/Efectos/cerrar_dialogo_texto.wav";
+constexpr const char* RUTA_SFX_CAMBIAR_ITEM_INVENTARIO = "client/Assets/Audio/Efectos/cambiar_item_inventario.wav";
+constexpr const char* RUTA_SFX_COMPLETAR_UN_SET = "client/Assets/Audio/Efectos/completar_un_set.wav";
+constexpr const char* RUTA_SFX_COMPRAR = "client/Assets/Audio/Efectos/comprar.wav";
+constexpr const char* RUTA_SFX_VENDER = "client/Assets/Audio/Efectos/vender.wav";
+constexpr const char* RUTA_SFX_RECIBIR_REGALO = "client/Assets/Audio/Efectos/recibir_regalo.wav";
+constexpr const char* RUTA_SFX_REGALAR = "client/Assets/Audio/Efectos/regalar.wav";
+constexpr const char* RUTA_SFX_MUERTE_ESQUELETO = "client/Assets/Audio/Efectos/muerte_esqueleto.wav";
+constexpr const char* NOMBRE_MAPA_GRANJA = "granja";
+constexpr const char* NOMBRE_MAPA_INTERIOR_CABANA = "interior_cabana";
+constexpr const char* NOMBRE_MAPA_PUEBLO = "pueblo";
+constexpr const char* NOMBRE_MAPA_CENTRO_COMUNITARIO = "centro_comunitario";
+constexpr const char* NOMBRE_MAPA_CAVERNA = "caverna";
+constexpr int AUDIO_TAMANIO_BUFFER = 2048;
+constexpr int AUDIO_CANALES_MEZCLA = 16;
+constexpr int CANAL_CUALQUIERA = -1;
+constexpr int SIN_REPETICIONES = 0;
+constexpr int REPETIR_INFINITAMENTE = -1;
+constexpr int VOLUMEN_MAXIMO_PORCENTAJE = 100;
+constexpr int VOLUMEN_INICIAL_MUSICA = 50;
+constexpr int VOLUMEN_INICIAL_EFECTOS = 70;
+constexpr float SEGUNDOS_ENTRE_PASOS = 0.35f;
+constexpr const char* MSG_AUDIO_NO_DISPONIBLE = "Audio desactivado: ";
+constexpr const char* MSG_AUDIO_NO_CARGO = "No se pudo cargar el sonido ";
 
 //decoraciones
 constexpr std::uint32_t INICIO_ID_DECORACION = 90000;

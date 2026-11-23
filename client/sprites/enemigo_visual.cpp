@@ -1,5 +1,7 @@
 #include "enemigo_visual.h"
 
+#include <stdexcept>
+
 EnemigoVisual::EnemigoVisual(const EnemigoDTO& dto):
         tipo(dto.tipo),
         x(dto.x),
@@ -93,8 +95,32 @@ EstadoVisual EnemigoVisual::get_estado() const { return estado; }
 bool EnemigoVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point EnemigoVisual::get_centro_pantalla() const {
-    return SDL2pp::Point(static_cast<int>((x + MITAD_ANCHO_SPRITE_ENEMIGO) * ESCALA_MUNDO),
-                         static_cast<int>((y + MITAD_ALTO_SPRITE_ENEMIGO) * ESCALA_MUNDO));
+    float ancho = 0;
+    float alto = 0;
+    switch (get_tipo()) {
+        case TipoEnemigo::ESQUELETO:
+            ancho = ANCHO_HITBOX_ESQUELETO;
+            alto = ALTO_HITBOX_ESQUELETO;
+            break;
+        case TipoEnemigo::ORCO:
+            ancho = ANCHO_HITBOX_ORCO;
+            alto = ALTO_HITBOX_ORCO;
+            break;
+        case TipoEnemigo::VAMPIRO:
+            ancho = ANCHO_HITBOX_VAMPIRO;
+            alto = ALTO_HITBOX_VAMPIRO;
+            break;
+        case TipoEnemigo::CALAVERA:
+            ancho = ANCHO_HITBOX_CALAVERA;
+            alto = ALTO_HITBOX_CALAVERA;
+            break;
+        default:
+            throw std::invalid_argument("Tipo de enemigo desconocido");
+    }
+    return SDL2pp::Point(
+        static_cast<int>((x + ancho / 2) * ESCALA_MUNDO),
+        static_cast<int>((y + alto / 2) * ESCALA_MUNDO)
+    );
 }
 
 // CUando esta solo quieto y caminando se repiten, 

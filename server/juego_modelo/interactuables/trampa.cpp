@@ -3,13 +3,16 @@
 #include "server/juego_modelo/jugador.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 
-Trampa::Trampa(uint32_t id, TipoObjeto tipo, const Hitbox& hitbox, const ConfigTrampa& config):
+Trampa::Trampa(uint32_t id, TipoObjeto tipo, const Hitbox& hitbox, const ConfigTrampa& config, Direccion orientacion):
         Interactuable(id, TipoInteractuable::TRAMPA, tipo, false, hitbox),
         danio(config.danio),
         segundos_inactiva(config.segundos_inactiva),
         segundos_activa(config.segundos_activa),
         temporizador(0),
-        activa(false) {}
+        activa(false),
+        orientacion(orientacion) {}
+
+Direccion Trampa::get_orientacion() const { return orientacion; }
 
 void Trampa::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     resultado.a_jugador(jugador.get_id(),

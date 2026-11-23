@@ -154,13 +154,6 @@ std::uint32_t CentroComunitario::donar_monedas(Jugador& jugador, std::uint32_t c
     return a_donar;
 }
 
-void CentroComunitario::registrar_progreso(IdSet id, std::size_t indice_requisito, std::uint32_t cantidad) {
-    SetComunitario& set = get_set(id);
-    RequisitoSet& requisito = set.requisitos.at(indice_requisito);
-    requisito.progreso = std::min(requisito.requerido, requisito.progreso + cantidad);
-    revisar_completo(set);
-}
-
 void CentroComunitario::completar(IdSet id) {
     SetComunitario& set = get_set(id);
     for (RequisitoSet& requisito: set.requisitos) {

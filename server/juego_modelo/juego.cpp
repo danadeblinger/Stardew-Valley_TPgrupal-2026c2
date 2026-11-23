@@ -507,7 +507,7 @@ ResultadoAccionCliente Juego::actualizar(float delta_time) {
 
     if (!reloj.esta_detenido()) {
         gestor_mundos.actualizar(delta_time, jugadores, resultado);
-
+        procesar_avances_pelea(resultado); 
         if (jugadores_estan_inconscientes()) {
             reloj.detener();
             resultado.a_todos(
@@ -984,7 +984,7 @@ ResultadoAccionCliente Juego::agregar_a_set(uint32_t id_jugador, const std::stri
 
 // reparte el premio a todos
 void Juego::premiar_set_completado(IdSet id_set, ResultadoAccionCliente& resultado) {
-    resultado.a_todos(MensajeChat{TipoChat::SISTEMA, EMISOR_CENTRO,
+    resultado.a_todos(MensajeChat{TipoChat::SET_COMPLETADO, EMISOR_CENTRO,
         MSG_SET_COMPLETADO + centro_comunitario.get_nombre(id_set)});
     for (auto& [id, jugador]: jugadores) {
         entregar_premio(id_set, jugador, resultado);

@@ -57,6 +57,8 @@ private:
     AccionCliente recibir_cheat();
     AccionCliente recibir_agregar_al_set();
 
+    Direccion recibir_direccion();
+
 public:
     explicit ProtocoloServidor(Socket&& socket);
 
