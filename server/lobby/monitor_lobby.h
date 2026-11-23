@@ -56,9 +56,9 @@ public:
     
     std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
 
-    std::vector<InfoPartida> listar() const;
+    std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;
 
-
+    std::optional<ResultadoUnion> retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola);
     std::optional<uint32_t> obtener_codigo(const std::string& nombre_partida);
 };
 

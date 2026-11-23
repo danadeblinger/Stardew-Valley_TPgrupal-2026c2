@@ -14,7 +14,9 @@ public:
     
     virtual RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje) = 0;
     
-    virtual RespuestaLobby listar_partidas() = 0;
+    virtual RespuestaLobby listar_partidas(const std::string& nombre_personaje) = 0;
+
+    virtual RespuestaLobby retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) = 0;
     
     virtual void comenzar_partida(const RespuestaLobby& respuesta) = 0;
     

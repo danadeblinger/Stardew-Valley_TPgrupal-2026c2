@@ -9,39 +9,24 @@
 enum class OpcodeCS : std::uint8_t {
 
     // Pantalla principal: CrearPartida / UnirsePartida / CargarPartidas.
-    // "Crear partida" es en dos pasos: LISTAR_MUNDOS y luego CREAR_PARTIDA.
-    // "Cargar partidas" es en dos pasos: LISTAR y luego RETOMAR_PARTIDA.
-
-    // Paso 1 de "Crear partida": pide los mundos disponibles.
-    // Un mundo es el conjunto completo: granja + mazmorra  + pueblo.
-    // Se envía: LISTAR_MUNDOS |
-    // Devuelve: LISTA_MUNDOS
-    LISTAR_MUNDOS = 0x01,
-
-    // Paso 2 de "Crear partida": crea la partida y al jugador creador.
-    // Se envía: CREAR_PARTIDA | string nombre_partida | string nombre_personaje |
-    //           AparienciaDTO apariencia | string mundo (uno de LISTA_MUNDOS)
+ 
+    // Se envía: CREAR_PARTIDA | string nombre_partida | string nombre_personaje |apariencia 
     // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO
-    CREAR_PARTIDA = 0x02,
+    CREAR_PARTIDA = 0x01,
 
     // "Unirse a partida": entra con el código del creador. Crea un jugador NUEVO.
-    // Se envía: UNIRSE | string codigo | string nombre_personaje | AparienciaDTO apariencia
-    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO + un INFO_JUGADOR por cada jugador que
-    // ya estaba.
-    //           A los que ya estaban: INFO_JUGADOR del nuevo.
-    UNIRSE = 0x03,
+    // Se envía: UNIRSE | string codigo | string nombre_personaje | apariencia
+    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO 
+    UNIRSE = 0x02,
 
-    // Paso 1 de "Cargar partidas": pide las partidas guardadas.
-    // Se envía: LISTAR |
+    // "Cargar partidas": pide las partidas guardadas.
+    // Se envía: LISTAR | string nombre_personaje
     // Devuelve: LISTA_PARTIDAS
-    LISTAR = 0x04,
+    LISTAR = 0x03,
 
-    // Paso 2 de "Cargar partidas": recupera a un jugador que YA existe.
-    // Se envía: RETOMAR_PARTIDA | string nombre_partida
-    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO + un INFO_JUGADOR
-    //           por cada jugador conectado.
-    //           A los conectados: INFO_JUGADOR del que volvió.
-    RETOMAR_PARTIDA = 0x05,
+    // Se envía: RETOMAR_PARTIDA | string nombre_partida |string nombre_personaje
+    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO 
+    RETOMAR_PARTIDA = 0x04,
 
 
     // Se envía: INICIAR_MOVIMIENTO | uint8_t direccion

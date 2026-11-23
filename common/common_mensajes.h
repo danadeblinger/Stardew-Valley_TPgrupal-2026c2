@@ -127,6 +127,7 @@ struct InfoPartida {
     std::string nombre;
     uint8_t jugadores_actuales = 0;
     uint8_t max_jugadores = 0;
+    bool es_multiplayer = false;
 };
 
 struct RespuestaLobby {
