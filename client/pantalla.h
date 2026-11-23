@@ -16,10 +16,17 @@ enum class TipoPantalla : std::uint8_t {
     SALIR = 0x01,
     TITULO = 0x02,
     JUEGO = 0x03,
-    NUEVA_PARTIDA = 0x04,
-    UNIRSE_PARTIDA = 0x05,
+    CREAR_PARTIDA = 0x04,
+    UNIRSE_A_PARTIDA = 0x05,
+    NUEVA_PARTIDA = 0x06,
+    UNIRSE_PARTIDA = 0x07,
 };
+
 class Pantalla {
+protected:
+    static constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
+    static constexpr const int ANCHO_VENTANA = 800;
+    static constexpr const int ALTO_VENTANA = 600;
 public:
     Pantalla() = default;
     Pantalla(const Pantalla&) = delete;
