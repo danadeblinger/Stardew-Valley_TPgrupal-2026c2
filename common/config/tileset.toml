@@ -2630,9367 +2630,5609 @@ plantable = false
 [[tile]]
 id = 501
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 502
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_2.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 503
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_3.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 504
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_4.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 505
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_5.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 506
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_6.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 507
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_7.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 508
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_8.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 509
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_9.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 510
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_10.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 511
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_11.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 512
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_12.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 513
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_13.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 514
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_14.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 515
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_15.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 516
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_16.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 517
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_17.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 518
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_18.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 519
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_19.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 520
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_20.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 521
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_21.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 522
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_22.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 523
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_23.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 524
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_24.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 525
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_25.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 526
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_26.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 527
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_27.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 528
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_28.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 529
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_29.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 530
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_30.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 531
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_31.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 532
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_32.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 533
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_33.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 534
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_34.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 535
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_35.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 536
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_36.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 537
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_37.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 538
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_38.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 539
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_39.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 540
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_40.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 541
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_41.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 542
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_42.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 543
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_43.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 544
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_44.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 545
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_45.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 546
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_46.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 547
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_47.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 548
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_48.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 549
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_49.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 550
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_50.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 551
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_51.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 552
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_52.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 553
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_53.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 554
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_54.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 555
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_55.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 556
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_56.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 557
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_57.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 558
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_58.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 559
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_59.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 560
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_60.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 561
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_61.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 562
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_62.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 563
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_63.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 564
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_64.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 565
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_65.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 566
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_66.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 567
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_67.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 568
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_68.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 569
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_69.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 570
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_70.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 571
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_71.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 572
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_72.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 573
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_73.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 574
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_74.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 575
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_75.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 576
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_76.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 577
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_77.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 578
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_78.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 579
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_79.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 580
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_80.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 581
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_81.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 582
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_82.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 583
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_83.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 584
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_84.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 585
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_85.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 586
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_86.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 587
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_87.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 588
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_88.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 589
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_89.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 590
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_90.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 591
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_91.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 592
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_92.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 593
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_93.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 594
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_94.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 595
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_95.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 596
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_96.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 597
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_97.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 598
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_98.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 599
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_99.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 600
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_100.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 601
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_101.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 602
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_102.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 603
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_103.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 604
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_104.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 605
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_105.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 606
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_106.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 607
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_107.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 608
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_108.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 609
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_109.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 610
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_110.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 611
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_111.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 612
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_112.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 613
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_113.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 614
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_114.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 615
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_115.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 616
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_116.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 617
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_117.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 618
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_118.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 619
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_119.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 620
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_120.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 621
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_121.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 622
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_122.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 623
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_123.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 624
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_124.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 625
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_125.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 626
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_126.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 627
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_127.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 628
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_128.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 629
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_129.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 630
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_130.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 631
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_131.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 632
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_132.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 633
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_133.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 634
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_134.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 635
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_135.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 636
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_136.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 637
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_137.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 638
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_138.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 639
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_139.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 640
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_140.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 641
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_141.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 642
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_142.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 643
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_143.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 644
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_144.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 645
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_145.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 646
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_146.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 647
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_147.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 648
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_148.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 649
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_149.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 650
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_150.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 651
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_151.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 652
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_152.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 653
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_153.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 654
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_154.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 655
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_155.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 656
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_156.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 657
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_157.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 658
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_158.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 659
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_159.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 660
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_160.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 661
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_161.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 662
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_162.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 663
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_163.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 664
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_164.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 665
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_165.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 666
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_166.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 667
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_167.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 668
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_168.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 669
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_169.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 670
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_170.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 671
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_171.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 672
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_172.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 673
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_173.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 674
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_174.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 675
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_175.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 676
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_176.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 677
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_177.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 678
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_178.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 679
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_179.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 680
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_180.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 681
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_181.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 682
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_182.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 683
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_183.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 684
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_184.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 685
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_185.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 686
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_186.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 687
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_187.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 688
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_188.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 689
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_189.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 690
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_190.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 691
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_191.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 692
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_192.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 693
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_193.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 694
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_194.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 695
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_195.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 696
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_196.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 697
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_197.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 698
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_198.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 699
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_199.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 700
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_200.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 701
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_201.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 702
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_202.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 703
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_203.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 704
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_204.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 705
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_205.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 706
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_206.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 707
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_207.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 708
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_208.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 709
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_209.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 710
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_210.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 711
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_211.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 712
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_212.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 713
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_213.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 714
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_214.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 715
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_215.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 716
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_216.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 717
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_217.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 718
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_218.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 719
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_219.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 720
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_220.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 721
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_221.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 722
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_222.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 723
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_223.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 724
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_224.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 725
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_225.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 726
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_226.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 727
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_227.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 728
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_228.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 729
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_229.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 730
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_230.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 731
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_231.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 732
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_232.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 733
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_233.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 734
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_234.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 735
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_235.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 736
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_236.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 737
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_237.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 738
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_238.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 739
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_239.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 740
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_240.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 741
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_241.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 742
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_242.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 743
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_243.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 744
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_244.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 745
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_245.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 746
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_246.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 747
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_247.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 748
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_248.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 749
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_249.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 750
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_250.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 751
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_251.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 752
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_252.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 753
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_253.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 754
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_254.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 755
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_255.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 756
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_256.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 757
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_257.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 758
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_258.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 759
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_259.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 760
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_260.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 761
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_261.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 762
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_262.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 763
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_263.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 764
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_264.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 765
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_265.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 766
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_266.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 767
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_267.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 768
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_268.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 769
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_269.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 770
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_270.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 771
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_271.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 772
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_272.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 773
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_273.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 774
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_274.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 775
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_275.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 776
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_276.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 777
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_277.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 778
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_278.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 779
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_279.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 780
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_280.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 781
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_281.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 782
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_282.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 783
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_283.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 784
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_284.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 785
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_285.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 786
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_286.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 787
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_287.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 788
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_288.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 789
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_289.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 790
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_290.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 791
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_291.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 792
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_292.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 793
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_293.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 794
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_294.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 795
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_295.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 796
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_296.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 797
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_297.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 798
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_298.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 799
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_299.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 800
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_300.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 801
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_301.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 802
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_302.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 803
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_303.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 804
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_304.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 805
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_305.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 806
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_306.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 807
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_307.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 808
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_308.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 809
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_309.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 810
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_310.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 811
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_311.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 812
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_312.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 813
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_313.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 814
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_314.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 815
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_315.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 816
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_316.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 817
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_317.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 818
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_318.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 819
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_319.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 820
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_320.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 821
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_321.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 822
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_322.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 823
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_323.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 824
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_324.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 825
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_325.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 826
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_326.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 827
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_327.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 828
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_328.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 829
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_329.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 830
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_330.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 831
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_331.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 832
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_332.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 833
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_333.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 834
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_334.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 835
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_335.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 836
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_336.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 837
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_337.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 838
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_338.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 839
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_339.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 840
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_340.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 841
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_341.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 842
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_342.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 843
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_343.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 844
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_344.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 845
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_345.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 846
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_346.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 847
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_347.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 848
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_348.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 849
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_349.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 850
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_350.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 851
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_351.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 852
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_352.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 853
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_353.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 854
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_354.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 855
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_355.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 856
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_356.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 857
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_357.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 858
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_358.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 859
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_359.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 860
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_360.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 861
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_361.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 862
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_362.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 863
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_363.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 864
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_364.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 865
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_365.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 866
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_366.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 867
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_367.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 868
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_368.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 869
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_369.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 870
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_370.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 871
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_371.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 872
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_372.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 873
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_373.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 874
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_374.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 875
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_375.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 876
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_376.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 877
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_377.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 878
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_378.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 879
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_379.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 880
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_380.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 881
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_381.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 882
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_382.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 883
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_383.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 884
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_384.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 885
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_385.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 886
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_386.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 887
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_387.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 888
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_388.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 889
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_389.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 890
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_390.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 891
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_391.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 892
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_392.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 893
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_393.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 894
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_394.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 895
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_395.png"
-colisiona =false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 896
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_396.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 897
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_397.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 898
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_398.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 899
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_399.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 900
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_400.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 901
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_401.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 902
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_402.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 903
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_403.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 904
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_404.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 905
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_405.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 906
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_406.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 907
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_407.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 908
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_408.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 909
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_409.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 910
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_410.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 911
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_411.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 912
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_412.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 913
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_413.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 914
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_414.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 915
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_415.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 916
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_416.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 917
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_417.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 918
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_418.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 919
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_419.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 920
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_420.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 921
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_421.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 922
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_422.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 923
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_423.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 924
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_424.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 925
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_425.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 926
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_426.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 927
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_427.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 928
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_428.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 929
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_429.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 930
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_430.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 931
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_431.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 932
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_432.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 933
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_433.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 934
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_434.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 935
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_435.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 936
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_436.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 937
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_437.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 938
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_438.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 939
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_439.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 940
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_440.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 941
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_441.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 942
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_442.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 943
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_443.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 944
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_444.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 945
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_445.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 946
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_446.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 947
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_447.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 948
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_448.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 949
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_449.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 950
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_450.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 951
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_451.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 952
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_452.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 953
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_453.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 954
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_454.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 955
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_455.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 956
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_456.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 957
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_457.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 958
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_458.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 959
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_459.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 960
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_460.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 961
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_461.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 962
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_462.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 963
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_463.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 964
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_464.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 965
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_465.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 966
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_466.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 967
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_467.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 968
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_468.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 969
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_469.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 970
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_470.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 971
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_471.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 972
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_472.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 973
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_473.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 974
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_474.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 975
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_475.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 976
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_476.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 977
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_477.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 978
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_478.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 979
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_479.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 980
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_480.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 981
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_481.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 982
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_482.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 983
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_483.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 984
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_484.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 985
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_485.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 986
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_486.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 987
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_487.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 988
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_488.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 989
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_489.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 990
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_490.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 991
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_491.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 992
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_492.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 993
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_493.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 994
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_494.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 995
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_495.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 996
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_496.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 997
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_497.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 998
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_498.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 999
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_499.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1000
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_500.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1001
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_501.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1002
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_502.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1003
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_503.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1004
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_504.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1005
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_505.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1006
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_506.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1007
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_507.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1008
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_508.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1009
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_509.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1010
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_510.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1011
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_511.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1012
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_512.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1013
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_513.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1014
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_514.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1015
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_515.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1016
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_516.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1017
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_517.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1018
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_518.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1019
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_519.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1020
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_520.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1021
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_521.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1022
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_522.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1023
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_523.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1024
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_524.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1025
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_525.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1026
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_526.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1027
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_527.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1028
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_528.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1029
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_529.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1030
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_530.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1031
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_531.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1032
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_532.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1033
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_533.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1034
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_534.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1035
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_535.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1036
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_536.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1037
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_537.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1038
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_538.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1039
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_539.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1040
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_540.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1041
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_541.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1042
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_542.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1043
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_543.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1044
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_544.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1045
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_545.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1046
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_546.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1047
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_547.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1048
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_548.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1049
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_549.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1050
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_550.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1051
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_551.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1052
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_552.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1053
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_553.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1054
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_554.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1055
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_555.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1056
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_556.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1057
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_557.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1058
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_558.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1059
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_559.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1060
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_560.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1061
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_561.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1062
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_562.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1063
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_563.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1064
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_564.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1065
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_565.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1066
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_566.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1067
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_567.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1068
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_568.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1069
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_569.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1070
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_570.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1071
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_571.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1072
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_572.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1073
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_573.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1074
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_574.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1075
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_575.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1076
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_576.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1077
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_577.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1078
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_578.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1079
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_579.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1080
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_580.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1081
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_581.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1082
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_582.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1083
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_583.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1084
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_584.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1085
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_585.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1086
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_586.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1087
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_587.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1088
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_588.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1089
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_589.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1090
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_590.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1091
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_591.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1092
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_592.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1093
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_593.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1094
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_594.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1095
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_595.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1096
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_596.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1097
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_597.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1098
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_598.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1099
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_599.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1100
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_600.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1101
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_601.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1102
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_602.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1103
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_603.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1104
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_604.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1105
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_605.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1106
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_606.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1107
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_607.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1108
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_608.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1109
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_609.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1110
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_610.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1111
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_611.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1112
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_612.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1113
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_613.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1114
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_614.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1115
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_615.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1116
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_616.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1117
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_617.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1118
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_618.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1119
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_619.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1120
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_620.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1121
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_621.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1122
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_622.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1123
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_623.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1124
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_624.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1125
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_625.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1126
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_626.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1127
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_627.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1128
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_628.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1129
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_629.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1130
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_630.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1131
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_631.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1132
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_632.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1133
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_633.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1134
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_634.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1135
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_635.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1136
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_636.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1137
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_637.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1138
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_638.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1139
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_639.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1140
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_640.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1141
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_641.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1142
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_642.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1143
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_643.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1144
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_644.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1145
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_645.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1146
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_646.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1147
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_647.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1148
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_648.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1149
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_649.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1150
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_650.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1151
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_651.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1152
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_652.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1153
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_653.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1154
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_654.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1155
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_655.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1156
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_656.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1157
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_657.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1158
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_658.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1159
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_659.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1160
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_660.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1161
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_661.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1162
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_662.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1163
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_663.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1164
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_664.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1165
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_665.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1166
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_666.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1167
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_667.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1168
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_668.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1169
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_669.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1170
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_670.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1171
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_671.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1172
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_672.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1173
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_673.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1174
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_674.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1175
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_675.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1176
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_676.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1177
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_677.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1178
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_678.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1179
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_679.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1180
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_680.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1181
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_681.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1182
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_682.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1183
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_683.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1184
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_684.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1185
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_685.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1186
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_686.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1187
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_687.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1188
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_688.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1189
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_689.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1190
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_690.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1191
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_691.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1192
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_692.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1193
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_693.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1194
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_694.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1195
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_695.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1196
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_696.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1197
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_697.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1198
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_698.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1199
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_699.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1200
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_700.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1201
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_701.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1202
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_702.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1203
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_703.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1204
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_704.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1205
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_705.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1206
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_706.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1207
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_707.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1208
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_708.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1209
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_709.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1210
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_710.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1211
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_711.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1212
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_712.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1213
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_713.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1214
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_714.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1215
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_715.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1216
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_716.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1217
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_717.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1218
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_718.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1219
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_719.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1220
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_720.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1221
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_721.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1222
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_722.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1223
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_723.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1224
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_724.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1225
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_725.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1226
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_726.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1227
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_727.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1228
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_728.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1229
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_729.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1230
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_730.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1231
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_731.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1232
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_732.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1233
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_733.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1234
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_734.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1235
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_735.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1236
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_736.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1237
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_737.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1238
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_738.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1239
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_739.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1240
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_740.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1241
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_741.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1242
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_742.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1243
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_743.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1244
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_744.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1245
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_745.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1246
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_746.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1247
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_747.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1248
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_748.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1249
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_749.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1250
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_750.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1251
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_751.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1252
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_752.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1253
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_753.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1254
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_754.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1255
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_755.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1256
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_756.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1257
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_757.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1258
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_758.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1259
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_759.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1260
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_760.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1261
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_761.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1262
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_762.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1263
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_763.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1264
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_764.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1265
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_765.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1266
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_766.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1267
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_767.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1268
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_768.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1269
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_769.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1270
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_770.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1271
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_771.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1272
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_772.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1273
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_773.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1274
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_774.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1275
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_775.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1276
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_776.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1277
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_777.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1278
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_778.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1279
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_779.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1280
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_780.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1281
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_781.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1282
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_782.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1283
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_783.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1284
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_784.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1285
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_785.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1286
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_786.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1287
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_787.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1288
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_788.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1289
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_789.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1290
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_790.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1291
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_791.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1292
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_792.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1293
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_793.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1294
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_794.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1295
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_795.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1296
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_796.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1297
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_797.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1298
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_798.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1299
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_799.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1300
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_800.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1301
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_801.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1302
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_802.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1303
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_803.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1304
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_804.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1305
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_805.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1306
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_806.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1307
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_807.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1308
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_808.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1309
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_809.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1310
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_810.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1311
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_811.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1312
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_812.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1313
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_813.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1314
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_814.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1315
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_815.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1316
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_816.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1317
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_817.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1318
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_818.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1319
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_819.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1320
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_820.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1321
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_821.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1322
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_822.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1323
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_823.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1324
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_824.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1325
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_825.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1326
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_826.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1327
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_827.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1328
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_828.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1329
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_829.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1330
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_830.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1331
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_831.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1332
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_832.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1333
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_833.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1334
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_834.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1335
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_835.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1336
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_836.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1337
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_837.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1338
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_838.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1339
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_839.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1340
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_840.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1341
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_841.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1342
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_842.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1343
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_843.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1344
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_844.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1345
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_845.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1346
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_846.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1347
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_847.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1348
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_848.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1349
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_849.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1350
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_850.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1351
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_851.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1352
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_852.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1353
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_853.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1354
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_854.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1355
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_855.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1356
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_856.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1357
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_857.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1358
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_858.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1359
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_859.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1360
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_860.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1361
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_861.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1362
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_862.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1363
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_863.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1364
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_864.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1365
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_865.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1366
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_866.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1367
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_867.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1368
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_868.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1369
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_869.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1370
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_870.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1371
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_871.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1372
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_872.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1373
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_873.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1374
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_874.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1375
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_875.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1376
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_876.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1377
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_877.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1378
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_878.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1379
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_879.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1380
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_880.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1381
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_881.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1382
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_882.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1383
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_883.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1384
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_884.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1385
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_885.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1386
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_886.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1387
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_887.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1388
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_888.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1389
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_889.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1390
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_890.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1391
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_891.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1392
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_892.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1393
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_893.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1394
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_894.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1395
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_895.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1396
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_896.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1397
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_897.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1398
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_898.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1399
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_899.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1400
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_900.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1401
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_901.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1402
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_902.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1403
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_903.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1404
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_904.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1405
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_905.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1406
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_906.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1407
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_907.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1408
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_908.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1409
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_909.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1410
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_910.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1411
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_911.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1412
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_912.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1413
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_913.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1414
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_914.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1415
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_915.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1416
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_916.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1417
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_917.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1418
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_918.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1419
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_919.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1420
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_920.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1421
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_921.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1422
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_922.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1423
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_923.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1424
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_924.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1425
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_925.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1426
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_926.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1427
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_927.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1428
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_928.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1429
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_929.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1430
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_930.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1431
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_931.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1432
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_932.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1433
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_933.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1434
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_934.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1435
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_935.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1436
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_936.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1437
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_937.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1438
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_938.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1439
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_939.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1440
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_940.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1441
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_941.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1442
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_942.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1443
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_943.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1444
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_944.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1445
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_945.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1446
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_946.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1447
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_947.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1448
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_948.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1449
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_949.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1450
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_950.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1451
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_951.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1452
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_952.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1453
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_953.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1454
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_954.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1455
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_955.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1456
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_956.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1457
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_957.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1458
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_958.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1459
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_959.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1460
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_960.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1461
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_961.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1462
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_962.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1463
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_963.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1464
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_964.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1465
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_965.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1466
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_966.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1467
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_967.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1468
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_968.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1469
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_969.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1470
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_970.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1471
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_971.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1472
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_972.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1473
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_973.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1474
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_974.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1475
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_975.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1476
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_976.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1477
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_977.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1478
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_978.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1479
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_979.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1480
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_980.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1481
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_981.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1482
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_982.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1483
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_983.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1484
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_984.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1485
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_985.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1486
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_986.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1487
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_987.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1488
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_988.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1489
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_989.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1490
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_990.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1491
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_991.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1492
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_992.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1493
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_993.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1494
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_994.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1495
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_995.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1496
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_996.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1497
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_997.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1498
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_998.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1499
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_999.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1500
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1000.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1501
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1001.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1502
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1002.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1503
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1003.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1504
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1004.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1505
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1005.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1506
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1006.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1507
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1007.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1508
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1008.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1509
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1009.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1510
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1010.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1511
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1011.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1512
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1012.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1513
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1013.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1514
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1014.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1515
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1015.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1516
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1016.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1517
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1017.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1518
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1018.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1519
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1019.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1520
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1020.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1521
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1021.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1522
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1022.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1523
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1023.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1524
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1024.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1525
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1025.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1526
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1026.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1527
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1027.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1528
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1028.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1529
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1029.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1530
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1030.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1531
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1031.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1532
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1032.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1533
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1033.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1534
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1034.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1535
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1035.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1536
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1036.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1537
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1037.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1538
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1038.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1539
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1039.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1540
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1040.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1541
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1041.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1542
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1042.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1543
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1043.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1544
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1044.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1545
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1045.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1546
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1046.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1547
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1047.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1548
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1048.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1549
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1049.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1550
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1050.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1551
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1051.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1552
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1052.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1553
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1053.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1554
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1054.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1555
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1055.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1556
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1056.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1557
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1057.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1558
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1058.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1559
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1059.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1560
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1060.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1561
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1061.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1562
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1062.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1563
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1063.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1564
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1064.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1565
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1065.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1566
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1066.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1567
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1067.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1568
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1068.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1569
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1069.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1570
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1070.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1571
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1071.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1572
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1072.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1573
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1073.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1574
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1074.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1575
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1075.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1576
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1076.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1577
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1077.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1578
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1078.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1579
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1079.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1580
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1080.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1581
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1081.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1582
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1082.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1583
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1083.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1584
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1084.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1585
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1085.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1586
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1086.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1587
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1087.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1588
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1088.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1589
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1089.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1590
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1090.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1591
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1091.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1592
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1092.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1593
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1093.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1594
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1094.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1595
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1095.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1596
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1096.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1597
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1097.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1598
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1098.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1599
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1099.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1600
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1100.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1601
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1101.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1602
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1102.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1603
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1103.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1604
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1104.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1605
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1105.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1606
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1106.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1607
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1107.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1608
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1108.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1609
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1109.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1610
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1110.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1611
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1111.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1612
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1112.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1613
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1113.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1614
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1114.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1615
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1115.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1616
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1116.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1617
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1117.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
 
 [[tile]]
 id = 1618
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1118.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1619
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1119.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1620
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1120.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1621
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1121.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
+colisiona = false
 
 [[tile]]
 id = 1622
 imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1122.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1623
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1123.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1624
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1124.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1625
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1125.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1626
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1126.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1627
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1127.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1628
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1128.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1629
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1129.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1630
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1130.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1631
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1131.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1632
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1132.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1633
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1133.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1634
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1134.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1635
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1135.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1636
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1136.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1637
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1137.png"
 colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1638
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1138.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1639
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1139.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1640
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1140.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1641
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1141.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1642
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1142.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1643
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1143.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1644
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1144.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1645
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1145.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1646
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1146.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1647
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1147.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1648
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1148.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1649
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1149.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1650
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1150.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1651
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1151.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1652
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1152.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1653
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1153.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1654
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1154.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1655
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1155.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1656
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1156.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1657
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1157.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1658
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1158.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1659
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1159.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1660
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1160.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1661
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1161.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1662
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1162.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1663
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1163.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1664
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1164.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1665
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1165.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1666
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1166.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1667
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1167.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1668
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1168.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1669
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1169.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1670
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1170.png"
-colisiona = true
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
-
-[[tile]]
-id = 1671
-imagen = "client/Assets/Tiles/tiles_centro_comunitario/cc_1171.png"
-colisiona = false
-ancho_tile = 2
-alto_tile = 2
-offset_y = -1
