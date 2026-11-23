@@ -188,7 +188,7 @@ constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
 constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
-
+constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -651,6 +651,7 @@ constexpr std::uint32_t PORCENTAJE_PRECIO_NORMAL = 100;
 constexpr std::uint32_t PORCENTAJE_DESCUENTO_MERCADO = 50;
 constexpr std::uint32_t PORCENTAJE_VENTA_DOBLE = 200;
 constexpr std::uint32_t PORCENTAJE_MEJORA_PELEA = 25;
+constexpr float ESCALA_MUEBLE_SET = 0.5F;
 
 // Requisitos de cada set
 constexpr std::uint32_t SET_CULTIVO_REQUERIDO = 3;
