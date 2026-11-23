@@ -8,7 +8,6 @@ target_sources(taller_client
     panel_felicitaciones.cpp
     panel_fin_dia.cpp
     panel_regalo.cpp
-    pantalla_titulo.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
     receptor.cpp
@@ -21,13 +20,14 @@ target_sources(taller_client
     panel_fin_dia.h
     panel_regalo.h
     pantalla.h
-    pantalla_titulo.h
     pantalla_juego.h
     protocolo_cliente.h
     receptor.h
     servicio_lobby.h
 )
 
+add_subdirectory(pantallas)
 add_subdirectory(sprites)
 add_subdirectory(entrada)
 add_subdirectory(chat)
+add_subdirectory(audio)

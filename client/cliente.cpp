@@ -13,14 +13,16 @@
 #include <utility>
 
 #include "pantalla_juego.h"
-#include "pantalla_titulo.h"
+#include "client/pantallas/pantalla_titulo.h"
+#include "client/pantallas/pantalla_crear_partida.h"
+#include "client/pantallas/pantalla_unirse_a_partida.h"
 #include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
         qt_argc(argc),
         host(hostname),
         servicio(puerto),
-        sdl(SDL_INIT_VIDEO),
+        sdl(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
@@ -61,9 +63,6 @@ void Cliente::bucle_principal() {
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();
 
-        // Eventos de las ventanas y controles Qt
-        QCoreApplication::processEvents();
-
         std::queue<MensajeServidor> mensajes = obtener_mensajes();
         if (!en_ejecucion) {
             break;
@@ -75,6 +74,9 @@ void Cliente::bucle_principal() {
             enviar_accion(accion);
         }
 
+        // Eventos de las ventanas y controles Qt
+        QCoreApplication::processEvents();
+        
         const TipoPantalla pedido = pantallaActual->pedido_cambio_pantalla();
         if (pedido == TipoPantalla::SALIR) {
             break;
@@ -196,6 +198,12 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
             break;
         case TipoPantalla::JUEGO:
             pantallaActual = std::make_unique<PantallaJuego>();
+            break;
+        case TipoPantalla::CREAR_PARTIDA:
+            pantallaActual = std::make_unique<PantallaCrearPartida>(*this);
+            break;
+        case TipoPantalla::UNIRSE_A_PARTIDA:
+            pantallaActual = std::make_unique<PantallaUnirseAPartida>(*this);
             break;
         default:
             break;

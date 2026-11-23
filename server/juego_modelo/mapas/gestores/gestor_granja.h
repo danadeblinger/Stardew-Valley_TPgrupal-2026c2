@@ -40,7 +40,8 @@ private:
                        const DatosCultivo& datos, ResultadoAccionCliente& resultado);
 
     uint8_t contar_animales(TipoObjeto especie) const;
-    std::optional<Posicion> buscar_posicion_animal() const;
+    std::optional<Posicion> buscar_posicion_animal(TipoObjeto especie) const;
+
 
 public:
     GestorGranja(MundoMapa& mundo, const Interactuables& interactuables);
@@ -59,6 +60,9 @@ public:
     void cargar_animal(const DataAnimal& data);
 
     void cuidar_todos(TipoInteractuable tipo, Jugador& jugador, ResultadoAccionCliente& resultado);
+
+    bool esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const;
+
     std::vector<AnimalDTO> get_animales_dto() const;
 };
 

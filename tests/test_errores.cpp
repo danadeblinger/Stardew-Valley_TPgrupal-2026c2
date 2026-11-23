@@ -58,26 +58,31 @@ TEST_F(ClienteYSkt, respuesta_lobby_con_tipo_invalido) {
 }
 
 TEST_F(ClienteYSkt, pedido_que_no_es_de_lobby) {
-    // INICIAR_MOVIMIENTO es una accion de juego, no un pedido de lobby
-    EXPECT_THROW(cliente.enviar_pedido({OpcodeCliente::INICIAR_MOVIMIENTO, "", 0}),
-                 std::runtime_error);
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::INICIAR_MOVIMIENTO;
+    EXPECT_THROW(cliente.enviar_pedido(pedido), std::runtime_error);
 }
 
 TEST_F(ClienteYServidor, nombre_demasiado_largo) {
-    const std::string nombre(LARGO_MAXIMO_STRING + 1, 'x');
-    EXPECT_THROW(cliente.enviar_pedido({OpcodeCliente::CREAR_PARTIDA, nombre, 2}),
-                 std::length_error);
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::CREAR_PARTIDA;
+    pedido.nombre_partida = std::string(LARGO_MAXIMO_STRING + 1, 'x');
+    EXPECT_THROW(cliente.enviar_pedido(pedido), std::length_error);
 }
 
-// Mensajes pegados
-
 TEST_F(SktYServidor, dos_pedidos_juntos) {
-    skt.escribir({OP_UNIRSE, 0x00, 0x04, 'm', 'i', 'n', 'a', OP_LISTAR});
+    // UNIRSE (codigo 258, "dana") y a continuacion un LISTAR
+    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a', OP_LISTAR});
     const auto primero = servidor.recibir_pedido();
     const auto segundo = servidor.recibir_pedido();
     ASSERT_TRUE(primero.has_value());
     ASSERT_TRUE(segundo.has_value());
-    EXPECT_EQ(primero->tipo, OpcodeCliente::UNIRSE);
-    EXPECT_EQ(primero->nombre_partida, "mina");
-    EXPECT_EQ(segundo->tipo, OpcodeCliente::LISTAR);
+    EXPECT_EQ(primero->tipo, OpcodeCS::UNIRSE);
+    EXPECT_EQ(primero->codigo, 258U);
+    EXPECT_EQ(segundo->tipo, OpcodeCS::LISTAR);
+}
+
+TEST_F(SktYServidor, direccion_invalida) {
+    skt.escribir({OP_INICIAR_MOVIMIENTO, OP_INVALIDO});
+    EXPECT_THROW(servidor.recibir_accion(), std::runtime_error);
 }

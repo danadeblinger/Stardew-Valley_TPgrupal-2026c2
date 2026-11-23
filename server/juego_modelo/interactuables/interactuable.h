@@ -45,6 +45,7 @@ public:
     TipoInteractuable get_tipo() const;
     TipoObjeto get_subtipo() const;
     virtual TipoObjeto get_tipo_para_cliente() const;
+    virtual Direccion get_orientacion() const;
     bool bloquea() const;
     const Hitbox& get_hitbox() const;
 

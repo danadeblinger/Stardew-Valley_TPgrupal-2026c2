@@ -169,26 +169,25 @@ bool GestorGranja::animal_puede_ocupar(const Hitbox& hitbox_animal,
     return true;
 }
 
-std::optional<Posicion> GestorGranja::buscar_posicion_animal() const {
-    const Mapa& mapa = mundo.get_mapa();
-    const float tamanio = static_cast<float>(TAMANIO_TILE);
+std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie) const {
+    uint16_t x_inicial;
+    uint16_t x_final;
+    if (especie == TipoObjeto::GALLINA) {
+        x_inicial = 3;
+        x_final = 14;
+    } else {
+        x_inicial = 17;
+        x_final = 34;
+    }
 
-    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
-        const Posicion origen = mapa.get_aparicion(i);
-        for (int radio = 1; radio <= 4; ++radio) {
-            for (int dy = -radio; dy <= radio; ++dy) {
-                for (int dx = -radio; dx <= radio; ++dx) {
-                    if (std::abs(dx) != radio && std::abs(dy) != radio) {
-                        continue;
-                    }
-                    const Posicion posicion(origen.get_x() + dx * tamanio,
-                                            origen.get_y() + dy * tamanio);
-                    const Hitbox hitbox(posicion, tamanio, tamanio);
-                    if (mundo.es_zona_libre_de_obstaculos(hitbox)) {
-                        return posicion;
-                    }
-                }
+    for (uint16_t y = 39; y < 43; ++y) {
+        for (uint16_t x = x_inicial; x < x_final; ++x) {
+            const Posicion posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
+            const Hitbox hitbox(posicion, TAMANIO_TILE, TAMANIO_TILE);
+            if (!mundo.es_zona_libre_de_obstaculos(hitbox)) {
+                continue;
             }
+            return posicion;
         }
     }
     return std::nullopt;
@@ -201,7 +200,7 @@ bool GestorGranja::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
     }
     std::vector<uint32_t> ids_creados;
     for (uint8_t i = 0; i < cantidad; ++i) {
-        const auto posicion = buscar_posicion_animal();
+        const auto posicion = buscar_posicion_animal(especie);
         if (!posicion.has_value()) {
             for (uint32_t id: ids_creados) {
                 mundo.eliminar_interactuable(id);
@@ -262,6 +261,26 @@ void GestorGranja::cuidar_todos(TipoInteractuable tipo, Jugador& jugador,
             interactuable->cuidar(jugador, resultado);
         }
     }
+}
+
+bool GestorGranja::esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const {
+    const Posicion& posicion = hitbox.get_posicion();
+    float x_min;
+    float x_max;
+
+    if (especie == TipoObjeto::GALLINA) {
+        x_min = 3 * TAMANIO_TILE;
+        x_max = 14 * TAMANIO_TILE;
+    } else {
+        x_min = 17 * TAMANIO_TILE;
+        x_max = 34 * TAMANIO_TILE;
+    }
+
+    const float y_min = 32 * TAMANIO_TILE;
+    const float y_max = 42 * TAMANIO_TILE;
+    return posicion.get_x() >= x_min && posicion.get_y() >= y_min &&
+           posicion.get_x() + hitbox.get_ancho() <= x_max &&
+           posicion.get_y() + hitbox.get_alto() <= y_max;
 }
 
 std::vector<AnimalDTO> GestorGranja::get_animales_dto() const {

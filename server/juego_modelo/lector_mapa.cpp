@@ -125,7 +125,8 @@ std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& conf
     std::vector<SpawnTrampa> spawns;
     for (const toml::table* tabla: parser.leer_tablas(config, "trampa")) {
         const std::string tipo = parser.leer_string(*tabla, "tipo", "");
-        spawns.push_back(SpawnTrampa{leer_tipo_trampa(tipo), leer_posicion_tiles(*tabla)});
+        spawns.push_back(
+                SpawnTrampa{leer_tipo_trampa(tipo), leer_posicion_tiles(*tabla), Direccion::ARRIBA});
     }
     return spawns;
 }
@@ -182,31 +183,21 @@ IdSet LectorMapa::leer_id_set(const std::string& nombre) const {
     throw std::invalid_argument("Set comunitario desconocido en el mapa: " + nombre);
 }
 
+
 std::vector<SpawnSetComunitario> LectorMapa::leer_spawns_sets(const toml::table& config) const {
     std::vector<SpawnSetComunitario> spawns;
-    const toml::array* lista = config["set_comunitario"].as_array();
-
-    if (lista == nullptr) {
-        return spawns;
-    }
-
-    for (const toml::node& nodo: *lista) {
-        const toml::table* tabla = nodo.as_table();
-        if (tabla == nullptr) {
-            continue;
-        }
-
+    for (const toml::table* tabla: parser.leer_tablas(config, "set_comunitario")) {
         const std::string set = parser.leer_string(*tabla, "set", "");
         const float ancho = parser.leer_float(*tabla, "ancho", 1.0f);
         const float alto = parser.leer_float(*tabla, "alto", 1.0f);
-        const Posicion posicion(parser.leer_float(*tabla, "x", 0.0f) * TAMANIO_TILE,
-                                parser.leer_float(*tabla, "y", 0.0f) * TAMANIO_TILE);
+        const Posicion posicion = leer_posicion_tiles(*tabla);
 
         spawns.push_back(SpawnSetComunitario{
                 leer_id_set(set), Hitbox(posicion, ancho * TAMANIO_TILE, alto * TAMANIO_TILE)});
     }
     return spawns;
 }
+
 std::vector<std::uint32_t> LectorMapa::leer_capa(const toml::table& config, std::string_view clave,
                                                  std::uint16_t ancho, std::uint16_t alto) const {
     std::vector<std::uint32_t> ids(static_cast<size_t>(ancho) * alto, 0);

@@ -169,6 +169,7 @@ void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
             if (enemigo->debe_droppear_plata()) {
                 mundo.soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
             }
+            registrar_baja_para_set(*enemigo);
             enemigo->recompensa_ya_entregada();
         }
 
@@ -196,6 +197,7 @@ void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
         }
     }
 }
+
 
 void GestorCombate::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
                                            ResultadoAccionCliente& resultado) {
@@ -313,7 +315,6 @@ bool GestorCombate::atacar_en(const Hitbox& zona, Jugador& jugador,
         enviar_accion(id, accion, enemigo->get_direccion(), resultado);
         if (cayo) {
             avisar_muerte_a_pareja(*enemigo);
-            registrar_baja_para_set(*enemigo);
         }
         return true;
     }

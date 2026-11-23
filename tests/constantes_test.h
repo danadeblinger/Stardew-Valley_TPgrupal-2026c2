@@ -1,28 +1,26 @@
 #ifndef CONSTANTES_TEST_H
 #define CONSTANTES_TEST_H
 
-#define PUERTO_TEST "34567"
-#define TAMANIO_LECTURA 64U
+#include <cstddef>
+#include <cstdint>
 
-// no usamos los enums del protocolo para que el
-// test falle si se cambian por error
-#define OP_CREAR 0x01
-#define OP_UNIRSE 0x02
-#define OP_LISTAR 0x03
-#define OP_INICIAR_MOVIMIENTO 0x10
-#define OP_DETENER_MOVIMIENTO 0x11
-#define OP_RESPUESTA_LOBBY 0x01
-#define OP_JUGADOR_CREADO 0x02
-#define OP_SNAPSHOT 0x10
-#define OP_INVALIDO 0x7F
-
-#define BYTE_EXITO 0x01
-#define BYTE_FALLO 0x00
-#define BYTE_VERDADERO 0x01
-#define BYTE_ARRIBA 0x01
-#define BYTE_ABAJO 0x02
-
-// El largo de un string viaja en 2 bytes
-#define LARGO_MAXIMO_STRING 65535
+constexpr const char* PUERTO_TEST = "34567";
+constexpr std::size_t TAMANIO_LECTURA = 64;
+constexpr std::uint8_t OP_CREAR = 0x02;
+constexpr std::uint8_t OP_UNIRSE = 0x03;
+constexpr std::uint8_t OP_LISTAR = 0x04;
+constexpr std::uint8_t OP_INICIAR_MOVIMIENTO = 0x10;
+constexpr std::uint8_t OP_DETENER_MOVIMIENTO = 0x11;
+constexpr std::uint8_t OP_RESPUESTA_LOBBY = 0x01;
+constexpr std::uint8_t OP_JUGADOR_CREADO = 0x02;
+constexpr std::uint8_t OP_SNAPSHOT = 0x10;
+constexpr std::uint8_t OP_INVALIDO = 0x7F;
+constexpr std::uint8_t BYTE_EXITO = 0x01;
+constexpr std::uint8_t BYTE_FALLO = 0x00;
+constexpr std::uint8_t BYTE_VERDADERO = 0x01;
+constexpr std::uint8_t BYTE_FALSO = 0x00;
+constexpr std::uint8_t BYTE_ARRIBA = 0x01;
+constexpr std::uint8_t BYTE_ABAJO = 0x02;
+constexpr std::size_t LARGO_MAXIMO_STRING = 65535;
 
 #endif

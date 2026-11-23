@@ -33,8 +33,9 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_trampa(const SpawnT
     const ConfigTrampa& cfg_trampa =
             (spawn.tipo == TipoObjeto::TRAMPA_PINCHES) ? cfg.pinches : cfg.lanzallamas;
     const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
-    return std::make_unique<Trampa>(id_trampa++, spawn.tipo, hitbox, cfg_trampa);
+    return std::make_unique<Trampa>(id_trampa++, spawn.tipo, hitbox, cfg_trampa, spawn.orientacion);
 }
+
 
 std::unique_ptr<Interactuable> CreacionInteractuables::crear_cofre_mazmorra( const SpawnCofre& spawn) {
     const ConfigCofres& cfg = config.get_cofres();
@@ -72,7 +73,6 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_npc(const SpawnNpc&
                     std::vector<CategoriaObjeto>{CategoriaObjeto::PRODUCTO_GRANJA});
         case TipoObjeto::NPC_ROBIN: {
             std::vector<TipoObjeto> catalogo = ids_de(CategoriaObjeto::DECORATIVO);
-            catalogo.push_back(TipoObjeto::COFRE);
             return std::make_unique<Npc>(id_npc++, spawn.tipo, hitbox, registro, "Robin",
                                          "Hola, soy Robin, la carpintera. Mirá mi catálogo.",
                                          catalogo, std::vector<CategoriaObjeto>{});

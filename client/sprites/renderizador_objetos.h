@@ -13,6 +13,7 @@
 #include "common/common_mensajes.h"
 #include "animacion.h"
 #include "hoja_minerales.h"
+#include "iconos_objetos.h"
 
 // Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
 class RenderizadorObjetos {
@@ -23,24 +24,27 @@ private:
         float y;
         EstadoObjeto estado;
         Animacion animacion;
+        Direccion orientacion;
 
-        ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado):
-            tipo(tipo), x(x), y(y), estado(estado), animacion() {
+        ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado, Direccion orientacion):
+            tipo(tipo), x(x), y(y), estado(estado), animacion(), orientacion(orientacion) {
             animacion.avanzar(SEGUNDOS_ANIMACION_TERMINADA);
         }
     };
-
+    IconosObjetos& iconos;
     SDL2pp::Renderer& renderizador;
     HojaMinerales& minerales;
     std::vector<SDL2pp::Texture> cofre;
     std::vector<SDL2pp::Texture> pinches;
     std::vector<SDL2pp::Texture> lanzallamas;
+    std::vector<SDL2pp::Texture> lanzallamas_horizontal;
     std::map<std::uint32_t, ObjetoVisual> objetos;
     SDL2pp::Texture cultivos;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
     
+    bool es_decoracion(TipoObjeto tipo) const;
     void cargar_npcs();
     bool es_objeto_fijo(TipoObjeto tipo) const;
     bool es_npc(TipoObjeto tipo) const;
@@ -58,8 +62,10 @@ private:
 
     TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 
+    SDL_RendererFlip espejado_de(Direccion orientacion) const;
+
 public:
-    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales);
+    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales, IconosObjetos& iconos);
  
     RenderizadorObjetos(const RenderizadorObjetos&) = delete;
     RenderizadorObjetos& operator=(const RenderizadorObjetos&) = delete;
@@ -70,6 +76,8 @@ public:
     void limpiar();
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
+
+    bool abre_un_cofre(const ObjetoActualizadoMensaje& mensaje) const;
 };
 
 #endif

@@ -10,18 +10,6 @@
 
 #include "generador_nivel.h"
 #include "server/juego_modelo/RNG.h"
-#include "server/juego_modelo/enemigos/calavera.h"
-#include "server/juego_modelo/enemigos/esqueleto.h"
-#include "server/juego_modelo/enemigos/orco.h"
-#include "server/juego_modelo/enemigos/vampiro.h"
-#include "server/juego_modelo/interactuables/animal.h"
-#include "server/juego_modelo/interactuables/cofre.h"
-#include "server/juego_modelo/interactuables/cofre_mazmorra.h"
-#include "server/juego_modelo/interactuables/cultivo.h"
-#include "server/juego_modelo/interactuables/mineral.h"
-#include "server/juego_modelo/interactuables/mueble_set.h"
-#include "server/juego_modelo/interactuables/npc.h"
-#include "server/juego_modelo/interactuables/trampa.h"
 
 MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
                      const ConfiguracionJuego& config, const RegistroObjetos& registro):
@@ -31,6 +19,7 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
         nombre(nombre_mundo_mapa),
         rng(),
         id_item(INICIO_ID_ITEM),
+        id_decoracion(INICIO_ID_DECORACION),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
         subir_nivel_pendiente(false),
@@ -52,6 +41,8 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
         agregar_interactuable(fabrica.crear_mueble_set(spawn));
     }
 }
+
+
 
 void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
     for (auto& [id, jugador]: jugadores) {
@@ -325,7 +316,50 @@ uint32_t MundoMapa::agregar_item_suelo(TipoObjeto tipo, uint8_t cantidad, const 
     return id;
 }
 
-// ======== METODOS PUBLICOS ==================
+bool MundoMapa::es_cuadro(TipoObjeto tipo) const {
+    return tipo == TipoObjeto::DECO_CUADRO_1 || tipo == TipoObjeto::DECO_CUADRO_2 ||
+           tipo == TipoObjeto::DECO_CUADRO_3 || tipo == TipoObjeto::DECO_CUADRO_CALAMAR;
+}
+
+bool MundoMapa::hay_objetos_en_lugar(const Hitbox& zona) const {
+    for (const auto& [id, interactuable]: interactuables) {
+        if (interactuable->get_hitbox().colisiona_con(zona)) {
+            return true;
+        }
+    }
+    for (const auto& [id, item]: items_en_suelo) {
+        if (item.hitbox.colisiona_con(zona)) {
+            return true;
+        }
+    }
+    for (const auto& [id, decoracion]: decoraciones) {
+        if (decoracion.hitbox.colisiona_con(zona)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
+                                 const Hitbox& zona) const {
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+        return false;
+    }
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
+    const bool cuadro = es_cuadro(tipo);
+    const bool pared = tile.id_suelo >= 186 && tile.id_suelo <= 246;
+    if (cuadro) {
+        return pared;
+    }
+    return !tile.colision && !pared && !hay_objetos_en_lugar(zona);
+}
+
+Hitbox MundoMapa::zona_de_tile(uint16_t x_tile, uint16_t y_tile) const {
+    return Hitbox(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
+                  TAMANIO_TILE);
+}
+
+
 
 void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
                            ResultadoAccionCliente& resultado) {
@@ -366,10 +400,44 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
     return granja.plantar_en(jugador, casillero, semilla, tile_x, tile_y, resultado);
 }
 
+bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo,
+                                   uint16_t tile_x, uint16_t tile_y,
+                                   ResultadoAccionCliente& resultado) {
+    if (nombre != "interior_cabana_A") {
+        return false;
+    }
+    const Hitbox zona = zona_de_tile(tile_x, tile_y);
+
+    if (!ubicacion_valida(tipo, tile_x, tile_y, zona)) {
+        resultado.a_jugador(
+                jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR", "No podes colocar esa decoracion en ese lugar."});
+        return false;
+    }
+    if (!jugador.esta_al_alcance(zona)) {
+        return false;
+    }
+    if (hay_objetos_en_lugar(zona)) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay un objeto en ese lugar."});
+        return false;
+    }
+    if (!jugador.retirar_objeto(casillero, 1)) {
+        return false;
+    }
+    const uint32_t id = id_decoracion++;
+    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    resultado.a_jugador(jugador.get_id(),
+                        InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    const Posicion& posicion = zona.get_posicion();
+    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(),
+                                                   EstadoObjeto::ETAPA_0});
+    return true;
+}
+
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                                 ResultadoAccionCliente& resultado) {
-    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
-                      TAMANIO_TILE);
+    const Hitbox zona = zona_de_tile(x_tile, y_tile);
 
     if (!jugador.esta_al_alcance(zona)) {
         resultado.a_jugador(jugador.get_id(),
@@ -404,9 +472,17 @@ Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
 }
 
 Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
-    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
-                      TAMANIO_TILE);
-    return interactuable_en(zona);
+    Interactuable* objeto = interactuable_en(zona_de_tile(x_tile, y_tile));
+    if (objeto != nullptr) {
+        return objeto;
+    }
+    // La cabeza de un npc esta en el tile de arriba
+    const uint16_t tile_de_abajo = static_cast<uint16_t>(y_tile + 1);
+    Interactuable* debajo = interactuable_en(zona_de_tile(x_tile, tile_de_abajo));
+    if (debajo != nullptr && debajo->get_tipo() == TipoInteractuable::NPC) {
+        return debajo;
+    }
+    return nullptr;
 }
 
 bool MundoMapa::es_zona_libre_de_obstaculos(const Hitbox& hitbox) const {
@@ -420,6 +496,10 @@ void MundoMapa::establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t
 
 bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal_actual) const {
     return granja.animal_puede_ocupar(hitbox_animal, id_animal_actual);
+}
+
+bool MundoMapa::esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const {
+    return granja.esta_en_sector_animal(hitbox, especie);
 }
 
 bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
@@ -534,15 +614,21 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
 
     for (const auto& [id, interactuable]: interactuables) {
         const Posicion& pos = interactuable->get_hitbox().get_posicion();
-        objetos.push_back(ObjetoAgregadoMensaje{id, interactuable->get_tipo_para_cliente(),
-                                                pos.get_x(), pos.get_y(),
-                                                interactuable->get_estado()});
+        objetos.push_back(ObjetoAgregadoMensaje{
+                id, interactuable->get_tipo_para_cliente(), pos.get_x(), pos.get_y(),
+                interactuable->get_estado(), interactuable->get_orientacion()});
     }
 
     for (const auto& [id, item]: items_en_suelo) {
         const Posicion& pos = item.hitbox.get_posicion();
         objetos.push_back(ObjetoAgregadoMensaje{id, item.tipo, pos.get_x(), pos.get_y(),
                                                 estado_de_item(item.tipo)});
+    }
+
+    for (const auto& [id, decoracion]: decoraciones) {
+        const Posicion& pos = decoracion.hitbox.get_posicion();
+        objetos.push_back(ObjetoAgregadoMensaje{id, decoracion.tipo, pos.get_x(), pos.get_y(),
+                                                EstadoObjeto::ETAPA_0});
     }
     return objetos;
 }

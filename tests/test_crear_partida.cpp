@@ -3,32 +3,49 @@
 #include "tests/fixtures.h"
 
 TEST_F(ClienteYServidor, crear_partida) {
-    cliente.enviar_pedido({OpcodeCliente::CREAR_PARTIDA, "mina", 2});
+    PedidoLobby enviado;
+    enviado.tipo = OpcodeCS::CREAR_PARTIDA;
+    enviado.nombre_partida = "mina";
+    enviado.nombre_personaje = "dana";
+    enviado.max_jugadores = 2;
+    cliente.enviar_pedido(enviado);
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
-    EXPECT_EQ(pedido->tipo, OpcodeCliente::CREAR_PARTIDA);
+    EXPECT_EQ(pedido->tipo, OpcodeCS::CREAR_PARTIDA);
     EXPECT_EQ(pedido->nombre_partida, "mina");
+    EXPECT_EQ(pedido->nombre_personaje, "dana");
     EXPECT_EQ(pedido->max_jugadores, 2);
 }
 
 TEST_F(ClienteYSkt, crear_partida) {
-    cliente.enviar_pedido({OpcodeCliente::CREAR_PARTIDA, "mina", 2});
+    PedidoLobby enviado;
+    enviado.tipo = OpcodeCS::CREAR_PARTIDA;
+    enviado.nombre_partida = "mina";
+    enviado.nombre_personaje = "dana";
+    enviado.max_jugadores = 2;
+    cliente.enviar_pedido(enviado);
     cliente.apagar();
-    // CREAR | largo del nombre (2 bytes) | "mina" | max_jugadores
-    const Bytes esperado = {OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a', 2};
+    // CREAR | largo (2 bytes) + "mina" | largo (2 bytes) + "dana" | max_jugadores
+    const Bytes esperado = {OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a',
+        0x00, 0x04, 'd', 'a', 'n', 'a', 2};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
 TEST_F(SktYServidor, crear_partida) {
-    skt.escribir({OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a', 2});
+    skt.escribir({OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a', 0x00, 0x04, 'd', 'a', 'n', 'a', 2});
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
     EXPECT_EQ(pedido->nombre_partida, "mina");
+    EXPECT_EQ(pedido->nombre_personaje, "dana");
     EXPECT_EQ(pedido->max_jugadores, 2);
 }
 
 TEST_F(SktYServidor, respuesta_crear) {
-    servidor.enviar_respuesta_lobby({OpcodeCliente::CREAR_PARTIDA, true, 258, {}});
+    RespuestaLobby respuesta;
+    respuesta.tipo = OpcodeCS::CREAR_PARTIDA;
+    respuesta.exito = true;
+    respuesta.id_jugador = 258;
+    servidor.enviar_respuesta_lobby(respuesta);
     servidor.apagar();
     // RESPUESTA_LOBBY | tipo | exito | id en 4 bytes (258 = 0x00000102)
     const Bytes esperado = {OP_RESPUESTA_LOBBY, OP_CREAR, BYTE_EXITO, 0x00, 0x00, 0x01, 0x02};
@@ -38,7 +55,7 @@ TEST_F(SktYServidor, respuesta_crear) {
 TEST_F(ClienteYSkt, respuesta_crear) {
     skt.escribir({OP_RESPUESTA_LOBBY, OP_CREAR, BYTE_EXITO, 0x00, 0x00, 0x01, 0x02});
     const RespuestaLobby respuesta = cliente.recibir_respuesta_lobby();
-    EXPECT_EQ(respuesta.tipo, OpcodeCliente::CREAR_PARTIDA);
+    EXPECT_EQ(respuesta.tipo, OpcodeCS::CREAR_PARTIDA);
     EXPECT_TRUE(respuesta.exito);
     EXPECT_EQ(respuesta.id_jugador, 258U);
 }

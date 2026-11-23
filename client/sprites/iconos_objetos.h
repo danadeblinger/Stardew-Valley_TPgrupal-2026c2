@@ -18,6 +18,17 @@ private:
     SDL2pp::Texture cultivos;
     SDL2pp::Texture leche;
     SDL2pp::Texture huevo;
+    SDL2pp::Texture deco_barril_armas;
+    SDL2pp::Texture deco_flor_1;
+    SDL2pp::Texture deco_flor_2;
+    SDL2pp::Texture deco_cuadro_1;
+    SDL2pp::Texture deco_cuadro_2;
+    SDL2pp::Texture deco_pino;
+    SDL2pp::Texture deco_estatua_esqueleto;
+    SDL2pp::Texture deco_cuadro_3;
+    SDL2pp::Texture deco_estatua_gato;
+    SDL2pp::Texture deco_cuadro_calamar;
+    SDL2pp::Texture deco_estatua;
 
     void dibujar_semilla(int fila_y, const SDL2pp::Rect& destino);
 
@@ -28,6 +39,8 @@ public:
     IconosObjetos& operator=(const IconosObjetos&) = delete;
 
     void dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino);
+
+    void dibujar_cosecha(int fila_y, const SDL2pp::Rect& destino);
 };
 
 #endif

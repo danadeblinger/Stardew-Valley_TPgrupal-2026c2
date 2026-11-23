@@ -24,11 +24,16 @@
 #include "server/juego_modelo/registro_objetos.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/persistencia/datos_persistencia.h"
-
 struct ItemSuelo {
     uint32_t id;
     TipoObjeto tipo;
     uint8_t cantidad;
+    Hitbox hitbox;
+};
+
+struct ItemDecoracion {
+    uint32_t id;
+    TipoObjeto tipo;
     Hitbox hitbox;
 };
 
@@ -49,12 +54,14 @@ private:
     RNG rng;
 
     uint32_t id_item;
+    uint32_t id_decoracion;
     uint32_t nivel_actual;
     bool habia_jugadores;
     bool subir_nivel_pendiente;
 
     std::unordered_map<uint32_t, ItemSuelo> items_en_suelo;
     std::unordered_map<uint32_t, std::unique_ptr<Interactuable>> interactuables;
+    std::unordered_map<uint32_t, ItemDecoracion> decoraciones;
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
 
     CreacionInteractuables fabrica;
@@ -99,6 +106,12 @@ private:
 
     uint32_t agregar_item_suelo(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos);
 
+    bool es_cuadro(TipoObjeto tipo) const;
+    bool ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
+                          const Hitbox& zona) const;
+    bool hay_objetos_en_lugar(const Hitbox& zona) const;
+    Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
+
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
               const ConfiguracionJuego& config, const RegistroObjetos& registro);
@@ -111,6 +124,8 @@ public:
     bool cavar_en(const Hitbox& hitbox, Jugador& jugador, ResultadoAccionCliente& resultado);
     bool plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x,
                     uint16_t tile_y, ResultadoAccionCliente& resultado);
+    bool colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x,
+                            uint16_t tile_y, ResultadoAccionCliente& resultado);
 
     void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                          ResultadoAccionCliente& resultado);
@@ -125,6 +140,7 @@ public:
                                bool es_plantable);
 
     bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal) const;
+    bool esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const;
     bool puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const;
     bool agregar_animal(TipoObjeto especie, uint8_t cantidad);
     bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);
