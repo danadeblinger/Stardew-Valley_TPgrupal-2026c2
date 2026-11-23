@@ -371,7 +371,9 @@ void PantallaJuego::seleccionar_slot(int slot) {
 }
 
 void PantallaJuego::actualizar_objeto(const ObjetoActualizadoMensaje& mensaje) {
-
+    if (objetos.abre_un_cofre(mensaje)) {
+        audio.reproducir(EfectoSonido::ABRIR_COFRE);
+    }
     objetos.actualizar(mensaje);
 }
 

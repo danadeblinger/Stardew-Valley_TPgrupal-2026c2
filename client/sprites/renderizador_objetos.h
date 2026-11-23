@@ -70,6 +70,8 @@ public:
     void limpiar();
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
+
+    bool abre_un_cofre(const ObjetoActualizadoMensaje& mensaje) const;
 };
 
 #endif

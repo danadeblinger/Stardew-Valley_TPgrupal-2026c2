@@ -192,6 +192,13 @@ TipoObjeto RenderizadorObjetos::mineral_de_roca(TipoObjeto roca) const {
     }
 }
 
+// true si el mensaje es de un cofre de mazmorra que pasa de cerrado a abierto
+bool RenderizadorObjetos::abre_un_cofre(const ObjetoActualizadoMensaje& mensaje) const {
+    const auto it = objetos.find(mensaje.id_objeto);
+    return it != objetos.end() && it->second.tipo == TipoObjeto::COFRE_MAZMORRA &&
+        it->second.estado != mensaje.estado && mensaje.estado == EstadoObjeto::ETAPA_1;
+}
+
 void RenderizadorObjetos::cargar_npcs() {
     
     const std::pair<TipoObjeto, const char*> archivos[] = {
