@@ -540,6 +540,7 @@ constexpr int RADIO_ZONA_SEGURA_TILES = 6;
 constexpr int RADIO_ZONA_ESCALERA_TILES = 3;
 constexpr float SEPARACION_GRUPO = 2.0F * TAMANIO_TILE;
 constexpr float MARGEN_ENTRE_ENTIDADES = 4.0F;
+constexpr float MARGEN_CONTRA_PARED = 8.0F;
 
 // Sangre
 constexpr std::uint8_t ALPHA_SANGRE = 220;

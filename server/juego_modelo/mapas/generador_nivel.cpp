@@ -1,6 +1,7 @@
 #include "generador_nivel.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include "common/common_constantes.h"
 
@@ -79,10 +80,38 @@ Hitbox GeneradorNivel::con_margen(const Posicion& posicion, float ancho, float a
         ancho + 2 * MARGEN_ENTRE_ENTIDADES, alto + 2 * MARGEN_ENTRE_ENTIDADES);
 }
 
+// Todos los tiles que toca la hitbox tienen que tener suelo
+bool GeneradorNivel::tiene_suelo_bajo(const Hitbox& hitbox) const {
+    const Posicion& posicion = hitbox.get_posicion();
+    const int tile_x_inicial = static_cast<int>(posicion.get_x()) / TAMANIO_TILE;
+    const int tile_y_inicial = static_cast<int>(posicion.get_y()) / TAMANIO_TILE;
+    const int tile_x_final = static_cast<int>(std::ceil(
+        (posicion.get_x() + hitbox.get_ancho()) / TAMANIO_TILE)) - 1;
+    const int tile_y_final = static_cast<int>(std::ceil(
+        (posicion.get_y() + hitbox.get_alto()) / TAMANIO_TILE)) - 1;
+    for (int tile_y = tile_y_inicial; tile_y <= tile_y_final; ++tile_y) {
+        for (int tile_x = tile_x_inicial; tile_x <= tile_x_final; ++tile_x) {
+            if (mapa.get_tile(static_cast<uint16_t>(tile_x),
+                    static_cast<uint16_t>(tile_y)).id_suelo == 0) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 bool GeneradorNivel::entra(const Hitbox& hitbox) const {
     const auto choca = [&hitbox](const Hitbox& otra) { return hitbox.colisiona_con(otra); };
-    return mapa.puede_ocupar(hitbox) && std::none_of(zonas_seguras.begin(), zonas_seguras.end(), choca) &&
+    return mapa.puede_ocupar(hitbox) && tiene_suelo_bajo(hitbox) &&
+        std::none_of(zonas_seguras.begin(), zonas_seguras.end(), choca) &&
         std::none_of(ocupados.begin(), ocupados.end(), choca);
+}
+
+// Para que el enemigo no nazca pegado a la pared
+bool GeneradorNivel::lejos_de_paredes(const Posicion& posicion, float ancho, float alto) const {
+    const Hitbox con_aire(Posicion(posicion.get_x() - MARGEN_CONTRA_PARED,
+        posicion.get_y() - MARGEN_CONTRA_PARED), ancho + 2 * MARGEN_CONTRA_PARED, alto + 2 * MARGEN_CONTRA_PARED);
+    return mapa.puede_ocupar(con_aire) && tiene_suelo_bajo(con_aire);
 }
 
 std::optional<Posicion> GeneradorNivel::elegir_posicion(const std::vector<Posicion>& baldosas,
@@ -115,7 +144,7 @@ std::vector<Posicion> GeneradorNivel::completar_grupo(const Posicion& centro, fl
     for (std::size_t i = 0; i < VECINOS_GRUPO.size() && grupo.size() < cantidad; ++i) {
         const Posicion candidata(centro.get_x() + VECINOS_GRUPO[i].first * SEPARACION_GRUPO,
         centro.get_y() + VECINOS_GRUPO[i].second * SEPARACION_GRUPO);
-        if (entra(Hitbox(candidata, ancho, alto))) {
+        if (entra(Hitbox(candidata, ancho, alto)) && lejos_de_paredes(candidata, ancho, alto)) {
             grupo.push_back(candidata);
         }
     }
@@ -129,6 +158,9 @@ std::vector<Posicion> GeneradorNivel::reservar_grupo(float ancho, float alto,
             const std::optional<Posicion> centro = elegir_posicion(baldosas_libres, ancho, alto);
             if (!centro) {
                 return {};
+            }
+            if (!lejos_de_paredes(*centro, ancho, alto)) {
+                continue;
             }
             std::vector<Posicion> grupo = completar_grupo(*centro, ancho, alto, cantidad);
             if (grupo.size() == cantidad) {

@@ -55,6 +55,9 @@ private:
     Direccion orientacion_contra_pared(const Posicion& posicion) const;
     Direccion orientacion_de_trampa(TipoObjeto tipo, const Posicion& posicion) const;
 
+    bool tiene_suelo_bajo(const Hitbox& hitbox) const;
+    bool lejos_de_paredes(const Posicion& posicion, float ancho, float alto) const;
+
 public:
     explicit GeneradorNivel(const Mapa& mapa);
 
