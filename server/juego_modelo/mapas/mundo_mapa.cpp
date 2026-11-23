@@ -22,214 +22,30 @@
 #include "server/juego_modelo/interactuables/npc.h"
 #include "server/juego_modelo/interactuables/trampa.h"
 
-MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa, const ConfiguracionJuego& config, const RegistroObjetos& registro):
+MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
+                     const ConfiguracionJuego& config, const RegistroObjetos& registro):
         mapa(mapa),
         config(config),
         registro(registro),
-        id_item(INICIO_ID_ITEM),
-        id_npc(INICIO_ID_NPC),
-        id_cultivo(INICIO_ID_CULTIVO),
-        id_cofre(INICIO_ID_COFRE),
-        id_enemigo(INICIO_ID_ENEMIGO),
-        id_proyectil(1),
-        id_trampa(INICIO_ID_TRAMPA),
         nombre(nombre_mundo_mapa),
-        id_animal(INICIO_ID_ANIMAL),
-        id_mineral(INICIO_ID_MINERAL),
+        rng(),
+        id_item(INICIO_ID_ITEM),
         nivel_actual(NIVEL_INICIAL_CAVERNA),
         habia_jugadores(false),
-        subir_nivel_pendiente(false) {
-          
+        subir_nivel_pendiente(false),
+        fabrica(config, registro, rng),
+        combate(*this, config, rng),
+        granja(*this, interactuables) {
     if (mapa.es_caverna()) {
         cargar_nivel();
     } else {
         instanciar(NivelGenerado{mapa.get_spawns_enemigos(), mapa.get_spawns_trampas(),
-           mapa.get_spawns_cofres(), mapa.get_spawns_minerales()});
+                                 mapa.get_spawns_cofres(), mapa.get_spawns_minerales()});
     }
-    
+
     for (const SpawnNpc& spawn: mapa.get_spawns_npcs()) {
-        crear_npc(spawn);
+        agregar_interactuable(fabrica.crear_npc(spawn));
     }
-}
-
-void MundoMapa::crear_enemigo(const SpawnEnemigo& spawn) {
-    switch (spawn.tipo) {
-        case TipoEnemigo::ESQUELETO:
-            agregar_enemigo(std::make_unique<Esqueleto>(id_enemigo, spawn.posicion,
-                                                        config.get_enemigos().esqueleto));
-            break;
-        case TipoEnemigo::ORCO:
-            agregar_enemigo(
-                    std::make_unique<Orco>(id_enemigo, spawn.posicion, config.get_enemigos().orco));
-            break;
-        case TipoEnemigo::CALAVERA:
-            agregar_enemigo(std::make_unique<Calavera>(id_enemigo, spawn.posicion, spawn.llama,
-                                                       config.get_enemigos().calavera));
-            break;
-        case TipoEnemigo::VAMPIRO:
-            crear_pareja_vampiros(spawn);
-            break;
-        default:
-            throw std::invalid_argument("Tipo de enemigo no soportado en el mapa");
-    }
-}
-
-
-// Intenta mover el enemigo y si no entra prueba solo en x y solo en y
-// Si ninguno entra, el enemigo deja de caminar
-void MundoMapa::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
-                              const Jugadores& jugadores) {
-    const Posicion actual = enemigo.get_hitbox().get_posicion();
-    const Posicion candidatas[] = {futura, Posicion(futura.get_x(), actual.get_y()),
-                                   Posicion(actual.get_x(), futura.get_y())};
-    for (const Posicion& candidata: candidatas) {
-        Hitbox hitbox = enemigo.get_hitbox();
-        hitbox.actualizar_posicion(candidata);
-        if (enemigo_puede_ocupar(hitbox, enemigo, jugadores)) {
-            enemigo.mover_a(candidata);
-            return;
-        }
-    }
-    enemigo.detener_movimiento();
-}
-
-bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_ignorado) const {
-    for (const auto& [id, interactuable]: interactuables) {
-        if (id == id_ignorado) {
-            continue;
-        }
-        if (interactuable->bloquea() && hitbox.colisiona_con(interactuable->get_hitbox())) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool MundoMapa::colisiona_con_enemigos(const Hitbox& hitbox,
-                                       const Enemigo* enemigo_a_comparar) const {
-    for (const auto& [id, enemigo]: enemigos) {
-        if (enemigo.get() == enemigo_a_comparar || !enemigo->esta_vivo() ||
-            enemigo->esta_esperando_revivir()) {
-            continue;
-        }
-        
-        if (hitbox.colisiona_con(enemigo->get_hitbox())) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
-                                        const Jugadores& jugadores) const {
-    for (const auto& [id, jugador]: jugadores) {
-        if (&jugador == jugador_a_comparar || jugador.get_mapa() != nombre) {
-            continue;
-        }
-        // Si aparecieron en el mismo punto, los dejamos
-        if (jugador_a_comparar != nullptr && jugador_a_comparar->get_hitbox().colisiona_con(jugador.get_hitbox())) {
-            continue;
-        }
-        if (hitbox.colisiona_con(jugador.get_hitbox())) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
-                                     const Jugadores& jugadores) const {
-    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox) &&
-           !colisiona_con_enemigos(hitbox, nullptr) &&
-           !colisiona_con_jugadores(hitbox, &jugador, jugadores);
-}
-
-bool MundoMapa::enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
-                                     const Jugadores& jugadores) const {
-    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox) &&
-           !colisiona_con_enemigos(hitbox, &enemigo) &&
-           !colisiona_con_jugadores(hitbox, nullptr, jugadores);
-}
-
-void MundoMapa::disparar(const Enemigo& origen, const Jugador& objetivo, float velocidad,
-                         uint16_t danio, TipoLlama tipo) {
-    const Posicion desde = origen.get_hitbox().get_centro();
-    const Vector2D dir = desde.vector_hacia(objetivo.get_hitbox().get_centro());
-    if (dir.x == 0 && dir.y == 0) {
-        return;
-    }
-
-    const Hitbox hitbox(
-            Posicion(desde.get_x() - TAMANIO_LLAMA / 2, desde.get_y() - TAMANIO_LLAMA / 2),
-            TAMANIO_LLAMA, TAMANIO_LLAMA);
-
-    proyectiles.emplace(id_proyectil, Proyectil{id_proyectil, tipo, dir, velocidad, danio,
-                                                VIDA_LLAMA_SEGUNDOS, hitbox});
-    id_proyectil++;
-}
-void MundoMapa::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
-                                       ResultadoAccionCliente& resultado) {
-    for (auto it = proyectiles.begin(); it != proyectiles.end();) {
-        Proyectil& proyectil = it->second;
-        proyectil.tiempo_vida -= delta_time;
-
-        const Posicion pos = proyectil.hitbox.get_posicion();
-        proyectil.hitbox.actualizar_posicion(
-                Posicion(pos.get_x() + proyectil.direccion.x * proyectil.velocidad * delta_time,
-                         pos.get_y() + proyectil.direccion.y * proyectil.velocidad * delta_time));
-
-        bool eliminar = proyectil.tiempo_vida <= 0 || !mapa.puede_ocupar(proyectil.hitbox);
-
-        if (!eliminar) {
-            for (auto& [id, jugador]: jugadores) {
-                if (jugador.get_mapa() != nombre || jugador.esta_inconsciente()) {
-                    continue;
-                }
-                if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
-                    jugador.recibir_danio(proyectil.danio);
-                    enviar_accion(jugador.get_id(), AccionAnimada::RECIBIR_GOLPE,
-                                  jugador.get_direccion(), resultado);
-                    eliminar = true;
-                    break;
-                }
-            }
-        }
-
-        if (eliminar) {
-            it = proyectiles.erase(it);
-        } else {
-            ++it;
-        }
-    }
-}
-
-void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
-                              ResultadoAccionCliente& resultado) {
-    resultado.a_mapa(nombre,
-                     AccionRealizadaMensaje{id_personaje, accion, direccion});
-}
-
-void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
-                            ResultadoAccionCliente& resultado) {
-    const Hitbox hitbox(pos, LADO_HITBOX_ITEM, LADO_HITBOX_ITEM);
-    items_en_suelo.emplace(id_item, ItemSuelo{id_item, tipo, cantidad, hitbox});
-
-    const EstadoObjeto estado = estado_de_item(tipo);
-    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id_item, tipo, pos.get_x(), pos.get_y(), estado});
-    id_item++;
-}
-
-void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
-    ResultadoAccionCliente& resultado) {
-    actualizar_jugadores(delta_time, jugadores);
-    resolver_nivel_caverna(jugadores, resultado);
-    actualizar_interactuables(delta_time, resultado);
-    aplicar_danio_de_objetos(jugadores, resultado);
-    notificar_sangre(jugadores);
-    actualizar_enemigos(delta_time, jugadores, resultado);
-    actualizar_proyectiles(delta_time, jugadores, resultado);
-    eliminar_enemigos_muertos();
-    procesar_recoleccion_items(jugadores, resultado);
 }
 
 void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
@@ -240,7 +56,7 @@ void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
 
         jugador.actualizar_cooldown(delta_time);
         jugador.actualizar_defensa(delta_time);
-        
+
         if (!jugador.esta_moviendose()) {
             continue;
         }
@@ -248,135 +64,23 @@ void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
         const Posicion posicion_futura = jugador.calcular_proxima_posicion(delta_time);
         Hitbox hitbox_futura = jugador.get_hitbox();
         hitbox_futura.actualizar_posicion(posicion_futura);
-        
+
         if (!jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
             continue;
         }
 
         jugador.mover_a(posicion_futura);
         const Portal* portal = mapa.portal_en(hitbox_futura);
-    
+
         if (portal != nullptr) {
             registrar_portal(*portal, jugador);
         }
     }
 }
 
-std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
-    std::vector<CambioPortalPendiente> t_pendientes = std::move(cambios_mapa_pendientes);
-    cambios_mapa_pendientes.clear();
-    return t_pendientes;
-}
-
 void MundoMapa::actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
         interactuable->actualizar(delta_time, *this, resultado);
-    }
-}
-
-void MundoMapa::actualizar_enemigos(float delta_time, Jugadores& jugadores,
-                                    ResultadoAccionCliente& resultado) {
-    for (auto& [id, enemigo]: enemigos) {
-        bool esperaba_revivir = enemigo->esta_esperando_revivir();
-        enemigo->actualizar_cooldown(delta_time);
-        enemigo->actualizar(delta_time);
-
-        if (esperaba_revivir && !enemigo->esta_esperando_revivir()) {
-            enviar_accion(id, AccionAnimada::REVIVIR, enemigo->get_direccion(), resultado);
-        }
-
-        if (enemigo->debe_entregar_recompensa()) {
-            const Posicion pos = enemigo->get_hitbox().get_posicion();
-            if (enemigo->debe_droppear_oro()) {
-                soltar_item(TipoObjeto::MONEDA_ORO, enemigo->sortear_oro(), pos, resultado);
-            }
-            if (enemigo->debe_droppear_plata()) {
-                soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
-            }
-            enemigo->recompensa_ya_entregada();
-        }
-
-        if (!enemigo->esta_vivo() || enemigo->esta_esperando_revivir()) {
-            continue;
-        }
-
-        Jugador* objetivo = elegir_objetivo(*enemigo, jugadores);
-        if (objetivo) {
-            enemigo->actualizar_objetivo(true, objetivo->get_hitbox().get_posicion());
-        } else {
-            enemigo->actualizar_objetivo(false, enemigo->get_hitbox().get_posicion());
-        }
-
-        mover_enemigo(*enemigo, enemigo->calcular_proxima_posicion(delta_time), jugadores);
-
-        if (objetivo) {
-            const std::optional<DisparoLlama> disparo = enemigo->debe_disparar();
-            if (disparo) {
-                enviar_accion(id, AccionAnimada::DISPARAR, enemigo->get_direccion(), resultado);
-                disparar(*enemigo, *objetivo, disparo->velocidad, disparo->danio, disparo->tipo);
-            } else {
-                atacar_jugador(*enemigo, *objetivo, resultado);
-            }
-        }
-    }
-}
-
-Jugador* MundoMapa::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
-    Jugador* elegido = nullptr;
-    float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
-
-    for (auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != nombre || jugador.esta_inconsciente()) {
-            continue;
-        }
-        if (!enemigo.ve_a(jugador.get_hitbox())) {
-            continue;
-        }
-        const float distancia = enemigo.get_hitbox().distancia_a(jugador.get_hitbox());
-        if (!elegido || distancia < menor_distancia) {
-            elegido = &jugador;
-            menor_distancia = distancia;
-        }
-    }
-    return elegido;
-}
-
-void MundoMapa::atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado) {
-    if (!enemigo.atacar(objetivo)) {
-        return;
-    }
-
-    enviar_accion(enemigo.get_id(), AccionAnimada::ATACAR, enemigo.get_direccion(), resultado);
-    enviar_accion(objetivo.get_id(), AccionAnimada::RECIBIR_GOLPE, objetivo.get_direccion(), resultado);
-}
-
-void MundoMapa::notificar_sangre(const Jugadores& jugadores) {
-    for (const auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() != nombre || !jugador.esta_grave()) {
-            continue;
-        }
-        for (auto& [id_enemigo_actual, enemigo]: enemigos) {
-            if (enemigo->get_tipo() == TipoEnemigo::VAMPIRO) {
-                notificar_sangre_en_zona(jugador.get_hitbox(), *enemigo);
-            }
-        }
-    }
-}
-
-void MundoMapa::notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro) {
-    if (vampiro.esta_esperando_revivir() &&
-        vampiro.get_hitbox().distancia_a(pos_sangre) <= RADIO_DETECCION_SANGRE) {
-        vampiro.notificar_sangre_cercana();
-    }
-}
-
-void MundoMapa::eliminar_enemigos_muertos() {
-    for (auto it = enemigos.begin(); it != enemigos.end();) {
-        if (it->second->debe_ser_eliminado()) {
-            it = enemigos.erase(it);
-        } else {
-            ++it;
-        }
     }
 }
 
@@ -426,159 +130,65 @@ void MundoMapa::procesar_recoleccion_items(Jugadores& jugadores,
     }
 }
 
-bool MundoMapa::atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    for (auto& [id, enemigo]: enemigos) {
-        if (!enemigo->es_atacable() || !enemigo->get_hitbox().colisiona_con(zona)) {
+void MundoMapa::aplicar_danio_de_objetos(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        if (interactuable->danio_actual() > 0) {
+            golpear_jugadores_con(*interactuable, jugadores, resultado);
+        }
+    }
+}
+
+void MundoMapa::golpear_jugadores_con(Interactuable& objeto, Jugadores& jugadores,
+                                      ResultadoAccionCliente& resultado) {
+    for (auto& [id, jugador]: jugadores) {
+        const bool esta_en_la_zona =
+                jugador.get_mapa() == get_nombre() && !jugador.esta_inconsciente() &&
+                objeto.get_hitbox().contiene(jugador.get_hitbox().get_centro());
+        if (esta_en_la_zona && objeto.registrar_golpe(id)) {
+            jugador.recibir_danio(objeto.danio_actual());
+            enviar_accion(id, AccionAnimada::RECIBIR_GOLPE, jugador.get_direccion(), resultado);
+        }
+    }
+}
+
+bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_ignorado) const {
+    for (const auto& [id, interactuable]: interactuables) {
+        if (id == id_ignorado) {
             continue;
         }
-        enemigo->recibir_danio(jugador.get_danio());
-        const bool cayo = enemigo->esta_caido();
-        const AccionAnimada accion = cayo ? AccionAnimada::MORIR : AccionAnimada::RECIBIR_GOLPE;
-        enviar_accion(id, accion, enemigo->get_direccion(), resultado);
-        if (cayo) {
-            avisar_muerte_a_pareja(*enemigo);
+        if (interactuable->bloquea() && hitbox.colisiona_con(interactuable->get_hitbox())) {
+            return true;
         }
-        return true;
     }
     return false;
 }
 
-bool MundoMapa::regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    Interactuable* objeto = interactuable_en(zona);
-    if (!objeto) {
-        return false;
+bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jugador_a_comparar,
+                                        const Jugadores& jugadores) const {
+    for (const auto& [id, jugador]: jugadores) {
+        if (&jugador == jugador_a_comparar || jugador.get_mapa() != nombre) {
+            continue;
+        }
+        if (jugador_a_comparar != nullptr &&
+            jugador_a_comparar->get_hitbox().colisiona_con(jugador.get_hitbox())) {
+            continue;
+        }
+        if (hitbox.colisiona_con(jugador.get_hitbox())) {
+            return true;
+        }
     }
-    return objeto->regar(jugador, resultado);
+    return false;
 }
 
-bool MundoMapa::picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    Interactuable* objeto = interactuable_en(zona);
-    if (!objeto || !objeto->picar(jugador, resultado)) {
-        return false;
-    }
-    if (objeto->debe_ser_eliminado()) {
-    entregar_mineral(*objeto, jugador, resultado);
-    limpiar_eliminados(resultado); // se destruye la roca
-    }
-    return true;
+bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
+                                     const Jugadores& jugadores) const {
+    return es_zona_libre_de_obstaculos(hitbox) &&
+           !colisiona_con_jugadores(hitbox, &jugador, jugadores);
 }
 
-bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (!mapa.es_granja()) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "Solo puedes cavar en la granja."});
-        return false;
-    }
-    const Posicion& posicion = zona.get_posicion();
-    uint16_t tile_x = static_cast<uint16_t>(posicion.get_x()) / TAMANIO_TILE;
-    uint16_t tile_y = static_cast<uint16_t>(posicion.get_y()) / TAMANIO_TILE;
-
-    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
-        return false;
-    }
-
-    const Tile& tile = mapa.get_tile(tile_x, tile_y);
-
-    // Si es cero, no se puede cavar
-    if (tile.tile_al_cavar == 0) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Este suelo no se puede cavar."});
-        return false;
-    }
-
-    if (colisiona_con_interactuables(zona)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "No se puede cavar."});
-        return false;
-    }
-
-    uint32_t nuevo_id_suelo_d = tile.tile_al_cavar;
-
-    mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo_d, true);
-
-    resultado.a_mapa(nombre, TerrenoActualizadoMensaje{nuevo_id_suelo_d, tile_x, tile_y});
-    return true;
-}
-std::optional<DatosCultivo> MundoMapa::datos_cultivo(TipoObjeto semilla) const {
-    switch (semilla) {
-        case TipoObjeto::SEMILLA_FRUTILLA:
-            return DatosCultivo{TipoObjeto::FRUTILLA, FRUTILLA_DIAS, FRUTILLA_RIEGOS, false, true, FRUTILLA_DIAS_RECOSECHA};
-        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            return DatosCultivo{TipoObjeto::CEBOLLA_VERDEO, CEBOLLA_DIAS, CEBOLLA_RIEGOS, false, false, 0};
-        case TipoObjeto::SEMILLA_PAPA:
-            return DatosCultivo{TipoObjeto::PAPA, PAPA_DIAS, PAPA_RIEGOS, true, false, 0};
-        case TipoObjeto::SEMILLA_CALABAZA:
-            return DatosCultivo{TipoObjeto::CALABAZA, CALABAZA_DIAS, CALABAZA_RIEGOS, false, false, 0};
-        default:
-        return std::nullopt;
-    }
-}
-
-bool MundoMapa::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona, const DatosCultivo& datos, ResultadoAccionCliente& resultado) {
-    auto cultivo = std::make_unique<Cultivo>(id_cultivo, zona, datos.fruto, datos.dias_crecimiento, datos.riegos_requeridos, datos.tolera_riego, datos.recosechable, datos.dias_recosecha);
-    if (!jugador.retirar_objeto(casillero, 1)) {
-        return false;
-    }
-    interactuables.emplace(id_cultivo, std::move(cultivo));
-    resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id_cultivo, datos.fruto, zona.get_posicion().get_x(), zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
-    ++id_cultivo;
-    return true;
-}
-
-bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {
-    // Los cultivos solamente se pueden plantar en la granja.
-    if (!mapa.es_granja()) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Solo puedes plantar en la granja."});
-        return false;
-    }
-    // Validar que el tile exista.
-    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
-        return false;
-    }
-    // Validar que el terreno este preparado para plantar.
-    const Tile& tile = mapa.get_tile(tile_x, tile_y);
-    if (!tile.plantable) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Primero tienes que preparar el terreno con la pala."});
-        return false;
-    }
-    // Construir la hitbox del terreno elegido.
-    const Hitbox zona(Posicion(tile_x * TAMANIO_TILE, tile_y * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
-    // Validar distancia.
-    if (!jugador.esta_al_alcance(zona)) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Estas demasiado lejos para plantar."});
-        return false;
-    }
-    // Evitar plantar dos cultivos en el mismo tile.
-    if (interactuable_en(zona) != nullptr) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay algo plantado en este lugar."});
-        return false;
-    }
-    const std::optional<DatosCultivo> datos = datos_cultivo(semilla);
-    if (!datos.has_value()) {
-        return false;
-    }
-    return crear_cultivo(jugador, casillero, zona, *datos, resultado);
-}
-
-void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
-                                ResultadoAccionCliente& resultado) {
-    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
-                      TAMANIO_TILE);
-
-    if (!jugador.esta_al_alcance(zona)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Estás demasiado lejos."});
-        return;
-    }
-
-    Interactuable* objeto = interactuable_en(zona);
-    if (!objeto) {
-        return;
-    }
-
-    objeto->interactuar(jugador, resultado);
-    limpiar_eliminados(resultado);
+void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
+                              ResultadoAccionCliente& resultado) {
+    resultado.a_mapa(nombre, AccionRealizadaMensaje{id_personaje, accion, direccion});
 }
 
 Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
@@ -590,307 +200,10 @@ Interactuable* MundoMapa::interactuable_en(const Hitbox& zona) {
     return nullptr;
 }
 
-bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal) const {
-    return mapa.puede_ocupar(hitbox_animal) && !colisiona_con_interactuables(hitbox_animal, id_animal) &&
-           !colisiona_con_enemigos(hitbox_animal, nullptr);
-}
-Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
-    auto it = interactuables.find(id);
-    if (it != interactuables.end()) {
-        return it->second.get();
-    }
-    return nullptr;
-}
-
-void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
-    for (auto& [id, interactuable]: interactuables) {
-        interactuable->al_terminar_dia(resultado);
-    }
-    limpiar_eliminados(resultado);
-}
-
-const std::string& MundoMapa::get_nombre() const { return nombre; }
-
-const Mapa& MundoMapa::get_mapa() const { return mapa; }
-
-std::vector<EnemigoDTO> MundoMapa::get_enemigos_dto() const {
-    std::vector<EnemigoDTO> dtos;
-    dtos.reserve(enemigos.size());
-    for (const auto& [id, enemigo]: enemigos) {
-        dtos.push_back(enemigo->get_dto());
-    }
-    return dtos;
-}
-
-std::vector<ProyectilDTO> MundoMapa::get_proyectiles_dto() const {
-    std::vector<ProyectilDTO> dtos;
-    dtos.reserve(proyectiles.size());
-    for (const auto& [id, proyectil]: proyectiles) {
-        const Posicion& pos = proyectil.hitbox.get_posicion();
-        dtos.push_back(ProyectilDTO{id, proyectil.tipo, pos.get_x(), pos.get_y()});
-    }
-    return dtos;
-}
-
-std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
-    std::vector<AnimalDTO> dtos;
-    for (const auto& [id, interactuable]: interactuables) {
-        const std::optional<AnimalDTO> animal = interactuable->get_animal_dto();
-        if (animal) {
-            dtos.push_back(*animal);
-        }
-    }
-    return dtos;
-}
-
-void MundoMapa::agregar_enemigo(std::unique_ptr<Enemigo> enemigo) {
-    if (!mapa.puede_ocupar(enemigo->get_hitbox()) ||
-        colisiona_con_enemigos(enemigo->get_hitbox(), nullptr)) {
-        throw std::invalid_argument(
-                "Mapa '" + nombre +
-                "': un enemigo se superpone con un obstaculo, una pared u otro enemigo");
-    }
-    enemigos.emplace(id_enemigo, std::move(enemigo));
-    ++id_enemigo;
-}
-
-// Los ids de la pareja son consecutivos y cada uno guarda el del otro
-void MundoMapa::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
-    if (!spawn.posicion_pareja) {
-        throw std::invalid_argument("Mapa '" + nombre +
-                                    "': un vampiro necesita la posicion de su pareja");
-    }
-    const uint32_t id_vampira = id_enemigo;
-    const uint32_t id_vampiro = id_enemigo + 1;
-
-    agregar_enemigo(std::make_unique<Vampiro>(id_vampira, GeneroVampiro::VAMPIRA, spawn.posicion,
-                                              id_vampiro, config.get_enemigos().vampira));
-
-    agregar_enemigo(std::make_unique<Vampiro>(id_vampiro, GeneroVampiro::VAMPIRO,
-                                              *spawn.posicion_pareja, id_vampira,
-                                              config.get_enemigos().vampiro));
-}
-
-void MundoMapa::avisar_muerte_a_pareja(const Enemigo& caido) {
-    const std::optional<uint32_t> id_pareja = caido.get_id_pareja();
-    if (!id_pareja) {
-        return;
-    }
-    const auto it = enemigos.find(*id_pareja);
-    if (it != enemigos.end() && !it->second->esta_caido()) {
-        it->second->notificar_muerte_aliado();
-    }
-}
-
-void MundoMapa::aplicar_danio_de_objetos(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
-    for (auto& [id, interactuable]: interactuables) {
-        if (interactuable->danio_actual() > 0) {
-            golpear_jugadores_con(*interactuable, jugadores, resultado);
-        }
-    }
-}
-
-void MundoMapa::golpear_jugadores_con(Interactuable& objeto, Jugadores& jugadores,
-    ResultadoAccionCliente& resultado) {
-    for (auto& [id, jugador]: jugadores) {
-        const bool esta_en_la_zona =
-            jugador.get_mapa() == get_nombre() && !jugador.esta_inconsciente() &&
-            objeto.get_hitbox().contiene(jugador.get_hitbox().get_centro());
-        if (esta_en_la_zona && objeto.registrar_golpe(id)) {
-            jugador.recibir_danio(objeto.danio_actual());
-            enviar_accion(id, AccionAnimada::RECIBIR_GOLPE, jugador.get_direccion(), resultado);
-        }
-    }
-}
-
-void MundoMapa::crear_trampa(const SpawnTrampa& spawn) {
-    const ConfigTrampas& cfg = config.get_trampas();
-    const ConfigTrampa& cfg_trampa =
-            (spawn.tipo == TipoObjeto::TRAMPA_PINCHES) ? cfg.pinches : cfg.lanzallamas;
-    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
-    interactuables.emplace(id_trampa,
-                           std::make_unique<Trampa>(id_trampa, spawn.tipo, hitbox, cfg_trampa));
-    ++id_trampa;
-}
-
-void MundoMapa::crear_cofre_mazmorra(const SpawnCofre& spawn) {
-    const ConfigCofres& cfg = config.get_cofres();
-    const uint32_t oro = static_cast<uint32_t>(
-            rng.obtener_entre(static_cast<int>(cfg.oro_minimo), static_cast<int>(cfg.oro_maximo)));
-    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
-    interactuables.emplace(id_cofre, std::make_unique<CofreMazmorra>(id_cofre, hitbox, oro));
-    ++id_cofre;
-}
-
-std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
-    std::vector<ObjetoAgregadoMensaje> objetos;
- 
-    for (const auto& [id, interactuable]: interactuables) {
-        const Posicion& pos = interactuable->get_hitbox().get_posicion();
-        objetos.push_back(ObjetoAgregadoMensaje{id, interactuable->get_tipo_para_cliente(),
-        pos.get_x(), pos.get_y(),
-        interactuable->get_estado()});
-    }
- 
-    for (const auto& [id, item]: items_en_suelo) {
-        const Posicion& pos = item.hitbox.get_posicion();
-        objetos.push_back(
-        ObjetoAgregadoMensaje{id, item.tipo, pos.get_x(), pos.get_y(), estado_de_item(item.tipo)});
-    }
-    return objetos;
-}
-
-Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
-    const Hitbox zona(Posicion
-        (x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), 
-        TAMANIO_TILE, TAMANIO_TILE);
-    return interactuable_en(zona);
-}
-
-void MundoMapa::crear_npc(const SpawnNpc& spawn) {
-    const Posicion pies(spawn.posicion.get_x() + (TAMANIO_TILE - NPC_ANCHO_HITBOX) / 2,
-        spawn.posicion.get_y() + TAMANIO_TILE - NPC_ALTO_HITBOX);
-    const Hitbox hitbox(pies, NPC_ANCHO_HITBOX, NPC_ALTO_HITBOX);
-    interactuables.emplace(id_npc, armar_npc(id_npc, spawn.tipo, hitbox));
-    ++id_npc;
-}
-
-std::vector<TipoObjeto> MundoMapa::ids_de(CategoriaObjeto categoria) const {
-    std::vector<TipoObjeto> ids;
-    for (const InfoObjeto* info: registro.de_categoria(categoria)) {
-        ids.push_back(info->id);
-    }
-    return ids;
-}
-
-uint8_t MundoMapa::contar_animales(TipoObjeto especie) const {
-    uint8_t cantidad = 0;
-    for (const auto& par : interactuables) {
-        const auto& interactuable = par.second;
-        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL && interactuable->get_subtipo() == especie) {
-            ++cantidad;
-        }
-    }
-    return cantidad;
-}
-
-bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
-    if (especie == TipoObjeto::VACA) {
-        return contar_animales(especie) + cantidad <= MAX_VACAS_POR_GRANJA;
-    }
-    if (especie == TipoObjeto::GALLINA) {
-        return contar_animales(especie) + cantidad <= MAX_GALLINAS_POR_GRANJA;
-    }
-    return false;
-}
-
-// Que vende y que compra cada comerciante MODULARIZAR
-std::unique_ptr<Interactuable> MundoMapa::armar_npc(uint32_t id, TipoObjeto tipo,
-    const Hitbox& hitbox) const {
-    switch (tipo) {
-        case TipoObjeto::NPC_MARNIE:
-            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Marnie",
-                "Hola! Soy Marnie, la ganadera del pueblo.",
-                ids_de(CategoriaObjeto::ANIMAL),
-                std::vector<CategoriaObjeto>{CategoriaObjeto::ANIMAL});
-        case TipoObjeto::NPC_CLINT:
-            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Clint",
-            "Soy Clint, el herrero. Compro todos tus minerales.",
-            std::vector<TipoObjeto>{},
-            std::vector<CategoriaObjeto>{CategoriaObjeto::MINERAL});
-        case TipoObjeto::NPC_PIERRE:
-            return std::make_unique<Npc>(
-                id, tipo, hitbox, registro, "Pierre",
-                "Bienvenido a Pierre's General Store. Semillas y cosechas.",
-                ids_de(CategoriaObjeto::SEMILLA),
-                std::vector<CategoriaObjeto>{CategoriaObjeto::PRODUCTO_GRANJA});
-        case TipoObjeto::NPC_ROBIN: {
-            std::vector<TipoObjeto> catalogo = ids_de(CategoriaObjeto::DECORATIVO);
-            catalogo.push_back(TipoObjeto::COFRE);
-            return std::make_unique<Npc>(id, tipo, hitbox, registro, "Robin",
-                "Hola, soy Robin, la carpintera. Mirá mi catálogo.",
-                catalogo, std::vector<CategoriaObjeto>{});
-        }
-        default:
-            throw std::invalid_argument("Tipo de npc desconocido");
-    }
-}
-
-
-std::optional<Posicion> MundoMapa::buscar_posicion_animal() const {
-    const float tamanio = static_cast<float>(TAMANIO_TILE);
-    for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
-        const Posicion origen = mapa.get_aparicion(i);
-        for (int radio = 1; radio <= 4; ++radio) {
-            for (int dy = -radio; dy <= radio; ++dy) {
-                for (int dx = -radio; dx <= radio; ++dx) {
-                    if (std::abs(dx) != radio && std::abs(dy) != radio) {
-                        continue;
-                    }
-                    const Posicion posicion(
-                        origen.get_x() + dx * tamanio,
-                        origen.get_y() + dy * tamanio
-                    );
-                    const Hitbox hitbox(posicion, tamanio, tamanio);
-                    if (!mapa.puede_ocupar(hitbox) ||
-                        colisiona_con_interactuables(hitbox) ||
-                        colisiona_con_enemigos(hitbox, nullptr)) {
-                        continue;
-                    }
-                    return posicion;
-                }
-            }
-        }
-    }
-    return std::nullopt;
-}
-
-
-bool MundoMapa::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
-    if (!mapa.es_granja() || cantidad == 0 || !puede_agregar_animales(especie, cantidad)) {
-        return false;
-    }
-    std::vector<uint32_t> ids_creados;
-    for (uint8_t i = 0; i < cantidad; ++i) {
-        const auto posicion = buscar_posicion_animal();
-        if (!posicion.has_value()) {
-            for (uint32_t id : ids_creados) {
-                interactuables.erase(id);
-            }
-            return false;
-        }
-        const float tamanio = static_cast<float>(TAMANIO_TILE);
-        const Hitbox hitbox(posicion.value(), tamanio, tamanio);
-        interactuables.emplace(id_animal, std::make_unique<Animal>(id_animal, especie, hitbox));
-        ids_creados.push_back(id_animal);
-        ++id_animal;
-    }
-    return true;
-}
-
-
-bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado) {
-    if (!mapa.es_granja() || cantidad == 0 || contar_animales(especie) < cantidad) {
-        return false;
-    }
-    uint8_t restantes = cantidad;
-    for (auto it = interactuables.begin(); it != interactuables.end() && restantes > 0;) {
-        Interactuable* interactuable = it->second.get();
-        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL && interactuable->get_subtipo() == especie) {
-            resultado.a_mapa(nombre, ObjetoEliminadoMensaje{interactuable->get_id()});
-            it = interactuables.erase(it);
-            --restantes;
-        } else {
-            ++it;
-        }
-    }
-    return restantes == 0;
-}
-
 void MundoMapa::entregar_mineral(const Interactuable& roca, const Jugador& jugador,
-    ResultadoAccionCliente& resultado) {
+        ResultadoAccionCliente& resultado) {
     const TipoObjeto mineral = roca.get_subtipo();
-    
+
     if (mineral == TipoObjeto::LAPISLAZULI &&
         rng.evaluar_probabilidad(PROBABILIDAD_ROTURA_LAPISLAZULI)) {
         resultado.a_jugador(jugador.get_id(),
@@ -899,46 +212,10 @@ void MundoMapa::entregar_mineral(const Interactuable& roca, const Jugador& jugad
     }
 
     soltar_item(mineral, 1, roca.get_hitbox().get_posicion(), resultado);
-    
+
     if (mineral == TipoObjeto::PLATA && rng.evaluar_probabilidad(PROBABILIDAD_MANADA_ORCOS)) {
-        invocar_manada_orcos(jugador.get_hitbox(), resultado);
+        combate.invocar_manada_orcos(jugador.get_hitbox(), resultado);
     }
-}
-
-void MundoMapa::invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionCliente& resultado) {
-    const int cantidad = rng.obtener_entre(ORCOS_POR_GRUPO_MIN, ORCOS_POR_GRUPO_MAX);
-    const Posicion centro = cerca_de.get_posicion();
-    int invocados = 0;
-    
-    for (std::size_t i = 0; i < VECINOS_GRUPO.size() && invocados < cantidad; ++i) {
-        const Posicion candidata(centro.get_x() + VECINOS_GRUPO[i].first * DISTANCIA_MANADA,
-        centro.get_y() + VECINOS_GRUPO[i].second * DISTANCIA_MANADA);
-    
-        if (intentar_agregar_orco(candidata)) {
-            ++invocados;
-        }
-    }
-    
-    resultado.a_mapa(nombre,
-    MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_MANADA_ORCOS});
-}
-
-bool MundoMapa::intentar_agregar_orco(const Posicion& posicion) {
-    const Hitbox hitbox(posicion, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO);
-    
-    if (!mapa.puede_ocupar(hitbox) || colisiona_con_interactuables(hitbox) ||
-        colisiona_con_enemigos(hitbox, nullptr)) {
-        return false;
-    }
-    
-    agregar_enemigo(std::make_unique<Orco>(id_enemigo, posicion, config.get_enemigos().orco));
-    return true;
-}
-
-void MundoMapa::crear_mineral(const SpawnMineral& spawn) {
-    const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
-    interactuables.emplace(id_mineral, std::make_unique<Mineral>(id_mineral, hitbox, spawn.tipo));
-    ++id_mineral;
 }
 
 EstadoObjeto MundoMapa::estado_de_item(TipoObjeto tipo) const {
@@ -947,24 +224,17 @@ EstadoObjeto MundoMapa::estado_de_item(TipoObjeto tipo) const {
 
 void MundoMapa::instanciar(const NivelGenerado& nivel) {
     for (const SpawnEnemigo& spawn: nivel.enemigos) {
-        crear_enemigo(spawn);
+        combate.crear_enemigo(spawn);
     }
     for (const SpawnTrampa& spawn: nivel.trampas) {
-        crear_trampa(spawn);
+        agregar_interactuable(fabrica.crear_trampa(spawn));
     }
     for (const SpawnCofre& spawn: nivel.cofres) {
-        crear_cofre_mazmorra(spawn);
+        agregar_interactuable(fabrica.crear_cofre_mazmorra(spawn));
     }
     for (const SpawnMineral& spawn: nivel.minerales) {
-        crear_mineral(spawn);
+        agregar_interactuable(fabrica.crear_mineral(spawn));
     }
-}
-
-void MundoMapa::vaciar_nivel() {
-    enemigos.clear();
-    proyectiles.clear();
-    items_en_suelo.clear();
-    interactuables.clear();
 }
 
 void MundoMapa::cargar_nivel() {
@@ -973,32 +243,22 @@ void MundoMapa::cargar_nivel() {
     instanciar(generador.generar(nivel_actual));
 }
 
+void MundoMapa::vaciar_nivel() {
+    combate.limpiar();
+    items_en_suelo.clear();
+    interactuables.clear();
+}
+
 void MundoMapa::reiniciar_caverna() {
     nivel_actual = NIVEL_INICIAL_CAVERNA;
     cargar_nivel();
 }
 
-bool MundoMapa::hay_jugadores_en_mapa(const Jugadores& jugadores) const {
-    return std::any_of(jugadores.begin(), jugadores.end(), [this](const auto& entrada) {
-        return entrada.second.get_mapa() == nombre;
-    });
-}
-
-void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
-    ResultadoAccionCliente& resultado) const {
-    resultado.a_jugador(id_jugador,
-    CambioMapaMensaje{mapa.get_dto(), llegada.get_x(), llegada.get_y()});
-    for (const ObjetoAgregadoMensaje& objeto: get_objetos_agregados()) {
-        resultado.a_jugador(id_jugador, objeto);
-    }
-}
-
-// sube el nivel de todos los que estan en la caverna y los vuelve a poner en la entrada
 void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
     ++nivel_actual;
     cargar_nivel();
     std::size_t indice = 0;
-    
+
     for (auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() != nombre) {
             continue;
@@ -1009,12 +269,9 @@ void MundoMapa::subir_nivel(Jugadores& jugadores, ResultadoAccionCliente& result
         ++indice;
     }
 
-    resultado.a_mapa(nombre,
-    MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
-    MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
+    resultado.a_mapa(nombre,MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,  MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
 }
 
-// si queda vacia se reinicia y si alguien pisa la escalera se sube de nivel
 void MundoMapa::resolver_nivel_caverna(Jugadores& jugadores, ResultadoAccionCliente& resultado) {
     if (!mapa.es_caverna()) {
         return;
@@ -1034,7 +291,7 @@ void MundoMapa::resolver_nivel_caverna(Jugadores& jugadores, ResultadoAccionClie
 void MundoMapa::registrar_portal(const Portal& portal, const Jugador& jugador) {
     if (!portal.es_escalera) {
         cambios_mapa_pendientes.push_back(CambioPortalPendiente{
-        jugador.get_id(), jugador.get_mapa(), portal.mapa_destino, portal.llegada});
+                jugador.get_id(), jugador.get_mapa(), portal.mapa_destino, portal.llegada});
         return;
     }
     if (nivel_actual < NIVELES_CAVERNA) {
@@ -1042,7 +299,137 @@ void MundoMapa::registrar_portal(const Portal& portal, const Jugador& jugador) {
     }
 }
 
-// cheat
+bool MundoMapa::hay_jugadores_en_mapa(const Jugadores& jugadores) const {
+    return std::any_of(jugadores.begin(), jugadores.end(), [this](const auto& entrada) {
+        return entrada.second.get_mapa() == nombre;
+    });
+}
+
+uint32_t MundoMapa::agregar_item_suelo(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos) {
+    const Hitbox hitbox(pos, LADO_HITBOX_ITEM, LADO_HITBOX_ITEM);
+    const uint32_t id = id_item++;
+    items_en_suelo.emplace(id, ItemSuelo{id, tipo, cantidad, hitbox});
+    return id;
+}
+
+
+//===========METODOS PUBLICOS===============
+
+void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
+                           ResultadoAccionCliente& resultado) {
+    actualizar_jugadores(delta_time, jugadores);
+    resolver_nivel_caverna(jugadores, resultado);
+    actualizar_interactuables(delta_time, resultado);
+    aplicar_danio_de_objetos(jugadores, resultado);
+    combate.actualizar(delta_time, jugadores, resultado);
+    procesar_recoleccion_items(jugadores, resultado);
+}
+
+bool MundoMapa::atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    return combate.atacar_en(zona, jugador, resultado);
+}
+
+bool MundoMapa::regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    return granja.regar_en(zona, jugador, resultado);
+}
+
+bool MundoMapa::picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    Interactuable* objeto = interactuable_en(zona);
+    if (!objeto || !objeto->picar(jugador, resultado)) {
+        return false;
+    }
+    if (objeto->debe_ser_eliminado()) {
+        entregar_mineral(*objeto, jugador, resultado);
+        limpiar_eliminados(resultado);
+    }
+    return true;
+}
+
+bool MundoMapa::cavar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+    return granja.cavar_en(zona, jugador, resultado);
+}
+
+bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x,
+                           uint16_t tile_y, ResultadoAccionCliente& resultado) {
+    return granja.plantar_en(jugador, casillero, semilla, tile_x, tile_y, resultado);
+}
+
+void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
+                                ResultadoAccionCliente& resultado) {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
+                      TAMANIO_TILE);
+
+    if (!jugador.esta_al_alcance(zona)) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::ERROR, "ERROR", "Estás demasiado lejos."});
+        return;
+    }
+
+    Interactuable* objeto = interactuable_en_tile(x_tile, y_tile);
+    if (!objeto) {
+        return;
+    }
+
+    objeto->interactuar(jugador, resultado);
+    limpiar_eliminados(resultado);
+}
+
+void MundoMapa::agregar_interactuable(std::unique_ptr<Interactuable> objeto) {
+    const uint32_t id = objeto->get_id();
+    interactuables.emplace(id, std::move(objeto));
+}
+
+void MundoMapa::eliminar_interactuable(uint32_t id) {
+    interactuables.erase(id);
+}
+
+Interactuable* MundoMapa::get_interactuable_por_id(uint32_t id) {
+    auto it = interactuables.find(id);
+    if (it != interactuables.end()) {
+        return it->second.get();
+    }
+    return nullptr;
+}
+
+Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile) {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
+                      TAMANIO_TILE);
+    return interactuable_en(zona);
+}
+
+bool MundoMapa::es_zona_libre_de_obstaculos(const Hitbox& hitbox) const {
+    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox);
+}
+
+void MundoMapa::establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
+                                      bool es_plantable) {
+    mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, es_plantable);
+}
+
+bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal_actual) const {
+    return granja.animal_puede_ocupar(hitbox_animal, id_animal_actual);
+}
+
+bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
+    return granja.puede_agregar_animales(especie, cantidad);
+}
+
+bool MundoMapa::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
+    return granja.agregar_animal(especie, cantidad);
+}
+
+bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad,
+                                ResultadoAccionCliente& resultado) {
+    return granja.vender_animales(especie, cantidad, resultado);
+}
+
+void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
+    for (auto& [id, interactuable]: interactuables) {
+        interactuable->al_terminar_dia(resultado);
+    }
+    limpiar_eliminados(resultado);
+}
+
 bool MundoMapa::pasar_de_nivel() {
     if (!mapa.es_caverna() || nivel_actual >= NIVELES_CAVERNA) {
         return false;
@@ -1052,17 +439,90 @@ bool MundoMapa::pasar_de_nivel() {
 }
 
 void MundoMapa::cuidar_todos(TipoInteractuable tipo, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    for (auto& [id, interactuable]: interactuables) {
-        if (interactuable->get_tipo() == tipo) {
-            interactuable->cuidar(jugador, resultado);
-        }
-    }
+    granja.cuidar_todos(tipo, jugador, resultado);
+}
+
+const std::string& MundoMapa::get_nombre() const { return nombre; }
+
+const Mapa& MundoMapa::get_mapa() const { return mapa; }
+
+const std::unordered_map<uint32_t, ItemSuelo>& MundoMapa::get_items_suelo() const {
+    return items_en_suelo;
+}
+
+const std::unordered_map<uint32_t, std::unique_ptr<Interactuable>>&
+MundoMapa::get_interactuables() const {
+    return interactuables;
 }
 
 void MundoMapa::cargar_datos(const DataMapa& datos) {
     persistencia.cargar(*this, datos);
 }
 
-DataMapa MundoMapa::obtener_data() const {
+DataMapa MundoMapa::obtener_datos() const {
     return persistencia.exportar(*this);
+}
+
+void MundoMapa::cargar_item_suelo(const DataItemSuelo& item) {
+    agregar_item_suelo(item.tipo, item.cantidad, Posicion(item.x, item.y));
+}
+
+
+void MundoMapa::cargar_cultivo(const DataCultivo& data) {
+    granja.cargar_cultivo(data);
+}
+
+void MundoMapa::cargar_animal(const DataAnimal& data) {
+    granja.cargar_animal(data);
+}
+
+void MundoMapa::cargar_cofre(const DataCofre& data) {
+    agregar_interactuable(fabrica.crear_cofre_guardado(data));
+}
+
+void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,  ResultadoAccionCliente& resultado) const {
+    resultado.a_jugador(id_jugador,  CambioMapaMensaje{mapa.get_dto(), llegada.get_x(), llegada.get_y()});
+    for (const ObjetoAgregadoMensaje& objeto: get_objetos_agregados()) {
+        resultado.a_jugador(id_jugador, objeto);
+    }
+}
+void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos, ResultadoAccionCliente& resultado) {
+    const uint32_t id = agregar_item_suelo(tipo, cantidad, pos);
+    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(), estado_de_item(tipo)});
+}
+
+std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
+    std::vector<CambioPortalPendiente> t_pendientes = std::move(cambios_mapa_pendientes);
+    cambios_mapa_pendientes.clear();
+    return t_pendientes;
+}
+
+std::vector<EnemigoDTO> MundoMapa::get_enemigos_dto() const {
+    return combate.get_enemigos_dto();
+}
+
+std::vector<ProyectilDTO> MundoMapa::get_proyectiles_dto() const {
+    return combate.get_proyectiles_dto();
+}
+
+std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
+    return granja.get_animales_dto();
+}
+
+std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
+    std::vector<ObjetoAgregadoMensaje> objetos;
+
+    for (const auto& [id, interactuable]: interactuables) {
+        const Posicion& pos = interactuable->get_hitbox().get_posicion();
+        objetos.push_back(ObjetoAgregadoMensaje{id, interactuable->get_tipo_para_cliente(),
+                                                pos.get_x(), pos.get_y(),
+                                                interactuable->get_estado()});
+    }
+
+    for (const auto& [id, item]: items_en_suelo) {
+        const Posicion& pos = item.hitbox.get_posicion();
+        objetos.push_back(ObjetoAgregadoMensaje{id, item.tipo, pos.get_x(), pos.get_y(),
+                                                estado_de_item(item.tipo)});
+    }
+    return objetos;
 }
