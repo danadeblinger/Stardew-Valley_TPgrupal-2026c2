@@ -7,7 +7,7 @@
 #include "contador_cantidades.h"
 #include "hud_oro.h"
 #include "hud_reloj.h"
-#include "client/paneles/panel_fin_dia.h"
+#include "client/paneles/gestor_paneles.h"
 #include "client/sprites/base/iconos_objetos.h"
 #include "common/common_dtos.h"
 
@@ -24,7 +24,7 @@ private:
 
     void dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, std::uint32_t id_jugador_local);
     void dibujar_barra_inventario(const InventarioDTO& inventario, int slot_seleccionado);
-    void dibujar_overlay_fin_dia(bool fin_de_dia, PanelFinDia& panel_fin_dia);
+    void dibujar_overlay_fin_dia(GestorPaneles& paneles);
 
 public:
     HudJuego(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, ContadorCantidades& contador_cantidades);
@@ -32,9 +32,9 @@ public:
     HudJuego(const HudJuego&) = delete;
     HudJuego& operator=(const HudJuego&) = delete;
 
-    void dibujar(const std::vector<JugadorDTO>& jugadores, std::uint32_t id_jugador_local, 
-        const InventarioDTO& inventario, int slot_seleccionado, std::uint32_t dia, std::uint8_t hora, 
-        std::uint8_t minuto, bool fin_de_dia, PanelFinDia& panel_fin_dia);
+    void dibujar(const std::vector<JugadorDTO>& jugadores, std::uint32_t id_jugador_local,
+        const InventarioDTO& inventario, int slot_seleccionado, std::uint32_t dia,
+        std::uint8_t hora, std::uint8_t minuto, GestorPaneles& paneles);
 };
 
 #endif

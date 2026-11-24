@@ -1,10 +1,12 @@
 target_sources(taller_client
     PRIVATE
+    gestor_paneles.cpp
     panel_dormir.cpp
     panel_felicitaciones.cpp
     panel_fin_dia.cpp
     panel_regalo.cpp
     PUBLIC
+    gestor_paneles.h
     panel_dormir.h
     panel_felicitaciones.h
     panel_fin_dia.h
