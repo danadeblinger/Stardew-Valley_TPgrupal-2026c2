@@ -2,7 +2,6 @@
 #define PANTALLA_H
 
 #include <queue>
-#include <vector>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -18,8 +17,6 @@ enum class TipoPantalla : std::uint8_t {
     JUEGO = 0x03,
     CREAR_PARTIDA = 0x04,
     UNIRSE_A_PARTIDA = 0x05,
-    NUEVA_PARTIDA = 0x06,
-    UNIRSE_PARTIDA = 0x07,
 };
 
 class Pantalla {

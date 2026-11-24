@@ -49,9 +49,7 @@ private:
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;
 
-    void entrar_a_partida(bool unirse_a_partida);  // para test
     RespuestaLobby pedir_al_lobby(const PedidoLobby& pedido);
-    std::uint32_t pedir_codigo_de_prueba() const;
     void cambiar_pantalla(TipoPantalla tipo);
     std::queue<MensajeServidor> obtener_mensajes();
 

@@ -11,9 +11,9 @@
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
-#include "animacion.h"
-#include "hoja_minerales.h"
-#include "iconos_objetos.h"
+#include "client/sprites/base/animacion.h"
+#include "client/sprites/base/hoja_minerales.h"
+#include "client/sprites/base/iconos_objetos.h"
 
 // Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
 class RenderizadorObjetos {
@@ -41,6 +41,7 @@ private:
     std::map<std::uint32_t, ObjetoVisual> objetos;
     SDL2pp::Texture cultivos;
     SDL2pp::Texture mueble_set;
+    SDL2pp::Texture cofre_cerrado;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);

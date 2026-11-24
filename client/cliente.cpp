@@ -1,18 +1,15 @@
 #include "cliente.h"
 
 #include <QCoreApplication>
-#include <QInputDialog>
-#include <QLineEdit>
 #include <QString>
 #include <chrono>
-#include <iostream>
 #include <memory>
 #include <optional>
 #include <stdexcept>
 #include <thread>
 #include <utility>
 
-#include "pantalla_juego.h"
+#include "client/pantallas/pantalla_juego.h"
 #include "client/pantallas/pantalla_titulo.h"
 #include "client/pantallas/pantalla_crear_partida.h"
 #include "client/pantallas/pantalla_unirse_a_partida.h"
@@ -168,44 +165,11 @@ void Cliente::comenzar_partida(const RespuestaLobby& respuesta) {
     emisor->start();
 }
 
-// Para test hasta que aparezca en pantalla para ingresar bien con los textos
-void Cliente::entrar_a_partida(bool unirse_a_partida) {
-    RespuestaLobby respuesta;
-    if (unirse_a_partida) {
-        respuesta = unirse(pedir_codigo_de_prueba(), NOMBRE_PERSONAJE_INVITADO);
-    } else {
-        respuesta = crear_partida(NOMBRE_PARTIDA_PRUEBA, NOMBRE_PERSONAJE_CREADOR, MAX_JUGADORES_PRUEBA);
-    }
-    if (!respuesta.exito) {
-        throw std::runtime_error(unirse_a_partida ? MSG_ERROR_UNIRSE_PARTIDA : MSG_ERROR_CREAR_PARTIDA);
-    }
-    comenzar_partida(respuesta);
-}
-
-// Hasta que no este el lobby pongo un cuadrodo para escribir el codigo
-std::uint32_t Cliente::pedir_codigo_de_prueba() const {
-    bool acepto = false;
-    const QString texto = QInputDialog::getText(nullptr, TITULO_DIALOGO_CODIGO,
-        ETIQUETA_DIALOGO_CODIGO, QLineEdit::Normal, QString(), &acepto);
-    bool es_numero = false;
-    const std::uint32_t codigo = texto.toUInt(&es_numero);
-    if (!acepto || !es_numero) {
-        throw std::runtime_error(MSG_CODIGO_INVALIDO);
-    }
-    return codigo;
-}
-
 void Cliente::cambiar_pantalla(TipoPantalla tipo) {
     if (tipo == TipoPantalla::TITULO && receptor) {
         reconectar();
     }
-    if (tipo == TipoPantalla::NUEVA_PARTIDA || tipo == TipoPantalla::UNIRSE_PARTIDA) {
-        entrar_a_partida(tipo == TipoPantalla::UNIRSE_PARTIDA);
-        tipo = TipoPantalla::JUEGO;
-    }
-
     pantallaActual.reset();
-
     switch (tipo) {
         case TipoPantalla::TITULO:
             pantallaActual = std::make_unique<PantallaTitulo>(*this);
@@ -220,7 +184,7 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
             pantallaActual = std::make_unique<PantallaUnirseAPartida>(*this);
             break;
         default:
-            break;
+            throw std::invalid_argument("Tipo de pantalla invalido");
     }
 }
 

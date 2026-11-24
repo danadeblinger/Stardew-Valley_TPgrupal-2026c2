@@ -3,7 +3,7 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
-#include "animacion.h"
+#include "client/sprites/base/animacion.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "catalogo_sprites_enemigos.h"

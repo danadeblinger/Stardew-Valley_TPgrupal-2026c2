@@ -9,7 +9,7 @@
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
-#include "hoja_minerales.h"
+#include "client/sprites/base/hoja_minerales.h"
 
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
