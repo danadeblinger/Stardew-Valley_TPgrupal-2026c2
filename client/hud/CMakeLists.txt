@@ -1,0 +1,12 @@
+target_sources(taller_client
+    PRIVATE
+    contador_cantidades.cpp
+    hud_juego.cpp
+    hud_oro.cpp
+    hud_reloj.cpp
+    PUBLIC
+    contador_cantidades.h
+    hud_juego.h
+    hud_oro.h
+    hud_reloj.h
+)
