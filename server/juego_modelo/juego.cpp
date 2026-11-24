@@ -389,6 +389,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         case TipoObjeto::SEMILLA_CALABAZA:
             mundo->plantar_en(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
             return resultado;
+        case TipoObjeto::COFRE:
         case TipoObjeto::DECO_BARRIL_ARMAS:
         case TipoObjeto::DECO_FLOR_1:
         case TipoObjeto::DECO_FLOR_2:
@@ -400,7 +401,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         case TipoObjeto::DECO_ESTATUA_GATO:
         case TipoObjeto::DECO_CUADRO_CALAMAR:
         case TipoObjeto::DECO_ESTATUA:
-            mundo->colocar_decoracion(jugador, casillero, slot->objeto, x_tile, y_tile, resultado);
+            mundo->colocar_decoracion(jugador, casillero, slot->objeto, x_tile, y_tile, jugadores, resultado);
             return resultado;
         default:
             return resultado;  // cualquier otro objeto en la mano no tiene acción

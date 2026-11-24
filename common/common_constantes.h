@@ -819,15 +819,18 @@ constexpr int FILA_GALLINA_VERTICAL = 1;
 
 // Cofre
 constexpr const char* RUTA_ICONO_COFRE = "client/Assets/Caverns/items and trap_animation/chest/chest_1.png";
+constexpr const char* RUTA_COFRE_CERRADO = "client/Assets/Caverns/items and trap_animation/chest/chest_1.png";
 constexpr const char* COFRE_TEXTO_TITULO = "Cofre";
 constexpr const char* COFRE_TEXTO_AYUDA = "Click: retirar | Click en tu barra: guardar | Esc: cerrar";
-constexpr int COFRE_COLUMNAS = 6;
-constexpr int COFRE_FILAS = INVENTARIO_COFRE_CAPACIDAD / COFRE_COLUMNAS;
 constexpr int COFRE_RELLENO = 12;
 constexpr int COFRE_ALTO_ENCABEZADO = 28;
 constexpr int COFRE_ALTO_PIE = 24;
 constexpr int COFRE_TAMANIO_FUENTE = 16;
 constexpr int COFRE_MARGEN_SUPERIOR = 40;
 constexpr std::uint8_t ALPHA_FONDO_COFRE = 220;
+constexpr int COFRE_COLUMNAS = 10;
+constexpr int COFRE_FILAS = 3;
+constexpr int COFRE_MARGEN_TITULO = 28;
+constexpr const char* COFRE_TITULO_PANEL = "Cofre (Click izq: 1 unidad | Click der: todo | ESC: cerrar)";
 
 #endif

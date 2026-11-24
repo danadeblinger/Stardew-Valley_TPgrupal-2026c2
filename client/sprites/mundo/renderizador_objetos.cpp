@@ -13,7 +13,8 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
         lanzallamas_horizontal(cargar_frames("flamethrower/flamethrower_2_")),
         cultivos(renderizador, RUTA_CULTIVOS),
-        mueble_set(renderizador, RUTA_MUEBLE_SET) {
+        mueble_set(renderizador, RUTA_MUEBLE_SET),
+        cofre_cerrado(renderizador, RUTA_COFRE_CERRADO) {
             cargar_npcs();
         }
 
@@ -35,7 +36,7 @@ bool RenderizadorObjetos::es_decoracion(TipoObjeto tipo) const {
 }
 
 bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
-    return tipo == TipoObjeto::COFRE_MAZMORRA || 
+    return tipo == TipoObjeto::COFRE_MAZMORRA || tipo == TipoObjeto::COFRE ||
         tipo == TipoObjeto::TRAMPA_PINCHES ||
         tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
         tipo == TipoObjeto::MUEBLE_SET ||
@@ -181,7 +182,8 @@ SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto)
     const int posicion = activo ? paso : FRAMES_POR_ANIMACION - 1 - paso;
 
     switch (objeto.tipo) {
-        case TipoObjeto::COFRE_MAZMORRA:
+        case TipoObjeto::COFRE_MAZMORRA: 
+        case TipoObjeto::COFRE:
             return cofre[ORDEN_COFRE[posicion]];
 
         case TipoObjeto::TRAMPA_PINCHES:

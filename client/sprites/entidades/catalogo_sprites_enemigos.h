@@ -9,8 +9,7 @@
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_constantes.h"
-
-#include "hoja_sprites.h"
+#include "client/sprites/base/hoja_sprites.h"
 
 enum class EstadoVisual : std::uint8_t { QUIETO, CAMINANDO, ATACANDO, HERIDO, MURIENDO };
 

@@ -46,6 +46,10 @@ void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
         enviar_opcode_cs(OpcodeCS::CONSULTAR_SET);
     } else if (std::holds_alternative<DormirMensaje>(accion)) {
         enviar_opcode_cs(OpcodeCS::DORMIR);
+    } else if (std::holds_alternative<DepositarEnCofreMensaje>(accion)) {
+        enviar_depositar_en_cofre(std::get<DepositarEnCofreMensaje>(accion));
+    } else if (std::holds_alternative<RetirarDeCofreMensaje>(accion)) {
+        enviar_retirar_de_cofre(std::get<RetirarDeCofreMensaje>(accion));
     } else {
         throw std::invalid_argument("Accion de cliente desconocida");
     }
@@ -118,6 +122,20 @@ void ProtocoloCliente::enviar_agregar_al_set(const AgregarASetMensaje& mensaje) 
 
 void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
     enviar_opcode_cs(OpcodeCS::PEDIR_CODIGO_MULTIPLAYER);
+}
+
+void ProtocoloCliente::enviar_depositar_en_cofre(const DepositarEnCofreMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::DEPOSITAR_EN_COFRE);
+    enviar_uint32(mensaje.id_cofre);
+    enviar_uint8(mensaje.casillero);
+    enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar_retirar_de_cofre(const RetirarDeCofreMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::RETIRAR_DE_COFRE);
+    enviar_uint32(mensaje.id_cofre);
+    enviar_uint8(mensaje.casillero);
+    enviar_uint8(mensaje.cantidad);
 }
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {

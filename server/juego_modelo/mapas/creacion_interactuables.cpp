@@ -73,12 +73,13 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_npc(const SpawnNpc&
                     "Bienvenido a Pierre's General Store. Semillas y cosechas.",
                     ids_de(CategoriaObjeto::SEMILLA),
                     std::vector<CategoriaObjeto>{CategoriaObjeto::PRODUCTO_GRANJA});
+        
         case TipoObjeto::NPC_ROBIN: {
-            std::vector<TipoObjeto> catalogo = ids_de(CategoriaObjeto::DECORATIVO);
-            catalogo.push_back(TipoObjeto::COFRE);
+            std::vector<TipoObjeto> catalogo_robin = ids_de(CategoriaObjeto::DECORATIVO);
+            catalogo_robin.push_back(TipoObjeto::COFRE);
             return std::make_unique<Npc>(id_npc++, spawn.tipo, hitbox, registro, "Robin",
                 "Hola, soy Robin, la carpintera. Mirá mi catálogo.",
-                    catalogo, std::vector<CategoriaObjeto>{});
+                    catalogo_robin, std::vector<CategoriaObjeto>{});
         }
         default:
             throw std::invalid_argument("Tipo de npc desconocido");
