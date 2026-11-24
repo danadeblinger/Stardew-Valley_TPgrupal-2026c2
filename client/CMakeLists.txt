@@ -9,6 +9,7 @@ target_sources(taller_client
     panel_felicitaciones.cpp
     panel_fin_dia.cpp
     panel_regalo.cpp
+    panel_mapa_general.cpp
     pantalla_juego.cpp
     protocolo_cliente.cpp
     receptor.cpp
@@ -21,6 +22,7 @@ target_sources(taller_client
     panel_felicitaciones.h
     panel_fin_dia.h
     panel_regalo.h
+    panel_mapa_general.h
     pantalla.h
     pantalla_juego.h
     protocolo_cliente.h

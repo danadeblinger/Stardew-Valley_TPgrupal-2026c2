@@ -483,9 +483,8 @@ JuegoSnapshot Juego::get_snapshot(const std::string& nombre_mapa) const {
     snapshot.minuto_actual = reloj.get_minuto();
 
     for (const auto& [id, jugador]: jugadores) {
-        if (jugador.get_mapa() == nombre_mapa) {
-            snapshot.jugadores.push_back(jugador.get_jugador_dto());
-        }
+        snapshot.jugadores.push_back(jugador.get_jugador_dto());
+        
     }
 
     const MundoMapa* mundo = gestor_mundos.get_mundo(nombre_mapa);

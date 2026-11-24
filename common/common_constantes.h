@@ -611,6 +611,34 @@ constexpr int REGALO_LADO_BOTON = 32;
 constexpr int REGALO_SEPARACION_BOTONES = 40;
 constexpr std::uint8_t ALPHA_FONDO_REGALO = 200;
 
+
+//Panel mapa
+constexpr const char* RUTA_IMAGEN_GRANJA = "client/Assets/Mapas/mapa_granja.png";
+constexpr const char* RUTA_IMAGEN_PUEBLO = "client/Assets/Mapas/mapa_pueblo.png";
+constexpr const char* MAPA_GENERAL_TITULO_GRANJA = "Mapa Granja";
+constexpr const char* MAPA_GENERAL_TITULO_PUEBLO = "Mapa Pueblo";
+constexpr const char* MAPA_GENERAL_SUBTITULO_AYUDA = "Haz click sobre un mapa para ampliarlo";
+constexpr const char* MAPA_GENERAL_TEXTO_VOLVER = "Volver";
+constexpr const char* MAPA_GENERAL_TEXTO_CERRAR = "Cerrar";
+
+constexpr int MAPA_GENERAL_ANCHO_MAX = 820;
+constexpr int MAPA_GENERAL_ALTO_MAX = 430;
+constexpr int MAPA_GENERAL_MARGEN_VENTANA = 60;
+constexpr int MAPA_GENERAL_MARGEN_INTERNO = 18;
+constexpr int MAPA_GENERAL_ALTO_CABECERA = 46; 
+
+constexpr int MAPA_GENERAL_ANCHO_ORIGEN_CABEZA = 16;
+constexpr int MAPA_GENERAL_ALTO_ORIGEN_CABEZA = 14;
+constexpr int MAPA_GENERAL_DESPLAZAMIENTO_Y_CABEZA = 4;
+constexpr float MAPA_GENERAL_ESCALA_CABEZA = 1.2f;
+
+constexpr int MAPA_GENERAL_ANCHO_BOTON = 105;
+constexpr int MAPA_GENERAL_ALTO_BOTON = 34;
+
+constexpr int MAPA_GENERAL_FUENTE_TITULO = 26;
+constexpr int MAPA_GENERAL_FUENTE_SUBTITULO = 18;
+constexpr std::uint8_t ALPHA_FONDO_MAPA_GENERAL = 150;
+
 // Cheats
 constexpr char PREFIJO_CHEAT_CHAT = '#';
 constexpr const char* CMD_CHEAT_AGREGAR = "agregar";

@@ -34,6 +34,7 @@
 #include "pantalla.h"
 #include "panel_dormir.h"
 #include "panel_felicitaciones.h"
+#include "panel_mapa_general.h"
 
 class PantallaJuego: public Pantalla {
 private:
@@ -63,6 +64,7 @@ private:
     PanelRegalo panel_regalo;
     PanelFelicitaciones panel_felicitaciones;
     PanelDormir panel_dormir;
+    PanelMapaGeneral panel_mapa_general;
     GestorAudio audio;
     HudReloj hud_reloj;
 
@@ -73,6 +75,7 @@ private:
     InventarioDTO inventario_local{};
 
     std::uint32_t id_jugador_local;
+    std::string mapa_jugador_local;
     int slot_seleccionado;
     bool fin_de_dia;
     std::uint32_t dia_actual;

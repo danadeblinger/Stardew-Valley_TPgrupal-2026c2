@@ -31,8 +31,10 @@ PantallaJuego::PantallaJuego():
     panel_regalo(renderizador, iconos),
     panel_felicitaciones(renderizador),
     panel_dormir(renderizador),
+    panel_mapa_general(renderizador),
     hud_reloj(renderizador),
     id_jugador_local(0),
+    mapa_jugador_local(""),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
     fin_de_dia(false),
     dia_actual(0),
@@ -47,7 +49,15 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         establecer_mapa(creado->mapa);
         actualizar_inventario(creado->inventario);
     } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
-        actualizar_jugadores(snapshot->jugadores);
+        panel_mapa_general.actualizar_ubicaciones(snapshot->jugadores);
+        std::vector<JugadorDTO> jugadores_en_mapa;
+        for (const JugadorDTO& jugador: snapshot->jugadores) {
+            if (jugador.mapa == mapa_jugador_local) {
+                jugadores_en_mapa.push_back(jugador);
+            }
+    
+        }
+        actualizar_jugadores(jugadores_en_mapa);
         actualizar_enemigos(snapshot->enemigos);
         actualizar_proyectiles(snapshot->proyectiles);
         actualizar_dia(snapshot->dia_actual);
@@ -111,6 +121,11 @@ void PantallaJuego::procesar_eventos() {
         if (procesar_evento_de_chat(evento)) {
             continue; 
         }
+        
+        if (panel_mapa_general.procesar_evento(evento)) {
+            continue;
+        }
+            
         if (panel_dormir.esta_visible()) {
             if (const std::optional<AccionCliente> accion = panel_dormir.procesar_evento(evento)) {
                acciones_pendientes.push_back(*accion);
@@ -339,7 +354,9 @@ void PantallaJuego::registrar_accion(const AccionRealizadaMensaje& accion) {
 }
 
 void PantallaJuego::establecer_mapa(const MapaDatosDTO& nuevo) {
+    mapa_jugador_local = nuevo.nombre;
     renderizador_mapa.establecer_mapa(nuevo);
+    panel_mapa_general.registrar_dimensiones_mapa(nuevo);
     audio.tocar_musica_de_mapa(nuevo.nombre);
 }
 
@@ -522,6 +539,7 @@ void PantallaJuego::dibujar() {
     panel_chat.dibujar();
     dibujar_inventario();
     panel_regalo.dibujar();
+    panel_mapa_general.dibujar(id_jugador_local);
     panel_dormir.dibujar();
     dibujar_fin_de_dia();
     panel_felicitaciones.dibujar();
