@@ -45,13 +45,10 @@ enum class OpcodeCS : std::uint8_t {
     //           MENSAJE_CHAT tipo ERROR con el motivo.
     USAR_OBJETO = 0x12,
 
-    // Click sobre algo del mundo. CLICK CON CLICK DERECHO!!
+    // Interactuar con algo del mundo que no responde a la herramienta en mano (npc, cofre, cama,
+    // cultivo listo, vaca lista). El cliente manda USAR_OBJETO (click izquierdo) y el servidor
+    // decide si usa la herramienta o interactua.
     // Se envía: INTERACTUAR | uint16_t x_tile | uint16_t y_tile
-    // Devuelve: según el objetivo:
-    //           NPC           -> MENSAJE_CHAT tipo NPC (saludo y comandos que entiende)
-    //           cultivo listo -> INVENTARIO_ACTUALIZACION
-    //           vaca lista    -> INVENTARIO_ACTUALIZACION
-    //           cofre         -> INVENTARIO_COFRE
     INTERACTUAR = 0x13,
 
     // El jugador comienza a defenderse
@@ -93,8 +90,8 @@ enum class OpcodeCS : std::uint8_t {
 
     // Se envía: OFRECER_REGALO | uint32_t id_jugador_destino | uint8_t casillero_inventario |
     // uint8_t cantidad_a_regalar
-    // Devuelve: REGALO_RECIBIDO al destinatario CLICK CON CLICK DERECHO CUANDO TIENE SELECCIONADO
-    // ALGO EN EL INVENTARIO!!
+    // El servidor lo dispara solo desde USAR_OBJETO: click izquierdo sobre otro jugador con un
+    // objeto regalable en la mano. Devuelve REGALO_RECIBIDO al destinatario.
     OFRECER_REGALO = 0x32,
 
     // Se envía: RESPONDER_REGALO | uint32_t id_jugador_origen | uint8_t aceptar (1/0)

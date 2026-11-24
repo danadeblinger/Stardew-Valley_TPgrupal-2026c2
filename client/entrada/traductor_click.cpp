@@ -1,7 +1,5 @@
 #include "traductor_click.h"
 
-#include <iostream>
-
 #include "common/common_constantes.h"
 
 TraductorClick::TraductorClick(): casillero_seleccionado(CASILLERO_INICIAL_ESPADA) {}
@@ -38,8 +36,6 @@ std::optional<AccionCliente> TraductorClick::traducir(const SDL_Event& evento,
     mensaje.casillero = casillero_seleccionado;
     mensaje.x_tile = a_tile(mundo_x);
     mensaje.y_tile = a_tile(mundo_y);
-
-    std::cout << "tile clickeado: " << mensaje.x_tile << ", " << mensaje.y_tile << std::endl;
 
     return mensaje;
 }
