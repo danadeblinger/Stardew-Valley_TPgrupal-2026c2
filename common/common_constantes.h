@@ -171,7 +171,7 @@ constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
-constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
+constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas/mapas_toml";
 constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";
 constexpr const char* NOMBRE_MAPA_DESPERTAR = "interior_cabana";
@@ -189,7 +189,7 @@ constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
-
+constexpr const char* RUTA_CAMA = "client/Assets/Decoraciones_ambiente/cama_1.png";
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;

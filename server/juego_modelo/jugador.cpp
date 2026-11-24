@@ -9,6 +9,7 @@ Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion
                   ALTO_HITBOX_JUGADOR, config.velocidad, COOLDOWN_JUGADOR, RANGO_ACCION_JUGADOR),
         nombre(nombre),
         mapa_actual(mapa_inicial),
+        posicion_cama(posicion),
         oro(oro_inicial),
         inventario(INVENTARIO_JUGADOR_CAPACIDAD, APILAMIENTO_MAXIMO),
         energia(config.energia_inicial),
@@ -225,6 +226,13 @@ void Jugador::despertar() {
     detener_movimiento();
     npc_actual.reset();
 }
+
+void Jugador::establecer_posicion_cama(const Posicion& posicion) {
+    posicion_cama = posicion;
+}
+
+const Posicion& Jugador::get_posicion_cama() const { return posicion_cama; }
+
 
 void Jugador::cargar_datos(const DataJugador& datos) {
     vida = datos.vida;

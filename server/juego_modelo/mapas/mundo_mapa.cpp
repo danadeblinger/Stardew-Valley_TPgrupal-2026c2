@@ -40,10 +40,6 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
     for (const SpawnSetComunitario& spawn: mapa.get_spawns_sets()) {
         agregar_interactuable(fabrica.crear_mueble_set(spawn));
     }
-
-    for (const SpawnCama& spawn: mapa.get_spawns_camas()) {
-        agregar_interactuable(fabrica.crear_cama(spawn));
-    }
 }
 
 
@@ -352,6 +348,49 @@ bool MundoMapa::hay_objetos_en_lugar(const Hitbox& zona) const {
     return false;
 }
 
+Posicion MundoMapa::punto_aparicion_cama(const Hitbox& zona_cama) const {
+    const Posicion pos = zona_cama.get_posicion();
+    const float ancho = zona_cama.get_ancho();
+    const float alto = zona_cama.get_alto();
+
+    const Posicion candidatas[] = {
+            Posicion(pos.get_x() - ANCHO_HITBOX_JUGADOR - 10,pos.get_y() + alto - ALTO_HITBOX_JUGADOR),
+            Posicion(pos.get_x() + ancho + 10, pos.get_y() + alto - ALTO_HITBOX_JUGADOR),
+            Posicion(pos.get_x(), pos.get_y() + alto + 10),
+            Posicion(pos.get_x(), pos.get_y() - ALTO_HITBOX_JUGADOR - 10)};
+
+    for (const Posicion& candidata: candidatas) {
+        const Hitbox hitbox_jugador(candidata, ANCHO_HITBOX_JUGADOR, ALTO_HITBOX_JUGADOR);
+        if (es_zona_libre_de_obstaculos(hitbox_jugador)) {
+            return candidata;
+        }
+    }
+    return mapa.get_aparicion(0);
+}
+
+//Bloquea la colocacion de una decoracion si: es el espacio de una futura cama o es el punto de aparicion de un jugador
+bool MundoMapa::es_zona_reservada_cama(const Hitbox& zona) const {
+    for (const SpawnCama& spawn: mapa.get_spawns_camas()) {
+        if (spawn.zona.colisiona_con(zona)) {
+            return true;
+        }
+        const Posicion despertar = punto_aparicion_cama(spawn.zona);
+        const Hitbox zona_despertar(despertar, ANCHO_HITBOX_JUGADOR, ALTO_HITBOX_JUGADOR);
+        if (zona_despertar.colisiona_con(zona)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+uint32_t MundoMapa::crear_cama_en(const Hitbox& zona, const std::string& duenio,
+                                  const Posicion& aparicion) {
+    auto cama = fabrica.crear_cama(zona, duenio, aparicion);
+    const uint32_t id_cama = cama->get_id();
+    agregar_interactuable(std::move(cama));
+    return id_cama;
+}
+
 bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
                                  const Hitbox& zona) const {
     if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
@@ -363,7 +402,8 @@ bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile
     if (cuadro) {
         return pared;
     }
-    return !tile.colision && !pared && !tile.plantable && !hay_objetos_en_lugar(zona);
+    return !tile.colision && !pared && !tile.plantable && !hay_objetos_en_lugar(zona) &!es_zona_reservada_cama(zona);
+    
 }
 
 Hitbox MundoMapa::zona_de_tile(uint16_t x_tile, uint16_t y_tile) const {
@@ -441,14 +481,19 @@ bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObje
     if (!jugador.retirar_objeto(casillero, 1)) {
         return false;
     }
-    const uint32_t id = id_decoracion++;
-    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    const uint32_t id = agregar_decoracion(tipo, zona);
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     const Posicion& posicion = zona.get_posicion();
     resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(),
                                                    EstadoObjeto::ETAPA_0});
     return true;
+}
+
+uint32_t MundoMapa::agregar_decoracion(TipoObjeto tipo, const Hitbox& zona) {
+    const uint32_t id = id_decoracion++;
+    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    return id;
 }
 
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
@@ -587,6 +632,18 @@ void MundoMapa::cargar_cofre(const DataCofre& data) {
     agregar_interactuable(fabrica.crear_cofre_guardado(data));
 }
 
+void MundoMapa::cargar_cama(const DataCama& data) {
+    const Hitbox zona(Posicion(data.x, data.y), data.ancho, data.alto);
+    crear_cama_en(zona, data.duenio, Posicion(data.despertar_x, data.despertar_y));
+}
+
+
+void MundoMapa::cargar_decoracion(const DataDecoracion& data) {
+    const Hitbox zona(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE);
+    agregar_decoracion(data.tipo, zona);
+}
+
+
 void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
                             ResultadoAccionCliente& resultado) const {
     resultado.a_jugador(id_jugador,
@@ -601,6 +658,33 @@ void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& p
     const uint32_t id = agregar_item_suelo(tipo, cantidad, pos);
     resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(),
                                                    estado_de_item(tipo)});
+}
+
+Posicion MundoMapa::asignar_cama_a(const std::string& duenio,ResultadoAccionCliente& resultado) {
+    Posicion aparicion(0,0);
+
+    // El jugador ya tenia una cama (retomó una partida guardada)
+    for (const auto& [id, interactuable]: interactuables) {
+        if (interactuable->obtener_punto_aparicion_de(duenio, aparicion)) {
+            return aparicion;
+        }
+    }
+
+    // Si no tiene busca la primera cama disponible
+    for (const SpawnCama& spawn: mapa.get_spawns_camas()) {
+        if (interactuable_en(spawn.zona) != nullptr) {
+            continue;
+        }
+        aparicion = punto_aparicion_cama(spawn.zona);
+        const uint32_t id_cama = crear_cama_en(spawn.zona, duenio, aparicion);
+        const Posicion pos_cama = spawn.zona.get_posicion();
+
+        resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id_cama, TipoObjeto::CAMA,
+                                                       pos_cama.get_x(), pos_cama.get_y(),
+                                                       EstadoObjeto::ETAPA_0});
+        return aparicion;
+    }
+    return mapa.get_aparicion(0);
 }
 
 std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
@@ -644,6 +728,11 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
     }
     return objetos;
 }
+
+const std::unordered_map<uint32_t, ItemDecoracion>& MundoMapa::get_decoraciones() const {
+    return decoraciones;
+}
+
 
 std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
     return combate.get_avances_pelea();

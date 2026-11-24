@@ -101,7 +101,20 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::stri
     const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
 
     ResultadoAccionCliente resultado;
+    jugador.establecer_posicion_cama(gestor_mundos.asignar_cama_a_jugador(jugador.get_nombre(), resultado));
     resultado.a_jugador(id_jugador, JugadorCreadoMensaje{id_jugador, mundo->get_mapa().get_dto(),  jugador.get_inventario_dto()});
+
+    //Le envia los datos de todos los jugadores al jugador recien llegado
+    for (const auto& [id, otro]: jugadores) {
+        resultado.a_jugador(id_jugador, InfoJugadorMensaje{id, otro.get_nombre()});
+    }
+
+    // Les avisa a todos los demas jugadores que entró el nuevo jugador
+    for (const auto& [id, otro]: jugadores) {
+        if (id != id_jugador) {
+            resultado.a_jugador(id, InfoJugadorMensaje{id_jugador, jugador.get_nombre()});
+        }
+    }
 
     for (const ObjetoAgregadoMensaje& objeto: mundo->get_objetos_agregados()) {
         resultado.a_jugador(id_jugador, objeto);
@@ -559,7 +572,7 @@ void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultad
     if (mundo == nullptr) {
         return;
     }
-    const Posicion spawn = elegir_spawn(*mundo);
+    const Posicion& spawn = jugador.get_posicion_cama();
     if (jugador.get_mapa() == NOMBRE_MAPA_DESPERTAR) {
         jugador.mover_a(spawn);
         return;
@@ -567,6 +580,7 @@ void Juego::despertar_jugador(Jugador& jugador, ResultadoAccionCliente& resultad
     jugador.cambiar_mapa(NOMBRE_MAPA_DESPERTAR, spawn);
     mundo->presentar_a(jugador.get_id(), spawn, resultado);
 }
+
 
 // Solo se duerme de dia, con vida y dentro de la cabaña (el server no confia en el cliente)
 ResultadoAccionCliente Juego::dormir(uint32_t id_jugador) {

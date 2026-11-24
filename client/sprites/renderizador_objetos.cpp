@@ -13,7 +13,8 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
         lanzallamas_horizontal(cargar_frames("flamethrower/flamethrower_2_")),
         cultivos(renderizador, RUTA_CULTIVOS),
-        mueble_set(renderizador, RUTA_MUEBLE_SET) {
+        mueble_set(renderizador, RUTA_MUEBLE_SET),
+        cama(renderizador, RUTA_CAMA) {
             cargar_npcs();
         }
 
@@ -39,10 +40,12 @@ bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
         tipo == TipoObjeto::TRAMPA_PINCHES ||
         tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
         tipo == TipoObjeto::MUEBLE_SET ||
+        tipo == TipoObjeto::CAMA ||
         es_npc(tipo) ||
         es_roca(tipo) ||
         es_decoracion(tipo);
 }
+
 
 bool RenderizadorObjetos::es_cultivo(TipoObjeto tipo) const {
     return tipo == TipoObjeto::FRUTILLA ||
@@ -274,6 +277,15 @@ void RenderizadorObjetos::dibujar_mueble_set(const ObjetoVisual& objeto, const S
     renderizador.Copy(mueble_set, SDL2pp::NullOpt, SDL2pp::Rect(x, y, ancho, alto));
 }
 
+
+void RenderizadorObjetos::dibujar_cama(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int ancho = 2 * LADO_TILE;
+    const int alto = ancho * cama.GetHeight() / cama.GetWidth();
+    const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y + (4 * LADO_TILE) - alto;
+    renderizador.Copy(cama, SDL2pp::NullOpt, SDL2pp::Rect(x, y, ancho, alto));
+}
+
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, objeto]: objetos) {
 
@@ -294,6 +306,10 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
 
         if (objeto.tipo == TipoObjeto::MUEBLE_SET) {
             dibujar_mueble_set(objeto, camara);
+            continue;
+        }
+        if (objeto.tipo == TipoObjeto::CAMA) {
+            dibujar_cama(objeto, camara);
             continue;
         }
 

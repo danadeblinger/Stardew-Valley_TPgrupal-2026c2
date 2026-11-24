@@ -90,6 +90,14 @@ std::vector<DataMapa> GestorMundos::obtener_datos_mapas() const {
     return datos;
 }
 
+Posicion GestorMundos::asignar_cama_a_jugador(const std::string& nombre_duenio,  ResultadoAccionCliente& resultado) {
+    MundoMapa* mundo = get_mundo(NOMBRE_MAPA_DESPERTAR);
+    if (mundo == nullptr) {
+        throw std::runtime_error("No existe el mapa de la cabaña");
+    }
+    return mundo->asignar_cama_a(nombre_duenio, resultado);
+}
+
 std::vector<AvancePelea> GestorMundos::recoger_avances_pelea() {
     std::vector<AvancePelea> todos;
     for (auto& [nombre, mundo]: mapas_activos) {
