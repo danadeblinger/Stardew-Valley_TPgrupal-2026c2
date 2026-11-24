@@ -47,6 +47,7 @@ struct JugadorDTO {
     uint16_t vida_maxima;
     uint16_t energia_maxima;
     bool esta_inconsciente;
+    bool esta_grave;
 };
 
 struct EnemigoDTO {

@@ -12,7 +12,8 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
         pinches(cargar_frames("peaks/peaks_")),
         lanzallamas(cargar_frames("flamethrower/flamethrower_1_")),
         lanzallamas_horizontal(cargar_frames("flamethrower/flamethrower_2_")),
-        cultivos(renderizador, RUTA_CULTIVOS) {
+        cultivos(renderizador, RUTA_CULTIVOS),
+        mueble_set(renderizador, RUTA_MUEBLE_SET) {
             cargar_npcs();
         }
 
@@ -37,6 +38,7 @@ bool RenderizadorObjetos::es_objeto_fijo(TipoObjeto tipo) const {
     return tipo == TipoObjeto::COFRE_MAZMORRA || 
         tipo == TipoObjeto::TRAMPA_PINCHES ||
         tipo == TipoObjeto::TRAMPA_LANZALLAMAS || 
+        tipo == TipoObjeto::MUEBLE_SET ||
         es_npc(tipo) ||
         es_roca(tipo) ||
         es_decoracion(tipo);
@@ -263,6 +265,15 @@ void RenderizadorObjetos::dibujar_roca(const ObjetoVisual& objeto, const SDL2pp:
     minerales.dibujar_roca(mineral_de_roca(objeto.tipo), etapa, SDL2pp::Rect(x, y, LADO_TILE, LADO_TILE));
 }
 
+// El mueble va con el tamaño de su imagen, centrado en el tile
+void RenderizadorObjetos::dibujar_mueble_set(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    const int ancho = LADO_TILE;
+    const int alto = LADO_TILE * mueble_set.GetHeight() / mueble_set.GetWidth();
+    const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x + (LADO_TILE - ancho) / 2;
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y + LADO_TILE - alto;
+    renderizador.Copy(mueble_set, SDL2pp::NullOpt, SDL2pp::Rect(x, y, ancho, alto));
+}
+
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, objeto]: objetos) {
 
@@ -281,6 +292,11 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             continue;
         }
 
+        if (objeto.tipo == TipoObjeto::MUEBLE_SET) {
+            dibujar_mueble_set(objeto, camara);
+            continue;
+        }
+
         const SDL2pp::Rect destino(
             static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
             static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
@@ -288,7 +304,9 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             LADO_TILE);
         
         if (es_decoracion(objeto.tipo)) {
-            iconos.dibujar(objeto.tipo, destino);
+            const int posicion_x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
+            const int posicion_y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+            iconos.dibujar_decoracion_en_mundo(objeto.tipo, posicion_x, posicion_y);
             continue;
         }
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,

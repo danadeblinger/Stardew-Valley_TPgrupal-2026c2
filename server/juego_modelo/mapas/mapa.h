@@ -77,6 +77,8 @@ public:
 
     bool es_interior_cabana() const;
 
+    bool permite_decorar() const;
+
     std::size_t cantidad_de_apariciones() const;
     Posicion get_aparicion(std::size_t indice) const;
     bool es_persistente() const;

@@ -144,7 +144,6 @@ public:
                                bool es_plantable);
 
     bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal) const;
-    bool esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const;
     bool puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const;
     bool agregar_animal(TipoObjeto especie, uint8_t cantidad);
     bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);

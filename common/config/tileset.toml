@@ -15,7 +15,7 @@ id = 3
 imagen = "client/Assets/Tiles/suelo_1/3.png"
 colisiona = false
 plantable = false
-al_cavar = 150
+
 
 [[tile]]
 id = 4
@@ -262,7 +262,7 @@ id = 44
 imagen = "client/Assets/Tiles/suelo_1/44.png"
 colisiona = false
 plantable = false
-al_cavar = 144
+
 
 [[tile]]
 id = 45
@@ -299,7 +299,7 @@ id = 50
 imagen = "client/Assets/Tiles/suelo_1/50.png"
 colisiona = false
 plantable = false
-al_cavar = 146
+
 
 [[tile]]
 id = 51
@@ -378,7 +378,7 @@ id = 63
 imagen = "client/Assets/Tiles/suelo_1/63.png"
 colisiona = false
 plantable = false
-al_cavar = 143
+
 
 [[tile]]
 id = 64
@@ -433,7 +433,7 @@ id = 72
 imagen = "client/Assets/Tiles/suelo_1/72.png"
 colisiona = false
 plantable = false
-al_cavar = 148
+
 
 [[tile]]
 id = 73
@@ -446,7 +446,7 @@ id = 74
 imagen = "client/Assets/Tiles/suelo_1/74.png"
 colisiona = false
 plantable = false
-al_cavar = 149
+
 
 [[tile]]
 id = 75
@@ -465,7 +465,7 @@ id = 77
 imagen = "client/Assets/Tiles/suelo_1/77.png"
 colisiona = false
 plantable = false
-al_cavar= 147
+
 
 [[tile]]
 id = 78
@@ -568,7 +568,7 @@ id = 94
 imagen = "client/Assets/Tiles/suelo_1/94.png"
 colisiona = false
 plantable = false
-al_cavar = 145
+
 
 [[tile]]
 id = 95

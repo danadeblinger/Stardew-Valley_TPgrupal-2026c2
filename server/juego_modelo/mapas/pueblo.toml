@@ -287,20 +287,20 @@ y = 29
 # Comerciantes
 [[npc]]
 tipo = "marnie"
-x = 20
-y = 11
+x = 6
+y = 37
 
 [[npc]]
 tipo = "clint"
-x = 22
-y = 11
+x = 51
+y = 38
 
 [[npc]]
 tipo = "pierre"
-x = 24
-y = 11
+x = 68
+y = 38
 
 [[npc]]
 tipo = "robin"
-x = 26
-y = 11
+x = 62
+y = 15

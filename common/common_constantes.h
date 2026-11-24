@@ -138,8 +138,8 @@ enum class ObjetivoCheat : uint8_t {
 
 // Ventana
 constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
-constexpr int ANCHO_VENTANA = 768;
-constexpr int ALTO_VENTANA = 512;
+constexpr int ANCHO_VENTANA = 800;
+constexpr int ALTO_VENTANA = 600;
 
 // Transparecia y colores (R, G, B)
 constexpr std::uint8_t ALPHA_FONDO_CHAT = 185;
@@ -188,7 +188,7 @@ constexpr const char* RUTA_LECHE = "client/Assets/Farm/Animals/milk.png";
 constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
-
+constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
 
 // Mundo
 constexpr int TAMANIO_TILE = 16;
@@ -405,23 +405,6 @@ constexpr int DIVISOR_RECUPERACION_INCONSCIENTE = 2;
 constexpr float SEGUNDOS_POR_ENERGIA_DEFENSA = 1.0F;
 constexpr std::uint16_t COSTO_ENERGIA_DEFENSA = 1;
 constexpr float DISTANCIA_INICIAL_OBJETIVO = 100000.0F;
-
-// Pantalla de titulo (Qt)
-constexpr const char* RUTA_PANTALLA_TITULO = "client/Assets/PantallaLobby/";
-constexpr const char* ARCHIVO_FONDO_TITULO = "fondo_pantalla_principal.png";
-constexpr const char* ARCHIVO_LOGO_TITULO = "Logo.png";
-constexpr const char* BOTON_NUEVA_PARTIDA = "btn_nueva_partida";
-constexpr const char* BOTON_CARGAR_PARTIDA = "btn_cargar_partida";
-constexpr const char* BOTON_UNIRSE_CODIGO = "btn_unirse_codigo";
-constexpr const char* BOTON_SALIR = "btn_salir";
-constexpr const char* SUFIJO_BOTON_NORMAL = ".png";
-constexpr const char* SUFIJO_BOTON_HOVER = "_hover.png";
-constexpr const char* SUFIJO_BOTON_PRESS = "_press.png";
-constexpr int TITULO_ANCHO_VENTANA = 800;
-constexpr int TITULO_ALTO_VENTANA = 600;
-constexpr int TITULO_MARGEN = 40;
-constexpr int TITULO_SEPARACION_HORIZONTAL = 60;
-constexpr int TITULO_SEPARACION_VERTICAL = 40;
 
 // Partida de prueba (hasta tener las pantallas de crear y unirse)
 constexpr const char* NOMBRE_PARTIDA_PRUEBA = "prueba";
@@ -679,6 +662,7 @@ constexpr std::uint32_t PORCENTAJE_PRECIO_NORMAL = 100;
 constexpr std::uint32_t PORCENTAJE_DESCUENTO_MERCADO = 50;
 constexpr std::uint32_t PORCENTAJE_VENTA_DOBLE = 200;
 constexpr std::uint32_t PORCENTAJE_MEJORA_PELEA = 25;
+constexpr float ESCALA_MUEBLE_SET = 0.5F;
 
 // Requisitos de cada set
 constexpr std::uint32_t SET_CULTIVO_REQUERIDO = 3;
@@ -821,5 +805,57 @@ constexpr const char* RUTA_DECO_CUADRO_3 = "client/Assets/Decoraciones_catalogo/
 constexpr const char* RUTA_DECO_ESTATUA_GATO = "client/Assets/Decoraciones_catalogo/sprite_514_31.png";
 constexpr const char* RUTA_DECO_CUADRO_CALAMAR = "client/Assets/Decoraciones_catalogo/sprite_564_145.png";
 constexpr const char* RUTA_DECO_ESTATUA = "client/Assets/Decoraciones_catalogo/statue.png";
+
+// Ventana y renderer
+constexpr int INDICE_DRIVER_POR_DEFECTO = -1;
+constexpr const char* MSG_RENDER_POR_SOFTWARE = "No se pudo crear el renderer acelerado, se usa el de software: ";
+
+// Lobby
+constexpr std::uint8_t MAX_JUGADORES_PARTIDA_NUEVA = 4;
+
+// Colocar objetos (decoraciones y cofres)
+constexpr const char* MSG_DECORAR_NO_PERMITIDO = "Solo podés decorar tu granja y el interior de tu cabaña.";
+constexpr const char* MSG_COFRE_SOLO_GRANJA = "Los cofres solo se pueden colocar en tu granja.";
+constexpr const char* MSG_COLOCAR_INVALIDO = "No podés colocar eso en ese lugar.";
+constexpr const char* MSG_COLOCAR_LEJOS = "Estás demasiado lejos para colocar eso.";
+
+// Corrales de la granja (en tiles)
+constexpr std::uint16_t CORRAL_GALLINAS_X_MIN = 3;
+constexpr std::uint16_t CORRAL_GALLINAS_X_MAX = 14;
+constexpr std::uint16_t CORRAL_VACAS_X_MIN = 17;
+constexpr std::uint16_t CORRAL_VACAS_X_MAX = 34;
+constexpr std::uint16_t CORRAL_Y_MIN = 39;
+constexpr std::uint16_t CORRAL_Y_MAX = 43;
+
+// Filas de cada cultivo
+constexpr int FILA_CULTIVO_FRUTILLA = 0;
+constexpr int FILA_CULTIVO_CEBOLLA = 1;
+constexpr int FILA_CULTIVO_PAPA = 2;
+constexpr int FILA_CULTIVO_CALABAZA = 3;
+
+// Animales (cliente)
+constexpr const char* RUTA_VACA = "client/Assets/Farm/Animals/Female Cow Brown.png";
+constexpr const char* RUTA_GALLINA = "client/Assets/Farm/Animals/Chicken Blonde Green.png";
+constexpr float DURACION_FRAME_ANIMAL = 0.15F;
+constexpr int FRAMES_ANIMAL = 4;
+constexpr int LADO_SPRITE_VACA = 32;
+constexpr int LADO_SPRITE_GALLINA = 16;
+constexpr int FILA_ANIMAL_LATERAL = 0;
+constexpr int FILA_VACA_ABAJO = 1;
+constexpr int FILA_VACA_ARRIBA = 2;
+constexpr int FILA_GALLINA_VERTICAL = 1;
+
+// Cofre
+constexpr const char* RUTA_ICONO_COFRE = "client/Assets/Caverns/items and trap_animation/chest/chest_1.png";
+constexpr const char* COFRE_TEXTO_TITULO = "Cofre";
+constexpr const char* COFRE_TEXTO_AYUDA = "Click: retirar | Click en tu barra: guardar | Esc: cerrar";
+constexpr int COFRE_COLUMNAS = 6;
+constexpr int COFRE_FILAS = INVENTARIO_COFRE_CAPACIDAD / COFRE_COLUMNAS;
+constexpr int COFRE_RELLENO = 12;
+constexpr int COFRE_ALTO_ENCABEZADO = 28;
+constexpr int COFRE_ALTO_PIE = 24;
+constexpr int COFRE_TAMANIO_FUENTE = 16;
+constexpr int COFRE_MARGEN_SUPERIOR = 40;
+constexpr std::uint8_t ALPHA_FONDO_COFRE = 220;
 
 #endif

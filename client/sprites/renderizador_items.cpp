@@ -1,9 +1,10 @@
 #include "renderizador_items.h"
+#include "common/common_constantes.h"
 
 #include <string>
 
 RenderizadorItems::RenderizadorItems(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
-        renderizador(renderizador), minerales(minerales), tiempo(0) {
+        renderizador(renderizador), minerales(minerales), huevo(renderizador,RUTA_HUEVOS), tiempo(0) {
     for (int i = 1; i <= FRAMES_MONEDA; ++i) {
         frames_moneda.emplace_back(
                 renderizador, std::string(RUTA_ITEMS) + "coin/coin_" + std::to_string(i) + ".png");
@@ -38,10 +39,8 @@ void RenderizadorItems::dibujar(const SDL2pp::Point& camara) {
             minerales.dibujar(item.tipo, SDL2pp::Rect(x + margen_mineral, y + margen_mineral,
                 LADO_MINERAL_SUELO_PANTALLA,
                 LADO_MINERAL_SUELO_PANTALLA));
-        } else {
-            // todavia no hay sprite de huevos
-            renderizador.SetDrawColor(SDL2pp::Color(COLOR_HUEVO, ALPHA_OPACO));
-            renderizador.FillRect(destino);
+        } else if (item.tipo == TipoObjeto::HUEVO) {
+            renderizador.Copy(huevo, SDL2pp::NullOpt, destino);
         }
     }
 }

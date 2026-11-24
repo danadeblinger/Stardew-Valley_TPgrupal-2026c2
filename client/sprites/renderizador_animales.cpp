@@ -52,80 +52,79 @@ void RenderizadorAnimales::avanzar(float segundos) {
     }
 }
 
+void RenderizadorAnimales::dibujar_vaca(const AnimalVisual& animal, int frame, int x, int y) {
+    int fila = 0;
+    bool espejar = false;
+
+    switch (animal.direccion) {
+        case Direccion::ARRIBA:
+            fila = 2;
+            break;
+
+        case Direccion::ABAJO:
+            fila = 1;
+            break;
+
+        case Direccion::IZQUIERDA:
+            fila = 0;
+            break;
+
+        case Direccion::DERECHA:
+            fila = 0;
+            espejar = true;
+            break;
+    }
+
+    const SDL2pp::Rect origen(frame * 32, fila * 32, 32, 32);
+    const SDL2pp::Rect destino(x, y, 64, 64);
+
+    renderizador.Copy(
+        vaca, origen, destino, 0.0, SDL2pp::NullOpt,
+        espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
+    );
+}
+
+void RenderizadorAnimales::dibujar_gallina(const AnimalVisual& animal, int frame, int x, int y) {
+    int fila = 0;
+    bool espejar = false;
+
+    switch (animal.direccion) {
+        case Direccion::ARRIBA:
+            fila = 1;
+            break;
+
+        case Direccion::ABAJO:
+            fila = 1;
+            break;
+
+        case Direccion::IZQUIERDA:
+            fila = 0;
+            break;
+
+        case Direccion::DERECHA:
+            fila = 0;
+            espejar = true;
+            break;
+    }
+
+    const SDL2pp::Rect origen(frame * 16, fila * 16, 16, 16);
+    const SDL2pp::Rect destino(x, y, 32, 32);
+
+    renderizador.Copy( gallina, origen, destino, 0.0, SDL2pp::NullOpt,
+        espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
+    );
+}
+
 void RenderizadorAnimales::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, animal]: animales) {
         const int x = static_cast<int>(animal.x * ESCALA_MUNDO) - camara.x;
         const int y = static_cast<int>(animal.y * ESCALA_MUNDO) - camara.y;
-
         const int frame = animal.moviendose ? obtener_frame(animal.tiempo_animacion) : 0;
 
         if (animal.tipo == TipoObjeto::VACA) {
-            int fila = 0;
-            bool espejar = false;
-
-            switch (animal.direccion) {
-                case Direccion::ARRIBA:
-                    fila = 2;
-                    break;
-
-                case Direccion::ABAJO:
-                    fila = 1;
-                    break;
-
-                case Direccion::IZQUIERDA:
-                    fila = 0;
-                    break;
-
-                case Direccion::DERECHA:
-                    fila = 0;
-                    espejar = true;
-                    break;
-            }
-
-            const SDL2pp::Rect origen(
-                frame * 32, fila * 32, 32, 32
-            );
-
-            const SDL2pp::Rect destino(x, y, 64, 64);
-
-            renderizador.Copy(
-                vaca, origen, destino, 0.0, SDL2pp::NullOpt,
-                espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
-            );
-
+            dibujar_vaca(animal, frame, x, y);
         } else if (animal.tipo == TipoObjeto::GALLINA) {
-            int fila = 0;
-            bool espejar = false;
-
-            switch (animal.direccion) {
-                case Direccion::ARRIBA:
-                    fila = 1;
-                    break;
-
-                case Direccion::ABAJO:
-                    fila = 1;
-                    break;
-
-                case Direccion::IZQUIERDA:
-                    fila = 0;
-                    break;
-
-                case Direccion::DERECHA:
-                    fila = 0;
-                    espejar = true;
-                    break;
-            }
-
-            const SDL2pp::Rect origen(
-                frame * 16, fila * 16, 16, 16
-            );
-
-            const SDL2pp::Rect destino(x, y, 32, 32);
-
-            renderizador.Copy(
-                gallina, origen, destino, 0.0, SDL2pp::NullOpt,
-                espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
-            );
+            dibujar_gallina(animal, frame, x, y);
         }
     }
 }

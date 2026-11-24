@@ -17,6 +17,7 @@
 #include "common/common_queue.h"
 #include "servicio_lobby.h"
 
+#include "emisor.h"
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
@@ -40,7 +41,10 @@ private:
     std::unique_ptr<Pantalla> pantallaActual;
 
     std::unique_ptr<Queue<MensajeServidor>> mensajes_recibidos;
+    std::unique_ptr<Queue<AccionCliente>> acciones_a_enviar;
+
     std::unique_ptr<Receptor> receptor;
+    std::unique_ptr<Emisor> emisor; 
 
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;

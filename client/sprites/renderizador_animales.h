@@ -26,6 +26,9 @@ private:
 
     std::map<std::uint32_t, AnimalVisual> animales;
 
+    void dibujar_vaca(const AnimalVisual& animal, int frame, int x, int y);
+    void dibujar_gallina(const AnimalVisual& animal, int frame, int x, int y);
+
 public:
     explicit RenderizadorAnimales(SDL2pp::Renderer& renderizador);
 
