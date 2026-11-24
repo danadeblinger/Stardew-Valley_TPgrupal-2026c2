@@ -296,6 +296,10 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, co
 Mapa LectorMapa::leer(const std::string& ruta) const {
     const toml::table config = parser.parsear_archivo(ruta);
     const toml::table* tabla_mapa = config["mapa"].as_table();
+    if (tabla_mapa == nullptr) {
+        throw std::runtime_error("El archivo " + ruta + " no tiene la seccion [mapa]");
+    }
+
     const std::string nombre = parser.leer_string(*tabla_mapa, "nombre", "");
     uint16_t ancho = parser.leer_uint16(*tabla_mapa, "ancho", 0);
     uint16_t alto = parser.leer_uint16(*tabla_mapa, "alto", 0);

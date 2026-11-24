@@ -502,10 +502,6 @@ bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_ani
     return granja.animal_puede_ocupar(hitbox_animal, id_animal_actual);
 }
 
-bool MundoMapa::esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const {
-    return granja.esta_en_sector_animal(hitbox, especie);
-}
-
 bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
     return granja.puede_agregar_animales(especie, cantidad);
 }
