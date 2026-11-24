@@ -1,4 +1,5 @@
 #include "iconos_objetos.h"
+#include <algorithm>
 
 IconosObjetos::IconosObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
     renderizador(renderizador),
@@ -21,6 +22,76 @@ IconosObjetos::IconosObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& mine
     deco_estatua_gato(renderizador, RUTA_DECO_ESTATUA_GATO),
     deco_cuadro_calamar(renderizador, RUTA_DECO_CUADRO_CALAMAR),
     deco_estatua(renderizador, RUTA_DECO_ESTATUA) {}
+
+
+SDL2pp::Texture& IconosObjetos::obtener_textura_decoracion(TipoObjeto objeto) {
+    switch (objeto) {
+        case TipoObjeto::DECO_BARRIL_ARMAS:
+            return deco_barril_armas;
+
+        case TipoObjeto::DECO_FLOR_1:
+            return deco_flor_1;
+
+        case TipoObjeto::DECO_FLOR_2:
+            return deco_flor_2;
+
+        case TipoObjeto::DECO_CUADRO_1:
+            return deco_cuadro_1;
+
+        case TipoObjeto::DECO_CUADRO_2:
+            return deco_cuadro_2;
+
+        case TipoObjeto::DECO_PINO:
+            return deco_pino;
+
+        case TipoObjeto::DECO_ESTATUA_ESQUELETO:
+            return deco_estatua_esqueleto;
+
+        case TipoObjeto::DECO_CUADRO_3:
+            return deco_cuadro_3;
+
+        case TipoObjeto::DECO_ESTATUA_GATO:
+            return deco_estatua_gato;
+
+        case TipoObjeto::DECO_CUADRO_CALAMAR:
+            return deco_cuadro_calamar;
+
+        case TipoObjeto::DECO_ESTATUA:
+            return deco_estatua;
+
+        default:
+            throw std::invalid_argument("El objeto no es una decoracion");
+    }
+}
+
+void IconosObjetos::dibujar_decoracion_en_mundo(TipoObjeto objeto, int posicion_x, int posicion_y) {
+    SDL2pp::Texture& textura = obtener_textura_decoracion(objeto);
+    const int ancho = textura.GetWidth() * ESCALA_MUNDO;
+    const int alto = textura.GetHeight() * ESCALA_MUNDO;
+    const int x = posicion_x + (LADO_TILE - ancho) / 2;
+    const int y = posicion_y + LADO_TILE - alto;
+    const SDL2pp::Rect destino(x, y, ancho, alto);
+    renderizador.Copy(textura, SDL2pp::NullOpt, destino);
+}
+
+void IconosObjetos::dibujar_textura_ajustada(SDL2pp::Texture& textura, const SDL2pp::Rect& destino) {
+    const int ancho_original = textura.GetWidth();
+    const int alto_original = textura.GetHeight();
+    const int ancho_disponible = destino.w;
+    const int alto_disponible = destino.h;
+    const float escala_ancho = static_cast<float>(ancho_disponible) / ancho_original;
+    const float escala_alto = static_cast<float>(alto_disponible) / alto_original;
+    const float escala = std::min(escala_ancho, escala_alto);
+    const int nuevo_ancho = static_cast<int>(ancho_original * escala);
+    const int nuevo_alto = static_cast<int>(alto_original * escala);
+
+    const int posicion_x = destino.x + (ancho_disponible - nuevo_ancho) / 2;
+    const int posicion_y = destino.y + (alto_disponible - nuevo_alto) / 2;
+
+    SDL2pp::Rect destino_ajustado(posicion_x, posicion_y, nuevo_ancho, nuevo_alto);
+    renderizador.Copy(textura, SDL2pp::NullOpt, destino_ajustado);
+}
+
 
 void IconosObjetos::dibujar_semilla(int fila_y, const SDL2pp::Rect& destino) {
     renderizador.Copy(cultivos, SDL2pp::Rect(ICONO_SEMILLA_X, fila_y, ICONO_LADO, ICONO_LADO), destino);
@@ -88,37 +159,37 @@ void IconosObjetos::dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino) {
                     destino.h - 2 * MARGEN_ICONO_MINERAL));
             break;
         case TipoObjeto::DECO_BARRIL_ARMAS:
-            renderizador.Copy(deco_barril_armas, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_barril_armas, destino);
             break;
         case TipoObjeto::DECO_FLOR_1:
-            renderizador.Copy(deco_flor_1, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_flor_1, destino);
             break;
         case TipoObjeto::DECO_FLOR_2:
-            renderizador.Copy(deco_flor_2, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_flor_2, destino);
             break;
         case TipoObjeto::DECO_CUADRO_1:
-            renderizador.Copy(deco_cuadro_1, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_cuadro_1, destino);
             break;
         case TipoObjeto::DECO_CUADRO_2:
-            renderizador.Copy(deco_cuadro_2, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_cuadro_2, destino);
             break;
         case TipoObjeto::DECO_PINO:
-            renderizador.Copy(deco_pino, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_pino, destino);
             break;
         case TipoObjeto::DECO_ESTATUA_ESQUELETO:
-            renderizador.Copy(deco_estatua_esqueleto, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_estatua_esqueleto, destino);
             break;
         case TipoObjeto::DECO_CUADRO_3:
-            renderizador.Copy(deco_cuadro_3, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_cuadro_3, destino);
             break;
         case TipoObjeto::DECO_ESTATUA_GATO:
-            renderizador.Copy(deco_estatua_gato, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_estatua_gato, destino);
             break;
         case TipoObjeto::DECO_CUADRO_CALAMAR:
-            renderizador.Copy(deco_cuadro_calamar, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_cuadro_calamar, destino);
             break;
         case TipoObjeto::DECO_ESTATUA:
-            renderizador.Copy(deco_estatua, SDL2pp::NullOpt, destino);
+            dibujar_textura_ajustada(deco_estatua, destino);
             break;
         default:
             break;

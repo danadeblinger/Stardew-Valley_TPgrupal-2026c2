@@ -304,7 +304,9 @@ void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
             LADO_TILE);
         
         if (es_decoracion(objeto.tipo)) {
-            iconos.dibujar(objeto.tipo, destino);
+            const int posicion_x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
+            const int posicion_y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+            iconos.dibujar_decoracion_en_mundo(objeto.tipo, posicion_x, posicion_y);
             continue;
         }
         renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,

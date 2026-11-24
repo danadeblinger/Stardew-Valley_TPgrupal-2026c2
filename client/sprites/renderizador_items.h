@@ -24,6 +24,7 @@ private:
     SDL2pp::Renderer& renderizador;
     HojaMinerales& minerales;
     std::vector<SDL2pp::Texture> frames_moneda;
+    SDL2pp::Texture huevo;
     std::map<std::uint32_t, ItemVisual> items;
     
     float tiempo;

@@ -136,16 +136,34 @@ std::string RegistroObjetos::normalizar(const std::string& texto) const {
     return resultado;
 }
 
+std::string RegistroObjetos::pasar_a_singular(const std::string& nombre) const {
+    std::string resultado;
+    for (char caracter : nombre) {
+        if (caracter == '_') {
+            if (!resultado.empty() && resultado.back() == 's') {
+                resultado.pop_back();
+            }
+        }
+        resultado += caracter;
+    }
+    if (!resultado.empty() && resultado.back() == 's') {
+        resultado.pop_back();
+    }
+    return resultado;
+}
+
+
 // busca un objeto por su nombre y devuelve su identificador (tmb tiene en cuenta los plurales)
 std::optional<TipoObjeto> RegistroObjetos::buscar_por_nombre(const std::string& nombre) const {
-    const std::string buscado = normalizar(nombre);
+    const std::string buscado = pasar_a_singular(normalizar(nombre));
     for (const auto& [id, info]: items) {
-        const std::string candidato = normalizar(info.nombre);
-        if (candidato == buscado || candidato + "s" == buscado) {
+        const std::string candidato = pasar_a_singular(normalizar(info.nombre));
+        if (buscado == candidato) {
             return id;
         }
     }
     return std::nullopt;
 }
+
 
 RegistroObjetos::~RegistroObjetos() {}

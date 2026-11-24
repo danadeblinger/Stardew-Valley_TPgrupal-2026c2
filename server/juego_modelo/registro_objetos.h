@@ -47,6 +47,7 @@ private:
     std::unique_ptr<Herramienta> crear_herramienta(TipoObjeto id) const;
 
     std::string normalizar(const std::string& texto) const;
+    std::string pasar_a_singular(const std::string& nombre) const;
 
 public:
     RegistroObjetos();

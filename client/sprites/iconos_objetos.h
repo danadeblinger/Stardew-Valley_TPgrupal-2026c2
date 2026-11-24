@@ -30,6 +30,8 @@ private:
     SDL2pp::Texture deco_cuadro_calamar;
     SDL2pp::Texture deco_estatua;
 
+    SDL2pp::Texture& obtener_textura_decoracion(TipoObjeto objeto);
+
     void dibujar_semilla(int fila_y, const SDL2pp::Rect& destino);
 
 public:
@@ -41,6 +43,10 @@ public:
     void dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino);
 
     void dibujar_cosecha(int fila_y, const SDL2pp::Rect& destino);
+
+    void dibujar_textura_ajustada(SDL2pp::Texture& textura, const SDL2pp::Rect& destino);
+
+    void dibujar_decoracion_en_mundo(TipoObjeto objeto, int posicion_x, int posicion_y);
 };
 
 #endif

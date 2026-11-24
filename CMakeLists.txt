@@ -41,6 +41,7 @@ add_library(taller_common STATIC)
 target_link_libraries(taller_common
     PUBLIC
     tomlplusplus::tomlplusplus
+    stdc++fs
 )
 
 # add the source files that make the lib

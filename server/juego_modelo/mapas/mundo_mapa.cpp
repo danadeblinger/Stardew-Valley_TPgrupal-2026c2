@@ -415,9 +415,13 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
 bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo,
                                    uint16_t tile_x, uint16_t tile_y,
                                    ResultadoAccionCliente& resultado) {
-    if (!mapa.es_granja() && !mapa.es_interior_cabana()) {
+    if (!mapa.es_interior_cabana() && !mapa.es_granja()) {
         return false;
     }
+    
+    if (es_cuadro(tipo) && !mapa.es_interior_cabana()) {
+        return false;
+    }   
     const Hitbox zona = zona_de_tile(tile_x, tile_y);
 
     if (!ubicacion_valida(tipo, tile_x, tile_y, zona)) {
