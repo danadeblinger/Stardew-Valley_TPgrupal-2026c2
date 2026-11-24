@@ -41,6 +41,7 @@ private:
     std::map<std::uint32_t, ObjetoVisual> objetos;
     SDL2pp::Texture cultivos;
     SDL2pp::Texture mueble_set;
+    SDL2pp::Texture cofre_cerrado;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);

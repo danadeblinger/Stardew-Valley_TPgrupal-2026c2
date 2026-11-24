@@ -79,6 +79,10 @@ private:
 
     void enviar_agregar_al_set(const AgregarASetMensaje& mensaje);
 
+    void enviar_depositar_en_cofre(const DepositarEnCofreMensaje& mensaje);
+
+    void enviar_retirar_de_cofre(const RetirarDeCofreMensaje& mensaje);
+
 public:
     explicit ProtocoloCliente(Socket&& socket);
 

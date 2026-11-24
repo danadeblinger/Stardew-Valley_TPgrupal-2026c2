@@ -1,11 +1,13 @@
 #include "gestor_paneles.h"
 #include "common/common_constantes.h"
 
-GestorPaneles::GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& iconos):
+GestorPaneles::GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& iconos,
+    ContadorCantidades& contador_cantidades):
     panel_fin_dia(renderizador),
     panel_regalo(renderizador, iconos),
     panel_felicitaciones(renderizador),
     panel_dormir(renderizador),
+    panel_cofre(renderizador, iconos, contador_cantidades),
     fin_de_dia(false),
     dia_actual(0) {}
 
@@ -39,16 +41,18 @@ void GestorPaneles::mostrar_regalo(const RegaloRecibidoMensaje& regalo, GestorAu
     panel_regalo.mostrar(regalo, nombre);
 }
 
-void GestorPaneles::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado, PanelChat& panel_chat, GestorAudio& audio) {
+void GestorPaneles::mostrar_resultado_regalo(const ResultadoRegaloMensaje& resultado,
+    PanelChat& panel_chat, GestorAudio& audio) {
+    
     if (resultado.aceptado) {
         audio.reproducir(EfectoSonido::REGALAR);
     }
-    
+
     const std::string texto = resultado.nombre_destinatario +
         (resultado.aceptado ? MSG_REGALO_ACEPTADO : MSG_REGALO_RECHAZADO);
-    
+
     panel_chat.agregar_mensaje(MensajeChat{TipoChat::SISTEMA, EMISOR_REGALO, texto});
-    
+
     if (const std::optional<EfectoSonido> efecto = audio.efecto_de_chat(TipoChat::SISTEMA)) {
         audio.reproducir(*efecto);
     }
@@ -64,6 +68,11 @@ void GestorPaneles::mostrar_oferta_dormir() {
     panel_dormir.mostrar();
 }
 
+void GestorPaneles::mostrar_cofre(const CofreDTO& cofre, GestorAudio& audio) {
+    panel_cofre.mostrar(cofre);
+    audio.reproducir(EfectoSonido::ABRIR_COFRE);
+}
+
 ResultadoEventosPaneles GestorPaneles::procesar_evento_previo_chat(const SDL_Event& evento) {
     if (panel_felicitaciones.esta_visible()) {
         const bool volver = panel_felicitaciones.procesar_evento(evento);
@@ -72,13 +81,28 @@ ResultadoEventosPaneles GestorPaneles::procesar_evento_previo_chat(const SDL_Eve
     return ResultadoEventosPaneles{};
 }
 
-ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(const SDL_Event& evento, GestorAudio& audio) {
+ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(
+    const SDL_Event& evento, const InventarioDTO& inventario_jugador, GestorAudio& audio) {
+    
     if (panel_dormir.esta_visible()) {
         return ResultadoEventosPaneles{true, false, panel_dormir.procesar_evento(evento)};
     }
+
+    if (panel_cofre.esta_visible()) {
+        if (evento.type == SDL_KEYUP || evento.type == SDL_MOUSEBUTTONUP) {
+            return ResultadoEventosPaneles{};
+        }
+        std::optional<AccionCliente> accion = panel_cofre.procesar_evento(evento, inventario_jugador);
+        if (!panel_cofre.esta_visible() && !accion.has_value()) {
+            accion = DetenerMovimientoMensaje{};
+        }
+        return ResultadoEventosPaneles{true, false, accion};
+    }
+
     if (const std::optional<AccionCliente> accion = panel_regalo.procesar_evento(evento)) {
         return ResultadoEventosPaneles{true, false, accion};
     }
+    
     if (fin_de_dia) {
         std::optional<AccionCliente> accion = panel_fin_dia.procesar_evento(evento);
         if (accion) {
@@ -96,5 +120,6 @@ void GestorPaneles::dibujar_fin_de_dia_sobre_overlay() {
 void GestorPaneles::dibujar_modales() {
     panel_regalo.dibujar();
     panel_dormir.dibujar();
+    panel_cofre.dibujar();
     panel_felicitaciones.dibujar();
 }

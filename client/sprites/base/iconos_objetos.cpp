@@ -20,7 +20,8 @@ IconosObjetos::IconosObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& mine
     deco_cuadro_3(renderizador, RUTA_DECO_CUADRO_3),
     deco_estatua_gato(renderizador, RUTA_DECO_ESTATUA_GATO),
     deco_cuadro_calamar(renderizador, RUTA_DECO_CUADRO_CALAMAR),
-    deco_estatua(renderizador, RUTA_DECO_ESTATUA) {}
+    deco_estatua(renderizador, RUTA_DECO_ESTATUA),
+    cofre(renderizador, RUTA_ICONO_COFRE) {}
 
 void IconosObjetos::dibujar_semilla(int fila_y, const SDL2pp::Rect& destino) {
     renderizador.Copy(cultivos, SDL2pp::Rect(ICONO_SEMILLA_X, fila_y, ICONO_LADO, ICONO_LADO), destino);
@@ -119,6 +120,9 @@ void IconosObjetos::dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino) {
             break;
         case TipoObjeto::DECO_ESTATUA:
             renderizador.Copy(deco_estatua, SDL2pp::NullOpt, destino);
+            break;
+        case TipoObjeto::COFRE:
+            renderizador.Copy(cofre, SDL2pp::NullOpt, destino);
             break;
         default:
             break;

@@ -29,6 +29,7 @@ private:
     SDL2pp::Texture deco_estatua_gato;
     SDL2pp::Texture deco_cuadro_calamar;
     SDL2pp::Texture deco_estatua;
+    SDL2pp::Texture cofre;
 
     void dibujar_semilla(int fila_y, const SDL2pp::Rect& destino);
 

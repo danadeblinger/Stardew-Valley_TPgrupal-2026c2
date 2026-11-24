@@ -104,3 +104,7 @@ DataCofre Cofre::obtener_data() const {
 void Cofre::cargar_data(const DataCofre& data) {
     inventario_cofre.cargar_desde(data.inventario);
 }
+
+TipoObjeto Cofre::get_tipo_para_cliente() const {
+    return TipoObjeto::COFRE;
+}

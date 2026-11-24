@@ -13,7 +13,7 @@ PantallaJuego::PantallaJuego():
     iconos(renderizador, hoja_minerales),
     contador_cantidades(renderizador),
     escena(renderizador, hoja_minerales, iconos),
-    paneles(renderizador, iconos),
+    paneles(renderizador, iconos, contador_cantidades),
     hud(renderizador, iconos, contador_cantidades),
     panel_chat(renderizador),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -79,8 +79,9 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (const CodigoMultiplayerMensaje* codigo = std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
         mostrar_codigo_multiplayer(*codigo);
 
-    } else if (std::get_if<CofreAbiertoMensaje>(&mensaje) != nullptr) {
-        audio.reproducir(EfectoSonido::ABRIR_COFRE);
+    } else if (const CofreAbiertoMensaje* cofre = std::get_if<CofreAbiertoMensaje>(&mensaje)) {
+        detener_jugador_local();
+        paneles.mostrar_cofre(cofre->cofre, audio);
 
     } else if (std::get_if<JuegoCompletadoMensaje>(&mensaje) != nullptr) {
         detener_jugador_local();
@@ -111,10 +112,13 @@ void PantallaJuego::procesar_eventos() {
         if (procesar_evento_de_chat(evento)) {
             continue;
         }
-        const ResultadoEventosPaneles posterior =
-                paneles.procesar_evento_posterior_chat(evento, audio);
+
+        const ResultadoEventosPaneles posterior = paneles.procesar_evento_posterior_chat(evento, inventario_local, audio);
         if (posterior.consumido) {
             if (posterior.accion) {
+                if (std::holds_alternative<DetenerMovimientoMensaje>(*posterior.accion)) {
+                    teclas.reiniciar();
+                }
                 acciones_pendientes.push_back(*posterior.accion);
             }
             continue;

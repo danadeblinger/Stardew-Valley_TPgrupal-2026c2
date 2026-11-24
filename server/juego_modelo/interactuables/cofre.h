@@ -37,6 +37,8 @@ public:
 
     DataCofre obtener_data() const;
     void cargar_data(const DataCofre& data);
+
+    TipoObjeto get_tipo_para_cliente() const override;
 };
 
 #endif

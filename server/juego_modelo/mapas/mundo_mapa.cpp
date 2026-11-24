@@ -10,6 +10,7 @@
 
 #include "generador_nivel.h"
 #include "server/juego_modelo/RNG.h"
+#include "server/juego_modelo/interactuables/cofre.h"
 
 MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
                      const ConfiguracionJuego& config, const RegistroObjetos& registro):
@@ -352,6 +353,15 @@ bool MundoMapa::hay_objetos_en_lugar(const Hitbox& zona) const {
     return false;
 }
 
+bool MundoMapa::hay_jugadores_en_lugar(const Hitbox& zona, const Jugadores& jugadores) const {
+    for (const auto& [id, jugador] : jugadores) {
+        if (jugador.get_mapa() == nombre && jugador.get_hitbox().colisiona_con(zona)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
                                  const Hitbox& zona) const {
     if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
@@ -413,9 +423,14 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
 }
 
 bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo,
-                                   uint16_t tile_x, uint16_t tile_y,
-                                   ResultadoAccionCliente& resultado) {
+    uint16_t tile_x, uint16_t tile_y, const Jugadores& jugadores, ResultadoAccionCliente& resultado) {
     if (!mapa.es_granja() && !mapa.es_interior_cabana()) {
+        return false;
+    }
+    if (tipo == TipoObjeto::COFRE && !mapa.es_granja() && !mapa.es_interior_cabana()) {
+        resultado.a_jugador(
+                jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR", "Los cofres solo se pueden colocar en la granja."});
         return false;
     }
     const Hitbox zona = zona_de_tile(tile_x, tile_y);
@@ -434,16 +449,30 @@ bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObje
                             MensajeChat{TipoChat::ERROR, "ERROR", "Ya hay un objeto en ese lugar."});
         return false;
     }
+    if (hay_jugadores_en_lugar(zona, jugadores)) {
+        resultado.a_jugador(
+                jugador.get_id(),
+                MensajeChat{TipoChat::ERROR, "ERROR", "No podés colocar un objeto encima tuyo."});
+        return false;
+    }
     if (!jugador.retirar_objeto(casillero, 1)) {
         return false;
     }
+
+    resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    const Posicion& posicion = zona.get_posicion();
+
+    if (tipo == TipoObjeto::COFRE) {
+        auto nuevo_cofre = std::make_unique<Cofre>(id_decoracion++, zona, jugador.get_nombre());
+        const uint32_t id = nuevo_cofre->get_id();
+        agregar_interactuable(std::move(nuevo_cofre));
+        resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, TipoObjeto::COFRE, posicion.get_x(), posicion.get_y(), EstadoObjeto::ETAPA_0});
+        return true;
+    }
+
     const uint32_t id = id_decoracion++;
     decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
-    resultado.a_jugador(jugador.get_id(),
-                        InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-    const Posicion& posicion = zona.get_posicion();
-    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(),
-                                                   EstadoObjeto::ETAPA_0});
+    resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(), EstadoObjeto::ETAPA_0});
     return true;
 }
 

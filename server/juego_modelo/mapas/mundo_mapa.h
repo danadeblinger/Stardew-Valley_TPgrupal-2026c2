@@ -112,6 +112,7 @@ private:
     bool ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
                           const Hitbox& zona) const;
     bool hay_objetos_en_lugar(const Hitbox& zona) const;
+    bool hay_jugadores_en_lugar(const Hitbox& zona, const Jugadores& jugadores) const;
     Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
 
 public:
@@ -127,7 +128,7 @@ public:
     bool plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla, uint16_t tile_x,
                     uint16_t tile_y, ResultadoAccionCliente& resultado);
     bool colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x,
-                            uint16_t tile_y, ResultadoAccionCliente& resultado);
+        uint16_t tile_y, const Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
     void interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                          ResultadoAccionCliente& resultado);
