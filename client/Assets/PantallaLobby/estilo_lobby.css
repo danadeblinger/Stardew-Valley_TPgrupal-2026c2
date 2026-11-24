@@ -1,0 +1,34 @@
+QWidget {
+    font-family: "DejaVu Sans";
+}
+
+QLabel { color: #3b2410; font-weight: bold; }
+
+QLabel#contenedor {
+    background-color: #ffeed8;
+    border: 3px solid #d8822c;
+    border-radius: 10px;
+}
+
+QLabel#imagen_personaje {
+    background-color: transparent;
+}
+
+QLineEdit {
+    background-color: #3b2410;
+    color: #ffb168;
+    border: 3px solid #8b5a2b;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+QPushButton {
+    background-color: #d98f3e;
+    color: white;
+    font-weight: bold;
+    border: 3px solid #d8822c;
+    border-radius: 6px;
+    padding: 6px 16px;
+}
+QPushButton:hover { background-color: #eca650; }
+QPushButton:pressed { background-color: #be7832; }

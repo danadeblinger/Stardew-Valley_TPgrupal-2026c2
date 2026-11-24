@@ -16,9 +16,9 @@ private:
         return ratio;
     }
 
-    void ajustar_alto() {
-        const int alto = this->width() * this->ratio.height() / this->ratio.width();
-        if (alto != this->height()) this->setFixedHeight(alto);
+    void ajustar_ancho() {
+        const int ancho = this->height() * this->ratio.width() / this->ratio.height();
+        if (ancho != this->width()) this->setFixedWidth(ancho);
     }
 
 public:
@@ -27,13 +27,13 @@ public:
 
     void establecer_ratio(const QSize& nuevo_ratio) {
         this->ratio = validar(nuevo_ratio);
-        this->ajustar_alto();
+        this->ajustar_ancho();
     }
 
 protected:
     void resizeEvent(QResizeEvent* evento) override {
         QLabel::resizeEvent(evento);
-        this->ajustar_alto();
+        this->ajustar_ancho();
     }
 };
 
