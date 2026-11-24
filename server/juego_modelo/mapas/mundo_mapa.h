@@ -45,8 +45,9 @@ struct CambioPortalPendiente {
 };
 
 class MundoMapa {
+     using Jugadores = std::unordered_map<uint32_t, Jugador>;
 private:
-    using Jugadores = std::unordered_map<uint32_t, Jugador>;
+   
     Mapa mapa;
     const ConfiguracionJuego& config;
     const RegistroObjetos& registro;
@@ -136,6 +137,8 @@ public:
     Interactuable* get_interactuable_por_id(uint32_t id);
     Interactuable* interactuable_en_tile(uint16_t x_tile, uint16_t y_tile);
 
+    bool enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
+                          const Jugadores& jugadores) const;
     bool es_zona_libre_de_obstaculos(const Hitbox& hitbox) const;
     void establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
                                bool es_plantable);

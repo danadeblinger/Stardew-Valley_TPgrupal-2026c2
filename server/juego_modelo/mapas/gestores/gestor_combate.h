@@ -47,7 +47,7 @@ private:
     void actualizar_proyectiles(float delta_time, Jugadores& jugadores, ResultadoAccionCliente& resultado);
     void eliminar_enemigos_muertos();
 
-    void mover_enemigo(Enemigo& enemigo, const Posicion& futura);
+    void mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores);
     Jugador* elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const;
     void atacar_jugador(Enemigo& enemigo, Jugador& objetivo, ResultadoAccionCliente& resultado);
     void disparar(const Enemigo& origen, const Jugador& objetivo, float velocidad, uint16_t danio, TipoLlama tipo);
@@ -78,6 +78,8 @@ public:
     void invocar_manada_orcos(const Hitbox& cerca_de, ResultadoAccionCliente& resultado);
 
     bool atacar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado);
+
+   bool colisiona_con_enemigos(const Hitbox& hitbox, const Enemigo* enemigo_a_comparar) const;
 
     void limpiar();
     void cargar_nivel();
