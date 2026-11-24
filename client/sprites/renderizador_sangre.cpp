@@ -26,8 +26,7 @@ SDL2pp::Texture RenderizadorSangre::crear_mancha() {
 }
 
 bool RenderizadorSangre::sangra(const JugadorDTO& jugador) const {
-    return jugador.esta_inconsciente ||
-        jugador.vida * PROPORCION_VIDA_GRAVE <= jugador.vida_maxima;
+    return jugador.esta_inconsciente || jugador.esta_grave;
 }
 
 void RenderizadorSangre::dibujar(const std::vector<JugadorDTO>& jugadores, const SDL2pp::Point& camara) {

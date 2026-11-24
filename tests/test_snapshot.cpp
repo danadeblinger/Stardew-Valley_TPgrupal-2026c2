@@ -17,6 +17,7 @@ TEST_F(ClienteYServidor, snapshot_con_jugador) {
     jugador.vida_maxima = 300;
     jugador.energia_maxima = 270;
     jugador.esta_inconsciente = true;
+    jugador.esta_grave = true;
 
     JuegoSnapshot snapshot;
     snapshot.dia_actual = 7;
@@ -45,6 +46,7 @@ TEST_F(ClienteYServidor, snapshot_con_jugador) {
     EXPECT_EQ(s.jugadores[0].vida_maxima, 300);
     EXPECT_EQ(s.jugadores[0].energia_maxima, 270);
     EXPECT_TRUE(s.jugadores[0].esta_inconsciente);
+    EXPECT_TRUE(s.jugadores[0].esta_grave);
 }
 
 TEST_F(ClienteYServidor, snapshot_con_enemigo) {
@@ -159,6 +161,7 @@ TEST_F(SktYServidor, snapshot_con_jugador) {
         0x01, 0x2C, // vida max (300)
         0x01, 0x0E, // energia max (270)
         BYTE_FALSO, // inconsciente
+        BYTE_FALSO, // grave
         0x00, 0x00, // cant de enemigos
         0x00, 0x00, // cant de proyectiles
         0x00, 0x00  // cant de animales

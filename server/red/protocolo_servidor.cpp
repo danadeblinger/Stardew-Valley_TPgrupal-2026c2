@@ -273,6 +273,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint16(jugador.vida_maxima);
         enviar_uint16(jugador.energia_maxima);
         enviar_bool(jugador.esta_inconsciente);
+        enviar_bool(jugador.esta_grave);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {

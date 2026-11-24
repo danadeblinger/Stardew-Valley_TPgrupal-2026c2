@@ -218,6 +218,7 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.vida_maxima = recibir_uint16();
         jugador.energia_maxima = recibir_uint16();
         jugador.esta_inconsciente = recibir_bool();
+        jugador.esta_grave = recibir_bool();
         jugadores.push_back(jugador);
     }
 
