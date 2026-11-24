@@ -36,12 +36,13 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
     layout_principal->setSpacing(15);
 
     //======================================================================
+
     QHBoxLayout* primer_apartado = new QHBoxLayout;
     layout_principal->addLayout(primer_apartado, 3);
     primer_apartado->setSpacing(20);
 
     QVBoxLayout* layout_nombre = new QVBoxLayout;
-    primer_apartado->addLayout(layout_nombre, 3);
+    primer_apartado->addLayout(layout_nombre, 4);
 
     QLabel* leyenda_nombre = new QLabel("Nombre: ");
     layout_nombre->addWidget(leyenda_nombre);
@@ -51,9 +52,14 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
 
     layout_nombre->addStretch();
 
-    QLabelConRatio* imagen_personaje = new QLabelConRatio(QSize(2, 3));
+    QLabelConRatio* imagen_personaje = new QLabelConRatio(QSize(1, 1));
     primer_apartado->addWidget(imagen_personaje, 1, Qt::AlignTop);
     imagen_personaje->setObjectName("imagen_personaje");
+    const QPixmap hoja = this->cargar_imagen(
+        QString(RutasPantallas::RUTA_BASE) + "Personalizacion/fondo_personaje_personalizado_dia.png");
+    imagen_personaje->setPixmap(hoja.copy(0, 0, hoja.width(), hoja.height()));
+    imagen_personaje->setScaledContents(true);
+
     //======================================================================
     QHBoxLayout* segundo_apartado = new QHBoxLayout;
     layout_principal->addLayout(segundo_apartado, 3);
@@ -118,41 +124,6 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
             }
     });
     //======================================================================
-
-    QString estilo = R"(
-        QLabel { color: #3b2410; font-weight: bold; }
-
-        QLabel#contenedor {
-            background-color: rgba(245, 222, 179, 200);
-            border: 3px solid #5a3a1a;
-            border-radius: 10px;
-        }
-
-        QLabel#imagen_personaje {
-            background-color: rgba(255, 255, 255, 80);
-            border: 2px solid #5a3a1a;
-        }
-
-        QLineEdit {
-            background-color: #fff8e7;
-            color: #3b2410;
-            border: 2px solid #8b5a2b;
-            border-radius: 4px;
-            padding: 4px;
-        }
-
-        QPushButton {
-            background-color: #c98b4a;
-            color: white;
-            font-weight: bold;
-            border: 2px solid #5a3a1a;
-            border-radius: 6px;
-            padding: 6px 16px;
-        }
-        QPushButton:hover { background-color: #d9a066; }
-        QPushButton:pressed { background-color: #a86f35; }
-    )";
-    this->ventana.setStyleSheet(estilo);
     this->ventana.show();
 }
 

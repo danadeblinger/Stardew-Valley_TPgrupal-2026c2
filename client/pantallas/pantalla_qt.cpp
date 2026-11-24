@@ -3,6 +3,8 @@
 #include <stdexcept>
 #include <utility>
 
+#include <QFile>
+#include <QIODevice>
 #include <QSize>
 #include <QIcon>
 #include <QPalette>
@@ -35,4 +37,16 @@ void PantallaQT::aplicar_fondo() {
     paleta.setBrush(QPalette::Window, fondo);
     this->ventana.setPalette(paleta);
     this->ventana.setAutoFillBackground(true);
+}
+
+void PantallaQT::aplicar_estilo() {
+    const QString ruta =
+        QString(RutasPantallas::RUTA_BASE) + RutasPantallas::RUTA_ESTILO;
+
+    QFile archivo(ruta);
+    if (!archivo.open(QIODevice::ReadOnly | QIODevice::Text))
+        throw std::runtime_error(
+            "No se pudo abrir el estilo: " + ruta.toStdString());
+
+    this->ventana.setStyleSheet(QString::fromUtf8(archivo.readAll()));
 }

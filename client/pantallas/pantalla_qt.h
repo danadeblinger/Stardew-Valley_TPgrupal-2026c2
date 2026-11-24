@@ -3,13 +3,14 @@
 
 #include <deque>
 #include <queue>
-#include <QSize>
 #include <vector>
+
 #include <QPixmap>
 #include <QPushButton>
 #include <QString>
 #include <QWidget>
 #include <QSize>
+#include <QFontDatabase>
 
 #include "client/pantalla.h"
 
@@ -18,6 +19,9 @@ namespace RutasPantallas {
     static constexpr const char* RUTA_BASE = "client/Assets/PantallaLobby/";
 
     static constexpr const char* RUTA_FONDO = "fondo_pantalla_principal.png";
+
+    static constexpr const char* RUTA_FUENTE = "client/Assets/Fuentes/fuente.ttf";
+    static constexpr const char* RUTA_ESTILO = "estilo_lobby.css";
 
     static constexpr const char* RUTA_LOGO = "Logo.png";
 
@@ -30,13 +34,6 @@ namespace RutasPantallas {
     static constexpr const char* BTN_NORMAL = ".png";
     static constexpr const char* BTN_HOVER = "_hover.png";
     static constexpr const char* BTN_PRESS = "_press.png";
-
-    static constexpr const char* RUTA_CONTENEDOR_PEQUENO = "contenedor_pequenio.png";
-    static constexpr const char* RUTA_RECUADRO_TEXTO = "recuadro_texto_pequenio.png";
-    static constexpr const char* RUTA_RECUADRO_CAMPO = "recuadro_campo_pequenio.png";
-
-    static constexpr const char* RUTA_BTN_PEQUENIO_INGRESAR = "btn_pequenio_ingresar";
-    static constexpr const char* RUTA_BTN_PEQUENIO_VOLVER = "btn_pequenio_volver";
 }
 
 enum class EstadoBoton { NORMAL, HOVER, PRESS };
@@ -64,11 +61,16 @@ protected:
     QPixmap cargar_imagen(const QString& nombre) const;
 
     void aplicar_fondo();
+    void aplicar_estilo();
 
     PantallaQT():
         imagen_fondo_original(
             QString(RutasPantallas::RUTA_BASE) + RutasPantallas::RUTA_FONDO)
-    {}
+    {
+        QFontDatabase::addApplicationFont(
+            QString(RutasPantallas::RUTA_FUENTE));
+        this->aplicar_estilo();
+    }
 };
 
 #endif
