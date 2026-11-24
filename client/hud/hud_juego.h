@@ -8,7 +8,7 @@
 #include "hud_oro.h"
 #include "hud_reloj.h"
 #include "client/paneles/panel_fin_dia.h"
-#include "client/sprites/iconos_objetos.h"
+#include "client/sprites/base/iconos_objetos.h"
 #include "common/common_dtos.h"
 
 class HudJuego {

@@ -7,7 +7,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
 
-#include "client/sprites/iconos_objetos.h"
+#include "client/sprites/base/iconos_objetos.h"
 #include "common/common_mensajes.h"
 
 // Muestra: <nombre> te ofrece un regalo, con el icono del objeto y dos botones
