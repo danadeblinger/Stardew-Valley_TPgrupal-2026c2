@@ -16,18 +16,26 @@ struct Setting {
 
 class MenuSettings {
 private:
+    SDL2pp::Renderer& renderer;
+
     SDL2pp::Point tamanio;
     SDL2pp::Point tamanio_setting;
     std::vector<Setting> settings;
+
+    SDL2pp::Texture textura_icono;
+    SDL2pp::Texture textura_menu;
+    SDL2pp::Texture textura_setting;
+
+    SDL2pp::Rect rectangulo_menu(SDL2pp::Point tamanio_ventana);
 public:
-    MenuSettings();
+    MenuSettings(SDL2pp::Renderer& renderer);
 
     void actualizar_menu(
         SDL2pp::Point tamanio_ventana, std::optional<SDL2pp::Point> clic);
 
-    void dibujar_menu(SDL2pp::Renderer& renderer);
+    void dibujar_menu();
 
-    void dibujar_icono(SDL2pp::Renderer& renderer);
+    void dibujar_icono();
 };
 
 #endif
