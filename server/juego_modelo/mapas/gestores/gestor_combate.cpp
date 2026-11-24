@@ -109,14 +109,14 @@ void GestorCombate::avisar_muerte_a_pareja(const Enemigo& caido) {
 
 // Intenta mover el enemigo y si no entra prueba solo en x y solo en y
 // Si ninguno entra, el enemigo deja de caminar
-void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura) {
+void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores) {
     const Posicion actual = enemigo.get_hitbox().get_posicion();
     const Posicion candidatas[] = {futura, Posicion(futura.get_x(), actual.get_y()),
                                    Posicion(actual.get_x(), futura.get_y())};
     for (const Posicion& candidata: candidatas) {
         Hitbox hitbox = enemigo.get_hitbox();
         hitbox.actualizar_posicion(candidata);
-        if (mundo.es_zona_libre_de_obstaculos(hitbox)) {
+        if (mundo.enemigo_puede_ocupar(hitbox, enemigo, jugadores)) {
             enemigo.mover_a(candidata);
             return;
         }
@@ -184,7 +184,7 @@ void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
             enemigo->actualizar_objetivo(false, enemigo->get_hitbox().get_posicion());
         }
 
-        mover_enemigo(*enemigo, enemigo->calcular_proxima_posicion(delta_time));
+        mover_enemigo(*enemigo, enemigo->calcular_proxima_posicion(delta_time), jugadores);
 
         if (objetivo) {
             const std::optional<DisparoLlama> disparo = enemigo->debe_disparar();
@@ -425,6 +425,23 @@ bool GestorCombate::hay_enemigo_de_tipo(TipoEnemigo tipo) const {
     return std::any_of(enemigos.begin(), enemigos.end(), [tipo](const auto& entrada) {
         return entrada.second->get_tipo() == tipo;
     });
+}
+
+bool GestorCombate::colisiona_con_enemigos(const Hitbox& hitbox,  const Enemigo* enemigo_a_comparar) const {
+    for (const auto& [id, enemigo]: enemigos) {
+        if (enemigo.get() == enemigo_a_comparar || !enemigo->esta_vivo() ||
+            enemigo->esta_esperando_revivir()) {
+            continue;
+        }
+        if (enemigo_a_comparar != nullptr &&
+            enemigo_a_comparar->get_hitbox().colisiona_con(enemigo->get_hitbox())) {
+            continue;
+        }
+        if (hitbox.colisiona_con(enemigo->get_hitbox())) {
+            return true;
+        }
+    }
+    return false;
 }
 
 std::vector<AvancePelea> GestorCombate::get_avances_pelea() {

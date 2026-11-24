@@ -184,7 +184,15 @@ bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jug
 bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
                                      const Jugadores& jugadores) const {
     return es_zona_libre_de_obstaculos(hitbox) &&
+           !combate.colisiona_con_enemigos(hitbox, nullptr) &&
            !colisiona_con_jugadores(hitbox, &jugador, jugadores);
+}
+
+bool MundoMapa::enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
+                                     const Jugadores& jugadores) const {
+    return es_zona_libre_de_obstaculos(hitbox) &&
+           !combate.colisiona_con_enemigos(hitbox, &enemigo) &&
+           !colisiona_con_jugadores(hitbox, nullptr, jugadores);
 }
 
 void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
