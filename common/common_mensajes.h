@@ -222,15 +222,6 @@ struct AccionRealizadaMensaje {
     Direccion direccion;   // hacia dónde mira (en MORIR/REVIVIR el cliente la ignora)
 };
 
-// struct InicioDiaMensaje{}; //Para que el cliente sepa que tiene que poner la pantalla en negro e
-// inicializar todo.
-
-/*
-struct EsperandoJugadoresMensaje {
-    uint8_t confirmados;
-    uint8_t total;
-};
-*/
 struct FinDiaMensaje {
     std::string motivo;
 };
