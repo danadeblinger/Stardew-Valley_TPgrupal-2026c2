@@ -17,6 +17,7 @@ enum class TipoPantalla : std::uint8_t {
     JUEGO = 0x03,
     CREAR_PARTIDA = 0x04,
     UNIRSE_A_PARTIDA = 0x05,
+    CARGAR_PARTIDA = 0x06,
 };
 
 class Pantalla {

@@ -32,3 +32,13 @@ QPushButton {
 }
 QPushButton:hover { background-color: #eca650; }
 QPushButton:pressed { background-color: #be7832; }
+
+QScrollArea#area_partidas {
+    background-color: #3b2410;
+    border: 3px solid #8b5a2b;
+    border-radius: 4px;
+}
+
+QWidget#contenido_partidas {
+    background-color: #3b2410;
+}

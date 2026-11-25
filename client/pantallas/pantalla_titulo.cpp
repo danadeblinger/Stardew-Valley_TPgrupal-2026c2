@@ -58,6 +58,10 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
             //this->siguiente = TipoPantalla::UNIRSE_PARTIDA;
             this->siguiente = TipoPantalla::UNIRSE_A_PARTIDA;
     });
+    QObject::connect(this->boton_cargar.widget, &QPushButton::clicked, &(this->ventana),
+        [this]() {
+            this->siguiente = TipoPantalla::CARGAR_PARTIDA;
+    });
     QObject::connect(this->boton_salir.widget, &QPushButton::clicked, &(this->ventana),
         [this]() {
             this->siguiente = TipoPantalla::SALIR;
