@@ -1,4 +1,4 @@
-dia_actual = 2
+dia_actual = 7
 max_jugadores = 4
 
 [[jugadores]]
@@ -6,7 +6,7 @@ capacidad_maxima = 9
 energia = 500
 mapa = 'interior_cabana'
 nombre = 'dana'
-oro = 99182
+oro = 98882
 vida = 2000
 x = 266.0
 y = 306.0
@@ -34,7 +34,7 @@ y = 306.0
     [[jugadores.inventario]]
     calidad = 0
     cantidad = 3
-    objeto = 16
+    objeto = 32
 
     [[jugadores.inventario]]
     calidad = 0
@@ -43,13 +43,13 @@ y = 306.0
 
     [[jugadores.inventario]]
     calidad = 0
-    cantidad = 2
-    objeto = 19
+    cantidad = 10
+    objeto = 17
 
     [[jugadores.inventario]]
     calidad = 0
-    cantidad = 10
-    objeto = 17
+    cantidad = 23
+    objeto = 14
 
 [[mapas]]
 animales = []
@@ -73,230 +73,161 @@ tiles_modificados = []
 camas = []
 cofres = []
 decoraciones = []
-items_suelo = []
 nombre = 'granja'
 
     [[mapas.animales]]
     aviso_pendiente = false
     dias_sin_producir = 0
     producto_listo = true
-    tipo = 49
-    x = 446.66470336914062
-    y = 421.99798583984375
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 149.3333740234375
-    y = 529.3304443359375
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 168.0001220703125
-    y = 655.33428955078125
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 207.33369445800781
-    y = 528.66375732421875
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 417.998291015625
-    y = 575.99853515625
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
     tipo = 48
-    x = 461.59713745117188
+    x = 491.596923828125
     y = 624.0
 
     [[mapas.animales]]
     aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
+    dias_sin_producir = 0
+    producto_listo = true
     tipo = 48
-    x = 346.39935302734375
-    y = 582.7974853515625
+    x = 446.79782104492188
+    y = 624.0
 
     [[mapas.animales]]
     aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
+    dias_sin_producir = 0
+    producto_listo = true
     tipo = 48
-    x = 272.000244140625
-    y = 607.198974609375
+    x = 527.997314453125
+    y = 648.4014892578125
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 7.3333234786987305
+    y = 451.33087158203125
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 334.66619873046875
+    y = 389.33181762695312
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 297.33349609375
+    y = 303.99978637695312
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 418.66513061523438
+    y = 474.66384887695312
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 341.99954223632812
+    y = 479.99710083007812
 
     [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 2
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 0
-    dias_retraso_riego = 0
-    fruto = 10
-    recosechable = false
-    riegos_hoy = 0
-    riegos_requeridos = 3
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 160.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 2
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 0
-    dias_retraso_riego = 0
-    fruto = 10
-    recosechable = false
-    riegos_hoy = 0
-    riegos_requeridos = 3
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 144.0
-    y = 384.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
+    dias_actuales = 0
     dias_crecimiento = 7
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 2
     fruto = 12
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 1
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 320.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 7
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 0
-    dias_retraso_riego = 0
-    fruto = 12
-    recosechable = false
-    riegos_hoy = 0
-    riegos_requeridos = 1
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 304.0
-    y = 400.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 7
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 0
-    dias_retraso_riego = 0
-    fruto = 12
-    recosechable = false
-    riegos_hoy = 0
-    riegos_requeridos = 1
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 336.0
-    y = 400.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 368.0
-    y = 400.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 320.0
-    y = 288.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 368.0
-    y = 288.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 2
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 0
-    dias_retraso_riego = 0
-    fruto = 10
-    recosechable = false
-    riegos_hoy = 0
-    riegos_requeridos = 3
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 81.532432556152344
     tolera_riego = false
     x = 208.0
-    y = 384.0
+    y = 448.0
 
     [[mapas.cultivos]]
-    dias_actuales = 1
+    dias_actuales = 0
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 2
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 88.36566162109375
+    tolera_riego = false
+    x = 192.0
+    y = 448.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 2
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 95.165557861328125
+    tolera_riego = false
+    x = 176.0
+    y = 448.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 2
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 101.93212127685547
+    tolera_riego = false
+    x = 160.0
+    y = 448.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 2
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 107.49870300292969
+    tolera_riego = false
+    x = 144.0
+    y = 448.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 4
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 3
     dias_recosecha = 2
     dias_retraso_riego = 0
     fruto = 9
@@ -304,10 +235,95 @@ nombre = 'granja'
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
+    tiempo_listo_sin_cosechar = 266.22323608398438
     tiempo_sin_regar = 0.0
     tolera_riego = false
-    x = 320.0
+    x = 352.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 4
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 74.932533264160156
+    tolera_riego = false
+    x = 304.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 3
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 3
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 221.81842041015625
+    tolera_riego = false
+    x = 336.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 352.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 368.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 368.0
     y = 352.0
 
     [[mapas.cultivos]]
@@ -315,14 +331,48 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 176.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 4
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 3
+    dias_recosecha = 2
+    dias_retraso_riego = 0
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 270.35556030273438
     tiempo_sin_regar = 0.0
+    tolera_riego = false
+    x = 320.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 2
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 10
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 3
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 192.0
     y = 384.0
@@ -332,33 +382,33 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 320.0
-    y = 400.0
+    y = 352.0
 
     [[mapas.cultivos]]
     dias_actuales = 1
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
-    x = 176.0
+    x = 208.0
     y = 384.0
 
     [[mapas.cultivos]]
@@ -366,14 +416,150 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 368.0
+    y = 288.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 320.0
+    y = 288.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 4
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 2
+    dias_recosecha = 2
+    dias_retraso_riego = 1
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 191.17854309082031
     tiempo_sin_regar = 0.0
+    tolera_riego = false
+    x = 368.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 5
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 1
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 74.932533264160156
+    tolera_riego = false
+    x = 336.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 5
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 1
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 74.932533264160156
+    tolera_riego = false
+    x = 304.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 320.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 2
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 10
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 3
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 144.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 2
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 10
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 3
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
+    tolera_riego = false
+    x = 160.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 352.0
     y = 288.0
@@ -383,14 +569,14 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 160.0
     y = 384.0
@@ -400,14 +586,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 336.0
     y = 288.0
@@ -417,14 +603,14 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 144.0
     y = 368.0
@@ -434,14 +620,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 368.0
     y = 304.0
@@ -451,14 +637,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 320.0
     y = 304.0
@@ -468,14 +654,14 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 192.0
     y = 368.0
@@ -485,14 +671,14 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 176.0
     y = 368.0
@@ -502,14 +688,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 352.0
     y = 304.0
@@ -519,14 +705,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 304.0
     y = 304.0
@@ -536,14 +722,14 @@ nombre = 'granja'
     dias_crecimiento = 2
     dias_listo_sin_cosechar = 0
     dias_recosecha = 0
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 10
     recosechable = false
     riegos_hoy = 0
     riegos_requeridos = 3
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 208.0
     y = 368.0
@@ -553,14 +739,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 336.0
     y = 304.0
@@ -570,14 +756,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 304.0
     y = 288.0
@@ -587,14 +773,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 304.0
     y = 352.0
@@ -604,14 +790,14 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 336.0
     y = 352.0
@@ -621,119 +807,29 @@ nombre = 'granja'
     dias_crecimiento = 4
     dias_listo_sin_cosechar = 0
     dias_recosecha = 2
-    dias_retraso_riego = 0
+    dias_retraso_riego = 5
     fruto = 9
     recosechable = true
     riegos_hoy = 0
     riegos_requeridos = 2
     salto_riego_ayer = false
     tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
+    tiempo_sin_regar = 472.50619506835938
     tolera_riego = false
     x = 352.0
     y = 352.0
 
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 368.0
-    y = 352.0
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 559.99847412109375
+    y = 554.66455078125
 
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 368.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 352.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 336.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 304.0
-    y = 368.0
-
-    [[mapas.cultivos]]
-    dias_actuales = 1
-    dias_crecimiento = 4
-    dias_listo_sin_cosechar = 0
-    dias_recosecha = 2
-    dias_retraso_riego = 0
-    fruto = 9
-    recosechable = true
-    riegos_hoy = 0
-    riegos_requeridos = 2
-    salto_riego_ayer = false
-    tiempo_listo_sin_cosechar = 0.0
-    tiempo_sin_regar = 0.0
-    tolera_riego = false
-    x = 352.0
-    y = 400.0
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 166.66677856445312
+    y = 597.99920654296875
 
     [[mapas.tiles_modificados]]
     id_suelo = 175
@@ -750,6 +846,12 @@ nombre = 'granja'
     [[mapas.tiles_modificados]]
     id_suelo = 175
     plantable = true
+    x_tile = 9
+    y_tile = 28
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
     x_tile = 10
     y_tile = 23
 
@@ -758,6 +860,12 @@ nombre = 'granja'
     plantable = true
     x_tile = 10
     y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 10
+    y_tile = 28
 
     [[mapas.tiles_modificados]]
     id_suelo = 175
@@ -774,6 +882,12 @@ nombre = 'granja'
     [[mapas.tiles_modificados]]
     id_suelo = 175
     plantable = true
+    x_tile = 11
+    y_tile = 28
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
     x_tile = 12
     y_tile = 23
 
@@ -786,6 +900,12 @@ nombre = 'granja'
     [[mapas.tiles_modificados]]
     id_suelo = 175
     plantable = true
+    x_tile = 12
+    y_tile = 28
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
     x_tile = 13
     y_tile = 23
 
@@ -794,6 +914,12 @@ nombre = 'granja'
     plantable = true
     x_tile = 13
     y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 13
+    y_tile = 28
 
     [[mapas.tiles_modificados]]
     id_suelo = 175

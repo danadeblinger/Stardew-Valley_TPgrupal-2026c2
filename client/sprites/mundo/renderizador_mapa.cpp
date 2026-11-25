@@ -32,17 +32,6 @@ void RenderizadorMapa::avanzar(float segundos) {
     tiempo += segundos; 
 }
 
-SDL2pp::Texture& RenderizadorMapa::textura_decoracion(std::uint32_t id, const InfoTile& info) {
-    const auto it = animadas.find(id);
-
-    if (it == animadas.end()) {
-        return obtener_textura(info.imagen);
-    }
-
-    const int frame = static_cast<int>(tiempo / DURACION_FRAME_DECORACION) % FRAMES_POR_ANIMACION;
-    return it->second[frame];
-}
-
 SDL2pp::Texture& RenderizadorMapa::obtener_textura(const std::string& ruta) {
     auto it = texturas.find(ruta);
     if (it == texturas.end()) {
@@ -51,20 +40,56 @@ SDL2pp::Texture& RenderizadorMapa::obtener_textura(const std::string& ruta) {
     return it->second;
 }
 
-void RenderizadorMapa::precargar_suelos(const std::vector<std::uint32_t>& capa) {
-    for (const std::uint32_t id: capa) {
-        if (id != 0) {
-            obtener_textura(catalogo.get_suelo(id).imagen);
-        }
-    }
+SDL2pp::Point RenderizadorMapa::tamanio_en_pixeles() const {
+    return SDL2pp::Point(mapa.ancho_tiles * LADO_TILE, mapa.alto_tiles * LADO_TILE);
 }
 
-void RenderizadorMapa::precargar_decoraciones(const std::vector<std::uint32_t>& capa) {
+SDL2pp::Texture& RenderizadorMapa::textura_de(const DecoracionVisual& decoracion) {
+    if (decoracion.animada == nullptr) {
+        return *decoracion.estatica;
+    }
+    const int frame = static_cast<int>(tiempo / DURACION_FRAME_DECORACION) % FRAMES_POR_ANIMACION;
+    return (*decoracion.animada)[frame];
+}
+
+std::vector<SDL2pp::Texture*> RenderizadorMapa::resolver_suelos( const std::vector<std::uint32_t>& capa) {
+    std::vector<SDL2pp::Texture*> resueltas;
+    resueltas.reserve(capa.size());
     for (const std::uint32_t id: capa) {
-        if (id != 0) {
-            obtener_textura(catalogo.get_decoracion(id).imagen);
+        if (id == ID_SIN_TILE) {
+            resueltas.push_back(nullptr);
+        } else {
+            resueltas.push_back(&obtener_textura(catalogo.get_suelo(id).imagen));
         }
     }
+    return resueltas;
+}
+
+// La imagen de una decoracion puede ocupar varios tiles y arrancar desplazada del tile
+// donde esta su id (ancho_tile, alto_tile, offset_x, offset_y)
+std::vector<RenderizadorMapa::DecoracionVisual> RenderizadorMapa::resolver_decoraciones(const std::vector<std::uint32_t>& capa) {
+    std::vector<DecoracionVisual> resueltas;
+    for (std::size_t i = 0; i < capa.size(); ++i) {
+        if (capa[i] == ID_SIN_TILE) {
+            continue;
+        }
+
+        const InfoTile& info = catalogo.get_decoracion(capa[i]);
+        const int columna = static_cast<int>(i % mapa.ancho_tiles) + info.offset_x;
+        const int fila = static_cast<int>(i / mapa.ancho_tiles) + info.offset_y;
+        
+        const SDL2pp::Rect destino(columna * LADO_TILE, fila * LADO_TILE,
+            info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
+        
+        const auto animada = animadas.find(capa[i]);
+        
+        if (animada == animadas.end()) {
+            resueltas.push_back(DecoracionVisual{&obtener_textura(info.imagen), nullptr, destino});
+        } else {
+            resueltas.push_back(DecoracionVisual{nullptr, &animada->second, destino});
+        }
+    }
+    return resueltas;
 }
 
 void RenderizadorMapa::establecer_mapa(const MapaDatosDTO& nuevo) {
@@ -74,31 +99,25 @@ void RenderizadorMapa::establecer_mapa(const MapaDatosDTO& nuevo) {
         throw std::invalid_argument("El mapa recibido tiene capas con tamanio incorrecto");
     }
     mapa = nuevo;
-    // Se cargan todas las imagenes y si falta alguna falla al entrar y no en medio del juego
-    precargar_suelos(mapa.suelo);
-    precargar_suelos(mapa.suelo_detalles);
-    precargar_decoraciones(mapa.decoracion);
-    precargar_decoraciones(mapa.techo);
+
+    texturas_suelo = resolver_suelos(mapa.suelo);
+    texturas_detalles = resolver_suelos(mapa.suelo_detalles);
+    decoraciones = resolver_decoraciones(mapa.decoracion);
+    techos = resolver_decoraciones(mapa.techo);
 }
 
-SDL2pp::Point RenderizadorMapa::tamanio_en_pixeles() const {
-    return SDL2pp::Point(mapa.ancho_tiles * LADO_TILE, mapa.alto_tiles * LADO_TILE);
-}
-
-void RenderizadorMapa::dibujar_tile_suelo(const std::vector<std::uint32_t>& capa, int columna,
-    int fila, const SDL2pp::Point& camara) {
-    const std::size_t indice = static_cast<std::size_t>(fila) * mapa.ancho_tiles + columna;
-    const std::uint32_t id = capa[indice];
-    if (id == 0) {
-        return;  // 0 = sin tile
+void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna, int fila, const SDL2pp::Point& camara) {
+    SDL2pp::Texture* imagen = capa[static_cast<std::size_t>(fila) * mapa.ancho_tiles + columna];
+    if (imagen == nullptr) {
+        return;
     }
-    SDL2pp::Texture& imagen = obtener_textura(catalogo.get_suelo(id).imagen);
+
     const SDL2pp::Rect destino(columna * LADO_TILE - camara.x, fila * LADO_TILE - camara.y,
                                LADO_TILE, LADO_TILE);
-    renderizador.Copy(imagen, SDL2pp::NullOpt, destino);
+    renderizador.Copy(*imagen, SDL2pp::NullOpt, destino);
 }
 
-// Solo se va a recorrer los tiles que entran en la ventana
+// Solo se recorren los tiles que entran en la ventana
 void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
     const int columna_inicial = std::max(0, camara.x / LADO_TILE);
@@ -108,33 +127,30 @@ void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const int fila_final = std::min<int>(mapa.alto_tiles, (camara.y + ventana.y) / LADO_TILE + 1);
     for (int fila = fila_inicial; fila < fila_final; ++fila) {
         for (int columna = columna_inicial; columna < columna_final; ++columna) {
-            dibujar_tile_suelo(mapa.suelo, columna, fila, camara);
-            dibujar_tile_suelo(mapa.suelo_detalles, columna, fila, camara);
+            dibujar_tile_suelo(texturas_suelo, columna, fila, camara);
+            dibujar_tile_suelo(texturas_detalles, columna, fila, camara);
         }
     }
 }
 
-// La imagen de una decoracion puede ocupar varios tiles y arrancar desplazada del tile
-// donde esta su id (ancho_tile, alto_tile, offset_x, offset_y) asi marcamos colisiones
-void RenderizadorMapa::dibujar_capa_decoracion(const std::vector<std::uint32_t>& capa,
+// Se descartan las decoraciones que quedan fuera de la ventana
+void RenderizadorMapa::dibujar_capa_decoracion(const std::vector<DecoracionVisual>& capa,
                                                const SDL2pp::Point& camara) {
-    for (std::size_t i = 0; i < capa.size(); ++i) {
-        if (capa[i] == 0) {
-            continue;
+    const SDL2pp::Point ventana = renderizador.GetOutputSize();
+    const SDL2pp::Rect pantalla(0, 0, ventana.x, ventana.y);
+    for (const DecoracionVisual& decoracion: capa) {
+        const SDL2pp::Rect destino(decoracion.destino_en_mundo.x - camara.x,
+            decoracion.destino_en_mundo.y - camara.y, decoracion.destino_en_mundo.w, decoracion.destino_en_mundo.h);
+        if (destino.Intersects(pantalla)) {
+            renderizador.Copy(textura_de(decoracion), SDL2pp::NullOpt, destino);
         }
-        const InfoTile& info = catalogo.get_decoracion(capa[i]);
-        const int columna = static_cast<int>(i % mapa.ancho_tiles) + info.offset_x;
-        const int fila = static_cast<int>(i / mapa.ancho_tiles) + info.offset_y;
-        const SDL2pp::Rect destino(columna * LADO_TILE - camara.x, fila * LADO_TILE - camara.y,
-                                   info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
-        renderizador.Copy(textura_decoracion(capa[i], info), SDL2pp::NullOpt, destino);
     }
 }
 
 void RenderizadorMapa::dibujar_decoracion(const SDL2pp::Point& camara) {
-    dibujar_capa_decoracion(mapa.decoracion, camara);
+    dibujar_capa_decoracion(decoraciones, camara);
 }
 
 void RenderizadorMapa::dibujar_techo(const SDL2pp::Point& camara) {
-    dibujar_capa_decoracion(mapa.techo, camara);
+    dibujar_capa_decoracion(techos, camara);
 }
