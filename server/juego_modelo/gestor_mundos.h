@@ -29,6 +29,7 @@ public:
     
     void procesar_fin_de_dia(ResultadoAccionCliente& resultado);
 
+    Posicion asignar_cama_a_jugador(const std::string& duenio, ResultadoAccionCliente& resultado);
     const MundoMapa* get_mundo(const std::string& nombre_mapa) const;
     MundoMapa* get_mundo(const std::string& nombre_mapa);
     std::vector<std::string> nombres_mapas() const;

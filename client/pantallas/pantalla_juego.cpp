@@ -8,7 +8,7 @@
 PantallaJuego::PantallaJuego():
     ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
         ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
-    renderizador(ventana, -1, SDL_RENDERER_SOFTWARE),
+    renderizador(ventana, -1, SDL_RENDERER_ACCELERATED),
     hoja_minerales(renderizador),
     iconos(renderizador, hoja_minerales),
     contador_cantidades(renderizador),
@@ -32,15 +32,17 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     if (const JugadorCreadoMensaje* creado = std::get_if<JugadorCreadoMensaje>(&mensaje)) {
         escena.set_id_jugador_local(creado->id_jugador);
         escena.establecer_mapa(creado->mapa, audio);
+        paneles.set_id_jugador_local(creado->id_jugador);
+        paneles.registrar_dimensiones_mapa(creado->mapa);
         inventario_local = creado->inventario;
     
     } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
         escena.sincronizar_snapshot(*snapshot);
+        paneles.actualizar_ubicaciones(snapshot->jugadores);
         paneles.sincronizar_dia(snapshot->dia_actual, audio);
         dia_actual = snapshot->dia_actual;
         hora_actual = snapshot->hora_actual;
         minuto_actual = snapshot->minuto_actual;
-    
     
     } else if (const AccionRealizadaMensaje* accion = std::get_if<AccionRealizadaMensaje>(&mensaje)) {
         escena.registrar_accion(*accion, audio);
@@ -63,9 +65,6 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     
     } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
         mostrar_chat(*chat);
-    
-    } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
-        escena.cambiar_mapa(*cambio, audio);
     
     } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
         paneles.registrar_nombre_jugador(info->id_jugador, info->nombre);
@@ -90,6 +89,9 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (std::get_if<OfrecerDormirMensaje>(&mensaje) != nullptr) {
         detener_jugador_local();
         paneles.mostrar_oferta_dormir();
+    } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
+        escena.cambiar_mapa(*cambio, audio);
+        paneles.registrar_dimensiones_mapa(cambio->mapa);
     }
 }
 

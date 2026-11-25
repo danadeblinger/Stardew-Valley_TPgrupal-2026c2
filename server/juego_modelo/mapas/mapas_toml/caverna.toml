@@ -74,15 +74,7 @@ decoracion_ambiente = [
     [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     ]
     
-#faltaria interactuables que incluye los cofres y minerales 
-#interacutables se guardan en MundoMapa
 
-
-#PORTAL para cambiar de caverna y subir al siguiente nivel es en la escalera que es el id 14 en decoracion_ambiente (posicion x = 42, y = 3)
-#PORTAL para regresar es el id 14 en decoracion_ambiente (posicion x = 15, y = 24)
-#cuadno entra por primera vez, entra por la escalera de la posicion x= 15, y= 24 asi que habria que buscar una manera de si esa posicion esta ocupada, spawnear
-#al jugador a un costado. Pero en si, solo hay un lugar de aparicion, en mapa se busca a los costados un spawn libre si ese lugar ya esta ocupado
-#por ahora marcamos las 4 apariciones aca pero solo deberia haber una.
 
 [[portal]]
 x= 15
@@ -109,17 +101,6 @@ escalera = true
 x = 17
 y = 27
 
-[[aparicion]]
-x = 15
-y = 27
-
-[[aparicion]]
-x = 16
-y = 27
-
-[[aparicion]]
-x = 14
-y = 27
 
 # Enemigos de prueba
 [[enemigo]]

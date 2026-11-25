@@ -38,6 +38,7 @@ struct JugadorDTO {
     uint32_t id;
     float x;
     float y;
+    std::string mapa;
     Direccion dir;
     bool esta_moviendose;
     uint16_t vida;
@@ -74,4 +75,5 @@ struct AnimalDTO {
     Direccion dir;
     bool esta_moviendose;
 };
+
 #endif

@@ -44,6 +44,7 @@ struct CambioPortalPendiente {
     Posicion llegada;
 };
 
+
 class MundoMapa {
      using Jugadores = std::unordered_map<uint32_t, Jugador>;
 private:
@@ -115,6 +116,12 @@ private:
     bool hay_jugadores_en_lugar(const Hitbox& zona, const Jugadores& jugadores) const;
     Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
 
+    Posicion punto_aparicion_cama(const Hitbox& zona_cama) const;
+    bool es_zona_reservada_cama(const Hitbox& zona) const;
+    uint32_t crear_cama_en(const Hitbox& zona, const std::string& duenio,const Posicion& aparicion);
+
+    uint32_t agregar_decoracion(TipoObjeto tipo, const Hitbox& zona);
+
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
               const ConfiguracionJuego& config, const RegistroObjetos& registro);
@@ -166,6 +173,8 @@ public:
     void cargar_cultivo(const DataCultivo& data);
     void cargar_animal(const DataAnimal& data);
     void cargar_cofre(const DataCofre& data);
+    void cargar_cama(const DataCama& data);
+    void cargar_decoracion(const DataDecoracion& data);
 
     // Le manda al jugador el mapa y los objetos que hay
     void presentar_a(uint32_t id_jugador, const Posicion& llegada,
@@ -174,12 +183,16 @@ public:
     void soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
                      ResultadoAccionCliente& resultado);
 
+    
+    Posicion asignar_cama_a(const std::string& duenio, ResultadoAccionCliente& resultado);
+
     std::vector<CambioPortalPendiente> get_cambios_mapa();
     std::vector<EnemigoDTO> get_enemigos_dto() const;
     std::vector<ProyectilDTO> get_proyectiles_dto() const;
     std::vector<AnimalDTO> get_animales_dto() const;
     std::vector<ObjetoAgregadoMensaje> get_objetos_agregados() const;
     std::vector<AvancePelea> get_avances_pelea();
+    const std::unordered_map<uint32_t, ItemDecoracion>& get_decoraciones() const;
 
     MundoMapa(const MundoMapa&) = delete;
     MundoMapa& operator=(const MundoMapa&) = delete;

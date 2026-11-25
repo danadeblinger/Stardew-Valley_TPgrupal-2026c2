@@ -205,11 +205,9 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             break;
 
         case OpcodeCS::LISTAR:
-            enviar_opcode_cs(OpcodeCS::LISTAR);
             enviar_string(pedido.nombre_personaje);
             break;
         case OpcodeCS::RETOMAR_PARTIDA:
-            enviar_opcode_cs(OpcodeCS::RETOMAR_PARTIDA);
             enviar_string(pedido.nombre_partida);
             enviar_string(pedido.nombre_personaje);
             break;
@@ -228,6 +226,7 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.id = recibir_uint32();
         jugador.x = recibir_coordenada();
         jugador.y = recibir_coordenada();
+        jugador.mapa = recibir_string();
         jugador.dir = static_cast<Direccion>(recibir_uint8());
         jugador.esta_moviendose = recibir_bool();
         jugador.vida = recibir_uint16();

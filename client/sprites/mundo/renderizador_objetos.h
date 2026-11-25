@@ -42,6 +42,7 @@ private:
     SDL2pp::Texture cultivos;
     SDL2pp::Texture mueble_set;
     SDL2pp::Texture cofre_cerrado;
+    SDL2pp::Texture cama;
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
@@ -62,6 +63,7 @@ private:
     void dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_mueble_set(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+    void dibujar_cama(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
 
     TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 

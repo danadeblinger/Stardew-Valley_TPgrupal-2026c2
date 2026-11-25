@@ -37,8 +37,8 @@ private:
 
     std::vector<JugadorDTO> jugadores;
     std::map<std::uint32_t, TipoEnemigo> tipos_enemigos;
+    std::string mapa_actual;
     std::uint32_t id_jugador_local;
-    
     float segundos_hasta_paso;
 
     bool jugador_local_se_mueve() const;

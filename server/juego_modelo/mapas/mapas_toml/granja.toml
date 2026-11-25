@@ -195,8 +195,8 @@ y = 13
 ancho = 1
 alto = 1
 destino = "interior_cabana"
-destino_x = 7
-destino_y = 15
+destino_x = 10
+destino_y = 22
 
 
 [[portal]]

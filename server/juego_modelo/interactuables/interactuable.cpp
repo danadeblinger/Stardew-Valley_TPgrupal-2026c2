@@ -64,6 +64,8 @@ void Interactuable::vender(Jugador& jugador, const std::string&, uint8_t,
                 consultar_catalogo(jugador, mercado, resultado);
 }
 
+bool Interactuable::obtener_punto_aparicion_de(const std::string& , Posicion&)const {return false;}
+
 TipoObjeto Interactuable::get_tipo_para_cliente() const { return subtipo; }
 
 Direccion Interactuable::get_orientacion() const { return Direccion::ARRIBA; }

@@ -70,6 +70,26 @@ struct DataCofre {
     InventarioDTO inventario{};
 };
 
+struct DataSetComunitario {
+    IdSet id;
+    std::vector<uint32_t> progresos;
+};
+
+struct DataCama {
+    std::string duenio;
+    float x;
+    float y;
+    float ancho;
+    float alto;
+    float despertar_x;
+    float despertar_y;
+};
+struct DataDecoracion {
+    TipoObjeto tipo;
+    float x;
+    float y;
+};
+
 struct DataMapa {
     std::string nombre;
     std::vector<DataTileModificado> tiles_modificados;
@@ -77,11 +97,8 @@ struct DataMapa {
     std::vector<DataCultivo> cultivos;
     std::vector<DataAnimal> animales;
     std::vector<DataCofre> cofres;
-};
-
-struct DataSetComunitario {
-    IdSet id;
-    std::vector<uint32_t> progresos;
+    std::vector<DataCama> camas;
+    std::vector<DataDecoracion> decoraciones;
 };
 
 struct DataPartida{

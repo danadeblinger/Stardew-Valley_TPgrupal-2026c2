@@ -12,6 +12,8 @@ private:
     void cargar_cultivos(MundoMapa& mundo, const std::vector<DataCultivo>& cultivos) const;
     void cargar_animales(MundoMapa& mundo, const std::vector<DataAnimal>& animales) const;
     void cargar_cofres(MundoMapa& mundo, const std::vector<DataCofre>& cofres) const;
+    void cargar_camas(MundoMapa& mundo, const std::vector<DataCama>& camas) const;
+    void cargar_decoraciones(MundoMapa& mundo,  const std::vector<DataDecoracion>& decoraciones) const;
 
 public:
     void cargar(MundoMapa& mundo, const DataMapa& datos) const;

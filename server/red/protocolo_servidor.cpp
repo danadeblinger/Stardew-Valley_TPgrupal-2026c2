@@ -265,6 +265,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint32(jugador.id);
         enviar_coordenada(jugador.x);
         enviar_coordenada(jugador.y);
+        enviar_string(jugador.mapa);
         enviar_uint8(static_cast<std::uint8_t>(jugador.dir));
         enviar_bool(jugador.esta_moviendose);
         enviar_uint16(jugador.vida);
