@@ -13,6 +13,7 @@
 #include "client/pantallas/pantalla_titulo.h"
 #include "client/pantallas/pantalla_crear_partida.h"
 #include "client/pantallas/pantalla_unirse_a_partida.h"
+#include "client/pantallas/pantalla_cargar_partida.h"
 #include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
@@ -182,6 +183,9 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
             break;
         case TipoPantalla::UNIRSE_A_PARTIDA:
             pantallaActual = std::make_unique<PantallaUnirseAPartida>(*this);
+            break;
+        case TipoPantalla::CARGAR_PARTIDA:
+            pantallaActual = std::make_unique<PantallaCargarPartida>(*this);
             break;
         default:
             throw std::invalid_argument("Tipo de pantalla invalido");
