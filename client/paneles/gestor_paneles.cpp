@@ -8,8 +8,22 @@ GestorPaneles::GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& icon
     panel_felicitaciones(renderizador),
     panel_dormir(renderizador),
     panel_cofre(renderizador, iconos, contador_cantidades),
+    panel_mapa_general(renderizador),
+    id_jugador_local(0),
     fin_de_dia(false),
     dia_actual(0) {}
+
+void GestorPaneles::set_id_jugador_local(std::uint32_t id) {
+    id_jugador_local = id;
+}
+
+void GestorPaneles::registrar_dimensiones_mapa(const MapaDatosDTO& mapa) {
+    panel_mapa_general.registrar_dimensiones_mapa(mapa);
+}
+
+void GestorPaneles::actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores) {
+    panel_mapa_general.actualizar_ubicaciones(jugadores);
+}
 
 bool GestorPaneles::esta_en_fin_de_dia() const { return fin_de_dia; }
 
@@ -110,6 +124,11 @@ ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(
         }
         return ResultadoEventosPaneles{true, false, accion};
     }
+
+    if (panel_mapa_general.procesar_evento(evento)) {
+        return ResultadoEventosPaneles{true, false, std::nullopt};
+    }
+
     return ResultadoEventosPaneles{};
 }
 
@@ -121,5 +140,6 @@ void GestorPaneles::dibujar_modales() {
     panel_regalo.dibujar();
     panel_dormir.dibujar();
     panel_cofre.dibujar();
+    panel_mapa_general.dibujar(id_jugador_local);
     panel_felicitaciones.dibujar();
 }

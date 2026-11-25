@@ -14,6 +14,7 @@
 #include "client/paneles/panel_dormir.h"
 #include "client/paneles/panel_felicitaciones.h"
 #include "client/paneles/panel_fin_dia.h"
+#include "client/paneles/panel_mapa_general.h"
 #include "client/paneles/panel_regalo.h"
 #include "client/sprites/base/iconos_objetos.h"
 #include "common/common_dtos.h"
@@ -32,8 +33,10 @@ private:
     PanelFelicitaciones panel_felicitaciones;
     PanelDormir panel_dormir;
     PanelCofre panel_cofre;
+    PanelMapaGeneral panel_mapa_general;
 
     std::map<std::uint32_t, std::string> nombres_jugadores;
+    std::uint32_t id_jugador_local;
 
     bool fin_de_dia;
     std::uint32_t dia_actual;
@@ -45,6 +48,11 @@ public:
     GestorPaneles& operator=(const GestorPaneles&) = delete;
 
     bool esta_en_fin_de_dia() const;
+
+    void set_id_jugador_local(std::uint32_t id);
+
+    void registrar_dimensiones_mapa(const MapaDatosDTO& mapa);
+    void actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores);
 
     void registrar_nombre_jugador(std::uint32_t id, const std::string& nombre);
     void sincronizar_dia(std::uint32_t dia, GestorAudio& audio);

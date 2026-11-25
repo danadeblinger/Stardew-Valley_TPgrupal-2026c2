@@ -195,7 +195,7 @@ AccionCliente ProtocoloServidor::recibir_cheat() {
     const std::uint8_t objetivo = recibir_uint8();
 
     if (accion > static_cast<std::uint8_t>(AccionCheat::CUIDAR) ||
-        objetivo > static_cast<std::uint8_t>(ObjetivoCheat::GRANJA_ANIMALES)) {
+        objetivo > static_cast<std::uint8_t>(ObjetivoCheat::DIA)) {
         throw std::invalid_argument("Cheat invalido recibido del cliente");
     }
 
@@ -265,6 +265,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint32(jugador.id);
         enviar_coordenada(jugador.x);
         enviar_coordenada(jugador.y);
+        enviar_string(jugador.mapa);
         enviar_uint8(static_cast<std::uint8_t>(jugador.dir));
         enviar_bool(jugador.esta_moviendose);
         enviar_uint16(jugador.vida);

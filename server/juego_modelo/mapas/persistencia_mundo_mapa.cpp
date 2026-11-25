@@ -7,6 +7,7 @@
 #include "server/juego_modelo/interactuables/animal.h"
 #include "server/juego_modelo/interactuables/cofre.h"
 #include "server/juego_modelo/interactuables/cultivo.h"
+#include "server/juego_modelo/interactuables/cama.h"
 
 void PersistenciaMundoMapa::cargar(MundoMapa& mundo, const DataMapa& datos) const {
     cargar_tiles(mundo, datos.tiles_modificados);
@@ -14,6 +15,8 @@ void PersistenciaMundoMapa::cargar(MundoMapa& mundo, const DataMapa& datos) cons
     cargar_cultivos(mundo, datos.cultivos);
     cargar_animales(mundo, datos.animales);
     cargar_cofres(mundo, datos.cofres);
+    cargar_camas(mundo, datos.camas);
+    cargar_decoraciones(mundo, datos.decoraciones);
 }
 
 
@@ -47,6 +50,19 @@ void PersistenciaMundoMapa::cargar_cofres(MundoMapa& mundo, const std::vector<Da
     }
 }
 
+void PersistenciaMundoMapa::cargar_camas(MundoMapa& mundo, const std::vector<DataCama>& camas) const {
+    for (const DataCama& data: camas) {
+        mundo.cargar_cama(data);
+    }
+}
+
+void PersistenciaMundoMapa::cargar_decoraciones(
+        MundoMapa& mundo, const std::vector<DataDecoracion>& decoraciones) const {
+    for (const DataDecoracion& data: decoraciones) {
+        mundo.cargar_decoracion(data);
+    }
+}
+
 DataMapa PersistenciaMundoMapa::exportar(const MundoMapa& mundo) const {
     DataMapa datos;
     datos.nombre = mundo.get_nombre();
@@ -56,6 +72,10 @@ DataMapa PersistenciaMundoMapa::exportar(const MundoMapa& mundo) const {
         const Posicion pos = item.hitbox.get_posicion();
         datos.items_suelo.push_back(DataItemSuelo{item.tipo, item.cantidad, pos.get_x(), pos.get_y()});}
 
+    for (const auto& [id, deco]: mundo.get_decoraciones()) {
+        const Posicion pos = deco.hitbox.get_posicion();
+        datos.decoraciones.push_back(DataDecoracion{deco.tipo, pos.get_x(), pos.get_y()});
+    }
     for (const auto& [id, interactuable]: mundo.get_interactuables()) {
         switch (interactuable->get_tipo()) {
             case TipoInteractuable::CULTIVO: {
@@ -71,6 +91,11 @@ DataMapa PersistenciaMundoMapa::exportar(const MundoMapa& mundo) const {
             case TipoInteractuable::COFRE: {
                 const auto* cofre = static_cast<const Cofre*>(interactuable.get());
                 datos.cofres.push_back(cofre->obtener_data());
+                break;
+            }
+            case TipoInteractuable::CAMA: {
+                const auto* cama = static_cast<const Cama*>(interactuable.get());
+                datos.camas.push_back(cama->obtener_data());
                 break;
             }
             default:

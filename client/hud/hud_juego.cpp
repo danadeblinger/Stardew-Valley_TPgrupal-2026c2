@@ -12,7 +12,17 @@ HudJuego::HudJuego(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, Contad
     icono_energia(renderizador, RUTA_ICONO_ENERGIA),
     textura_reloj_arena(renderizador, RUTA_RELOJ_ARENA),
     hud_oro(renderizador),
-    hud_reloj(renderizador) {}
+    hud_reloj(renderizador),
+    fuente_estado(RUTA_FUENTE, HUD_ESTADO_TAMANIO_FUENTE),
+    texto_vida_grave(renderizador, fuente_estado.RenderUTF8_Blended(
+        TEXTO_VIDA_GRAVE, SDL2pp::Color(COLOR_CHAT_ERROR, ALPHA_OPACO))) {}
+
+int HudJuego::calcular_ancho_barra(std::uint16_t actual, std::uint16_t maximo) const {
+    if (maximo == 0) {
+        return 0;
+    }
+    return std::min(ANCHO_BARRA_MAXIMA, actual * ANCHO_BARRA_MAXIMA / maximo);
+}
 
 void HudJuego::dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, std::uint32_t id_jugador_local) {
     for (const JugadorDTO& jugador : jugadores) {
@@ -20,19 +30,23 @@ void HudJuego::dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, s
             continue;
         }
 
-        const int ancho_vida = std::min(ANCHO_BARRA_MAXIMA,
-            jugador.vida * ANCHO_BARRA_MAXIMA / jugador.vida_maxima);
-        const int ancho_energia = std::min(ANCHO_BARRA_MAXIMA,
-            jugador.energia * ANCHO_BARRA_MAXIMA / jugador.energia_maxima);
+        const int ancho_vida = calcular_ancho_barra(jugador.vida, jugador.vida_maxima);
+        const int ancho_energia = calcular_ancho_barra(jugador.energia, jugador.energia_maxima);
 
-        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO));
+        const SDL2pp::Color color_vida = jugador.esta_grave ? SDL2pp::Color(COLOR_BARRA_VIDA_GRAVE, ALPHA_OPACO) : SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO);
+        renderizador.SetDrawColor(color_vida);
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_VIDA_Y, ancho_vida, BARRA_ALTO));
+
+        if (jugador.esta_grave) {
+            const SDL2pp::Point tam = texto_vida_grave.GetSize();
+            renderizador.Copy(texto_vida_grave, SDL2pp::NullOpt,
+                SDL2pp::Rect(BARRA_X + ANCHO_BARRA_MAXIMA + BARRA_ICONO_SEPARACION, BARRA_VIDA_Y, tam.x, tam.y));
+        }
 
         renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_ENERGIA, ALPHA_OPACO));
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_ENERGIA_Y, ancho_energia, BARRA_ALTO));
 
         renderizador.Copy(icono_vida, SDL2pp::NullOpt, SDL2pp::Rect(BARRA_ICONO_X, BARRA_VIDA_Y, BARRA_ALTO, BARRA_ALTO));
-        
         renderizador.Copy(icono_energia, SDL2pp::NullOpt, SDL2pp::Rect(BARRA_ICONO_X, BARRA_ENERGIA_Y, BARRA_ALTO, BARRA_ALTO));
 
         hud_oro.dibujar(jugador.oro);

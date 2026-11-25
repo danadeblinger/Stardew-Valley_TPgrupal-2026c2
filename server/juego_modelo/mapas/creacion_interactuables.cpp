@@ -10,6 +10,7 @@
 #include "server/juego_modelo/interactuables/mueble_set.h"
 #include "server/juego_modelo/interactuables/cama.h"
 
+
 CreacionInteractuables::CreacionInteractuables(const ConfiguracionJuego& config,
                                                const RegistroObjetos& registro, RNG& rng):
         config(config),
@@ -97,6 +98,6 @@ std::unique_ptr<Interactuable> CreacionInteractuables::crear_mueble_set(const Sp
     return std::make_unique<MuebleSet>(id_mueble_set++, spawn.id_set, spawn.zona);
 }
 
-std::unique_ptr<Interactuable> CreacionInteractuables::crear_cama(const SpawnCama& spawn) {
-    return std::make_unique<Cama>(id_cama++, spawn.zona);
+std::unique_ptr<Interactuable> CreacionInteractuables::crear_cama( const Hitbox& zona, const std::string& duenio, const Posicion& punto_aparicion) {
+    return std::make_unique<Cama>(id_cama++, zona, duenio, punto_aparicion);
 }

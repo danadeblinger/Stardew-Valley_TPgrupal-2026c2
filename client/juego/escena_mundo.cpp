@@ -26,6 +26,7 @@ SDL2pp::Point EscenaMundo::get_camara() const {
 }
 
 void EscenaMundo::establecer_mapa(const MapaDatosDTO& nuevo, GestorAudio& audio) {
+    mapa_actual = nuevo.nombre;
     renderizador_mapa.establecer_mapa(nuevo);
     audio.tocar_musica_de_mapa(nuevo.nombre);
 }
@@ -41,8 +42,21 @@ void EscenaMundo::cambiar_mapa(const CambioMapaMensaje& cambio, GestorAudio& aud
 }
 
 void EscenaMundo::sincronizar_snapshot(const JuegoSnapshot& snapshot) {
-    jugadores = snapshot.jugadores;
-    jugadores_visuales.sincronizar(snapshot.jugadores);
+    const auto local = std::find_if(
+        snapshot.jugadores.begin(), snapshot.jugadores.end(),
+        [this](const JugadorDTO& j) { return j.id == id_jugador_local; });
+    if (local != snapshot.jugadores.end() && !mapa_actual.empty() &&
+        local->mapa != mapa_actual) {
+        return;
+    }
+
+    jugadores.clear();
+    for (const JugadorDTO& dto : snapshot.jugadores) {
+        if (dto.mapa == mapa_actual) {
+            jugadores.push_back(dto);
+        }
+    }
+    jugadores_visuales.sincronizar(jugadores);
 
     for (const EnemigoDTO& enemigo : snapshot.enemigos) {
         tipos_enemigos[enemigo.id] = enemigo.tipo;
@@ -50,10 +64,6 @@ void EscenaMundo::sincronizar_snapshot(const JuegoSnapshot& snapshot) {
     enemigos.sincronizar(snapshot.enemigos);
     llamas.sincronizar(snapshot.proyectiles);
     animales.sincronizar(snapshot.animales);
-}
-
-void EscenaMundo::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
-    animales.sincronizar(nuevos);
 }
 
 std::optional<TipoEnemigo> EscenaMundo::tipo_de_enemigo(std::uint32_t id) const {
@@ -105,6 +115,10 @@ void EscenaMundo::actualizar_pasos(GestorAudio& audio) {
         audio.reproducir(EfectoSonido::PASOS);
         segundos_hasta_paso = SEGUNDOS_ENTRE_PASOS;
     }
+}
+
+void EscenaMundo::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
+    animales.sincronizar(nuevos);
 }
 
 void EscenaMundo::avanzar(float segundos, GestorAudio& audio) {

@@ -47,6 +47,12 @@ private:
     toml::array guardar_sets_comunitarios(const std::vector<DataSetComunitario>& sets) const;
     std::vector<DataSetComunitario> leer_sets_comunitarios(const toml::table& tabla) const;
 
+    toml::table guardar_cama(const DataCama& cama) const;
+    DataCama leer_cama(const toml::table& tabla) const;
+
+    toml::table guardar_decoracion(const DataDecoracion& decoracion) const;
+    DataDecoracion leer_decoracion(const toml::table& tabla) const;
+
     std::optional<InfoPartida> leer_info_de(const std::string& nombre_partida, const std::string& nombre_personaje) const;
 
 

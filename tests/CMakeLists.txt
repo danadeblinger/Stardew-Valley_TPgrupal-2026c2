@@ -10,6 +10,7 @@ target_sources(taller_tests
         test_jugador_creado.cpp
         test_errores.cpp
         test_dormir.cpp
+        test_comercio_y_cheats.cpp
         ../client/protocolo_cliente.cpp
         ../server/red/protocolo_servidor.cpp
     PUBLIC

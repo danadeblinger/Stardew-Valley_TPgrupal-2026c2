@@ -16,6 +16,7 @@ class Jugador: public Personaje {
 private:
     std::string nombre;
     std::string mapa_actual;
+    Posicion posicion_cama;
     uint32_t oro;
     Inventario inventario;
     uint16_t energia;
@@ -74,7 +75,9 @@ public:
     void hablar_con(uint32_t id_npc);
     void dejar_de_hablar();
     std::optional<uint32_t> get_npc_actual() const;
-
+    
+    void establecer_posicion_cama(const Posicion& posicion);
+    const Posicion& get_posicion_cama() const;
     void cargar_datos(const DataJugador& datos);
     DataJugador obtener_data() const;
 };

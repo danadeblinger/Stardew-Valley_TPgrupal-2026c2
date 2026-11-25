@@ -133,7 +133,8 @@ enum class ObjetivoCheat : uint8_t {
     TODOS_LOS_SETS,
     NIVEL_MAZMORRA,
     GRANJA_CULTIVOS,
-    GRANJA_ANIMALES
+    GRANJA_ANIMALES,
+    DIA
 };
 
 // Ventana
@@ -154,6 +155,7 @@ constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
 #define COLOR_CASILLERO 205, 157, 100
 #define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
 #define COLOR_BARRA_VIDA 200, 30, 30
+#define COLOR_BARRA_VIDA_GRAVE 140, 80, 8
 #define COLOR_BARRA_ENERGIA 230, 200, 30
 #define COLOR_LLAMA_VERDE 0, 255, 0
 #define COLOR_HUEVO 245, 235, 210
@@ -171,7 +173,7 @@ constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
-constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas";
+constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas/mapas_toml";
 constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";
 constexpr const char* NOMBRE_MAPA_DESPERTAR = "interior_cabana";
@@ -189,7 +191,7 @@ constexpr const char* ARCHIVO_LLAMA = "Skull/fire/fire_skull.png";
 constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
-
+constexpr const char* RUTA_CAMA = "client/Assets/Decoraciones_ambiente/cama_1.png";
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;
@@ -244,6 +246,8 @@ constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
+constexpr const char* TEXTO_VIDA_GRAVE = "HERIDO (50% DANO)";
+constexpr int HUD_ESTADO_TAMANIO_FUENTE = 14;
 
 // Pantalla de fin de día
 constexpr int FIN_DIA_TAMANIO_FUENTE = 22;
@@ -594,6 +598,34 @@ constexpr int REGALO_LADO_BOTON = 32;
 constexpr int REGALO_SEPARACION_BOTONES = 40;
 constexpr std::uint8_t ALPHA_FONDO_REGALO = 200;
 
+
+//Panel mapa
+constexpr const char* RUTA_IMAGEN_GRANJA = "client/Assets/Mapas/mapa_granja.png";
+constexpr const char* RUTA_IMAGEN_PUEBLO = "client/Assets/Mapas/mapa_pueblo.png";
+constexpr const char* MAPA_GENERAL_TITULO_GRANJA = "Mapa Granja";
+constexpr const char* MAPA_GENERAL_TITULO_PUEBLO = "Mapa Pueblo";
+constexpr const char* MAPA_GENERAL_SUBTITULO_AYUDA = "Haz click sobre un mapa para ampliarlo";
+constexpr const char* MAPA_GENERAL_TEXTO_VOLVER = "Volver";
+constexpr const char* MAPA_GENERAL_TEXTO_CERRAR = "Cerrar";
+
+constexpr int MAPA_GENERAL_ANCHO_MAX = 820;
+constexpr int MAPA_GENERAL_ALTO_MAX = 430;
+constexpr int MAPA_GENERAL_MARGEN_VENTANA = 60;
+constexpr int MAPA_GENERAL_MARGEN_INTERNO = 18;
+constexpr int MAPA_GENERAL_ALTO_CABECERA = 46; 
+
+constexpr int MAPA_GENERAL_ANCHO_ORIGEN_CABEZA = 16;
+constexpr int MAPA_GENERAL_ALTO_ORIGEN_CABEZA = 14;
+constexpr int MAPA_GENERAL_DESPLAZAMIENTO_Y_CABEZA = 4;
+constexpr float MAPA_GENERAL_ESCALA_CABEZA = 1.2f;
+
+constexpr int MAPA_GENERAL_ANCHO_BOTON = 105;
+constexpr int MAPA_GENERAL_ALTO_BOTON = 34;
+
+constexpr int MAPA_GENERAL_FUENTE_TITULO = 26;
+constexpr int MAPA_GENERAL_FUENTE_SUBTITULO = 18;
+constexpr std::uint8_t ALPHA_FONDO_MAPA_GENERAL = 150;
+
 // Cheats
 constexpr char PREFIJO_CHEAT_CHAT = '#';
 constexpr const char* CMD_CHEAT_AGREGAR = "agregar";
@@ -609,6 +641,7 @@ constexpr const char* CHEAT_MINERALES = "minerales";
 constexpr const char* CHEAT_CULTIVOS = "cultivos";
 constexpr const char* CHEAT_ANIMALES = "animales";
 constexpr const char* CHEAT_NIVEL = "nivel";
+constexpr const char* CHEAT_DIA = "dia";
 constexpr const char* EMISOR_CHEAT = "Cheat";
 constexpr const char* MSG_USO_CHEAT =
     "Uso: #agregar|#quitar <oro|vida|energia> <cantidad>, #completar "

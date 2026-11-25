@@ -226,6 +226,18 @@ toml::table GestorPersistencia::guardar_mapa(const DataMapa& mapa) const {
     }
     parser.guardar_array(tabla, "cofres", std::move(cofres));
 
+    toml::array camas;
+    for (const DataCama& cama: mapa.camas) {
+        camas.push_back(guardar_cama(cama));
+    }
+    parser.guardar_array(tabla, "camas", std::move(camas));
+
+    toml::array decoraciones;
+    for (const DataDecoracion& deco: mapa.decoraciones) {
+        decoraciones.push_back(guardar_decoracion(deco));
+    }
+    parser.guardar_array(tabla, "decoraciones", std::move(decoraciones));
+
     return tabla;
 }
 
@@ -247,6 +259,14 @@ DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
     }
     for (const toml::table* sub: parser.leer_tablas(tabla, "cofres")) {
         mapa.cofres.push_back(leer_cofre(*sub));
+    }
+
+    for (const toml::table* cama_tabla: parser.leer_tablas(tabla, "camas")) {
+        mapa.camas.push_back(leer_cama(*cama_tabla));
+    }
+
+    for (const toml::table* deco_tabla: parser.leer_tablas(tabla, "decoraciones")) {
+        mapa.decoraciones.push_back(leer_decoracion(*deco_tabla));
     }
 
     return mapa;
@@ -282,6 +302,47 @@ std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(const
     }
     return sets;
 }
+
+toml::table GestorPersistencia::guardar_cama(const DataCama& cama) const {
+    toml::table tabla;
+    parser.guardar_string(tabla, "duenio", cama.duenio);
+    parser.guardar_float(tabla, "x", cama.x);
+    parser.guardar_float(tabla, "y", cama.y);
+    parser.guardar_float(tabla, "ancho", cama.ancho);
+    parser.guardar_float(tabla, "alto", cama.alto);
+    parser.guardar_float(tabla, "despertar_x", cama.despertar_x);
+    parser.guardar_float(tabla, "despertar_y", cama.despertar_y);
+    return tabla;
+}
+
+DataCama GestorPersistencia::leer_cama(const toml::table& tabla) const {
+    DataCama cama;
+    cama.duenio = parser.leer_string(tabla, "duenio", "");
+    cama.x = parser.leer_float(tabla, "x", 0.0f);
+    cama.y = parser.leer_float(tabla, "y", 0.0f);
+    cama.ancho = parser.leer_float(tabla, "ancho", 0.0f);
+    cama.alto = parser.leer_float(tabla, "alto", 0.0f);
+    cama.despertar_x = parser.leer_float(tabla, "despertar_x", 0.0f);
+    cama.despertar_y = parser.leer_float(tabla, "despertar_y", 0.0f);
+    return cama;
+}
+
+toml::table GestorPersistencia::guardar_decoracion(const DataDecoracion& decoracion) const {
+    toml::table tabla;
+    parser.guardar_int64(tabla, "tipo", static_cast<std::int64_t>(decoracion.tipo));
+    parser.guardar_float(tabla, "x", decoracion.x);
+    parser.guardar_float(tabla, "y", decoracion.y);
+    return tabla;
+}
+
+DataDecoracion GestorPersistencia::leer_decoracion(const toml::table& tabla) const {
+    DataDecoracion decoracion;
+    decoracion.tipo = static_cast<TipoObjeto>(parser.leer_uint32(tabla, "tipo", 0));
+    decoracion.x = parser.leer_float(tabla, "x", 0.0f);
+    decoracion.y = parser.leer_float(tabla, "y", 0.0f);
+    return decoracion;
+}
+
 
 void GestorPersistencia::guardar_partida(const std::string& nombre_partida, const DataPartida& datos) const {
     toml::table tabla_principal;

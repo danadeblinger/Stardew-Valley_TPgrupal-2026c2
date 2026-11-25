@@ -5,6 +5,7 @@ target_sources(taller_client
     panel_dormir.cpp
     panel_felicitaciones.cpp
     panel_fin_dia.cpp
+    panel_mapa_general.cpp
     panel_regalo.cpp
     PUBLIC
     gestor_paneles.h
@@ -12,5 +13,6 @@ target_sources(taller_client
     panel_dormir.h
     panel_felicitaciones.h
     panel_fin_dia.h
+    panel_mapa_general.h
     panel_regalo.h
 )

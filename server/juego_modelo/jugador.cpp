@@ -9,6 +9,7 @@ Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion
                   ALTO_HITBOX_JUGADOR, config.velocidad, COOLDOWN_JUGADOR, RANGO_ACCION_JUGADOR),
         nombre(nombre),
         mapa_actual(mapa_inicial),
+        posicion_cama(posicion),
         oro(oro_inicial),
         inventario(INVENTARIO_JUGADOR_CAPACIDAD, APILAMIENTO_MAXIMO),
         energia(config.energia_inicial),
@@ -198,8 +199,10 @@ std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
 
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
-    return JugadorDTO{id, pos.get_x(), pos.get_y(), direccion, esta_moviendo,
+
+    return JugadorDTO{id, pos.get_x(), pos.get_y(), mapa_actual, direccion, esta_moviendo,
         vida, energia, oro, max_vida, max_energia, esta_inconsciente(), esta_grave()};
+
 }
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
@@ -223,6 +226,13 @@ void Jugador::despertar() {
     detener_movimiento();
     npc_actual.reset();
 }
+
+void Jugador::establecer_posicion_cama(const Posicion& posicion) {
+    posicion_cama = posicion;
+}
+
+const Posicion& Jugador::get_posicion_cama() const { return posicion_cama; }
+
 
 void Jugador::cargar_datos(const DataJugador& datos) {
     vida = datos.vida;

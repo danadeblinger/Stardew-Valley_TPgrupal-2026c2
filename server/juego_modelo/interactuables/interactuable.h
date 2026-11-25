@@ -82,6 +82,8 @@ public:
     virtual void vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
         const Mercado& mercado, ResultadoAccionCliente& resultado);
 
+    virtual bool obtener_punto_aparicion_de(const std::string& duenio, Posicion& posicion) const;
+
     Interactuable(const Interactuable&) = delete;
     Interactuable& operator=(const Interactuable&) = delete;
 
