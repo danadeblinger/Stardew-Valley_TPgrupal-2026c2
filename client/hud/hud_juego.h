@@ -21,7 +21,10 @@ private:
     SDL2pp::Texture textura_reloj_arena;
     HudOro hud_oro;
     HudReloj hud_reloj;
+    SDL2pp::Font fuente_estado;
+    SDL2pp::Texture texto_vida_grave;
 
+    int calcular_ancho_barra(std::uint16_t actual, std::uint16_t maximo) const;
     void dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, std::uint32_t id_jugador_local);
     void dibujar_barra_inventario(const InventarioDTO& inventario, int slot_seleccionado);
     void dibujar_overlay_fin_dia(GestorPaneles& paneles);

@@ -133,7 +133,8 @@ enum class ObjetivoCheat : uint8_t {
     TODOS_LOS_SETS,
     NIVEL_MAZMORRA,
     GRANJA_CULTIVOS,
-    GRANJA_ANIMALES
+    GRANJA_ANIMALES,
+    DIA
 };
 
 // Ventana
@@ -154,6 +155,7 @@ constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
 #define COLOR_CASILLERO 205, 157, 100
 #define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
 #define COLOR_BARRA_VIDA 200, 30, 30
+#define COLOR_BARRA_VIDA_GRAVE 140, 80, 8
 #define COLOR_BARRA_ENERGIA 230, 200, 30
 #define COLOR_LLAMA_VERDE 0, 255, 0
 #define COLOR_HUEVO 245, 235, 210
@@ -244,6 +246,8 @@ constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
+constexpr const char* TEXTO_VIDA_GRAVE = "HERIDO (50% DANO)";
+constexpr int HUD_ESTADO_TAMANIO_FUENTE = 14;
 
 // Pantalla de fin de día
 constexpr int FIN_DIA_TAMANIO_FUENTE = 22;
@@ -637,6 +641,7 @@ constexpr const char* CHEAT_MINERALES = "minerales";
 constexpr const char* CHEAT_CULTIVOS = "cultivos";
 constexpr const char* CHEAT_ANIMALES = "animales";
 constexpr const char* CHEAT_NIVEL = "nivel";
+constexpr const char* CHEAT_DIA = "dia";
 constexpr const char* EMISOR_CHEAT = "Cheat";
 constexpr const char* MSG_USO_CHEAT =
     "Uso: #agregar|#quitar <oro|vida|energia> <cantidad>, #completar "

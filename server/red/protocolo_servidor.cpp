@@ -195,7 +195,7 @@ AccionCliente ProtocoloServidor::recibir_cheat() {
     const std::uint8_t objetivo = recibir_uint8();
 
     if (accion > static_cast<std::uint8_t>(AccionCheat::CUIDAR) ||
-        objetivo > static_cast<std::uint8_t>(ObjetivoCheat::GRANJA_ANIMALES)) {
+        objetivo > static_cast<std::uint8_t>(ObjetivoCheat::DIA)) {
         throw std::invalid_argument("Cheat invalido recibido del cliente");
     }
 

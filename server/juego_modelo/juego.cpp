@@ -886,6 +886,9 @@ void Juego::cheat_completar(Jugador& jugador, ObjetivoCheat objetivo, ResultadoA
         case ObjetivoCheat::TODOS_LOS_SETS:
             cheat_completar_todos(jugador, resultado);
             break;
+        case ObjetivoCheat::DIA:
+            cheat_completar_dia(jugador, resultado);
+            break;
         default:
             throw std::invalid_argument("Objetivo invalido para el cheat completar");
     }
@@ -909,6 +912,16 @@ void Juego::cheat_completar_todos(Jugador& jugador, ResultadoAccionCliente& resu
             premiar_set_completado(id_set, resultado);
         }
     }
+    responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
+}
+
+void Juego::cheat_completar_dia(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    for (auto& [id, j] : jugadores) {
+        if (!j.esta_inconsciente()) {
+            j.dormir();
+        }
+    }
+    empezar_nuevo_dia(resultado);
     responder_cheat(jugador, TipoChat::SISTEMA, MSG_CHEAT_APLICADO, resultado);
 }
 

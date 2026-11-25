@@ -1,0 +1,160 @@
+codigo = 37894
+dia_actual = 3
+max_jugadores = 4
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'asda'
+oro = 70
+vida = 2000
+x = 74.0
+y = 306.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'dana'
+oro = 11
+vida = 2000
+x = 266.0
+y = 306.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+[[mapas]]
+animales = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'interior_cabana'
+tiles_modificados = []
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 74.0
+    despertar_y = 306.0
+    duenio = 'asda'
+    x = 32.0
+    y = 256.0
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 266.0
+    despertar_y = 306.0
+    duenio = 'dana'
+    x = 288.0
+    y = 256.0
+
+[[mapas]]
+animales = []
+camas = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'granja'
+tiles_modificados = []
+
+[[sets_comunitarios]]
+id = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
