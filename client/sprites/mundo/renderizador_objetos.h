@@ -65,6 +65,12 @@ private:
     void dibujar_mueble_set(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_cama(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
 
+    bool esta_en_pantalla(const ObjetoVisual& objeto, const SDL2pp::Point& camara,
+        const SDL2pp::Point& ventana) const;
+    void dibujar_objeto(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+    void dibujar_decoracion(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+    void dibujar_objeto_animado(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
+
     TipoObjeto mineral_de_roca(TipoObjeto roca) const;
 
     SDL_RendererFlip espejado_de(Direccion orientacion) const;

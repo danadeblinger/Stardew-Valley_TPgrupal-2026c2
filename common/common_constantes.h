@@ -810,6 +810,10 @@ constexpr const char* RUTA_DECO_CUADRO_3 = "client/Assets/Decoraciones_catalogo/
 constexpr const char* RUTA_DECO_ESTATUA_GATO = "client/Assets/Decoraciones_catalogo/sprite_514_31.png";
 constexpr const char* RUTA_DECO_CUADRO_CALAMAR = "client/Assets/Decoraciones_catalogo/sprite_564_145.png";
 constexpr const char* RUTA_DECO_ESTATUA = "client/Assets/Decoraciones_catalogo/statue.png";
+constexpr int ID_SIN_TILE = 0;
+constexpr int MARGEN_CULLING_TILES = 8;
+constexpr int CAMA_ANCHO_EN_TILES = 2;
+constexpr int CAMA_ALTO_ZONA_EN_TILES = 4;
 
 // Ventana y renderer
 constexpr int INDICE_DRIVER_POR_DEFECTO = -1;

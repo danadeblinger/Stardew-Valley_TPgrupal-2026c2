@@ -281,54 +281,73 @@ void RenderizadorObjetos::dibujar_mueble_set(const ObjetoVisual& objeto, const S
 
 
 void RenderizadorObjetos::dibujar_cama(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
-    const int ancho = 2 * LADO_TILE;
+    const int ancho = CAMA_ANCHO_EN_TILES * LADO_TILE;
     const int alto = ancho * cama.GetHeight() / cama.GetWidth();
     const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
-    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y + (4 * LADO_TILE) - alto;
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y + (CAMA_ALTO_ZONA_EN_TILES * LADO_TILE) - alto;
+    
     renderizador.Copy(cama, SDL2pp::NullOpt, SDL2pp::Rect(x, y, ancho, alto));
 }
 
+bool RenderizadorObjetos::esta_en_pantalla(const ObjetoVisual& objeto, const SDL2pp::Point& camara,
+    const SDL2pp::Point& ventana) const {
+
+    const int margen = MARGEN_CULLING_TILES * LADO_TILE;
+    const int x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
+    const int y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+    
+    return x > -margen && x < ventana.x + margen && y > -margen && y < ventana.y + margen;
+}
+
+void RenderizadorObjetos::dibujar_decoracion(const ObjetoVisual& objeto,
+    const SDL2pp::Point& camara) {
+
+    const int posicion_x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
+    const int posicion_y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
+    
+    iconos.dibujar_decoracion_en_mundo(objeto.tipo, posicion_x, posicion_y);
+}
+
+void RenderizadorObjetos::dibujar_objeto_animado(const ObjetoVisual& objeto,
+    const SDL2pp::Point& camara) {
+
+    const SDL2pp::Rect destino(static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
+        static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y, LADO_TILE, LADO_TILE);
+    
+    renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,
+        SDL2pp::NullOpt, espejado_de(objeto.orientacion));
+}
+
+void RenderizadorObjetos::dibujar_objeto(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
+    if (es_cultivo(objeto.tipo)) {
+        dibujar_cultivo(objeto, camara);
+
+    } else if (es_npc(objeto.tipo)) {
+        dibujar_npc(objeto, camara);
+    
+    } else if (es_roca(objeto.tipo)) {
+        dibujar_roca(objeto, camara);
+    
+    } else if (objeto.tipo == TipoObjeto::MUEBLE_SET) {
+        dibujar_mueble_set(objeto, camara);
+    
+    } else if (objeto.tipo == TipoObjeto::CAMA) {
+        dibujar_cama(objeto, camara);
+    
+    } else if (es_decoracion(objeto.tipo)) {
+        dibujar_decoracion(objeto, camara);
+    
+    } else {
+        dibujar_objeto_animado(objeto, camara);
+    }
+}
+
 void RenderizadorObjetos::dibujar(const SDL2pp::Point& camara) {
+    const SDL2pp::Point ventana = renderizador.GetOutputSize();
     for (const auto& [id, objeto]: objetos) {
-
-        if (es_cultivo(objeto.tipo)) {
-            dibujar_cultivo(objeto, camara);
-            continue;
+        if (esta_en_pantalla(objeto, camara, ventana)) {
+            dibujar_objeto(objeto, camara);
         }
-
-        if (es_npc(objeto.tipo)) {
-            dibujar_npc(objeto, camara);
-            continue;
-        }
-
-        if (es_roca(objeto.tipo)) {
-            dibujar_roca(objeto, camara);
-            continue;
-        }
-
-        if (objeto.tipo == TipoObjeto::MUEBLE_SET) {
-            dibujar_mueble_set(objeto, camara);
-            continue;
-        }
-        if (objeto.tipo == TipoObjeto::CAMA) {
-            dibujar_cama(objeto, camara);
-            continue;
-        }
-
-        const SDL2pp::Rect destino(
-            static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x,
-            static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y,
-            LADO_TILE,
-            LADO_TILE);
-        
-        if (es_decoracion(objeto.tipo)) {
-            const int posicion_x = static_cast<int>(objeto.x * ESCALA_MUNDO) - camara.x;
-            const int posicion_y = static_cast<int>(objeto.y * ESCALA_MUNDO) - camara.y;
-            iconos.dibujar_decoracion_en_mundo(objeto.tipo, posicion_x, posicion_y);
-            continue;
-        }
-        renderizador.Copy(elegir_textura(objeto), SDL2pp::NullOpt, destino, ANGULO_SIN_GIRO,
-            SDL2pp::NullOpt, espejado_de(objeto.orientacion));
     }
 }
 
