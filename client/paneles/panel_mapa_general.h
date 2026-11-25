@@ -42,7 +42,6 @@ private:
     bool visible;
     std::optional<ZonaExterior> zona_ampliada;
     std::map<std::uint32_t, UltimaPosicionJugador> ultimas_posiciones;
-    std::map<std::string, SDL2pp::Point> dimensiones_mapas_px;
 
     bool es_granja(const std::string& nombre_mapa) const;
     bool es_pueblo(const std::string& nombre_mapa) const;
@@ -56,7 +55,8 @@ private:
 
     void dibujar_boton(const SDL2pp::Rect& rect, SDL2pp::Texture& texto, const SDL2pp::Color& color_fondo);
     void dibujar_cabeza_jugador(const SDL2pp::Point& centro, bool es_local);
-    void dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect_destino, const SDL2pp::Point& tam_img_defecto, std::uint32_t id_jugador_local);
+    void dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect,  const SDL2pp::Point& tam_img, std::uint32_t id_jugador_local);
+
 
 
 public:
@@ -64,7 +64,6 @@ public:
 
     bool esta_visible() const;
     bool procesar_evento(const SDL_Event& evento);
-    void registrar_dimensiones_mapa(const MapaDatosDTO& mapa);
     void actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores);
     void dibujar(std::uint32_t id_jugador_local);
 
