@@ -49,8 +49,6 @@ private:
 
     FinDiaMensaje recibir_fin_dia_mensaje();
 
-    JugadorInconscienteMensaje recibir_jugador_inconsciente_mensaje();
-
     CodigoMultiplayerMensaje recibir_codigo_multiplayer();
  
     void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);

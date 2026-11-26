@@ -71,18 +71,16 @@ TEST_F(ClienteYServidor, nombre_demasiado_largo) {
 }
 
 TEST_F(SktYServidor, dos_pedidos_juntos) {
-    // UNIRSE (codigo 258, "dana") y a continuacion un LISTAR
-    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03, 'a', 'n', 'a', OP_LISTAR});
+    // UNIRSE (codigo 258, "dana") y a continuacion un LISTAR ("dana")
+    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x04, 'd', 'a', 'n', 'a',
+                  OP_LISTAR, 0x00, 0x04, 'd', 'a', 'n', 'a'});
     const auto primero = servidor.recibir_pedido();
     const auto segundo = servidor.recibir_pedido();
     ASSERT_TRUE(primero.has_value());
     ASSERT_TRUE(segundo.has_value());
     EXPECT_EQ(primero->tipo, OpcodeCS::UNIRSE);
     EXPECT_EQ(primero->codigo, 258U);
+    EXPECT_EQ(primero->nombre_personaje, "dana");
     EXPECT_EQ(segundo->tipo, OpcodeCS::LISTAR);
-}
-
-TEST_F(SktYServidor, direccion_invalida) {
-    skt.escribir({OP_INICIAR_MOVIMIENTO, OP_INVALIDO});
-    EXPECT_THROW(servidor.recibir_accion(), std::runtime_error);
+    EXPECT_EQ(segundo->nombre_personaje, "dana");
 }

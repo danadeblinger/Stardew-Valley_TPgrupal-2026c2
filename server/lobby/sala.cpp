@@ -7,7 +7,9 @@
 #include "common/common_constantes.h"
 #include "server/partida/comandos/comandos_juego.h"
 
-Sala::Sala(const std::string& nombre, std::uint8_t max_jugadores):
+Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& duenio,std::uint8_t max_jugadores):
+        id(id),
+        duenio(duenio),
         nombre(nombre),
         max_jugadores(max_jugadores),
         proximo_id(1),
@@ -208,5 +210,5 @@ std::optional<std::uint32_t> Sala::obtener_codigo() const {
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);
     bool es_multiplayer = (codigo.has_value());
-    return InfoPartida{nombre, static_cast<std::uint8_t>(colas_jugadores.size()), max_jugadores, es_multiplayer};
+    return InfoPartida{id, nombre, duenio, static_cast<std::uint8_t>(colas_jugadores.size()),  max_jugadores, es_multiplayer};
 }

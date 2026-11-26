@@ -13,6 +13,8 @@ class ProtocoloServidor: public Protocolo {
 private:
     PedidoLobby recibir_pedido_crear();
     PedidoLobby recibir_pedido_unirse();
+    PedidoLobby recibir_pedido_listar();
+    PedidoLobby recibir_pedido_retomar();
 
     // Metodos auxiliares de envio
     void enviar_partidas(const std::vector<InfoPartida>& partidas);
@@ -35,7 +37,6 @@ private:
     void enviar_animales(const std::vector<AnimalDTO>& animales);
     void enviar(const InfoJugadorMensaje& mensaje);
     void enviar(const TerrenoActualizadoMensaje& mensaje);
-    void enviar(const JugadorInconscienteMensaje& mensaje);
     void enviar(const AccionRealizadaMensaje& mensaje);
     void enviar(const NotificacionMensaje& mensaje);
     void enviar(const FinDiaMensaje& mensaje);

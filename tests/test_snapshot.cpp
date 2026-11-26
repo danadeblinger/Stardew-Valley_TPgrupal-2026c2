@@ -7,6 +7,7 @@
 TEST_F(ClienteYServidor, snapshot_con_jugador) {
     JugadorDTO jugador{};
     jugador.id = 3;
+    jugador.mapa = "granja";
     jugador.x = 1.5F;
     jugador.y = 32.25F;
     jugador.dir = Direccion::ARRIBA;
@@ -36,6 +37,7 @@ TEST_F(ClienteYServidor, snapshot_con_jugador) {
     EXPECT_EQ(s.minuto_actual, 30);
     ASSERT_EQ(s.jugadores.size(), 1U);
     EXPECT_EQ(s.jugadores[0].id, 3U);
+    EXPECT_EQ(s.jugadores[0].mapa, "granja");
     EXPECT_FLOAT_EQ(s.jugadores[0].x, 1.5F);
     EXPECT_FLOAT_EQ(s.jugadores[0].y, 32.25F);
     EXPECT_EQ(s.jugadores[0].dir, Direccion::ARRIBA);
@@ -48,6 +50,7 @@ TEST_F(ClienteYServidor, snapshot_con_jugador) {
     EXPECT_TRUE(s.jugadores[0].esta_inconsciente);
     EXPECT_TRUE(s.jugadores[0].esta_grave);
 }
+
 
 TEST_F(ClienteYServidor, snapshot_con_enemigo) {
     EnemigoDTO enemigo{};
@@ -128,6 +131,7 @@ TEST_F(SktYServidor, snapshot_vacio) {
 TEST_F(SktYServidor, snapshot_con_jugador) {
     JugadorDTO jugador{};
     jugador.id = 3;
+    jugador.mapa = "granja";
     jugador.x = 1.5F;
     jugador.y = 2.0F;
     jugador.dir = Direccion::ABAJO;
@@ -153,6 +157,7 @@ TEST_F(SktYServidor, snapshot_con_jugador) {
         0x00, 0x00, 0x00, 0x03, // id
         0x00, 0x00, 0x00, 0x96, // x
         0x00, 0x00, 0x00, 0xC8, // y
+        0x00, 0x06, 'g', 'r', 'a', 'n', 'j', 'a', // mapa ("granja")
         BYTE_ABAJO, // direccion
         BYTE_VERDADERO, // se esta moviendo
         0x00, 0x64, // vida (100)

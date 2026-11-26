@@ -29,6 +29,21 @@ PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     return pedido;
 }
 
+PedidoLobby ProtocoloServidor::recibir_pedido_listar() {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::LISTAR;
+    pedido.nombre_personaje = recibir_string();
+    return pedido;
+}
+
+PedidoLobby ProtocoloServidor::recibir_pedido_retomar() {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
+    pedido.id = recibir_uint32();
+    pedido.nombre_personaje = recibir_string();
+    return pedido;
+}
+
 std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
     const std::optional<OpcodeCS> opcode = intentar_recibir_opcode_cs();
     if (!opcode) {
@@ -40,19 +55,10 @@ std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
             return recibir_pedido_crear();
         case OpcodeCS::UNIRSE:
             return recibir_pedido_unirse();
-        case OpcodeCS::LISTAR: {
-            PedidoLobby pedido;
-            pedido.tipo = OpcodeCS::LISTAR;
-            pedido.nombre_personaje = recibir_string();
-            return pedido;
-        }
-        case OpcodeCS::RETOMAR_PARTIDA: {
-            PedidoLobby pedido;
-            pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
-            pedido.nombre_partida = recibir_string();
-            pedido.nombre_personaje = recibir_string();
-            return pedido;
-        }
+        case OpcodeCS::LISTAR:
+            return recibir_pedido_listar();
+        case OpcodeCS::RETOMAR_PARTIDA:
+            return recibir_pedido_retomar();
         default:
             throw std::invalid_argument("Opcode de lobby desconocido recibido del cliente");
     }
@@ -252,7 +258,9 @@ void ProtocoloServidor::enviar_mensaje(const MensajeServidor& mensaje) {
 void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas) {
     enviar_uint16(static_cast<std::uint16_t>(partidas.size()));
     for (const InfoPartida& partida: partidas) {
+        enviar_uint32(partida.id);
         enviar_string(partida.nombre);
+        enviar_string(partida.duenio);
         enviar_uint8(partida.jugadores_actuales);
         enviar_uint8(partida.max_jugadores);
         enviar_bool(partida.es_multiplayer);
@@ -461,9 +469,6 @@ void ProtocoloServidor::enviar(const FinDiaMensaje& mensaje) {
     enviar_string(mensaje.motivo);
 }
 
-void ProtocoloServidor::enviar(const JugadorInconscienteMensaje& /*mensaje*/) {
-    enviar_opcode_sc(OpcodeSC::JUGADOR_INCONSCIENTE);
-}
 
 void ProtocoloServidor::enviar(const CodigoMultiplayerMensaje& mensaje) {
     enviar_opcode_sc(OpcodeSC::CODIGO_MULTIPLAYER);

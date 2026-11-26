@@ -24,13 +24,12 @@ private:
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& configuracion;
     GestorPersistencia persistencia;
-    std::map<std::string, Partida> partidas;
+    std::map<std::uint32_t, Partida> partidas; //Cada partida tiene un id correspondiente
 
-    //Si pide otra vez el codigo de la partida, sera el mismo
-    std::unordered_map<std::string, std::uint32_t> partida_a_codigo;
-    std::unordered_map<std::uint32_t, std::string> codigo_a_partida;
+    std::unordered_map<std::uint32_t, std::uint32_t> partida_a_codigo;
+    std::unordered_map<std::uint32_t, std::uint32_t> codigo_a_partida;
     RNG rng;
-
+ 
 
     std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
                                          const ColaActualizacionPtr& cola);
@@ -50,7 +49,7 @@ public:
                                                 std::uint8_t max_jugadores,
                                                 const ColaActualizacionPtr& cola);
 
-    std::optional<ResultadoUnion> unirse(const std::string& nombre,
+    std::optional<ResultadoUnion> unirse(uint32_t id_partida,
                                          const std::string& nombre_personaje,
                                          const ColaActualizacionPtr& cola);
     
@@ -58,8 +57,8 @@ public:
 
     std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;
 
-    std::optional<ResultadoUnion> retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola);
-    std::optional<uint32_t> obtener_codigo(const std::string& nombre_partida);
+    std::optional<ResultadoUnion> retomar_partida(uint32_t id_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola);
+    std::optional<uint32_t> obtener_codigo(uint32_t id_partida);
 };
 
 #endif

@@ -15,6 +15,7 @@
 // ---- Lobby ----
 struct PedidoLobby {
     OpcodeCS tipo = OpcodeCS::LISTAR;
+    uint32_t id =0;
     std::string nombre_partida;
     std::string nombre_personaje;
     uint8_t max_jugadores = 0;
@@ -124,7 +125,9 @@ using AccionCliente =
 
 // ---- Lobby ----
 struct InfoPartida {
+    uint32_t id = 0;
     std::string nombre;
+    std::string duenio;
     uint8_t jugadores_actuales = 0;
     uint8_t max_jugadores = 0;
     bool es_multiplayer = false;
@@ -215,7 +218,6 @@ struct TerrenoActualizadoMensaje {
     uint16_t tile_y;
 };
 
-struct JugadorInconscienteMensaje{};
 struct AccionRealizadaMensaje {
     uint32_t id;           // id del jugador o del enemigo
     AccionAnimada accion;  // ATACAR, DISPARAR, RECIBIR_GOLPE, MORIR, etc.
@@ -245,7 +247,7 @@ using MensajeServidor =
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje, FinDiaMensaje, JugadorInconscienteMensaje, CambioMapaMensaje, 
+                     AccionRealizadaMensaje, FinDiaMensaje, CambioMapaMensaje, 
                      CodigoMultiplayerMensaje, JuegoCompletadoMensaje, OfrecerDormirMensaje>;
 
 #endif
