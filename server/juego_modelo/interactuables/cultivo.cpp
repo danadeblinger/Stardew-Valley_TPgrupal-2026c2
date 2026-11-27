@@ -165,7 +165,7 @@ void Cultivo::al_terminar_dia(ResultadoAccionCliente& /* resultado*/) {
             false;  // Al empezar el nuevo día, se habilita el aviso de riego pendiente
 }
 
-void Cultivo::actualizar(float dt, MundoMapa& mapa, ResultadoAccionCliente& resultado) {
+void Cultivo::actualizar(float dt, MundoMapa& mapa,const std::unordered_map<uint32_t, Jugador>& /*jugadores*/, ResultadoAccionCliente& resultado) {
     if (cosechado) {
         return;
     }

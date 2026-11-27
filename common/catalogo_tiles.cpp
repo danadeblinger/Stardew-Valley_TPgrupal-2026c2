@@ -26,7 +26,10 @@ std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::st
             info_tile.alto_tile = parser.leer_uint16(*tabla, "alto_tile", 1);
             info_tile.offset_x = parser.leer_int8(*tabla, "offset_x", 0);
             info_tile.offset_y = parser.leer_int8(*tabla, "offset_y", 0);
-
+            info_tile.hitbox_ancho = parser.leer_uint16(*tabla, "hitbox_ancho", 0);
+            info_tile.hitbox_alto = parser.leer_uint16(*tabla, "hitbox_alto", 0);
+            info_tile.hitbox_offset_x = parser.leer_int16(*tabla, "hitbox_offset_x", 0);
+            info_tile.hitbox_offset_y = parser.leer_int16(*tabla, "hitbox_offset_y", 0);
             resultado.emplace(info_tile.id, info_tile);
         }
     }

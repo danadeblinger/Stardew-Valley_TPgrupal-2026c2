@@ -73,7 +73,7 @@ private:
     PersistenciaMundoMapa persistencia;
 
     void actualizar_jugadores(float delta_time, Jugadores& jugadores);
-    void actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado);
+    void actualizar_interactuables(float delta_time, const Jugadores& jugadores, ResultadoAccionCliente& resultado);
     void limpiar_eliminados(ResultadoAccionCliente& resultado);
     void procesar_recoleccion_items(Jugadores& jugadores, ResultadoAccionCliente& resultado);
 
@@ -151,7 +151,7 @@ public:
     void establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
                                bool es_plantable);
 
-    bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal) const;
+    bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal, const Jugadores& jugadores) const;
     bool puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const;
     bool agregar_animal(TipoObjeto especie, uint8_t cantidad);
     bool vender_animales(TipoObjeto especie, uint8_t cantidad, ResultadoAccionCliente& resultado);
