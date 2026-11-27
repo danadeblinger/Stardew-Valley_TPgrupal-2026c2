@@ -114,3 +114,7 @@ SDL2pp::Point JugadorVisual::get_centro_pantalla() const {
     return SDL2pp::Point(static_cast<int>((x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO),
                          static_cast<int>((y + MITAD_ALTO_HITBOX_JUGADOR - OFFSET_VISUAL_PIES_Y) * ESCALA_MUNDO));
 }
+
+float JugadorVisual::get_y_pies() const {
+    return y + ALTO_HITBOX_JUGADOR;
+}

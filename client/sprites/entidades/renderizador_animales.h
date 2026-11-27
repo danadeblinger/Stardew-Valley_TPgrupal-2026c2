@@ -35,6 +35,7 @@ public:
     void sincronizar(const std::vector<AnimalDTO>& nuevos);
     void avanzar(float segundos);
     void dibujar(const SDL2pp::Point& camara);
+    void dibujar_uno(uint32_t id, const SDL2pp::Point& camara);
 };
 
 #endif

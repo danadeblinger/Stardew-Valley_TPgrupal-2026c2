@@ -53,6 +53,7 @@ private:
     void procesar_mensaje(const MensajeServidor& mensaje);
     void procesar_eventos();
     bool procesar_evento_de_chat(const SDL_Event& evento);
+    void procesar_notificacion(const NotificacionMensaje& notificacion);
     
     void mostrar_chat(const MensajeChat& chat);
     void mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje);

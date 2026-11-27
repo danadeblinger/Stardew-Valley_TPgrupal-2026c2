@@ -93,8 +93,20 @@ void HudJuego::dibujar_barra_inventario(const InventarioDTO& inventario, int slo
             continue;
         }
 
-        iconos.dibujar(casillero.objeto, SDL2pp::Rect(x + INVENTARIO_RELLENO_ICONO,
-            inicio_y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO));
+        const SDL2pp::Rect destino(x + INVENTARIO_RELLENO_ICONO, inicio_y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO);
+
+        switch (casillero.objeto) {
+            case TipoObjeto::FRUTILLA:
+            case TipoObjeto::CEBOLLA_VERDEO:
+            case TipoObjeto::PAPA:
+            case TipoObjeto::CALABAZA:
+                iconos.dibujar_cosecha(casillero.objeto, destino, casillero.calidad);
+                break;
+
+            default:
+                iconos.dibujar(casillero.objeto, destino);
+                break;
+        }
         
         if (casillero.cantidad > 1) {
             contador_cantidades.dibujar(

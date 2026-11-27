@@ -159,6 +159,11 @@ bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_i
             return true;
         }
     }
+    for (const auto& [id, decoracion] : decoraciones) {
+        if (hitbox.colisiona_con(decoracion.hitbox)) {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -601,6 +606,7 @@ bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad,
 void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
         interactuable->al_terminar_dia(resultado);
+        interactuable->actualizar(0.0, *this, resultado);
     }
     limpiar_eliminados(resultado);
 }
