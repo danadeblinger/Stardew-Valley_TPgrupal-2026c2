@@ -21,7 +21,7 @@ void Trampa::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
 // Al cambiar el estado se conserva lo que sobra del temporizador para que el ciclo no se vaya
 // desfasando
-void Trampa::actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) {
+void Trampa::actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& /*jugadores*/,ResultadoAccionCliente& resultado) {
     temporizador += delta_time;
     const float duracion = activa ? segundos_activa : segundos_inactiva;
     if (temporizador < duracion) {

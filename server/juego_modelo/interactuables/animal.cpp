@@ -15,7 +15,7 @@ Animal::Animal(uint32_t id, TipoObjeto especie, const Hitbox& hitbox):
         producto_listo(false),
         aviso_pendiente(false) {}
 
-void Animal::caminar(float dt, MundoMapa& mundo) {
+void Animal::caminar(float dt, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores) {
     tiempo_hasta_cambiar -= dt;
     if (tiempo_hasta_cambiar <= 0) {
         esta_moviendo = !esta_moviendo;
@@ -33,7 +33,7 @@ void Animal::caminar(float dt, MundoMapa& mundo) {
         Posicion futura_pos = pos_actual.trasladar(direccion, velocidad * dt);
         Hitbox hb_futura = hitbox;
         hb_futura.actualizar_posicion(futura_pos);
-        if (mundo.animal_puede_ocupar(hb_futura, id)) {
+        if (mundo.animal_puede_ocupar(hb_futura, id, jugadores)) {
             hitbox.actualizar_posicion(futura_pos);
         } else {
             esta_moviendo = false;
@@ -91,8 +91,8 @@ void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 }
 
 
-void Animal::actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) {
-    caminar(delta_time, mundo);
+void Animal::actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
+    caminar(delta_time, mundo, jugadores);
     manejar_producto_listo(mundo, resultado);
 }
 

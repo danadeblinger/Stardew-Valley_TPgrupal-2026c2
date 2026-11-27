@@ -21,14 +21,14 @@ private:
     bool aviso_pendiente;  // para avisar una sola vez que la vaca está lista
 
     RNG rng;
-    void caminar(float delta_time, MundoMapa& mundo);
+    void caminar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores);
     void manejar_producto_listo(MundoMapa& mundo, ResultadoAccionCliente& resultado);
 
 public:
     Animal(uint32_t id, TipoObjeto especie, const Hitbox& hitbox);
 
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado) override;
+    void actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) override;
     void al_terminar_dia(ResultadoAccionCliente& resultado) override;
     void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
 

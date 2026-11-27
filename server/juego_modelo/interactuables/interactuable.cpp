@@ -18,7 +18,7 @@ const Hitbox& Interactuable::get_hitbox() const { return hitbox; }
 
 EstadoObjeto Interactuable::get_estado() const { return EstadoObjeto::ETAPA_0; }
 
-void Interactuable::actualizar(float, MundoMapa&, ResultadoAccionCliente&) {}
+void Interactuable::actualizar(float, MundoMapa&, const std::unordered_map<uint32_t, Jugador>&, ResultadoAccionCliente&) {}
 
 void Interactuable::al_terminar_dia(ResultadoAccionCliente&) {}
 

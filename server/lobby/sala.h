@@ -17,6 +17,8 @@
 
 class Sala {
 private:
+    uint32_t id;
+    const std::string duenio;
     const std::string nombre;
     const std::uint8_t max_jugadores;
     mutable std::mutex mtx;
@@ -30,7 +32,7 @@ private:
     void enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje);  // requiere mtx tomado
 
 public:
-    Sala(const std::string& nombre, std::uint8_t max_jugadores);
+    Sala(std::uint32_t id, const std::string& nombre, const std::string& duenio,std::uint8_t max_jugadores);
 
     std::optional<std::uint32_t> agregar_jugador(const std::string& nombre_personaje,
                                                  const ColaActualizacionPtr& cola);

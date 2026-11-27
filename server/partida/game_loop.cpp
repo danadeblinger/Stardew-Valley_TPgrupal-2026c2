@@ -86,9 +86,12 @@ void GameLoop::despachar(const ResultadoAccionCliente& resultado) {
     if (resultado.partida_debe_guardarse()) {
         const InfoPartida info = sala.obtener_info();
         DataPartida datos = juego.obtener_datos();
+        datos.id = info.id;
+        datos.nombre = info.nombre;
+        datos.duenio = info.duenio;
         datos.max_jugadores = info.max_jugadores;
         datos.codigo = sala.obtener_codigo();
-        persistencia.guardar_partida(info.nombre, datos);
+        persistencia.guardar_partida(info.id, datos);
     }
 }
 

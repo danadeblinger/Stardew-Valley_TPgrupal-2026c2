@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <unordered_map>
 
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
@@ -50,7 +51,7 @@ public:
     const Hitbox& get_hitbox() const;
 
     virtual void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) = 0;
-    virtual void actualizar(float delta_time, MundoMapa& mundo, ResultadoAccionCliente& resultado);
+    virtual void actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
     virtual void al_terminar_dia(ResultadoAccionCliente& resultado);
     virtual bool debe_ser_eliminado() const;
     virtual bool regar(Jugador& jugador, ResultadoAccionCliente& resultado);

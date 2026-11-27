@@ -17,9 +17,6 @@ void GestorPaneles::set_id_jugador_local(std::uint32_t id) {
     id_jugador_local = id;
 }
 
-void GestorPaneles::registrar_dimensiones_mapa(const MapaDatosDTO& mapa) {
-    panel_mapa_general.registrar_dimensiones_mapa(mapa);
-}
 
 void GestorPaneles::actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores) {
     panel_mapa_general.actualizar_ubicaciones(jugadores);

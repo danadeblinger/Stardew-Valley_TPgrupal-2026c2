@@ -102,6 +102,9 @@ struct DataMapa {
 };
 
 struct DataPartida{
+    uint32_t id;
+    std::string nombre;
+    std::string duenio;
     uint32_t dia_actual = 1;
     uint8_t max_jugadores = 4;
     std::optional<uint32_t> codigo = std::nullopt; 

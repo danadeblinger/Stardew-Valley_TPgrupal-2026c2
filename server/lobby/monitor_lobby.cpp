@@ -23,18 +23,28 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string
     return ResultadoUnion{sala, *id};
 }
 
-std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,const std::string& nombre_personaje,std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje,std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
     if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
     }
 
     std::unique_lock<std::mutex> lock(mtx);
 
-    if (partidas.find(nombre) != partidas.end() || persistencia.existe_partida(nombre)) {
+    //Vemos si el jugador ya tiene una partida con este nombre
+    if (persistencia.existe_partida_de(nombre_personaje, nombre)) {
         return std::nullopt;
     }
 
-    const auto resultado = partidas.try_emplace(nombre, nombre, max_jugadores, gestor_mapas,registro_objetos, configuracion, std::nullopt, persistencia);
+    // Si la partida recien se creó y aun no se guardó, revisamos las partidas activas en memoria para evitar que el mismo dueño cree dos partidas con el mismo nombre
+    for (const auto& [id_activa, partida_activa]: partidas) {
+        const InfoPartida info = partida_activa.obtener_info();
+        if (info.duenio == nombre_personaje && info.nombre == nombre) {
+            return std::nullopt;
+        }
+    }
+
+    const std::uint32_t nuevo_id = persistencia.obtener_nuevo_id_partida();
+    const auto resultado = partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores, gestor_mapas,  registro_objetos, configuracion, std::nullopt, persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }
@@ -44,11 +54,9 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nom
     partida.iniciar();
     return unir_a(partida.obtener_sala(), nombre_personaje, cola);
 }
-std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
-                                                   const std::string& nombre_personaje,
-                                                   const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::unirse(uint32_t id_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
-    const auto it = partidas.find(nombre);
+    const auto it = partidas.find(id_partida);
     if (it == partidas.end()) {
         return std::nullopt;
     }
@@ -57,22 +65,22 @@ std::optional<ResultadoUnion> MonitorLobby::unirse(const std::string& nombre,
     return unir_a(sala, nombre_personaje, cola);
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo( uint32_t codigo, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
     const auto it = codigo_a_partida.find(codigo);
     if (it != codigo_a_partida.end()) {
-        const std::string nombre_partida = it->second;
+        const std::uint32_t id_partida = it->second;
         lock.unlock();
-        return unirse(nombre_partida, nombre_personaje, cola);
+        return unirse(id_partida, nombre_personaje, cola);
     }
 
-    const std::optional<std::string> partida = persistencia.buscar_partida_por_codigo(codigo);
-    if (!partida.has_value()) {
+    const std::optional<std::uint32_t> id_partida = persistencia.buscar_partida_por_codigo(codigo);
+    if (!id_partida.has_value()) {
         return std::nullopt;
     }
 
     lock.unlock();
-    return retomar_partida(*partida, nombre_personaje, cola);
+    return retomar_partida(*id_partida, nombre_personaje, cola);
 }
 
 /* PARA TESTEAR PODER UNIRME, COMENTEN EN EL DE ARRIBA Y DESCOMENTEN ESTE
@@ -111,49 +119,53 @@ std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(
 }
 */
 
+
 std::vector<InfoPartida> MonitorLobby::listar(const std::string& nombre_personaje) const {
     std::lock_guard<std::mutex> lock(mtx);
-    //Combinamos lo guardado en memoria con lo guardado en disco
+    // Combinamos lo guardado en memoria con lo guardado en disco
     std::vector<InfoPartida> lista = persistencia.listar_partidas_de(nombre_personaje);
     for (InfoPartida& info: lista) {
-        const auto it = partidas.find(info.nombre);
+        const auto it = partidas.find(info.id);
         if (it != partidas.end()) {
             info = it->second.obtener_info();
         }
     }
     return lista;
 }
-std::optional<ResultadoUnion> MonitorLobby::retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+
+std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
 
     // Si ya esta levantada en memoria, nos unimos directo a la sala
-    const auto it = partidas.find(nombre_partida);
+    const auto it = partidas.find(id_partida);
     if (it != partidas.end()) {
         Sala& sala = it->second.obtener_sala();
         lock.unlock();
         return unir_a(sala, nombre_personaje, cola);
     }
 
-    // Si no esta en memoria, la cargamos 
-    std::optional<DataPartida> partida_guardada = persistencia.cargar_partida(nombre_partida);
+    // Si no esta en memoria, la cargamos
+    std::optional<DataPartida> partida_guardada = persistencia.cargar_partida(id_partida);
     if (!partida_guardada.has_value()) {
         return std::nullopt;
     }
 
+    const std::string nombre_partida = partida_guardada->nombre;
+    const std::string duenio = partida_guardada->duenio;
     const std::uint8_t cant_max_jugadores = partida_guardada->max_jugadores;
     const std::optional<std::uint32_t> codigo_guardado = partida_guardada->codigo;
-    if (codigo_guardado.has_value()) {
-        partida_a_codigo[nombre_partida] = *codigo_guardado;
-        codigo_a_partida[*codigo_guardado] = nombre_partida;
+    if (codigo_guardado.has_value() && *codigo_guardado != 0) {
+        partida_a_codigo[id_partida] = *codigo_guardado;
+        codigo_a_partida[*codigo_guardado] = id_partida;
     }
 
-    const auto resultado = partidas.try_emplace(nombre_partida, nombre_partida, cant_max_jugadores, gestor_mapas, registro_objetos, configuracion, std::move(partida_guardada), persistencia);
+    const auto resultado = partidas.try_emplace(id_partida, id_partida, nombre_partida, duenio, cant_max_jugadores, gestor_mapas, registro_objetos, configuracion, std::move(partida_guardada), persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }
 
     Partida& partida = resultado.first->second;
-    if (codigo_guardado.has_value()) {
+    if (codigo_guardado.has_value() && *codigo_guardado != 0) {
         partida.obtener_sala().establecer_codigo(*codigo_guardado);
     }
 
@@ -162,29 +174,29 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(const std::string& n
     return unir_a(partida.obtener_sala(), nombre_personaje, cola);
 }
 
+std::optional<uint32_t> MonitorLobby::obtener_codigo(uint32_t id_partida) {
+    std::unique_lock<std::mutex> lock(mtx);
 
-std::optional<uint32_t> MonitorLobby::obtener_codigo(const std::string& nombre_partida){
-    std::unique_lock <std::mutex> lock(mtx);
-
-    const auto it_partida = partidas.find(nombre_partida);
+    //No se encontró la partida
+    const auto it_partida = partidas.find(id_partida);
     if (it_partida == partidas.end()) {
         return std::nullopt;
     }
 
-    const auto it = partida_a_codigo.find(nombre_partida);
-    if (it != partida_a_codigo.end()){
+    const auto it = partida_a_codigo.find(id_partida);
+    if (it != partida_a_codigo.end()) {
         return it->second;
     }
     const ConfigCodigos& codigos = configuracion.get_codigos_info();
-    uint32_t codigo = static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
+    uint32_t codigo =static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
 
-    //Buscamos hasta encontrar uno diferente
+    // Buscamos hasta encontrar uno diferente
     while (codigo_a_partida.find(codigo) != codigo_a_partida.end()) {
         codigo = static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
     }
 
-    partida_a_codigo.emplace(nombre_partida, codigo);
-    codigo_a_partida.emplace(codigo, nombre_partida);
+    partida_a_codigo.emplace(id_partida, codigo);
+    codigo_a_partida.emplace(codigo, id_partida);
     it_partida->second.obtener_sala().establecer_codigo(codigo);
     lock.unlock();
     return codigo;

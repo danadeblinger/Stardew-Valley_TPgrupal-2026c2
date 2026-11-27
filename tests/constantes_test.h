@@ -6,9 +6,9 @@
 
 constexpr const char* PUERTO_TEST = "34567";
 constexpr std::size_t TAMANIO_LECTURA = 64;
-constexpr std::uint8_t OP_CREAR = 0x02;
-constexpr std::uint8_t OP_UNIRSE = 0x03;
-constexpr std::uint8_t OP_LISTAR = 0x04;
+constexpr std::uint8_t OP_CREAR = 0x01;
+constexpr std::uint8_t OP_UNIRSE = 0x02;
+constexpr std::uint8_t OP_LISTAR = 0x03;
 constexpr std::uint8_t OP_INICIAR_MOVIMIENTO = 0x10;
 constexpr std::uint8_t OP_DETENER_MOVIMIENTO = 0x11;
 constexpr std::uint8_t OP_RESPUESTA_LOBBY = 0x01;

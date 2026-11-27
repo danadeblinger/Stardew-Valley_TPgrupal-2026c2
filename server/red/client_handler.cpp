@@ -57,8 +57,8 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
             responder_listado(pedido.nombre_personaje);
             return std::nullopt;
         case OpcodeCS::RETOMAR_PARTIDA: {
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.retomar_partida(pedido.nombre_partida, pedido.nombre_personaje,cola_actualizacion));
-            es_creador = ingreso.has_value();
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.retomar_partida(pedido.id, pedido.nombre_personaje,cola_actualizacion));
+            es_creador = ingreso.has_value() && (ingreso->sala.obtener_info().duenio == pedido.nombre_personaje);
             return ingreso;
         }
         default:
@@ -138,7 +138,7 @@ void ClientHandler::enviar_codigo(Sala& sala) {
         cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CODIGO_SOLO_ADMIN});
         return;
     }
-    const auto codigo = lobby.obtener_codigo(sala.obtener_info().nombre);
+    const auto codigo = lobby.obtener_codigo(sala.obtener_info().id);
     if (codigo) {
         cola_actualizacion->try_push(CodigoMultiplayerMensaje{*codigo});
     }

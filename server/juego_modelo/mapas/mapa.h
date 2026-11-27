@@ -31,6 +31,7 @@ private:
     std::vector<SpawnMineral> spawns_minerales;
     std::vector<SpawnSetComunitario> spawns_sets;
     std::vector<SpawnCama> spawns_camas;
+    std::vector<Hitbox> colisiones_decoracion;
 
     std::set<std::pair<uint16_t, uint16_t>> tiles_modificados; //Sirve para la persistencia
 
@@ -43,7 +44,7 @@ public:
          std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
          std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
          std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
-         std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas);
+         std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas, std::vector<Hitbox> colisiones_decoracion);
 
     const std::string& get_nombre() const;
     const std::vector<SpawnEnemigo>& get_spawns_enemigos() const;

@@ -1,14 +1,48 @@
 #include "gestor_persistencia.h"
 
-GestorPersistencia::GestorPersistencia(std::string directorio)
-    : directorio(std::move(directorio)), parser() {}
+#include <algorithm>
+#include <utility>
 
-std::filesystem::path GestorPersistencia::ruta_de(const std::string& nombre_partida) const {
-    return directorio / (nombre_partida + ".toml");
+GestorPersistencia::GestorPersistencia(std::string directorio):
+        directorio(std::move(directorio)), parser() {}
+
+std::filesystem::path GestorPersistencia::ruta_de(uint32_t id_partida) const {
+    return directorio / ("partida_" + std::to_string(id_partida) + ".toml");
 }
 
-bool GestorPersistencia::existe_partida(const std::string& nombre_partida) const {
-    return std::filesystem::exists(ruta_de(nombre_partida));
+std::filesystem::path GestorPersistencia::ruta_indice() const {
+    return directorio / "indice.toml";
+}
+
+bool GestorPersistencia::existe_partida(uint32_t id_partida) const {
+    return std::filesystem::exists(ruta_de(id_partida));
+}
+
+uint32_t GestorPersistencia::obtener_nuevo_id_partida() const {
+    const std::filesystem::path ruta = ruta_indice();
+
+    toml::table tabla = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string())  : toml::table{};
+    const uint32_t id_asignado = parser.leer_uint32(tabla, "proximo_id", 1);
+    parser.guardar_int64(tabla, "proximo_id", id_asignado + 1);
+    parser.guardar_archivo(ruta.string(), tabla);
+    return id_asignado;
+}
+
+bool GestorPersistencia::existe_partida_de(const std::string& duenio,
+                                           const std::string& nombre_partida) const {
+    const std::filesystem::path ruta = ruta_indice();
+    if (!std::filesystem::exists(ruta)) {
+        return false;
+    }
+
+    const toml::table tabla = parser.parsear_archivo(ruta.string());
+    for (const toml::table* entry: parser.leer_tablas(tabla, "partidas")) {
+        if (parser.leer_string(*entry, "duenio", "") == duenio &&
+            parser.leer_string(*entry, "nombre", "") == nombre_partida) {
+            return true;
+        }
+    }
+    return false;
 }
 
 toml::array GestorPersistencia::guardar_inventario(const InventarioDTO& inventario) const {
@@ -33,12 +67,10 @@ InventarioDTO GestorPersistencia::leer_inventario(const toml::table& tabla) cons
 
     for (const toml::table* item_tabla: parser.leer_tablas(tabla, "inventario")) {
         CasilleroDTO casillero{};
-        casillero.objeto =
-                static_cast<TipoObjeto>(parser.leer_uint32(*item_tabla, "objeto", 0));
+        casillero.objeto = static_cast<TipoObjeto>(parser.leer_uint32(*item_tabla, "objeto", 0));
         casillero.cantidad = parser.leer_uint8(*item_tabla, "cantidad", 0);
-        casillero.calidad =
-                static_cast<Calidad>(parser.leer_uint8(*item_tabla, "calidad", 0));
-        casillero.esta_vacio =(casillero.objeto == TipoObjeto::NINGUNO && casillero.cantidad == 0);
+        casillero.calidad = static_cast<Calidad>(parser.leer_uint8(*item_tabla, "calidad", 0));
+        casillero.esta_vacio = (casillero.objeto == TipoObjeto::NINGUNO && casillero.cantidad == 0);
 
         if (!casillero.esta_vacio) {
             inventario.casilleros.push_back(casillero);
@@ -127,7 +159,6 @@ toml::table GestorPersistencia::guardar_cultivo(const DataCultivo& cultivo) cons
     parser.guardar_int64(tabla, "dias_listo_sin_cosechar", cultivo.dias_listo_sin_cosechar);
     parser.guardar_float(tabla, "tiempo_sin_regar", cultivo.tiempo_sin_regar);
     parser.guardar_float(tabla, "tiempo_listo_sin_cosechar", cultivo.tiempo_listo_sin_cosechar);
-
     return tabla;
 }
 
@@ -260,11 +291,9 @@ DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
     for (const toml::table* sub: parser.leer_tablas(tabla, "cofres")) {
         mapa.cofres.push_back(leer_cofre(*sub));
     }
-
     for (const toml::table* cama_tabla: parser.leer_tablas(tabla, "camas")) {
         mapa.camas.push_back(leer_cama(*cama_tabla));
     }
-
     for (const toml::table* deco_tabla: parser.leer_tablas(tabla, "decoraciones")) {
         mapa.decoraciones.push_back(leer_decoracion(*deco_tabla));
     }
@@ -272,7 +301,8 @@ DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
     return mapa;
 }
 
-toml::array GestorPersistencia::guardar_sets_comunitarios(const std::vector<DataSetComunitario>& sets) const {
+toml::array GestorPersistencia::guardar_sets_comunitarios(
+        const std::vector<DataSetComunitario>& sets) const {
     toml::array sets_arr;
     for (const DataSetComunitario& set: sets) {
         toml::table set_tabla;
@@ -290,7 +320,8 @@ toml::array GestorPersistencia::guardar_sets_comunitarios(const std::vector<Data
     return sets_arr;
 }
 
-std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(const toml::table& tabla) const {
+std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(
+        const toml::table& tabla) const {
     std::vector<DataSetComunitario> sets;
     for (const toml::table* set_tabla: parser.leer_tablas(tabla, "sets_comunitarios")) {
         DataSetComunitario set;
@@ -344,8 +375,47 @@ DataDecoracion GestorPersistencia::leer_decoracion(const toml::table& tabla) con
 }
 
 
-void GestorPersistencia::guardar_partida(const std::string& nombre_partida, const DataPartida& datos) const {
+//Guarda la metadata de la partida en indice.toml 
+void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
+    const std::filesystem::path ruta = ruta_indice();
+
+    toml::table raiz = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string()) : toml::table{};
+    const uint32_t proximo_id = std::max(parser.leer_uint32(raiz, "proximo_id", 1), datos.id + 1);
+
+    toml::array nuevas_partidas;
+    for (const toml::table* entry: parser.leer_tablas(raiz, "partidas")) {
+        if (parser.leer_uint32(*entry, "id", 0) != datos.id) {
+            nuevas_partidas.push_back(*entry);
+        }
+    }
+
+    toml::table actual;
+    parser.guardar_int64(actual, "id", datos.id);
+    parser.guardar_string(actual, "nombre", datos.nombre);
+    parser.guardar_string(actual, "duenio", datos.duenio);
+    parser.guardar_int64(actual, "max_jugadores", datos.max_jugadores);
+    parser.guardar_int64(actual, "codigo", datos.codigo.value_or(0));
+
+    toml::array jugadores_arr;
+    for (const DataJugador& jug: datos.jugadores) {
+        jugadores_arr.push_back(jug.nombre);
+    }
+    parser.guardar_array(actual, "jugadores", std::move(jugadores_arr));
+    nuevas_partidas.push_back(std::move(actual));
+
+    toml::table nuevo_indice;
+    parser.guardar_int64(nuevo_indice, "proximo_id", proximo_id);
+    parser.guardar_array(nuevo_indice, "partidas", std::move(nuevas_partidas));
+    parser.guardar_archivo(ruta.string(), nuevo_indice);
+}
+
+void GestorPersistencia::guardar_partida(uint32_t id_partida, const DataPartida& datos) const {
+    std::filesystem::create_directories(directorio);
+
     toml::table tabla_principal;
+    parser.guardar_int64(tabla_principal, "id", id_partida);
+    parser.guardar_string(tabla_principal, "nombre", datos.nombre);
+    parser.guardar_string(tabla_principal, "duenio", datos.duenio);
     parser.guardar_int64(tabla_principal, "dia_actual", datos.dia_actual);
     parser.guardar_int64(tabla_principal, "max_jugadores", datos.max_jugadores);
     if (datos.codigo.has_value()) {
@@ -362,15 +432,16 @@ void GestorPersistencia::guardar_partida(const std::string& nombre_partida, cons
     for (const auto& mapa: datos.mapas) {
         mapas.push_back(guardar_mapa(mapa));
     }
-    
     parser.guardar_array(tabla_principal, "mapas", std::move(mapas));
-    parser.guardar_array(tabla_principal, "sets_comunitarios", guardar_sets_comunitarios(datos.sets_comunitarios));
+    parser.guardar_array(tabla_principal, "sets_comunitarios",
+                         guardar_sets_comunitarios(datos.sets_comunitarios));
 
-    parser.guardar_archivo(ruta_de(nombre_partida).string(), tabla_principal);
+    parser.guardar_archivo(ruta_de(id_partida).string(), tabla_principal);
+    actualizar_indice(datos);
 }
 
-std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string& nombre_partida) const {
-    const std::filesystem::path ruta = ruta_de(nombre_partida);
+std::optional<DataPartida> GestorPersistencia::cargar_partida(uint32_t id_partida) const {
+    const std::filesystem::path ruta = ruta_de(id_partida);
     if (!std::filesystem::exists(ruta)) {
         return std::nullopt;
     }
@@ -378,6 +449,9 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string
     const toml::table config = parser.parsear_archivo(ruta.string());
 
     DataPartida datos;
+    datos.id = parser.leer_uint32(config, "id", id_partida);
+    datos.nombre = parser.leer_string(config, "nombre", "");
+    datos.duenio = parser.leer_string(config, "duenio", "");
     datos.dia_actual = parser.leer_uint32(config, "dia_actual", 1);
     datos.max_jugadores = parser.leer_uint8(config, "max_jugadores", 4);
 
@@ -396,62 +470,61 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida( const std::string
     datos.sets_comunitarios = leer_sets_comunitarios(config);
 
     return datos;
-    
 }
 
-std::optional<InfoPartida> GestorPersistencia::leer_info_de(  const std::string& nombre_partida, const std::string& nombre_personaje) const {
-    if (!existe_partida(nombre_partida)) {
-        return std::nullopt;
-    }
-   
-    const toml::table tabla = parser.parsear_archivo(ruta_de(nombre_partida).string());
-    for (const toml::table* jug_tabla: parser.leer_tablas(tabla, "jugadores")) {
-        const std::string nombre = parser.leer_string(*jug_tabla, "nombre", "");
-        if (nombre != nombre_personaje) {
-            continue;
-        }
-
-        const uint8_t max_jugadores = parser.leer_uint8(tabla, "max_jugadores", 1);
-        const uint32_t codigo = parser.leer_uint32(tabla, "codigo", 0);
-        const bool es_multiplayer = (codigo != 0);
-        return InfoPartida{nombre_partida, 0, max_jugadores, es_multiplayer};
-    }
-    return std::nullopt;
-}
-
-std::vector<InfoPartida> GestorPersistencia::listar_partidas_de(const std::string& nombre_personaje) const {
+std::vector<InfoPartida> GestorPersistencia::listar_partidas_de( const std::string& nombre_personaje) const {
     std::vector<InfoPartida> resultado;
-    if (!std::filesystem::exists(directorio)) {
+    const std::filesystem::path ruta = ruta_indice();
+    if (!std::filesystem::exists(ruta)) {
         return resultado;
     }
 
-    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
-        if (!entrada.is_regular_file() || entrada.path().extension() != ".toml") {
-            continue;
+    const toml::table tabla = parser.parsear_archivo(ruta.string());
+
+    // Recorremos todas las partidas registradas en indice.toml
+    for (const toml::table* entradas: parser.leer_tablas(tabla, "partidas")) {
+        const std::string duenio = parser.leer_string(*entradas, "duenio", "");
+
+        // Vemos si el jugador que pide la lista de partidas es dueño de una
+        bool participa_en_partida = (duenio == nombre_personaje);
+
+        // Si no es el dueño, nos fijamos entre los jugadores si esta como jugador invitado
+        if (!participa_en_partida) {
+            for (const std::string& jugador: parser.leer_strings(*entradas, "jugadores")) {
+                if (jugador == nombre_personaje) {
+                    participa_en_partida = true;
+                    break;
+                }
+            }
         }
 
-        const std::string nombre_partida = entrada.path().stem().string();
-        std::optional<InfoPartida> info = leer_info_de(nombre_partida, nombre_personaje);
-        if (info.has_value()) {
-            resultado.push_back(std::move(*info));
+        if (!participa_en_partida) {
+            continue;
         }
+      
+        const uint32_t id = parser.leer_uint32(*entradas, "id", 0);
+        const std::string nombre = parser.leer_string(*entradas, "nombre", "");
+        const uint8_t max_jugadores = parser.leer_uint8(*entradas, "max_jugadores", 1);
+        const uint32_t codigo = parser.leer_uint32(*entradas, "codigo", 0);
+
+        resultado.push_back(InfoPartida{id, nombre, duenio, 0, max_jugadores, codigo != 0});
     }
     return resultado;
 }
 
-std::optional<std::string> GestorPersistencia::buscar_partida_por_codigo(uint32_t codigo) const {
+std::optional<uint32_t> GestorPersistencia::buscar_partida_por_codigo(uint32_t codigo) const {
     if (codigo == 0) {
         return std::nullopt;
     }
+    const std::filesystem::path ruta = ruta_indice();
+    if (!std::filesystem::exists(ruta)) {
+        return std::nullopt;
+    }
 
-    for (const auto& entrada: std::filesystem::directory_iterator(directorio)) {
-        if (!entrada.is_regular_file() || entrada.path().extension() != ".toml") {
-            continue;
-        }
-
-        const toml::table tabla = parser.parsear_archivo(entrada.path().string());
-        if (parser.leer_uint32(tabla, "codigo", 0) == codigo) {
-            return entrada.path().stem().string();
+    const toml::table tabla = parser.parsear_archivo(ruta.string());
+    for (const toml::table* entry: parser.leer_tablas(tabla, "partidas")) {
+        if (parser.leer_uint32(*entry, "codigo", 0) == codigo) {
+            return parser.leer_uint32(*entry, "id", 0);
         }
     }
     return std::nullopt;
