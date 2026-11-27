@@ -2,7 +2,10 @@ QWidget {
     font-family: "DejaVu Sans";
 }
 
-QLabel { color: #3b2410; font-weight: bold; }
+QLabel {
+    color: #3b2410;
+    font-weight: bold;
+}
 
 QLabel#contenedor {
     background-color: #ffeed8;
@@ -41,4 +44,68 @@ QScrollArea#area_partidas {
 
 QWidget#contenido_partidas {
     background-color: #3b2410;
+}
+
+QScrollArea {
+    background-color: #3b2410;
+    border: 3px solid #8b5a2b;
+    border-radius: 4px;
+}
+
+QWidget#qt_scrollarea_viewport {
+    background-color: transparent;
+}
+
+/* ---------- Scrollbar vertical ---------- */
+QScrollBar:vertical {
+    background-color: #2a190b;
+    width: 14px;
+    margin: 4px 2px;
+    border-radius: 5px;
+}
+QScrollBar::handle:vertical {
+    background-color: #d98f3e;
+    border: 2px solid #d8822c;
+    border-radius: 5px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover   { background-color: #eca650; }
+QScrollBar::handle:vertical:pressed { background-color: #be7832; }
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+    border: none;
+    background: none;
+}
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* ---------- Scrollbar horizontal ---------- */
+QScrollBar:horizontal {
+    background-color: #2a190b;
+    height: 14px;
+    margin: 2px 4px;
+    border-radius: 5px;
+}
+QScrollBar::handle:horizontal {
+    background-color: #d98f3e;
+    border: 2px solid #d8822c;
+    border-radius: 5px;
+    min-width: 30px;
+}
+QScrollBar::handle:horizontal:hover   { background-color: #eca650; }
+QScrollBar::handle:horizontal:pressed { background-color: #be7832; }
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+    border: none;
+    background: none;
+}
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
 }
