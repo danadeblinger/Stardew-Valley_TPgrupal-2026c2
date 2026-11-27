@@ -651,7 +651,6 @@ bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad,
 void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
         interactuable->al_terminar_dia(resultado);
-        interactuable->actualizar(0.0, *this, resultado);
     }
     limpiar_eliminados(resultado);
 }
