@@ -14,8 +14,7 @@ HudJuego::HudJuego(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, Contad
     hud_oro(renderizador),
     hud_reloj(renderizador),
     fuente_estado(RUTA_FUENTE, HUD_ESTADO_TAMANIO_FUENTE),
-    texto_vida_grave(renderizador, fuente_estado.RenderUTF8_Blended(
-        TEXTO_VIDA_GRAVE, SDL2pp::Color(COLOR_CHAT_ERROR, ALPHA_OPACO))) {}
+    texto_vida_grave(renderizador, fuente_estado.RenderUTF8_Blended(TEXTO_VIDA_GRAVE, COLOR_CHAT_ERROR)) {}
 
 int HudJuego::calcular_ancho_barra(std::uint16_t actual, std::uint16_t maximo) const {
     if (maximo == 0) {
@@ -33,7 +32,7 @@ void HudJuego::dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, s
         const int ancho_vida = calcular_ancho_barra(jugador.vida, jugador.vida_maxima);
         const int ancho_energia = calcular_ancho_barra(jugador.energia, jugador.energia_maxima);
 
-        const SDL2pp::Color color_vida = jugador.esta_grave ? SDL2pp::Color(COLOR_BARRA_VIDA_GRAVE, ALPHA_OPACO) : SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO);
+        const SDL2pp::Color color_vida = jugador.esta_grave ? COLOR_BARRA_VIDA_GRAVE : COLOR_BARRA_VIDA;
         renderizador.SetDrawColor(color_vida);
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_VIDA_Y, ancho_vida, BARRA_ALTO));
 
@@ -43,7 +42,7 @@ void HudJuego::dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, s
                 SDL2pp::Rect(BARRA_X + ANCHO_BARRA_MAXIMA + BARRA_ICONO_SEPARACION, BARRA_VIDA_Y, tam.x, tam.y));
         }
 
-        renderizador.SetDrawColor(SDL2pp::Color(COLOR_BARRA_ENERGIA, ALPHA_OPACO));
+        renderizador.SetDrawColor(COLOR_BARRA_ENERGIA);
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_ENERGIA_Y, ancho_energia, BARRA_ALTO));
 
         renderizador.Copy(icono_vida, SDL2pp::NullOpt, SDL2pp::Rect(BARRA_ICONO_X, BARRA_VIDA_Y, BARRA_ALTO, BARRA_ALTO));
@@ -65,22 +64,22 @@ void HudJuego::dibujar_barra_inventario(const InventarioDTO& inventario, int slo
     const SDL2pp::Rect fondo(inicio_x - INVENTARIO_MARGEN, inicio_y - INVENTARIO_MARGEN,
         ancho_barra + INVENTARIO_MARGEN * 2, INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_MARGEN * 2);
     
-    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
     renderizador.FillRect(fondo);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(fondo);
 
     for (int i = 0; i < cantidad_slots; i++) {
         const int x = inicio_x + i * (INVENTARIO_TAMANIO_CASILLERO + INVENTARIO_SEPARACION);
         const SDL2pp::Rect slot(x, inicio_y, INVENTARIO_TAMANIO_CASILLERO, INVENTARIO_TAMANIO_CASILLERO);
     
-        renderizador.SetDrawColor(COLOR_CASILLERO, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_CASILLERO);
         renderizador.FillRect(slot);
 
         if (i == slot_seleccionado) {
-            renderizador.SetDrawColor(COLOR_CASILLERO_SELECCIONADO, ALPHA_OPACO);
+            renderizador.SetDrawColor(COLOR_CASILLERO_SELECCIONADO);
         } else {
-            renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+            renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
         }
         
         renderizador.DrawRect(slot);
@@ -112,7 +111,7 @@ void HudJuego::dibujar_overlay_fin_dia(GestorPaneles& paneles) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
 
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_PANTALLA_FIN_DIA));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_PANTALLA_FIN_DIA));
     renderizador.FillRect(SDL2pp::Rect(0, 0, ventana.x, ventana.y));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
 

@@ -202,7 +202,9 @@ void PantallaJuego::seleccionar_slot(int slot) {
 }
 
 void PantallaJuego::dibujar() {
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_OPACO));
+    SDL_Color color = COLOR_NEGRO;
+    color.a = ALPHA_OPACO;
+    renderizador.SetDrawColor(color);
     renderizador.Clear();
 
     escena.dibujar();

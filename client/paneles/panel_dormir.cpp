@@ -6,7 +6,7 @@ PanelDormir::PanelDormir(SDL2pp::Renderer& renderizador):
     renderizador(renderizador),
     fuente(RUTA_FUENTE, DORMIR_TAMANIO_FUENTE),
     texto_titulo(renderizador, fuente.RenderUTF8_Blended(
-        DORMIR_TEXTO_TITULO, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+        DORMIR_TEXTO_TITULO, COLOR_BLANCO)),
     icono_aceptar(renderizador, RUTA_ICONO_ACEPTAR),
     icono_rechazar(renderizador, RUTA_ICONO_RECHAZAR),
     visible(false) {}
@@ -87,10 +87,10 @@ void PanelDormir::dibujar() {
     const SDL2pp::Rect panel = rect_panel();
     
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_DORMIR));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_FONDO_DORMIR));
     renderizador.FillRect(panel);
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(panel);
     
     const SDL2pp::Point tamanio = texto_titulo.GetSize();

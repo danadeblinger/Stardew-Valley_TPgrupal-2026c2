@@ -16,15 +16,15 @@ PanelMapaGeneral::PanelMapaGeneral(SDL2pp::Renderer& renderizador):
         fuente_titulo(RUTA_FUENTE, MAPA_GENERAL_FUENTE_TITULO),
         fuente_subtitulo(RUTA_FUENTE, MAPA_GENERAL_FUENTE_SUBTITULO),
         titulo_granja(renderizador, fuente_titulo.RenderUTF8_Blended(
-                MAPA_GENERAL_TITULO_GRANJA, SDL2pp::Color(COLOR_DORADO, ALPHA_OPACO))),
+                MAPA_GENERAL_TITULO_GRANJA, SDL2pp::Color(COLOR_DORADO))),
         titulo_pueblo(renderizador, fuente_titulo.RenderUTF8_Blended(
-                MAPA_GENERAL_TITULO_PUEBLO, SDL2pp::Color(COLOR_DORADO, ALPHA_OPACO))),
+                MAPA_GENERAL_TITULO_PUEBLO, SDL2pp::Color(COLOR_DORADO))),
         texto_ayuda(renderizador, fuente_subtitulo.RenderUTF8_Blended(
-                MAPA_GENERAL_SUBTITULO_AYUDA, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+                MAPA_GENERAL_SUBTITULO_AYUDA, SDL2pp::Color(COLOR_BLANCO))),
         texto_volver(renderizador, fuente_subtitulo.RenderUTF8_Blended(
-                MAPA_GENERAL_TEXTO_VOLVER, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+                MAPA_GENERAL_TEXTO_VOLVER, SDL2pp::Color(COLOR_BLANCO))),
         texto_cerrar(renderizador, fuente_subtitulo.RenderUTF8_Blended(
-                MAPA_GENERAL_TEXTO_CERRAR, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+                MAPA_GENERAL_TEXTO_CERRAR, SDL2pp::Color(COLOR_BLANCO))),
         visible(false) {
     const SDL2pp::Point tam = cuerpo_idle.GetSize();
     ancho_frame_jugador = tam.x / 9;
@@ -190,7 +190,7 @@ SDL2pp::Rect PanelMapaGeneral::rect_boton_cerrar(const SDL2pp::Rect& panel) cons
 void PanelMapaGeneral::dibujar_boton(const SDL2pp::Rect& rect, SDL2pp::Texture& texto,  const SDL2pp::Color& color_fondo) {
     renderizador.SetDrawColor(color_fondo);
     renderizador.FillRect(rect);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(rect);
 
     const SDL2pp::Point tam = texto.GetSize();
@@ -212,9 +212,9 @@ void PanelMapaGeneral::dibujar_cabeza_jugador(const SDL2pp::Point& centro, bool 
     if (es_local) {
         const SDL2pp::Rect borde_ext(destino.x - 3, destino.y - 3, destino.w + 6, destino.h + 6);
         const SDL2pp::Rect borde_int(destino.x - 2, destino.y - 2, destino.w + 4, destino.h + 4);
-        renderizador.SetDrawColor(COLOR_NEGRO, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_NEGRO);
         renderizador.DrawRect(borde_ext);
-        renderizador.SetDrawColor(COLOR_CHAT_SISTEMA, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_CHAT_SISTEMA);
         renderizador.DrawRect(borde_int);
     }
 
@@ -251,13 +251,13 @@ void PanelMapaGeneral::dibujar( std::uint32_t id_jugador_local) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
 
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_MAPA_GENERAL));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_FONDO_MAPA_GENERAL));
     renderizador.FillRect(SDL2pp::Rect(0, 0, ventana.x, ventana.y));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
 
     const SDL2pp::Rect panel = rect_panel();
     dibujar_boton(rect_boton_cerrar(panel), texto_cerrar,
-                  SDL2pp::Color(COLOR_BARRA_VIDA, ALPHA_OPACO));
+                  SDL2pp::Color(COLOR_BARRA_VIDA));
 
     if (zona_ampliada.has_value()) {
         const bool es_granja = (*zona_ampliada == ZonaExterior::GRANJA);
@@ -268,11 +268,11 @@ void PanelMapaGeneral::dibujar( std::uint32_t id_jugador_local) {
         const SDL2pp::Point tam_t = titulo.GetSize();
         renderizador.Copy(titulo, SDL2pp::NullOpt, SDL2pp::Rect(rect_zoom.x + (rect_zoom.w - tam_t.x) / 2, panel.y + 6,tam_t.x, tam_t.y));
         renderizador.Copy(img, SDL2pp::NullOpt, rect_zoom);
-        renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_MADERA_CLARA);
         renderizador.DrawRect(rect_zoom);
 
         dibujar_jugadores_en_zona(*zona_ampliada, rect_zoom, img.GetSize(), id_jugador_local);
-        dibujar_boton(rect_boton_volver(panel), texto_volver, SDL2pp::Color(COLOR_MADERA_OSCURA, ALPHA_OPACO));
+        dibujar_boton(rect_boton_volver(panel), texto_volver, SDL2pp::Color(COLOR_MADERA_OSCURA));
         return;
     }
 
@@ -290,7 +290,7 @@ void PanelMapaGeneral::dibujar( std::uint32_t id_jugador_local) {
     renderizador.Copy(texto_ayuda, SDL2pp::NullOpt,SDL2pp::Rect(panel.x + (panel.w - tam_ayuda.x) / 2, base_mapas_y + 10,tam_ayuda.x, tam_ayuda.y));
 
     renderizador.Copy(img_granja, SDL2pp::NullOpt, r_granja);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(r_granja);
 
     renderizador.Copy(img_pueblo, SDL2pp::NullOpt, r_pueblo);

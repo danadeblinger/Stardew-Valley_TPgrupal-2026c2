@@ -8,7 +8,7 @@ PanelCofre::PanelCofre(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, Co
     contador_cantidades(contador_cantidades),
     fuente(RUTA_FUENTE, COFRE_TAMANIO_FUENTE),
     texto_titulo(renderizador, fuente.RenderUTF8_Blended(COFRE_TITULO_PANEL,
-        SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))) {}
+        SDL2pp::Color(COLOR_BLANCO))) {}
 
 bool PanelCofre::esta_visible() const { return cofre_abierto.has_value(); }
 
@@ -136,9 +136,9 @@ void PanelCofre::dibujar() {
 
     const SDL2pp::Rect panel = rect_panel();
 
-    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
     renderizador.FillRect(panel);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(panel);
 
     const SDL2pp::Point tam_titulo = texto_titulo.GetSize();
@@ -146,9 +146,9 @@ void PanelCofre::dibujar() {
         panel.y + (COFRE_MARGEN_TITULO - tam_titulo.y) / 2 + 4, tam_titulo.x, tam_titulo.y));
 
     const SDL2pp::Rect btn_cerrar = rect_boton_cerrar();
-    renderizador.SetDrawColor(COLOR_BARRA_VIDA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_BARRA_VIDA);
     renderizador.FillRect(btn_cerrar);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(btn_cerrar);
     renderizador.DrawLine(btn_cerrar.x + 4, btn_cerrar.y + 4,
         btn_cerrar.x + btn_cerrar.w - 4, btn_cerrar.y + btn_cerrar.h - 4);
@@ -157,9 +157,9 @@ void PanelCofre::dibujar() {
 
     for (int i = 0; i < INVENTARIO_COFRE_CAPACIDAD; ++i) {
         const SDL2pp::Rect slot = rect_slot_cofre(i);
-        renderizador.SetDrawColor(COLOR_CASILLERO, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_CASILLERO);
         renderizador.FillRect(slot);
-        renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+        renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
         renderizador.DrawRect(slot);
 
         if (static_cast<std::size_t>(i) >= cofre_abierto->inventario.casilleros.size()) {

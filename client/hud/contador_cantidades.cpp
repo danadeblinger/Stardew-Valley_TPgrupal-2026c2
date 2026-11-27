@@ -8,8 +8,8 @@ ContadorCantidades::ContadorCantidades(SDL2pp::Renderer& renderizador):
     renderizador(renderizador) {
     
     SDL2pp::Font fuente(RUTA_FUENTE, INVENTARIO_TAMANIO_FUENTE);
-    
-    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
+
+    const SDL2pp::Color blanco(COLOR_BLANCO.r, COLOR_BLANCO.g, COLOR_BLANCO.b, ALPHA_OPACO);
     
     numeros.reserve(APILAMIENTO_MAXIMO + 1);
 
