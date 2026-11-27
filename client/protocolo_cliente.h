@@ -51,35 +51,47 @@ private:
 
     CodigoMultiplayerMensaje recibir_codigo_multiplayer();
  
-    void enviar_usar_objeto(const UsarObjetoMensaje& mensaje);
+    void enviar(const IniciarMovimientoMensaje& mensaje);
 
-    // Envia el opcode de inicio de movimiento junto con la direccion
-    void enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje);
+    void enviar(const DetenerMovimientoMensaje& mensaje);
+    
+    void enviar(const UsarObjetoMensaje& mensaje);
+    
+    void enviar(const IniciarDefensaMensaje& mensaje);
+    
+    void enviar(const DetenerDefensaMensaje& mensaje);
+    
+    void enviar(const ConfirmarFinDiaMensaje& mensaje);
+    
+    void enviar(const InteractuarMensaje& mensaje);
+    
+    void enviar(const ChatPublicoMensaje& mensaje);
+    
+    void enviar(const ChatPrivadoMensaje& mensaje);
+    
+    void enviar(const ConsultarCatalogoMensaje& mensaje);
+    
+    void enviar(const ComprarMensaje& mensaje);
+    
+    void enviar(const VenderMensaje& mensaje);
+    
+    void enviar(const OfrecerRegaloMensaje& mensaje);
 
-    // Envia el opcode para detener el movimiento, sin datos adicionales
-    void enviar_detener_movimiento();
-
-    void enviar_interactuar(const InteractuarMensaje& mensaje);
-
-    void enviar_chat_publico(const ChatPublicoMensaje& mensaje);
-
-    void enviar_chat_privado(const ChatPrivadoMensaje& mensaje);
-
-    void enviar_comprar(const ComprarMensaje& mensaje);
-
-    void enviar_vender(const VenderMensaje& mensaje);
-
-    void enviar_responder_regalo(const ResponderRegaloMensaje& mensaje);
-
-    void enviar_cheat(const CheatMensaje& mensaje);
-
-    void enviar_generar_codigo_multiplayer();
-
-    void enviar_agregar_al_set(const AgregarASetMensaje& mensaje);
-
-    void enviar_depositar_en_cofre(const DepositarEnCofreMensaje& mensaje);
-
-    void enviar_retirar_de_cofre(const RetirarDeCofreMensaje& mensaje);
+    void enviar(const ResponderRegaloMensaje& mensaje);
+    
+    void enviar(const GenerarCodigoMultiplayerMensaje& mensaje);
+    
+    void enviar(const CheatMensaje& mensaje);
+    
+    void enviar(const AgregarASetMensaje& mensaje);
+    
+    void enviar(const ConsultarSetMensaje& mensaje);
+    
+    void enviar(const DormirMensaje& mensaje);
+    
+    void enviar(const DepositarEnCofreMensaje& mensaje);
+    
+    void enviar(const RetirarDeCofreMensaje& mensaje);
 
 public:
     explicit ProtocoloCliente(Socket&& socket);
