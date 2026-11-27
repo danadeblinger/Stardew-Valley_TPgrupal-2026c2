@@ -75,11 +75,11 @@ void RenderizadorAnimales::dibujar_vaca(const AnimalVisual& animal, int frame, i
             break;
     }
 
-    const SDL2pp::Rect origen(frame * 32, fila * 32, 32, 32);
-    const SDL2pp::Rect destino(x, y, 64, 64);
+     const SDL2pp::Rect origen(frame * LADO_SPRITE_VACA, fila * LADO_SPRITE_VACA, LADO_SPRITE_VACA, LADO_SPRITE_VACA);
+    const SDL2pp::Rect destino(x - OFFSET_VISUAL_VACA_X * ESCALA_MUNDO, y - OFFSET_VISUAL_VACA_Y * ESCALA_MUNDO,LADO_SPRITE_VACA * ESCALA_MUNDO, LADO_SPRITE_VACA * ESCALA_MUNDO);
 
     renderizador.Copy(
-        vaca, origen, destino, 0.0, SDL2pp::NullOpt,
+        vaca, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
         espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
     );
 }
@@ -107,24 +107,39 @@ void RenderizadorAnimales::dibujar_gallina(const AnimalVisual& animal, int frame
             break;
     }
 
-    const SDL2pp::Rect origen(frame * 16, fila * 16, 16, 16);
-    const SDL2pp::Rect destino(x, y, 32, 32);
+     const SDL2pp::Rect origen(frame * LADO_SPRITE_GALLINA, fila * LADO_SPRITE_GALLINA,
+                              LADO_SPRITE_GALLINA, LADO_SPRITE_GALLINA);
+    const SDL2pp::Rect destino(x, y, LADO_SPRITE_GALLINA * ESCALA_MUNDO,
+                               LADO_SPRITE_GALLINA * ESCALA_MUNDO);
 
-    renderizador.Copy( gallina, origen, destino, 0.0, SDL2pp::NullOpt,
+
+    renderizador.Copy( gallina, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
         espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
     );
 }
 
+void RenderizadorAnimales::dibujar_uno(
+    std::uint32_t id, const SDL2pp::Point& camara) {
+    auto it = animales.find(id);
+    if (it == animales.end()) {
+        return;
+    }
+    const AnimalVisual& animal = it->second;
+    const int x = static_cast<int>(animal.x * ESCALA_MUNDO) - camara.x;
+    const int y = static_cast<int>(animal.y * ESCALA_MUNDO) - camara.y;
+    int frame = 0;
+    if (animal.moviendose) {
+        frame = obtener_frame(animal.tiempo_animacion);
+    }
+    if (animal.tipo == TipoObjeto::VACA) {
+        dibujar_vaca(animal, frame, x, y);
+    } else if (animal.tipo == TipoObjeto::GALLINA) {
+        dibujar_gallina(animal, frame, x, y);
+    }
+}
+
 void RenderizadorAnimales::dibujar(const SDL2pp::Point& camara) {
     for (const auto& [id, animal]: animales) {
-        const int x = static_cast<int>(animal.x * ESCALA_MUNDO) - camara.x;
-        const int y = static_cast<int>(animal.y * ESCALA_MUNDO) - camara.y;
-        const int frame = animal.moviendose ? obtener_frame(animal.tiempo_animacion) : 0;
-
-        if (animal.tipo == TipoObjeto::VACA) {
-            dibujar_vaca(animal, frame, x, y);
-        } else if (animal.tipo == TipoObjeto::GALLINA) {
-            dibujar_gallina(animal, frame, x, y);
-        }
+        dibujar_uno(id, camara);
     }
 }

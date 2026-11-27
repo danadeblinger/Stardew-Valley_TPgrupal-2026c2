@@ -24,7 +24,7 @@ void HudReloj::dibujar(std::uint32_t dia, std::uint8_t hora, std::uint8_t minuto
     const std::string texto = formatear(dia, hora, minuto);
     
     if (texto != texto_renderizado) {
-        const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
+        const SDL2pp::Color blanco = COLOR_BLANCO;
         textura.emplace(renderizador, fuente.RenderUTF8_Blended(texto, blanco));
         texto_renderizado = texto;
     }
@@ -33,7 +33,7 @@ void HudReloj::dibujar(std::uint32_t dia, std::uint8_t hora, std::uint8_t minuto
     const SDL2pp::Point tamanio = textura->GetSize();
     
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_RELOJ));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_FONDO_RELOJ));
     renderizador.FillRect(SDL2pp::Rect(ventana.x - tamanio.x - RELOJ_MARGEN - RELOJ_RELLENO,
         RELOJ_MARGEN - RELOJ_RELLENO, tamanio.x + 2 * RELOJ_RELLENO, tamanio.y + 2 * RELOJ_RELLENO));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);

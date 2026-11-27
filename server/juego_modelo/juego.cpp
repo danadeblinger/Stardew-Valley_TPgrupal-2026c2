@@ -343,9 +343,6 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
     }
 
     mundo->interactuar_con(jugador, x_tile, y_tile, resultado);
-    if (jugador.esta_inconsciente()) {
-        resultado.a_jugador(jugador.get_id(), JugadorInconscienteMensaje{});    
-    }
     return resultado;
 }
 
@@ -392,9 +389,7 @@ ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero
         jugador.usar_herramienta(*herramienta, x_tile, y_tile, *mundo, resultado);
         return resultado;
     }
-    if (jugador.esta_inconsciente()) {
-        resultado.a_jugador(jugador.get_id(), JugadorInconscienteMensaje{});    
-    }
+   
     switch (slot->objeto) {
         case TipoObjeto::SEMILLA_FRUTILLA:
         case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
@@ -553,10 +548,10 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 }
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
-    gestor_mundos.procesar_fin_de_dia(resultado);
     for (auto& [id, jugador]: jugadores) {
         despertar_jugador(jugador, resultado);
     }
+    gestor_mundos.procesar_fin_de_dia(resultado);
     confirmaron_fin_dia.clear();
     if (beneficio_dinero_pendiente) {
         mercado = Mercado{PORCENTAJE_DESCUENTO_MERCADO, PORCENTAJE_VENTA_DOBLE};

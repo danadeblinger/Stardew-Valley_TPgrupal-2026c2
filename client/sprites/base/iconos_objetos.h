@@ -43,7 +43,7 @@ public:
 
     void dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino);
 
-    void dibujar_cosecha(int fila_y, const SDL2pp::Rect& destino);
+    void dibujar_cosecha(TipoObjeto objeto, const SDL2pp::Rect& destino, Calidad calidad);
 
     void dibujar_textura_ajustada(SDL2pp::Texture& textura, const SDL2pp::Rect& destino);
 

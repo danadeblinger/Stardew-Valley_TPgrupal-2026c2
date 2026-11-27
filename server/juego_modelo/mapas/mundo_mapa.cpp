@@ -62,22 +62,24 @@ void MundoMapa::actualizar_jugadores(float delta_time, Jugadores& jugadores) {
         Hitbox hitbox_futura = jugador.get_hitbox();
         hitbox_futura.actualizar_posicion(posicion_futura);
 
+        const Portal* portal = mapa.portal_en(hitbox_futura);
+        if (portal != nullptr) {
+            registrar_portal(*portal, jugador);
+            continue;
+        }
+
         if (!jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
             continue;
         }
 
         jugador.mover_a(posicion_futura);
-        const Portal* portal = mapa.portal_en(hitbox_futura);
-
-        if (portal != nullptr) {
-            registrar_portal(*portal, jugador);
         }
     }
-}
 
-void MundoMapa::actualizar_interactuables(float delta_time, ResultadoAccionCliente& resultado) {
+
+void MundoMapa::actualizar_interactuables(float delta_time, const Jugadores& jugadores ,ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
-        interactuable->actualizar(delta_time, *this, resultado);
+        interactuable->actualizar(delta_time, *this, jugadores, resultado);
     }
 }
 
@@ -154,6 +156,11 @@ bool MundoMapa::colisiona_con_interactuables(const Hitbox& hitbox, uint32_t id_i
             continue;
         }
         if (interactuable->bloquea() && hitbox.colisiona_con(interactuable->get_hitbox())) {
+            return true;
+        }
+    }
+    for (const auto& [id, decoracion] : decoraciones) {
+        if (hitbox.colisiona_con(decoracion.hitbox)) {
             return true;
         }
     }
@@ -426,7 +433,7 @@ void MundoMapa::actualizar(float delta_time, Jugadores& jugadores,
                            ResultadoAccionCliente& resultado) {
     actualizar_jugadores(delta_time, jugadores);
     resolver_nivel_caverna(jugadores, resultado);
-    actualizar_interactuables(delta_time, resultado);
+    actualizar_interactuables(delta_time, jugadores, resultado);
     aplicar_danio_de_objetos(jugadores, resultado);
     combate.actualizar(delta_time, jugadores, resultado);
     procesar_recoleccion_items(jugadores, resultado);
@@ -578,9 +585,10 @@ void MundoMapa::establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t
     mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, es_plantable);
 }
 
-bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal_actual) const {
-    return granja.animal_puede_ocupar(hitbox_animal, id_animal_actual);
-}
+bool MundoMapa::animal_puede_ocupar(const Hitbox& hitbox_animal, uint32_t id_animal_actual, const Jugadores& jugadores) const {
+    return granja.animal_puede_ocupar(hitbox_animal, id_animal_actual) &&  !colisiona_con_jugadores(hitbox_animal, nullptr, jugadores);
+};
+
 
 bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
     return granja.puede_agregar_animales(especie, cantidad);
@@ -598,6 +606,7 @@ bool MundoMapa::vender_animales(TipoObjeto especie, uint8_t cantidad,
 void MundoMapa::procesar_fin_de_dia(ResultadoAccionCliente& resultado) {
     for (auto& [id, interactuable]: interactuables) {
         interactuable->al_terminar_dia(resultado);
+        interactuable->actualizar(0.0, *this, resultado);
     }
     limpiar_eliminados(resultado);
 }

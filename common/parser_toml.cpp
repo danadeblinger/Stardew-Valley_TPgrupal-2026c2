@@ -13,6 +13,22 @@ std::string ParserToml::leer_string(const toml::table& tabla, std::string_view c
     return tabla[clave].value_or(valor_por_defecto);
 }
 
+std::vector<std::string> ParserToml::leer_strings(const toml::table& config,
+                                                  std::string_view clave) const {
+    std::vector<std::string> resultado;
+    const toml::array* array = config[clave].as_array();
+    if (array== nullptr) {
+        return resultado;
+    }
+
+    for (const toml::node& nodo: *array) {
+        if (const auto val = nodo.value<std::string>()) {
+            resultado.push_back(*val);
+        }
+    }
+    return resultado;
+}
+
 bool ParserToml::leer_bool(const toml::table& tabla, std::string_view clave,
                            bool valor_por_defecto) const {
     return tabla[clave].value_or(valor_por_defecto);
@@ -30,6 +46,10 @@ float ParserToml::leer_float(const toml::table& tabla, std::string_view clave, f
 
 int8_t ParserToml::leer_int8(const toml::table& tabla, std::string_view clave,  int64_t valor_por_defecto) const {
     return static_cast<int8_t>(tabla[clave].value_or(valor_por_defecto));
+}
+
+int16_t ParserToml::leer_int16(const toml::table& tabla, std::string_view clave,int16_t valor_por_defecto) const {
+    return static_cast<int16_t>(tabla[clave].value_or(static_cast<int64_t>(valor_por_defecto)));
 }
 
 uint32_t ParserToml::leer_uint32(const toml::table& tabla, std::string_view clave,uint32_t valor_por_defecto) const {

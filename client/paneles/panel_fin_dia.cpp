@@ -40,7 +40,7 @@ std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& conten
 // una textura con todas las lineas una abajo de otra
 SDL2pp::Texture PanelFinDia::crear_texto(const std::string& contenido) {
     
-    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
+    const SDL2pp::Color blanco(COLOR_BLANCO);
     const std::vector<std::string> lineas = cortar_en_lineas(contenido);
     const int alto_linea = fuente.GetLineSkip();
     
@@ -138,9 +138,9 @@ void PanelFinDia::dibujar() {
     }
     
     const SDL2pp::Rect boton = rect_boton();
-    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
     renderizador.FillRect(boton);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(boton);
     dibujar_centrado(texto_ok, boton.x + boton.w / 2, boton.y + boton.h / 2);
 }

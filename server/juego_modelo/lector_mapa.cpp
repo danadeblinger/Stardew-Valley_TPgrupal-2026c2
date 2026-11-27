@@ -250,7 +250,7 @@ void LectorMapa::aplicar_info_suelo(Tile& tile, uint32_t id) const {
     tile.tile_al_cavar = info_suelo.al_cavar;
 }
 
-void LectorMapa::aplicar_colision_decoracion(std::vector<Tile>& tiles, uint16_t x, uint16_t y, uint32_t id_decoracion, uint16_t ancho,  uint16_t alto) const {
+void LectorMapa::aplicar_colision_decoracion(std::vector<Tile>& tiles,std::vector<Hitbox>& colisiones_decoracion,uint16_t x, uint16_t y, uint32_t id_decoracion, uint16_t ancho, uint16_t alto) const {
     if (id_decoracion == 0) {
         return;
     }
@@ -266,14 +266,24 @@ void LectorMapa::aplicar_colision_decoracion(std::vector<Tile>& tiles, uint16_t 
             if (objetivo_x >= 0 && objetivo_x < ancho && objetivo_y >= 0 && objetivo_y < alto) {
                 const std::size_t idx_objetivo =
                         static_cast<std::size_t>(objetivo_y) * ancho + objetivo_x;
-                tiles[idx_objetivo].colision = info_dec.colisiona;
                 tiles[idx_objetivo].plantable = info_dec.plantable;
             }
         }
     }
+
+    if (!info_dec.colisiona) {
+        return;
+    }
+
+    const float ancho_hb = (info_dec.hitbox_ancho > 0)? static_cast<float>(info_dec.hitbox_ancho): static_cast<float>(info_dec.ancho_tile * TAMANIO_TILE);
+    const float alto_hb = (info_dec.hitbox_alto > 0) ? static_cast<float>(info_dec.hitbox_alto)  : static_cast<float>(info_dec.alto_tile * TAMANIO_TILE);
+
+    const float hx = static_cast<float>(col_inicio * TAMANIO_TILE + info_dec.hitbox_offset_x);
+    const float hy = static_cast<float>(fila_inicio * TAMANIO_TILE + info_dec.hitbox_offset_y);
+    colisiones_decoracion.emplace_back(Posicion(hx, hy), ancho_hb, alto_hb);
 }
 
-std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& suelo_detalles, const std::vector<uint32_t>& decoracion, const std::vector<uint32_t>& techo, uint16_t ancho, uint16_t alto) const {
+std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, const std::vector<uint32_t>& suelo_detalles,  const std::vector<uint32_t>& decoracion,const std::vector<uint32_t>& techo, std::vector<Hitbox>& colisiones_decoracion, uint16_t ancho, uint16_t alto) const {
     std::vector<Tile> tiles(suelo.size());
 
     for (std::size_t i = 0; i < tiles.size(); ++i) {
@@ -287,12 +297,12 @@ std::vector<Tile> LectorMapa::armar_tiles(const std::vector<uint32_t>& suelo, co
 
         aplicar_info_suelo(tiles[i], suelo[i]);
         aplicar_info_suelo(tiles[i], suelo_detalles[i]);
-        aplicar_colision_decoracion(tiles, x, y, decoracion[i], ancho, alto);
+        aplicar_colision_decoracion(tiles, colisiones_decoracion, x, y, decoracion[i], ancho,
+                                    alto);
     }
 
     return tiles;
 }
-
 Mapa LectorMapa::leer(const std::string& ruta) const {
     const toml::table config = parser.parsear_archivo(ruta);
     const toml::table* tabla_mapa = config["mapa"].as_table();
@@ -314,7 +324,8 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     auto decoracion = leer_capa(config, "decoracion_ambiente", ancho, alto);
     auto techo = leer_capa(config, "techo", ancho, alto);
 
-    std::vector<Tile> tiles = armar_tiles(suelo, suelo_detalles, decoracion, techo, ancho, alto);
+    std::vector<Hitbox> colisiones_decoracion;
+    std::vector<Tile> tiles = armar_tiles(suelo, suelo_detalles, decoracion, techo, colisiones_decoracion, ancho, alto);
     std::vector<Posicion> apariciones = leer_apariciones(config);
     std::vector<SpawnEnemigo> spawns = leer_spawns_enemigos(config);
     std::vector<Portal> portales = leer_portales(config);
@@ -328,6 +339,6 @@ Mapa LectorMapa::leer(const std::string& ruta) const {
     return Mapa(nombre, tipo_mapa, ancho, alto, std::move(tiles), std::move(apariciones),
         std::move(spawns), std::move(portales), std::move(spawns_trampas),
         std::move(spawns_cofres), std::move(spawns_npcs), std::move(spawns_minerales),
-        std::move(spawns_sets), std::move(spawns_camas));
+        std::move(spawns_sets), std::move(spawns_camas), std::move(colisiones_decoracion));
 }
 

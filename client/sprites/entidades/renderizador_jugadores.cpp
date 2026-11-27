@@ -39,18 +39,29 @@ void RenderizadorJugadores::avanzar(float segundos) {
     }
 }
 
+void RenderizadorJugadores::dibujar_uno(
+    std::uint32_t id, const SDL2pp::Point& camara) {
+    auto it = visuales.find(id);
+    if (it == visuales.end()) {
+        return;
+    }
+    JugadorVisual& visual = it->second;
+    const EstadoJugador estado = visual.get_estado();
+    const SDL2pp::Point centro = visual.get_centro_pantalla();
+    const SDL2pp::Point en_pantalla(centro.x - camara.x, centro.y - camara.y);
+    const bool espejar = visual.esta_mirando_izquierda();
+
+    HojaSprites& cuerpo = catalogo.get_cuerpo(estado);
+    const int frame = visual.frame(cuerpo.get_cantidad_frames());
+
+    cuerpo.dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
+    catalogo.get_pelo(estado).dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
+    catalogo.get_herramienta(estado).dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
+}
+
+
 void RenderizadorJugadores::dibujar(const SDL2pp::Point& camara) {
     for (auto& [id, visual]: visuales) {
-        const EstadoJugador estado = visual.get_estado();
-        const SDL2pp::Point centro = visual.get_centro_pantalla();
-        const SDL2pp::Point en_pantalla(centro.x - camara.x, centro.y - camara.y);
-        const bool espejar = visual.esta_mirando_izquierda();
-
-        HojaSprites& cuerpo = catalogo.get_cuerpo(estado);
-        const int frame = visual.frame(cuerpo.get_cantidad_frames());
-
-        cuerpo.dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
-        catalogo.get_pelo(estado).dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
-        catalogo.get_herramienta(estado).dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
+       dibujar_uno(id, camara);
     }
 }

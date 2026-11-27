@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <utility>
+#include <SDL2/SDL.h>
 
 // Enums 
 
@@ -145,22 +146,24 @@ constexpr int ALTO_VENTANA = 600;
 // Transparecia y colores (R, G, B)
 constexpr std::uint8_t ALPHA_FONDO_CHAT = 185;
 constexpr std::uint8_t ALPHA_PANTALLA_FIN_DIA = 170;
-#define COLOR_DORADO 255, 215, 0
-#define COLOR_CHAT_PRIVADO 255, 150, 255
-#define COLOR_CHAT_NPC 255, 220, 100
-#define COLOR_CHAT_ERROR 255, 90, 90
-#define COLOR_CHAT_SISTEMA 130, 200, 255
-#define COLOR_MADERA_OSCURA 105, 65, 35
-#define COLOR_MADERA_CLARA 225, 185, 125
-#define COLOR_CASILLERO 205, 157, 100
-#define COLOR_CASILLERO_SELECCIONADO 255, 220, 0
-#define COLOR_BARRA_VIDA 200, 30, 30
-#define COLOR_BARRA_VIDA_GRAVE 140, 80, 8
-#define COLOR_BARRA_ENERGIA 230, 200, 30
-#define COLOR_LLAMA_VERDE 0, 255, 0
-#define COLOR_HUEVO 245, 235, 210
-#define COLOR_SANGRE_OSCURA 120, 0, 0
-#define COLOR_SANGRE_CLARA 170, 15, 15
+constexpr SDL_Color COLOR_DORADO{255, 215, 0, 255};
+constexpr SDL_Color COLOR_CHAT_PRIVADO{255, 150, 255, 255};
+constexpr SDL_Color COLOR_CHAT_NPC{255, 220, 100, 255};
+constexpr SDL_Color COLOR_CHAT_ERROR{255, 90, 90, 255};
+constexpr SDL_Color COLOR_CHAT_SISTEMA{130, 200, 255, 255};
+constexpr SDL_Color COLOR_MADERA_OSCURA{105, 65, 35, 255};
+constexpr SDL_Color COLOR_MADERA_CLARA{225, 185, 125, 255};
+constexpr SDL_Color COLOR_CASILLERO{205, 157, 100, 255};
+constexpr SDL_Color COLOR_CASILLERO_SELECCIONADO{255, 220, 0, 255};
+constexpr SDL_Color COLOR_BARRA_VIDA{200, 30, 30, 255};
+constexpr SDL_Color COLOR_BARRA_VIDA_GRAVE{140, 80, 8, 255};
+constexpr SDL_Color COLOR_BARRA_ENERGIA{230, 200, 30, 255};
+constexpr SDL_Color COLOR_LLAMA_VERDE{0, 255, 0, 255};
+constexpr SDL_Color COLOR_HUEVO{245, 235, 210, 255};
+constexpr SDL_Color COLOR_SANGRE_OSCURA{120, 0, 0, 255};
+constexpr SDL_Color COLOR_SANGRE_CLARA{170, 15, 15, 255};
+constexpr SDL_Color COLOR_BLANCO{255, 255, 255, 255};
+constexpr SDL_Color COLOR_NEGRO{0, 0, 0, 255};
 
 // Programa y red
 constexpr char TECLA_SALIDA_SERVER = 'q';
@@ -229,8 +232,6 @@ constexpr int RELOJ_RELLENO = 6;
 constexpr int RELOJ_TAMANIO_FUENTE = 22;
 constexpr std::uint8_t ALPHA_OPACO = 255;
 constexpr std::uint8_t ALPHA_FONDO_RELOJ = 150;
-#define COLOR_BLANCO 255, 255, 255
-#define COLOR_NEGRO 0, 0, 0
 
 // Jugador
 constexpr std::uint8_t INVENTARIO_JUGADOR_CAPACIDAD = 9;
@@ -239,9 +240,10 @@ constexpr std::uint8_t APILAMIENTO_MAXIMO = 50;
 constexpr float COOLDOWN_JUGADOR = 0.4F;
 constexpr float RANGO_ACCION_JUGADOR = 24.0F;
 constexpr float ANCHO_HITBOX_JUGADOR = 12.0F;
-constexpr float ALTO_HITBOX_JUGADOR = 14.0F;
-constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6;
-constexpr float MITAD_ALTO_HITBOX_JUGADOR = 7;
+constexpr float ALTO_HITBOX_JUGADOR = 8.0F;
+constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6.0F;
+constexpr float MITAD_ALTO_HITBOX_JUGADOR = 4.0F;
+constexpr float OFFSET_VISUAL_PIES_Y = 3.0F;
 constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
 constexpr int ORO_INICIAL_MINIMO = 0;
@@ -849,6 +851,12 @@ constexpr float DURACION_FRAME_ANIMAL = 0.15F;
 constexpr int FRAMES_ANIMAL = 4;
 constexpr int LADO_SPRITE_VACA = 32;
 constexpr int LADO_SPRITE_GALLINA = 16;
+constexpr float ANCHO_HITBOX_VACA = 22.0F;
+constexpr float ALTO_HITBOX_VACA = 16.0F;
+constexpr int OFFSET_VISUAL_VACA_X = (LADO_SPRITE_VACA - static_cast<int>(ANCHO_HITBOX_VACA)) / 2; // 4 px
+constexpr int OFFSET_VISUAL_VACA_Y = LADO_SPRITE_VACA - static_cast<int>(ALTO_HITBOX_VACA) - 2;    // 14 px
+constexpr float ANCHO_HITBOX_GALLINA = 16.0F;
+constexpr float ALTO_HITBOX_GALLINA = 16.0F;
 constexpr int FILA_ANIMAL_LATERAL = 0;
 constexpr int FILA_VACA_ABAJO = 1;
 constexpr int FILA_VACA_ARRIBA = 2;

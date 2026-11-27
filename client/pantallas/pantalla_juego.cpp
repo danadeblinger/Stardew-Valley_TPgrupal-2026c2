@@ -33,7 +33,6 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         escena.set_id_jugador_local(creado->id_jugador);
         escena.establecer_mapa(creado->mapa, audio);
         paneles.set_id_jugador_local(creado->id_jugador);
-        paneles.registrar_dimensiones_mapa(creado->mapa);
         inventario_local = creado->inventario;
     
     } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
@@ -66,6 +65,9 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
         mostrar_chat(*chat);
     
+    } else if (const NotificacionMensaje* notificacion = std::get_if<NotificacionMensaje>(&mensaje)) {
+        procesar_notificacion(*notificacion);
+
     } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
         paneles.registrar_nombre_jugador(info->id_jugador, info->nombre);
     
@@ -91,7 +93,6 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         paneles.mostrar_oferta_dormir();
     } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
         escena.cambiar_mapa(*cambio, audio);
-        paneles.registrar_dimensiones_mapa(cambio->mapa);
     }
 }
 
@@ -203,8 +204,28 @@ void PantallaJuego::seleccionar_slot(int slot) {
     }
 }
 
+void PantallaJuego::procesar_notificacion(const NotificacionMensaje& notificacion) {
+    std::string texto;
+    switch (notificacion.notif) {
+        case TipoNotificacion::NECESITA_RIEGO:
+            texto = "Un cultivo necesita riego.";
+            break;
+
+        case TipoNotificacion::CULTIVO_LISTO:
+            texto = "Un cultivo esta listo para cosechar.";
+            break;
+
+        case TipoNotificacion::VACA_LISTA:
+            texto = "Una vaca esta lista para ser ordenada.";
+            break;
+    }
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, "Sistema", texto});
+}
+
 void PantallaJuego::dibujar() {
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_OPACO));
+    SDL_Color color = COLOR_NEGRO;
+    color.a = ALPHA_OPACO;
+    renderizador.SetDrawColor(color);
     renderizador.Clear();
 
     escena.dibujar();

@@ -1,6 +1,7 @@
 #include "escena_mundo.h"
 #include <algorithm>
 
+
 EscenaMundo::EscenaMundo(SDL2pp::Renderer& renderizador, HojaMinerales& hoja_minerales, IconosObjetos& iconos):
     renderizador(renderizador),
     renderizador_mapa(renderizador),
@@ -35,6 +36,7 @@ void EscenaMundo::cambiar_mapa(const CambioMapaMensaje& cambio, GestorAudio& aud
     establecer_mapa(cambio.mapa, audio);
     enemigos.limpiar();
     tipos_enemigos.clear();
+    animales_actuales.clear();
     animales.sincronizar({});
     objetos.limpiar();
     items.limpiar();
@@ -63,7 +65,8 @@ void EscenaMundo::sincronizar_snapshot(const JuegoSnapshot& snapshot) {
     }
     enemigos.sincronizar(snapshot.enemigos);
     llamas.sincronizar(snapshot.proyectiles);
-    animales.sincronizar(snapshot.animales);
+    animales_actuales = snapshot.animales;
+    animales.sincronizar(animales_actuales);
 }
 
 std::optional<TipoEnemigo> EscenaMundo::tipo_de_enemigo(std::uint32_t id) const {
@@ -118,7 +121,8 @@ void EscenaMundo::actualizar_pasos(GestorAudio& audio) {
 }
 
 void EscenaMundo::actualizar_animales(const std::vector<AnimalDTO>& nuevos) {
-    animales.sincronizar(nuevos);
+    animales_actuales = nuevos;
+    animales.sincronizar(animales_actuales);
 }
 
 void EscenaMundo::avanzar(float segundos, GestorAudio& audio) {
@@ -131,6 +135,56 @@ void EscenaMundo::avanzar(float segundos, GestorAudio& audio) {
     renderizador_mapa.avanzar(segundos);
 }
 
+
+void EscenaMundo::agregar_jugadores_a_dibujar() {
+    for (const JugadorDTO& jugador : jugadores) {
+        EntidadADibujar entidad;
+        entidad.y = jugador.y + ALTO_HITBOX_JUGADOR;
+        entidad.es_animal = false;
+        entidad.id = jugador.id;
+        entidades_a_dibujar.push_back(entidad);
+    }
+}
+
+void EscenaMundo::agregar_animales_a_dibujar() {
+    for (const AnimalDTO& animal : animales_actuales) {
+        EntidadADibujar entidad;
+        entidad.y = animal.y + TAMANIO_TILE;
+        entidad.es_animal = true;
+        entidad.id = animal.id;
+        entidades_a_dibujar.push_back(entidad);
+    }
+}
+
+bool EscenaMundo::comparar_entidades(const EntidadADibujar& a, const EntidadADibujar& b) {
+    if (a.y < b.y) {
+        return true;
+    }
+    return false;
+}
+
+void EscenaMundo::ordenar_y_dibujar_entidades(const SDL2pp::Point& offset) {
+    std::sort(entidades_a_dibujar.begin(), entidades_a_dibujar.end(), [this](const EntidadADibujar& a, const EntidadADibujar& b) {
+            return comparar_entidades(a, b);
+        }
+    );
+
+    for (const EntidadADibujar& entidad : entidades_a_dibujar) {
+        if (entidad.es_animal) {
+            animales.dibujar_uno(entidad.id, offset);
+        } else {
+            jugadores_visuales.dibujar_uno(entidad.id, offset);
+        }
+    }
+}
+
+void EscenaMundo::dibujar_jugadores_y_animales(const SDL2pp::Point& offset) {
+    entidades_a_dibujar.clear();
+    agregar_jugadores_a_dibujar();
+    agregar_animales_a_dibujar();
+    ordenar_y_dibujar_entidades(offset);
+}
+
 void EscenaMundo::dibujar() {
     const SDL2pp::Point offset = get_camara();
 
@@ -140,10 +194,8 @@ void EscenaMundo::dibujar() {
     objetos.dibujar(offset);
     items.dibujar(offset);
     sangre.dibujar(jugadores, offset);
-    jugadores_visuales.dibujar(offset);
+    dibujar_jugadores_y_animales(offset);
     enemigos.dibujar(offset);
-    animales.dibujar(offset);
     llamas.dibujar(offset);
-
     renderizador_mapa.dibujar_techo(offset);
 }

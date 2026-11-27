@@ -125,7 +125,6 @@ bool Cultivo::regar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
     riegos_actuales++;
     tiempo_sin_regar = 0;
-    aviso_riego_enviado = false;
 
     if (riegos_actuales >= riegos_por_dia) {
         dias_crecimiento++;
@@ -134,11 +133,7 @@ bool Cultivo::regar(Jugador& jugador, ResultadoAccionCliente& resultado) {
                     jugador.get_mapa(),
                     NotificacionMensaje{TipoNotificacion::CULTIVO_LISTO, id});
         }
-    } else {
-        resultado.a_mapa(
-                jugador.get_mapa(),
-                NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
-    }
+    } 
     resultado.a_mapa(
             jugador.get_mapa(),
             ObjetoActualizadoMensaje{id, get_estado()});
@@ -165,7 +160,7 @@ void Cultivo::al_terminar_dia(ResultadoAccionCliente& /* resultado*/) {
             false;  // Al empezar el nuevo día, se habilita el aviso de riego pendiente
 }
 
-void Cultivo::actualizar(float dt, MundoMapa& mapa, ResultadoAccionCliente& resultado) {
+void Cultivo::actualizar(float dt, MundoMapa& /*mapa*/, const std::unordered_map<uint32_t, Jugador>& /*jugadores*/, ResultadoAccionCliente& resultado) {
     if (cosechado) {
         return;
     }
@@ -179,8 +174,7 @@ void Cultivo::actualizar(float dt, MundoMapa& mapa, ResultadoAccionCliente& resu
     if (necesita_riego()) {
         tiempo_sin_regar += dt;  // Cuánto tarda en ser regada
         if (!aviso_riego_enviado) {
-            resultado.a_mapa(mapa.get_nombre(),
-                             NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
+            resultado.a_todos(NotificacionMensaje{TipoNotificacion::NECESITA_RIEGO, id});
             aviso_riego_enviado = true;
         }
     }

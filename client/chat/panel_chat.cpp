@@ -14,18 +14,18 @@ bool PanelChat::esta_escribiendo() const { return escribiendo; }
 SDL2pp::Color PanelChat::color_de(TipoChat tipo) const {
     switch (tipo) {
         case TipoChat::PUBLICO:
-            return SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO);
+            return COLOR_BLANCO;
         case TipoChat::PRIVADO:
-            return SDL2pp::Color(COLOR_CHAT_PRIVADO, ALPHA_OPACO);
+            return COLOR_CHAT_PRIVADO;
         case TipoChat::NPC:
         case TipoChat::COMPRA:
         case TipoChat::VENTA:
-            return SDL2pp::Color(COLOR_CHAT_NPC, ALPHA_OPACO);
+            return COLOR_CHAT_NPC;
         case TipoChat::ERROR:
-            return SDL2pp::Color(COLOR_CHAT_ERROR, ALPHA_OPACO);
+            return COLOR_CHAT_ERROR;
         case TipoChat::SISTEMA:
         case TipoChat::SET_COMPLETADO:
-            return SDL2pp::Color(COLOR_CHAT_SISTEMA, ALPHA_OPACO);
+            return COLOR_CHAT_SISTEMA;
         default:
             throw std::invalid_argument("Tipo de chat desconocido");
     }
@@ -186,14 +186,13 @@ void PanelChat::actualizar_textura_entrada() {
     if (visible == entrada_renderizada) {
         return;
     }
-    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
-    textura_entrada.emplace(renderizador, fuente.RenderUTF8_Blended(visible, blanco));
+    textura_entrada.emplace(renderizador, fuente.RenderUTF8_Blended(visible, COLOR_BLANCO));
     entrada_renderizada = visible;
 }
 
 void PanelChat::dibujar_fondo(int y, int alto) {
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_CHAT));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_FONDO_CHAT));
     renderizador.FillRect(SDL2pp::Rect(CHAT_MARGEN - CHAT_RELLENO_FONDO, y - CHAT_RELLENO_FONDO,
         CHAT_ANCHO_PANEL, alto + 2 * CHAT_RELLENO_FONDO));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);

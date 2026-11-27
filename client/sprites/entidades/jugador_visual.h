@@ -36,6 +36,7 @@ public:
     void reaccionar(AccionAnimada accion, Direccion direccion);
     void avanzar(float segundos, int frames_del_estado);
     int frame(int frames_del_estado) const;
+    float get_y_pies() const;
 
     bool esta_en_servidor() const;
     EstadoJugador get_estado() const;

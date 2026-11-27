@@ -20,6 +20,11 @@ struct InfoTile {
     uint16_t alto_tile = 1;
     int8_t offset_x = 0;
     int8_t offset_y = 0;
+
+    uint16_t hitbox_ancho = 0;
+    uint16_t hitbox_alto = 0;
+    int16_t hitbox_offset_x = 0;
+    int16_t hitbox_offset_y = 0;
 };
 
 
