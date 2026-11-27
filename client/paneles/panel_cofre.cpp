@@ -170,8 +170,18 @@ void PanelCofre::dibujar() {
             continue;
         }
 
-        iconos.dibujar(casillero.objeto, SDL2pp::Rect(slot.x + INVENTARIO_RELLENO_ICONO,
-            slot.y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO));
+        const SDL2pp::Rect destino(slot.x + INVENTARIO_RELLENO_ICONO, slot.y + INVENTARIO_RELLENO_ICONO, INVENTARIO_LADO_ICONO, INVENTARIO_LADO_ICONO);
+        switch (casillero.objeto) {
+            case TipoObjeto::FRUTILLA:
+            case TipoObjeto::CEBOLLA_VERDEO:
+            case TipoObjeto::PAPA:
+            case TipoObjeto::CALABAZA:
+                iconos.dibujar_cosecha(casillero.objeto, destino, casillero.calidad);
+                break;
+            default:
+                iconos.dibujar(casillero.objeto, destino);
+                break;
+        }
 
         if (casillero.cantidad > 1) {
             contador_cantidades.dibujar( casillero.cantidad,

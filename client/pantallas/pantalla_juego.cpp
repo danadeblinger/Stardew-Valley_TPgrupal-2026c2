@@ -65,6 +65,9 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
     } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
         mostrar_chat(*chat);
     
+    } else if (const NotificacionMensaje* notificacion = std::get_if<NotificacionMensaje>(&mensaje)) {
+        procesar_notificacion(*notificacion);
+
     } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
         paneles.registrar_nombre_jugador(info->id_jugador, info->nombre);
     
@@ -199,6 +202,24 @@ void PantallaJuego::seleccionar_slot(int slot) {
         slot_seleccionado = slot;
         audio.reproducir(EfectoSonido::CAMBIAR_ITEM_INVENTARIO);
     }
+}
+
+void PantallaJuego::procesar_notificacion(const NotificacionMensaje& notificacion) {
+    std::string texto;
+    switch (notificacion.notif) {
+        case TipoNotificacion::NECESITA_RIEGO:
+            texto = "Un cultivo necesita riego.";
+            break;
+
+        case TipoNotificacion::CULTIVO_LISTO:
+            texto = "Un cultivo esta listo para cosechar.";
+            break;
+
+        case TipoNotificacion::VACA_LISTA:
+            texto = "Una vaca esta lista para ser ordenada.";
+            break;
+    }
+    mostrar_chat(MensajeChat{TipoChat::SISTEMA, "Sistema", texto});
 }
 
 void PantallaJuego::dibujar() {

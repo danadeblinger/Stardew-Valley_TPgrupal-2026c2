@@ -98,8 +98,31 @@ void IconosObjetos::dibujar_semilla(int fila_y, const SDL2pp::Rect& destino) {
     renderizador.Copy(cultivos, SDL2pp::Rect(ICONO_SEMILLA_X, fila_y, ICONO_LADO, ICONO_LADO), destino);
 }
 
-void IconosObjetos::dibujar_cosecha(int fila_y, const SDL2pp::Rect& destino) {
-    renderizador.Copy(cultivos, SDL2pp::Rect(ICONO_COSECHA_X, fila_y, ICONO_LADO, ICONO_LADO), destino);
+void IconosObjetos::dibujar_cosecha(TipoObjeto objeto, const SDL2pp::Rect& destino, Calidad calidad) {
+    int fila_y;
+    switch (objeto) {
+        case TipoObjeto::FRUTILLA:
+            fila_y = ICONO_COSECHA_Y_FRUTILLA;
+            break;
+
+        case TipoObjeto::CEBOLLA_VERDEO:
+            fila_y = ICONO_COSECHA_Y_CEBOLLA;
+            break;
+
+        case TipoObjeto::PAPA:
+            fila_y = ICONO_COSECHA_Y_PAPA;
+            break;
+
+        case TipoObjeto::CALABAZA:
+            fila_y = ICONO_COSECHA_Y_CALABAZA;
+            break;
+
+        default:
+            return;
+    }
+    const int columna_calidad = static_cast<int>(calidad);
+    const int x = ICONO_COSECHA_X + columna_calidad * ICONO_LADO;
+    renderizador.Copy(cultivos, SDL2pp::Rect(x, fila_y, ICONO_LADO, ICONO_LADO), destino);
 }
 
 void IconosObjetos::dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino) {
@@ -130,18 +153,6 @@ void IconosObjetos::dibujar(TipoObjeto objeto, const SDL2pp::Rect& destino) {
             break;
         case TipoObjeto::SEMILLA_CALABAZA:
             dibujar_semilla(ICONO_SEMILLA_Y_CALABAZA, destino);
-            break;
-        case TipoObjeto::FRUTILLA:
-            dibujar_cosecha(ICONO_COSECHA_Y_FRUTILLA, destino);
-            break;
-        case TipoObjeto::CEBOLLA_VERDEO:
-            dibujar_cosecha(ICONO_COSECHA_Y_CEBOLLA, destino);
-            break;
-        case TipoObjeto::PAPA:
-            dibujar_cosecha(ICONO_COSECHA_Y_PAPA, destino);
-            break;
-        case TipoObjeto::CALABAZA:
-            dibujar_cosecha(ICONO_COSECHA_Y_CALABAZA, destino);
             break;
         case TipoObjeto::LECHE:
             renderizador.Copy(leche, SDL2pp::NullOpt, destino);

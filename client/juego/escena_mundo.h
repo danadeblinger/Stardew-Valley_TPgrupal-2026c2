@@ -22,6 +22,13 @@
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
 
+struct EntidadADibujar {
+    float y;
+    bool es_animal;
+    uint32_t id;
+};
+
+
 class EscenaMundo {
 private:
     SDL2pp::Renderer& renderizador;
@@ -36,13 +43,20 @@ private:
     Camara camara;
 
     std::vector<JugadorDTO> jugadores;
+    std::vector<AnimalDTO> animales_actuales;
     std::map<std::uint32_t, TipoEnemigo> tipos_enemigos;
+    std::vector<EntidadADibujar> entidades_a_dibujar;
     std::string mapa_actual;
     std::uint32_t id_jugador_local;
     float segundos_hasta_paso;
 
     bool jugador_local_se_mueve() const;
     void actualizar_pasos(GestorAudio& audio);
+    void agregar_jugadores_a_dibujar();
+    void agregar_animales_a_dibujar();
+    bool comparar_entidades(const EntidadADibujar& a, const EntidadADibujar& b);
+    void ordenar_y_dibujar_entidades(const SDL2pp::Point& offset);
+    void dibujar_jugadores_y_animales(const SDL2pp::Point& offset);
     
     std::optional<TipoEnemigo> tipo_de_enemigo(std::uint32_t id) const;
 

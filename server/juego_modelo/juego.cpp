@@ -548,10 +548,10 @@ ResultadoAccionCliente Juego::confirmar_fin_dia(uint32_t id_jugador) {
 }
 
 void Juego::empezar_nuevo_dia(ResultadoAccionCliente& resultado) {
-    gestor_mundos.procesar_fin_de_dia(resultado);
     for (auto& [id, jugador]: jugadores) {
         despertar_jugador(jugador, resultado);
     }
+    gestor_mundos.procesar_fin_de_dia(resultado);
     confirmaron_fin_dia.clear();
     if (beneficio_dinero_pendiente) {
         mercado = Mercado{PORCENTAJE_DESCUENTO_MERCADO, PORCENTAJE_VENTA_DOBLE};
