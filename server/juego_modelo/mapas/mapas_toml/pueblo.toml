@@ -276,8 +276,8 @@ y = 25
 ancho = 2
 alto = 1
 destino = "centro_comunitario"
-destino_x = 24
-destino_y = 15
+destino_x = 34
+destino_y = 20
 
 [[aparicion]]
 x = 31

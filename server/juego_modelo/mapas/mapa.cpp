@@ -10,7 +10,7 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
            std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
            std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
            std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
-           std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas):
+           std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas,  std::vector<Hitbox> colisiones_decoracion):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
@@ -24,7 +24,8 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
         spawns_npcs(std::move(spawns_npcs)),
         spawns_minerales(std::move(spawns_minerales)),
         spawns_sets(std::move(spawns_sets)),
-        spawns_camas(std::move(spawns_camas)) {
+        spawns_camas(std::move(spawns_camas)),
+        colisiones_decoracion(std::move(colisiones_decoracion)) {
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
         throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
     }
@@ -107,7 +108,15 @@ bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
 }
 
 bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
-    return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox);
+    if (!esta_dentro_de_los_limites(hitbox) || !tiles_son_transitables(hitbox)) {
+        return false;
+    }
+    for (const Hitbox& obstaculo: colisiones_decoracion) {
+        if (hitbox.colisiona_con(obstaculo)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 const Portal* Mapa::portal_en(const Hitbox& hitbox) const {

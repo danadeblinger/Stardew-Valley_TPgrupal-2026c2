@@ -84,12 +84,6 @@ bool PanelMapaGeneral::procesar_evento(const SDL_Event& evento) {
     return false;
 }
 
-// Guarda las dimensiones en pixeles de los mapas recibidos del servidor
-void PanelMapaGeneral::registrar_dimensiones_mapa(const MapaDatosDTO& mapa) {
-    if (es_granja(mapa.nombre) || es_pueblo(mapa.nombre)) {
-        dimensiones_mapas_px[mapa.nombre] =  SDL2pp::Point(mapa.ancho_tiles * TAMANIO_TILE, mapa.alto_tiles * TAMANIO_TILE);
-    }
-}
 
 // Actualiza la ultima posicion  de cada jugador conectado. Si entra a un interior, queda en la puerta (portal)
 void PanelMapaGeneral::actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores) {
@@ -103,7 +97,9 @@ void PanelMapaGeneral::actualizar_ubicaciones(const std::vector<JugadorDTO>& jug
             ultimas_posiciones[jugador.id] = UltimaPosicionJugador{ZonaExterior::PUEBLO, jugador.mapa, jugador.x, jugador.y};
         } else if (ultimas_posiciones.find(jugador.id) == ultimas_posiciones.end()) {
             const SDL2pp::Point tamanio_granja = img_granja.GetSize();
-            ultimas_posiciones[jugador.id] = UltimaPosicionJugador{ZonaExterior::GRANJA, NOMBRE_MAPA_INICIAL, tamanio_granja.x * 0.5f, tamanio_granja.y * 0.35f};}
+            ultimas_posiciones[jugador.id] = UltimaPosicionJugador{ZonaExterior::GRANJA, NOMBRE_MAPA_INICIAL,(tamanio_granja.x * 0.5f) / ESCALA_MUNDO,(tamanio_granja.y * 0.35f) / ESCALA_MUNDO};
+        }
+
     }
 
     // Elimina jugadores que se desconectaron de la partida
@@ -201,55 +197,52 @@ void PanelMapaGeneral::dibujar_boton(const SDL2pp::Rect& rect, SDL2pp::Texture& 
     renderizador.Copy(texto, SDL2pp::NullOpt, SDL2pp::Rect(rect.x + (rect.w - tam.x) / 2, rect.y + (rect.h - tam.y) / 2, tam.x, tam.y));
 }
 
-// Recorta la cabeza del jugador y se destaca al jugador local con marco celeste
+// Recorta la cabeza del jugador y se agrega un marco celeste al jugador local 
 void PanelMapaGeneral::dibujar_cabeza_jugador(const SDL2pp::Point& centro, bool es_local) {
     const int ancho_orig = MAPA_GENERAL_ANCHO_ORIGEN_CABEZA;
     const int alto_orig = MAPA_GENERAL_ALTO_ORIGEN_CABEZA;
-    const SDL2pp::Rect origen((ancho_frame_jugador - ancho_orig) / 2, (alto_frame_jugador - alto_orig) / 2 - MAPA_GENERAL_DESPLAZAMIENTO_Y_CABEZA,  ancho_orig, alto_orig);
+    const SDL2pp::Rect origen((ancho_frame_jugador - ancho_orig) / 2, (alto_frame_jugador - alto_orig) / 2 - MAPA_GENERAL_DESPLAZAMIENTO_Y_CABEZA,ancho_orig, alto_orig);
 
-    const int ancho_dest = static_cast<int>(ancho_orig * MAPA_GENERAL_ESCALA_CABEZA);
-    const int alto_dest = static_cast<int>(alto_orig * MAPA_GENERAL_ESCALA_CABEZA);
+    // En vista ampliada se agranda la cabeza para mejor visibilidad
+    const float escala = zona_ampliada.has_value() ? MAPA_GENERAL_ESCALA_CABEZA * 1.8 : MAPA_GENERAL_ESCALA_CABEZA;
+    const int ancho_dest = static_cast<int>(ancho_orig * escala);
+    const int alto_dest = static_cast<int>(alto_orig * escala);
     const SDL2pp::Rect destino(centro.x - ancho_dest / 2, centro.y - alto_dest / 2, ancho_dest, alto_dest);
-
 
     if (es_local) {
         const SDL2pp::Rect borde_ext(destino.x - 3, destino.y - 3, destino.w + 6, destino.h + 6);
         const SDL2pp::Rect borde_int(destino.x - 2, destino.y - 2, destino.w + 4, destino.h + 4);
         renderizador.SetDrawColor(COLOR_NEGRO, ALPHA_OPACO);
         renderizador.DrawRect(borde_ext);
-        renderizador.SetDrawColor(COLOR_CHAT_SISTEMA, ALPHA_OPACO); 
+        renderizador.SetDrawColor(COLOR_CHAT_SISTEMA, ALPHA_OPACO);
         renderizador.DrawRect(borde_int);
     }
 
     renderizador.Copy(cuerpo_idle, origen, destino);
     renderizador.Copy(pelo_idle, origen, destino);
-
 }
 
 // Convierte la posicion real de cada jugador en el mundo  a coordenadas dentro de la imagen del mapa dibujada en pantalla
-void PanelMapaGeneral::dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect_destino, const SDL2pp::Point& tam_img_defecto, std::uint32_t id_jugador_local) {
+void PanelMapaGeneral::dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect_destino,  const SDL2pp::Point& tam_img, std::uint32_t id_jugador_local) {
     for (const auto& [id, up]: ultimas_posiciones) {
-        // Ignora a los jugadores que no esten en la zona que queremos dibujar
         if (up.zona != zona) {
             continue;
         }
-        // Obtiene el tamaño total real del mapa (ancho y alto en píxeles)
-        const auto it_dim = dimensiones_mapas_px.find(up.nombre_mapa);
-        const SDL2pp::Point max_px =
-                (it_dim != dimensiones_mapas_px.end()) ? it_dim->second : tam_img_defecto;
+        //Se lleva el centro de la hitbox del jugador a la misma escala de pixeles que tiene la imagen del mapa
+        const float pos_x_img = (up.x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO;
+        const float pos_y_img = (up.y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO;
 
         // Se calcula  en que porcentaje del mapa esta el centro del jugador.
         // clamp acota para que la cabeza del jugador no se salga del limite del mapa
-        const float rel_x = std::clamp((up.x + MITAD_ANCHO_HITBOX_JUGADOR) / max_px.x, 0.03f, 0.97f);
-        const float rel_y = std::clamp((up.y + MITAD_ALTO_HITBOX_JUGADOR) / max_px.y, 0.03f, 0.97f);
+        const float rel_x = std::clamp(pos_x_img / tam_img.x, 0.03f, 0.97f);
+        const float rel_y = std::clamp(pos_y_img / tam_img.y, 0.03f, 0.97f);
 
-        const SDL2pp::Point centro(rect_destino.x + static_cast<int>(rel_x * rect_destino.w),  rect_destino.y + static_cast<int>(rel_y * rect_destino.h));
-
+        const SDL2pp::Point centro(rect_destino.x + static_cast<int>(rel_x * rect_destino.w),
+                                   rect_destino.y + static_cast<int>(rel_y * rect_destino.h));
 
         dibujar_cabeza_jugador(centro, id == id_jugador_local);
     }
 }
-
 void PanelMapaGeneral::dibujar( std::uint32_t id_jugador_local) {
     if (!visible) {
         return;

@@ -12,13 +12,14 @@
 #include "common/common_dtos.h"
 #include "common/parser_toml.h"
 #include "datos_persistencia.h"
-
 class GestorPersistencia {
 private:
     std::filesystem::path directorio;
     ParserToml parser;
 
-    std::filesystem::path ruta_de(const std::string& nombre_partida) const;
+    std::filesystem::path ruta_de(uint32_t id_partida) const;
+    std::filesystem::path ruta_indice() const;
+    void actualizar_indice(const DataPartida& datos) const;
 
     toml::array guardar_inventario(const InventarioDTO& inventario) const;
     InventarioDTO leer_inventario(const toml::table& tabla) const;
@@ -53,24 +54,21 @@ private:
     toml::table guardar_decoracion(const DataDecoracion& decoracion) const;
     DataDecoracion leer_decoracion(const toml::table& tabla) const;
 
-    std::optional<InfoPartida> leer_info_de(const std::string& nombre_partida, const std::string& nombre_personaje) const;
-
-
 public:
     explicit GestorPersistencia(std::string directorio);
 
-   
-    bool existe_partida(const std::string& nombre_partida) const;
-    void guardar_partida(const std::string& nombre_partida, const DataPartida& datos) const;
-    std::optional<DataPartida> cargar_partida(const std::string& nombre_partida) const;
+    uint32_t obtener_nuevo_id_partida() const;
+    bool existe_partida(uint32_t id_partida) const;
+    bool existe_partida_de(const std::string& duenio, const std::string& nombre_partida) const;
+
+    void guardar_partida(uint32_t id_partida, const DataPartida& datos) const;
+    std::optional<DataPartida> cargar_partida(uint32_t id_partida) const;
 
     std::vector<InfoPartida> listar_partidas_de(const std::string& nombre_personaje) const;
-
-    std::optional<std::string> buscar_partida_por_codigo(uint32_t codigo) const;
+    std::optional<uint32_t> buscar_partida_por_codigo(uint32_t codigo) const;
 
     GestorPersistencia(const GestorPersistencia&) = delete;
     GestorPersistencia& operator=(const GestorPersistencia&) = delete;
-
 };
 
 #endif

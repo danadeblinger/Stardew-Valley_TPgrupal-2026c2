@@ -51,7 +51,6 @@ public:
 
     void set_id_jugador_local(std::uint32_t id);
 
-    void registrar_dimensiones_mapa(const MapaDatosDTO& mapa);
     void actualizar_ubicaciones(const std::vector<JugadorDTO>& jugadores);
 
     void registrar_nombre_jugador(std::uint32_t id, const std::string& nombre);

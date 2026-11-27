@@ -33,7 +33,6 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         escena.set_id_jugador_local(creado->id_jugador);
         escena.establecer_mapa(creado->mapa, audio);
         paneles.set_id_jugador_local(creado->id_jugador);
-        paneles.registrar_dimensiones_mapa(creado->mapa);
         inventario_local = creado->inventario;
     
     } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
@@ -91,7 +90,6 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         paneles.mostrar_oferta_dormir();
     } else if (const CambioMapaMensaje* cambio = std::get_if<CambioMapaMensaje>(&mensaje)) {
         escena.cambiar_mapa(*cambio, audio);
-        paneles.registrar_dimensiones_mapa(cambio->mapa);
     }
 }
 

@@ -36,6 +36,7 @@ private:
     uint32_t id_animal;
 
     std::optional<DatosCultivo> datos_cultivo(TipoObjeto semilla) const;
+    Hitbox hitbox_de_animal(TipoObjeto especie, const Posicion& pos) const;
     bool crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona,
                        const DatosCultivo& datos, ResultadoAccionCliente& resultado);
 

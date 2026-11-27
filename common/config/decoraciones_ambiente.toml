@@ -16,9 +16,12 @@ id = 3
 imagen = "client/Assets/Decoraciones_ambiente/arbusto_2.png"
 colisiona = true
 ancho_tile = 2
-alto_tile =2
+alto_tile = 2
 offset_y = -1
-
+hitbox_ancho = 24     
+hitbox_alto = 26      
+hitbox_offset_x = 4  
+hitbox_offset_y = 3   
 
 [[decoracion_ambiente]]
 id = 4
@@ -153,14 +156,15 @@ id = 24
 imagen = "client/Assets/Decoraciones_ambiente/casa_clint_1.png"
 colisiona = true
 ancho_tile = 5
-alto_tile = 7
-offset_y =  -6
+alto_tile = 6
+offset_y =  -5
 
 [[decoracion_ambiente]]
 id = 25
 imagen = "client/Assets/Decoraciones_ambiente/casa_clint_2.png"
 colisiona = false
 ancho_tile = 5
+alto_tile = 2
 
 [[decoracion_ambiente]]
 id = 26
@@ -236,8 +240,8 @@ id = 35
 imagen = "client/Assets/Decoraciones_ambiente/cabana_1.png"
 colisiona = true
 ancho_tile = 9
-alto_tile = 5
-offset_y= -4
+alto_tile = 4
+offset_y= -3
 
 [[decoracion_ambiente]]
 id = 36
@@ -254,6 +258,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16    
+hitbox_alto = 25      
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 38
@@ -262,6 +270,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16     
+hitbox_alto = 25     
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 39
@@ -270,6 +282,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16    
+hitbox_alto = 25     
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 40
@@ -278,6 +294,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16     
+hitbox_alto = 25     
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 41
@@ -286,6 +306,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16     
+hitbox_alto = 25      
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 42
@@ -294,6 +318,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16    
+hitbox_alto = 25      
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 43
@@ -302,6 +330,10 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
+hitbox_ancho = 16    
+hitbox_alto = 25     
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 44
@@ -310,10 +342,16 @@ colisiona = true
 ancho_tile = 1
 alto_tile = 2
 offset_y= -1
-
+hitbox_ancho = 16    
+hitbox_alto = 25      
+hitbox_offset_x = 0
+hitbox_offset_y = 7  
 
 [[decoracion_ambiente]]
 id = 45
 imagen = "client/Assets/Decoraciones_ambiente/entrada_cabana.png"
-colisiona = false
-ancho_tile = 7
+colisiona = true
+ancho_tile = 9
+alto_tile = 1         
+hitbox_ancho = 16      
+hitbox_offset_x = 128 

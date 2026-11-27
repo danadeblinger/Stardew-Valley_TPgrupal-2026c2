@@ -144,7 +144,9 @@ std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
 
     for (std::uint16_t i = 0; i < cantidad; i++) {
         InfoPartida partida;
+        partida.id = recibir_uint32();
         partida.nombre = recibir_string();
+        partida.duenio = recibir_string();
         partida.jugadores_actuales = recibir_uint8();
         partida.max_jugadores = recibir_uint8();
         partida.es_multiplayer = recibir_bool();
@@ -208,7 +210,7 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             enviar_string(pedido.nombre_personaje);
             break;
         case OpcodeCS::RETOMAR_PARTIDA:
-            enviar_string(pedido.nombre_partida);
+            enviar_uint32(pedido.id);
             enviar_string(pedido.nombre_personaje);
             break;
 
@@ -288,8 +290,6 @@ std::optional<MensajeServidor> ProtocoloCliente::recibir_mensaje() {
             return ObjetoEliminadoMensaje{recibir_uint32()};
         case OpcodeSC::TERRENO_ACTUALIZADO:
             return recibir_terreno_actualizado();
-        case OpcodeSC::JUGADOR_INCONSCIENTE:
-            return recibir_jugador_inconsciente_mensaje();
         case OpcodeSC::NOTIFICACION:
             return recibir_notificacion();
         case OpcodeSC::INVENTARIO_COFRE:
@@ -494,9 +494,6 @@ FinDiaMensaje ProtocoloCliente::recibir_fin_dia_mensaje() {
     return mensaje;
 }
 
-JugadorInconscienteMensaje ProtocoloCliente::recibir_jugador_inconsciente_mensaje(){
-    return JugadorInconscienteMensaje{};
-}
 
 CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
     CambioMapaMensaje mensaje;

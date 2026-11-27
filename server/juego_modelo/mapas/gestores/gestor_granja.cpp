@@ -145,6 +145,7 @@ uint8_t GestorGranja::contar_animales(TipoObjeto especie) const {
     return cantidad;
 }
 
+
 bool GestorGranja::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
     if (especie == TipoObjeto::VACA) {
         return contar_animales(especie) + cantidad <= MAX_VACAS_POR_GRANJA;
@@ -169,21 +170,24 @@ bool GestorGranja::animal_puede_ocupar(const Hitbox& hitbox_animal,
     return true;
 }
 
-std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie) const {
-    uint16_t x_inicial;
-    uint16_t x_final;
-    if (especie == TipoObjeto::GALLINA) {
-        x_inicial = 3;
-        x_final = 14;
-    } else {
-        x_inicial = 17;
-        x_final = 34;
+Hitbox GestorGranja::hitbox_de_animal(TipoObjeto especie, const Posicion& pos) const {
+    if (especie == TipoObjeto::VACA) {
+        return Hitbox(pos, ANCHO_HITBOX_VACA, ALTO_HITBOX_VACA);
     }
+    return Hitbox(pos, ANCHO_HITBOX_GALLINA, ALTO_HITBOX_GALLINA);
+}
 
-    for (uint16_t y = 39; y < 43; ++y) {
+
+std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie) const {
+    const uint16_t x_inicial =
+            (especie == TipoObjeto::GALLINA) ? CORRAL_GALLINAS_X_MIN : CORRAL_VACAS_X_MIN;
+    const uint16_t x_final =
+            (especie == TipoObjeto::GALLINA) ? CORRAL_GALLINAS_X_MAX : CORRAL_VACAS_X_MAX;
+
+    for (uint16_t y = CORRAL_Y_MIN; y < CORRAL_Y_MAX; ++y) {
         for (uint16_t x = x_inicial; x < x_final; ++x) {
             const Posicion posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
-            const Hitbox hitbox(posicion, TAMANIO_TILE, TAMANIO_TILE);
+            const Hitbox hitbox = hitbox_de_animal(especie, posicion);
             if (!mundo.es_zona_libre_de_obstaculos(hitbox)) {
                 continue;
             }

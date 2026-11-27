@@ -36,9 +36,6 @@ enum class OpcodeCS : std::uint8_t {
     DETENER_MOVIMIENTO = 0x11,
 
     // Usa un objeto del inventario sobre un tile. CLICK IZQUIERDO.
-    // El servidor decide qué hace según el objeto: herramienta (espada ataca, pico pica,
-    // pala cava, regadera riega), colocable (deco, cofre) o semilla (se planta).
-    // Valida que el tile esté al alcance del jugador.
     // Se envía: USAR_OBJETO | uint8_t casillero_inventario | uint16_t x_tile | uint16_t y_tile
     // Devuelve: si corresponde: INVENTARIO_ACTUALIZACION.
     //           Si no se pudo (sin energía, tile fuera de alcance, objetivo inválido):
@@ -60,7 +57,6 @@ enum class OpcodeCS : std::uint8_t {
 
     // "Ok" al final del día.
     // Se envía: CONFIRMAR_FIN_DIA |
-    // Devuelve: ESPERANDO_JUGADORES a todos; cuando están todos: INICIO_DIA
     CONFIRMAR_FIN_DIA = 0x15,
 
     // El jugador acepta irse a dormir en su cama.
@@ -98,22 +94,6 @@ enum class OpcodeCS : std::uint8_t {
     // Devuelve: RESULTADO_REGALO al que ofreció; si aceptó: INVENTARIO_ACTUALIZACION a los dos
     RESPONDER_REGALO = 0x33,
 
-
-    // Dona objetos de un casillero a un set (cultivos, metales o animales).
-    // El servidor valida: jugador cerca del centro, set no completado, el objeto sirve
-    // para ese set (en cultivos, calidad INCREIBLE o PERFECTA) y que aún falte de ese objeto.
-    // Si cantidad > faltante, se toma solo lo que falta.
-    // Se envía: DONAR_AL_CENTRO | uint8_t id_set | uint8_t casillero_inventario | uint8_t cantidad
-    // Devuelve: CENTRO_COMUNITARIO a todos + INVENTARIO_ACTUALIZACION al que donó.
-    //           Si se completó el set: SET_COMPLETADO a todos + el premio.
-    //           Si se completaron todos: JUEGO_COMPLETADO a todos.
-    //           Si no se pudo: MENSAJE_CHAT tipo ERROR con el motivo.
-    DONAR_AL_CENTRO = 0x40,
-
-    // Dona oro al set de dinero.
-    // Se envía: DONAR_ORO | uint32_t cantidad
-    // Devuelve: igual que DONAR_AL_CENTRO (el inventario se actualiza solo si cambia).
-    DONAR_ORO = 0x41,
 
     // Botón "Código Multiplayer" en settings.
     // Se envía: PEDIR_CODIGO_MULTIPLAYER |
@@ -161,7 +141,7 @@ enum class OpcodeSC : std::uint8_t {
 
     // Lo que el cliente necesita para construirse al entrar a la partida.
     // Cuándo: tras un CREAR_PARTIDA, UNIRSE o RETOMAR_PARTIDA exitoso.
-    // Se envía: JUGADOR_CREADO | uint32_t id_jugador | AparienciaDTO | datos_mapa |
+    // Se envía: JUGADOR_CREADO | uint32_t id_jugador  | datos_mapa |
     // datos_inventario
     JUGADOR_CREADO = 0x02,
 
@@ -184,8 +164,8 @@ enum class OpcodeSC : std::uint8_t {
     CODIGO_MULTIPLAYER = 0x06,
 
     // Nombre y apariencia de un jugador.
-    // Cuándo: alguien entra a la partida (ver UNIRSE y RETOMAR_PARTIDA).
-    // Se envía: INFO_JUGADOR | uint32_t id_jugador | string nombre | AparienciaDTO
+    // Cuándo: alguien entra a la partida 
+    // Se envía: INFO_JUGADOR | uint32_t id_jugador | string nombre | 
     INFO_JUGADOR = 0x07,
 
 
@@ -244,21 +224,12 @@ enum class OpcodeSC : std::uint8_t {
     // Cae sangre en la zona (jugador muerto o gravemente herido).
     // Se envía: SANGRE | uint16_t x | uint16_t y
     SANGRE = 0x20,
-    // Cuándo: al empezar cada día.
-    // Se envía: INICIO_DIA | uint32_t numero_dia | catálogo del día de Robin
-    INICIO_DIA = 0x21,
-
+   
     // Cuándo: a las 2 am, o cuando todos están inconscientes.
     // Aparece la pantalla de "Ok".
-    // Se envía: FIN_DIA | uint8_t motivo (reloj 2am / todos inconscientes)
+    // Se envía: FIN_DIA |  motivo (reloj 2am / todos inconscientes)
     FIN_DIA = 0x22,
 
-    // Cuándo: cada vez que alguien da el Ok.
-    // Se envía: ESPERANDO_JUGADORES | uint8_t confirmados | uint8_t total
-    ESPERANDO_JUGADORES = 0x23,
-
-
-    JUGADOR_INCONSCIENTE =0x24,
 
     // Le ofrece al jugador irse a dormir (clickeo su cama).
     // Se envía: OFRECER_DORMIR |
@@ -266,7 +237,7 @@ enum class OpcodeSC : std::uint8_t {
 
     // Línea de chat: público, privado, respuesta de NPC o aviso del ERROR
     // (inventario lleno, oro insuficiente, herramienta incorrecta...).
-    // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR) | string emisor |string
+    // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR/SISTEMA) | string emisor |string
     // texto
     MENSAJE_CHAT = 0x30,
 
@@ -289,18 +260,8 @@ enum class OpcodeSC : std::uint8_t {
     // uint16_t precio ]
     CATALOGO_NPC = 0x41,
 
-    // Estado del centro. Tras cada donación va a todos; al interactuar con el edificio,
-    // solo al jugador que interactuó.
-    // Se envía: CENTRO_COMUNITARIO | uint8_t cant_sets [ uint8_t id_set | uint8_t completo |
-    //           uint8_t cant_requisitos [ uint8_t requisito | uint16_t progreso | uint16_t
-    //           requerido ] ]
-    CENTRO_COMUNITARIO = 0x50,
-
-    // Se envía: SET_COMPLETADO | uint8_t id_set      (a todos)
-    SET_COMPLETADO = 0x52,
-
-    // Se envía: JUEGO_COMPLETADO |                   (a todos)
-    JUEGO_COMPLETADO = 0x53,
+    // Se envía: JUEGO_COMPLETADO |                   
+    JUEGO_COMPLETADO = 0x50
 
 
 };
