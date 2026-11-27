@@ -180,6 +180,32 @@ bool MundoMapa::colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* jug
     return false;
 }
 
+bool MundoMapa::colisiona_con_decoraciones(const Hitbox& hitbox) const {
+    for (const auto& [id, decoracion]: decoraciones) {
+        if (!es_cuadro(decoracion.tipo) && hitbox.colisiona_con(decoracion.hitbox)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+Hitbox MundoMapa::hitbox_de_objeto(TipoObjeto tipo, uint16_t x_tile, uint16_t y_tile) const {
+    uint16_t ancho_px = TAMANIO_TILE;
+    uint16_t alto_px = TAMANIO_TILE;
+
+    if (registro.existe(tipo)) {
+        const InfoObjeto& info = registro[tipo];
+        ancho_px = info.ancho_px;
+        alto_px = info.alto_px;
+    }
+
+    //En cliente se dibuja centrado en x y sobre en el borde inferior de y_tile hacia arriba
+    const float pos_x = static_cast<float>(x_tile * TAMANIO_TILE) +  static_cast<float>(TAMANIO_TILE - static_cast<int>(ancho_px)) / 2.0F;
+    const float pos_y = static_cast<float>((y_tile + 1) * TAMANIO_TILE) - static_cast<float>(alto_px);
+    return Hitbox(Posicion(pos_x, pos_y), ancho_px, alto_px);
+}
+
+
 bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
                                      const Jugadores& jugadores) const {
     return es_zona_libre_de_obstaculos(hitbox) &&
@@ -403,19 +429,41 @@ uint32_t MundoMapa::crear_cama_en(const Hitbox& zona, const std::string& duenio,
     return id_cama;
 }
 
-bool MundoMapa::ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
-                                 const Hitbox& zona) const {
-    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
-        return false;
-    }
-    const Tile& tile = mapa.get_tile(tile_x, tile_y);
+bool MundoMapa::ubicacion_valida(TipoObjeto tipo, const Hitbox& zona) const {
+    const Posicion pos = zona.get_posicion();
+
+    const uint16_t x_ini = static_cast<uint16_t>(pos.get_x()) / TAMANIO_TILE;
+    const uint16_t y_ini = static_cast<uint16_t>(pos.get_y()) / TAMANIO_TILE;
+    const uint16_t x_fin =
+            static_cast<uint16_t>(pos.get_x() + zona.get_ancho() - 1.0F) / TAMANIO_TILE;
+    const uint16_t y_fin =
+            static_cast<uint16_t>(pos.get_y() + zona.get_alto() - 1.0F) / TAMANIO_TILE;
     const bool cuadro = es_cuadro(tipo);
-    const bool pared = tile.id_suelo >= 186 && tile.id_suelo <= 246;
-    if (cuadro) {
-        return pared;
+
+    for (uint16_t ty = y_ini; ty <= y_fin; ++ty) {
+        for (uint16_t tx = x_ini; tx <= x_fin; ++tx) {
+            if (!mapa.tile_esta_dentro_de_los_limites(tx, ty)) {
+                return false;
+            }
+            const Tile& tile = mapa.get_tile(tx, ty);
+            const bool pared = tile.id_suelo >= 186 && tile.id_suelo <= 246;
+            if (cuadro) {
+                if (!pared) {
+                    return false;
+                }
+            } else if (tile.colision || pared || tile.plantable) {
+                return false;
+            }
+        }
     }
-    return !tile.colision && !pared && !tile.plantable && !hay_objetos_en_lugar(zona) && !es_zona_reservada_cama(zona);
+
+    if (cuadro) {
+        return true;
+    }
+    return !hay_objetos_en_lugar(zona) && !es_zona_reservada_cama(zona);
 }
+
+
 
 Hitbox MundoMapa::zona_de_tile(uint16_t x_tile, uint16_t y_tile) const {
     return Hitbox(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
@@ -472,9 +520,12 @@ bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObje
     if (es_cuadro(tipo) && !mapa.es_interior_cabana()) {
         return false;
     }
-    const Hitbox zona = zona_de_tile(tile_x, tile_y);
+    
+    const Hitbox zona = hitbox_de_objeto(tipo, tile_x, tile_y);
+    const Posicion posicion(static_cast<float>(tile_x * TAMANIO_TILE),
+                            static_cast<float>(tile_y * TAMANIO_TILE));
 
-    if (!ubicacion_valida(tipo, tile_x, tile_y, zona)) {
+    if (!ubicacion_valida(tipo, zona)) {
         resultado.a_jugador(
                 jugador.get_id(),
                 MensajeChat{TipoChat::ERROR, "ERROR", "No podes colocar esa decoracion en ese lugar."});
@@ -499,7 +550,6 @@ bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObje
     }
 
     resultado.a_jugador(jugador.get_id(), InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-    const Posicion& posicion = zona.get_posicion();
 
     if (tipo == TipoObjeto::COFRE) {
         auto nuevo_cofre = std::make_unique<Cofre>(id_decoracion++, zona, jugador.get_nombre());
@@ -509,17 +559,17 @@ bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObje
         return true;
     }
 
-    const uint32_t id = id_decoracion++;
-    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    const uint32_t id = agregar_decoracion(tipo, posicion, zona);
     resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(), EstadoObjeto::ETAPA_0});
     return true;
 }
 
-uint32_t MundoMapa::agregar_decoracion(TipoObjeto tipo, const Hitbox& zona) {
+uint32_t MundoMapa::agregar_decoracion(TipoObjeto tipo, const Posicion& pos, const Hitbox& zona) {
     const uint32_t id = id_decoracion++;
-    decoraciones.emplace(id, ItemDecoracion{id, tipo, zona});
+    decoraciones.emplace(id, ItemDecoracion{id, tipo, pos, zona});
     return id;
 }
+
 
 void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_tile,
                                 ResultadoAccionCliente& resultado) {
@@ -572,9 +622,9 @@ Interactuable* MundoMapa::interactuable_en_tile(uint16_t x_tile, uint16_t y_tile
 }
 
 bool MundoMapa::es_zona_libre_de_obstaculos(const Hitbox& hitbox) const {
-    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox);
+    return mapa.puede_ocupar(hitbox) && !colisiona_con_interactuables(hitbox) &&
+           !colisiona_con_decoraciones(hitbox);
 }
-
 void MundoMapa::establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
                                       bool es_plantable) {
     mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, es_plantable);
@@ -665,10 +715,11 @@ void MundoMapa::cargar_cama(const DataCama& data) {
 
 
 void MundoMapa::cargar_decoracion(const DataDecoracion& data) {
-    const Hitbox zona(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE);
-    agregar_decoracion(data.tipo, zona);
+    const uint16_t tile_x = static_cast<uint16_t>(data.x) / TAMANIO_TILE;
+    const uint16_t tile_y = static_cast<uint16_t>(data.y) / TAMANIO_TILE;
+    const Posicion posicion(data.x, data.y);
+    agregar_decoracion(data.tipo, posicion, hitbox_de_objeto(data.tipo, tile_x, tile_y));
 }
-
 
 void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
                             ResultadoAccionCliente& resultado) const {
