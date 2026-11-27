@@ -2,6 +2,7 @@
 
 #include <exception>
 #include <optional>
+#include <iostream>
 
 Receptor::Receptor(ProtocoloCliente& protocolo, Queue<MensajeServidor>& cola):
     protocolo(protocolo), cola(cola) {}
@@ -13,8 +14,10 @@ void Receptor::run() {
             cola.push(*mensaje);
             mensaje = protocolo.recibir_mensaje();
         }
-    } catch (const std::exception&) {
-        // El servidor cerró la conexión, se avisa cerrando la cola
+    } catch (const ClosedQueue&) {
+        // La cola cerró normal
+    } catch (const std::exception& e) {
+        std::cerr << "Error Receptor Cliente: " << e.what() << '\n';
     }
     cola.close();
 }
