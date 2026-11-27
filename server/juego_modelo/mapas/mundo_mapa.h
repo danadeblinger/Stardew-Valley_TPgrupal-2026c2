@@ -34,6 +34,7 @@ struct ItemSuelo {
 struct ItemDecoracion {
     uint32_t id;
     TipoObjeto tipo;
+    Posicion posicion;
     Hitbox hitbox;
 };
 
@@ -86,7 +87,7 @@ private:
                                  const Jugadores& jugadores) const;
     bool jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
                               const Jugadores& jugadores) const;
-
+    bool colisiona_con_decoraciones(const Hitbox& hitbox) const;
     void enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
                        ResultadoAccionCliente& resultado);
 
@@ -108,10 +109,11 @@ private:
     bool hay_jugadores_en_mapa(const Jugadores& jugadores) const;
 
     uint32_t agregar_item_suelo(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos);
-
+    
+    Hitbox hitbox_de_objeto(TipoObjeto tipo, uint16_t x_tile, uint16_t y_tile) const;
     bool es_cuadro(TipoObjeto tipo) const;
-    bool ubicacion_valida(TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
-                          const Hitbox& zona) const;
+    bool ubicacion_valida(TipoObjeto tipo, const Hitbox& zona) const;
+
     bool hay_objetos_en_lugar(const Hitbox& zona) const;
     bool hay_jugadores_en_lugar(const Hitbox& zona, const Jugadores& jugadores) const;
     Hitbox zona_de_tile(uint16_t x_tile, uint16_t y_tile) const;
@@ -120,7 +122,7 @@ private:
     bool es_zona_reservada_cama(const Hitbox& zona) const;
     uint32_t crear_cama_en(const Hitbox& zona, const std::string& duenio,const Posicion& aparicion);
 
-    uint32_t agregar_decoracion(TipoObjeto tipo, const Hitbox& zona);
+    uint32_t agregar_decoracion(TipoObjeto tipo, const Posicion& pos, const Hitbox& zona);
 
 public:
     MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,

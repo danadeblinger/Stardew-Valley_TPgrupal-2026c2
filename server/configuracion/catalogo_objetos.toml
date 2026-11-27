@@ -94,9 +94,6 @@ precio_compra = 25
 [[objetos.muebles]]
 id = 25
 nombre = "Cama"
-ancho = 2
-alto = 2
-
 
 [[objetos.muebles]]
 id = 32
@@ -104,6 +101,7 @@ nombre = "Cofre"
 precio_compra = 100
 
 # ---------- Decorativos----------
+
 [[objetos.decorativos]]
 id = 33
 nombre = "Barril de armas"
@@ -113,11 +111,15 @@ precio_compra = 60
 id = 34
 nombre = "Flor 1"
 precio_compra = 20
+ancho_px = 10
+alto_px =19
 
 [[objetos.decorativos]]
 id = 35
 nombre = "Flor 2"
 precio_compra = 20
+ancho_px = 12
+alto_px = 19
 
 [[objetos.decorativos]]
 id = 36
@@ -133,11 +135,14 @@ precio_compra = 100
 id = 38
 nombre = "Pino"
 precio_compra = 100
+alto_px = 45
+
 
 [[objetos.decorativos]]
 id = 39
 nombre = "Estatua de esqueleto"
 precio_compra = 200
+alto_px = 30
 
 [[objetos.decorativos]]
 id = 40
@@ -148,6 +153,8 @@ precio_compra = 100
 id = 41
 nombre = "Estatua de gato"
 precio_compra = 200
+ancho_px = 14
+alto_px = 43
 
 [[objetos.decorativos]]
 id = 42
@@ -158,6 +165,8 @@ precio_compra = 100
 id = 43
 nombre = "Estatua"
 precio_compra = 300
+ancho_px = 32  
+alto_px = 55    
 
 # Animales Marnie
 [[objetos.animales]]
