@@ -1,0 +1,146 @@
+dia_actual = 3
+duenio = 'juana'
+id = 1
+max_jugadores = 4
+nombre = 'mi grnaja 123'
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'juana'
+oro = 9768
+vida = 2000
+x = 266.0
+y = 312.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+[[mapas]]
+animales = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'interior_cabana'
+tiles_modificados = []
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 266.0
+    despertar_y = 312.0
+    duenio = 'juana'
+    x = 288.0
+    y = 256.0
+
+[[mapas]]
+camas = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'granja'
+tiles_modificados = []
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 352.39926147460938
+    y = 589.9979248046875
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 372.7987060546875
+    y = 662.8023681640625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 304.39950561523438
+    y = 523.19384765625
+
+[[sets_comunitarios]]
+id = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0

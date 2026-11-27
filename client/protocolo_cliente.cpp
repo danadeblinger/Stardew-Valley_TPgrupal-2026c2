@@ -9,134 +9,123 @@
 ProtocoloCliente::ProtocoloCliente(Socket&& socket): Protocolo(std::move(socket)) {}
 
 void ProtocoloCliente::enviar_accion(const AccionCliente& accion) {
-    if (std::holds_alternative<IniciarMovimientoMensaje>(accion)) {
-        enviar_inicio_movimiento(std::get<IniciarMovimientoMensaje>(accion));
-    } else if (std::holds_alternative<DetenerMovimientoMensaje>(accion)) {
-        enviar_detener_movimiento();
-    } else if (std::holds_alternative<UsarObjetoMensaje>(accion)) {
-        enviar_usar_objeto(std::get<UsarObjetoMensaje>(accion));
-    } else if (std::holds_alternative<IniciarDefensaMensaje>(accion)) {
-        enviar_uint8(static_cast<uint8_t>(OpcodeCS::INICIAR_DEFENSA));
-        enviar_uint8(std::get<IniciarDefensaMensaje>(accion).casillero);
-    } else if (std::holds_alternative<DetenerDefensaMensaje>(accion)) {
-        enviar_uint8(static_cast<uint8_t>(OpcodeCS::DETENER_DEFENSA));
-    } else if (std::holds_alternative<ConfirmarFinDiaMensaje>(accion)) {
-        enviar_opcode_cs(OpcodeCS::CONFIRMAR_FIN_DIA);
-    } else if (std::holds_alternative<InteractuarMensaje>(accion)) {
-        enviar_interactuar(std::get<InteractuarMensaje>(accion));
-    } else if (std::holds_alternative<ChatPublicoMensaje>(accion)) {
-        enviar_chat_publico(std::get<ChatPublicoMensaje>(accion));
-    } else if (std::holds_alternative<ChatPrivadoMensaje>(accion)) {
-        enviar_chat_privado(std::get<ChatPrivadoMensaje>(accion));
-    } else if (std::holds_alternative<ConsultarCatalogoMensaje>(accion)) {
-        enviar_opcode_cs(OpcodeCS::CONSULTAR_CATALOGO);
-    } else if (std::holds_alternative<ComprarMensaje>(accion)) {
-        enviar_comprar(std::get<ComprarMensaje>(accion));
-    } else if (std::holds_alternative<VenderMensaje>(accion)) {
-        enviar_vender(std::get<VenderMensaje>(accion));
-    } else if (std::holds_alternative<ResponderRegaloMensaje>(accion)) {
-        enviar_responder_regalo(std::get<ResponderRegaloMensaje>(accion));
-    } else if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(accion)) {
-        enviar_generar_codigo_multiplayer();
-    } else if (std::holds_alternative<CheatMensaje>(accion)) {
-        enviar_cheat(std::get<CheatMensaje>(accion));
-    } else if (std::holds_alternative<AgregarASetMensaje>(accion)) {
-        enviar_agregar_al_set(std::get<AgregarASetMensaje>(accion));
-    } else if (std::holds_alternative<ConsultarSetMensaje>(accion)) {
-        enviar_opcode_cs(OpcodeCS::CONSULTAR_SET);
-    } else if (std::holds_alternative<DormirMensaje>(accion)) {
-        enviar_opcode_cs(OpcodeCS::DORMIR);
-    } else if (std::holds_alternative<DepositarEnCofreMensaje>(accion)) {
-        enviar_depositar_en_cofre(std::get<DepositarEnCofreMensaje>(accion));
-    } else if (std::holds_alternative<RetirarDeCofreMensaje>(accion)) {
-        enviar_retirar_de_cofre(std::get<RetirarDeCofreMensaje>(accion));
-    } else {
-        throw std::invalid_argument("Accion de cliente desconocida");
-    }
+    std::visit([this](const auto& mensaje) { enviar(mensaje); }, accion);
 }
 
-void ProtocoloCliente::enviar_interactuar(const InteractuarMensaje& mensaje) {
+void ProtocoloCliente::enviar(const InteractuarMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::INTERACTUAR);
     enviar_uint16(mensaje.x_tile);
     enviar_uint16(mensaje.y_tile);
 }
 
-void ProtocoloCliente::enviar_usar_objeto(const UsarObjetoMensaje& mensaje) {
+void ProtocoloCliente::enviar(const UsarObjetoMensaje& mensaje) {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::USAR_OBJETO));
     enviar_uint8(mensaje.casillero);
     enviar_uint16(mensaje.x_tile);
     enviar_uint16(mensaje.y_tile);
 }
 
-void ProtocoloCliente::enviar_inicio_movimiento(const IniciarMovimientoMensaje& mensaje) {
+void ProtocoloCliente::enviar(const IniciarMovimientoMensaje& mensaje) {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::INICIAR_MOVIMIENTO));
     enviar_uint8(static_cast<std::uint8_t>(mensaje.direccion));
 }
 
-
-void ProtocoloCliente::enviar_detener_movimiento() {
+void ProtocoloCliente::enviar(const DetenerMovimientoMensaje& /*mensaje*/) {
     enviar_uint8(static_cast<std::uint8_t>(OpcodeCS::DETENER_MOVIMIENTO));
 }
 
-void ProtocoloCliente::enviar_chat_publico(const ChatPublicoMensaje& mensaje) {
+void ProtocoloCliente::enviar(const ChatPublicoMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::CHAT_PUBLICO);
     enviar_string(mensaje.texto);
 }
 
-void ProtocoloCliente::enviar_chat_privado(const ChatPrivadoMensaje& mensaje) {
+void ProtocoloCliente::enviar(const ChatPrivadoMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::CHAT_PRIVADO);
     enviar_string(mensaje.destinatario);
     enviar_string(mensaje.texto);
 }
 
-void ProtocoloCliente::enviar_comprar(const ComprarMensaje& mensaje) {
+void ProtocoloCliente::enviar(const ComprarMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::COMPRAR);
     enviar_string(mensaje.item);
     enviar_uint8(mensaje.cantidad);
 }
 
-void ProtocoloCliente::enviar_vender(const VenderMensaje& mensaje) {
+void ProtocoloCliente::enviar(const VenderMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::VENDER);
     enviar_string(mensaje.item);
     enviar_uint8(mensaje.cantidad);
 }
 
-void ProtocoloCliente::enviar_responder_regalo(const ResponderRegaloMensaje& mensaje) {
+void ProtocoloCliente::enviar(const OfrecerRegaloMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::OFRECER_REGALO);
+    enviar_uint32(mensaje.id_objetivo);
+    enviar_uint8(mensaje.casillero);
+    enviar_uint8(mensaje.cantidad);
+}
+
+void ProtocoloCliente::enviar(const ResponderRegaloMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::RESPONDER_REGALO);
     enviar_uint32(mensaje.id_objetivo);
     enviar_bool(mensaje.es_aceptado);
 }
 
-void ProtocoloCliente::enviar_cheat(const CheatMensaje& mensaje) {
+void ProtocoloCliente::enviar(const CheatMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::CHEAT);
     enviar_uint8(static_cast<std::uint8_t>(mensaje.accion));
     enviar_uint8(static_cast<std::uint8_t>(mensaje.objetivo));
     enviar_uint32(mensaje.cantidad);
 }
 
-void ProtocoloCliente::enviar_agregar_al_set(const AgregarASetMensaje& mensaje) {
+void ProtocoloCliente::enviar(const AgregarASetMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::AGREGAR_AL_SET);
     enviar_string(mensaje.item);
     enviar_uint16(mensaje.cantidad);
 }
 
-void ProtocoloCliente::enviar_generar_codigo_multiplayer(){
+void ProtocoloCliente::enviar(const GenerarCodigoMultiplayerMensaje& /*mensaje*/) {
     enviar_opcode_cs(OpcodeCS::PEDIR_CODIGO_MULTIPLAYER);
 }
 
-void ProtocoloCliente::enviar_depositar_en_cofre(const DepositarEnCofreMensaje& mensaje) {
+void ProtocoloCliente::enviar(const DepositarEnCofreMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::DEPOSITAR_EN_COFRE);
     enviar_uint32(mensaje.id_cofre);
     enviar_uint8(mensaje.casillero);
     enviar_uint8(mensaje.cantidad);
 }
 
-void ProtocoloCliente::enviar_retirar_de_cofre(const RetirarDeCofreMensaje& mensaje) {
+void ProtocoloCliente::enviar(const RetirarDeCofreMensaje& mensaje) {
     enviar_opcode_cs(OpcodeCS::RETIRAR_DE_COFRE);
     enviar_uint32(mensaje.id_cofre);
     enviar_uint8(mensaje.casillero);
     enviar_uint8(mensaje.cantidad);
 }
+
+void ProtocoloCliente::enviar(const IniciarDefensaMensaje& mensaje) {
+    enviar_opcode_cs(OpcodeCS::INICIAR_DEFENSA);
+    enviar_uint8(mensaje.casillero);
+}
+
+void ProtocoloCliente::enviar(const DetenerDefensaMensaje& /*mensaje*/) {
+    enviar_opcode_cs(OpcodeCS::DETENER_DEFENSA);
+}
+
+void ProtocoloCliente::enviar(const ConfirmarFinDiaMensaje& /*mensaje*/) {
+    enviar_opcode_cs(OpcodeCS::CONFIRMAR_FIN_DIA);
+}
+
+void ProtocoloCliente::enviar(const ConsultarCatalogoMensaje& /*mensaje*/) {
+    enviar_opcode_cs(OpcodeCS::CONSULTAR_CATALOGO);
+}
+
+void ProtocoloCliente::enviar(const ConsultarSetMensaje& /*mensaje*/) {
+    enviar_opcode_cs(OpcodeCS::CONSULTAR_SET);
+}
+
+void ProtocoloCliente::enviar(const DormirMensaje& /*mensaje*/) {
+    enviar_opcode_cs(OpcodeCS::DORMIR);
+}
+
 
 std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
     std::vector<InfoPartida> partidas;

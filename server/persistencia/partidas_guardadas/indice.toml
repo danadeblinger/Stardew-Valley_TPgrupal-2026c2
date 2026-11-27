@@ -1,0 +1,9 @@
+proximo_id = 2
+
+[[partidas]]
+codigo = 0
+duenio = 'juana'
+id = 1
+jugadores = [ 'juana' ]
+max_jugadores = 4
+nombre = 'mi grnaja 123'
