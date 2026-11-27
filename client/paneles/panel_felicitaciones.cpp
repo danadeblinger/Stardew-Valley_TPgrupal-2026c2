@@ -7,11 +7,11 @@ PanelFelicitaciones::PanelFelicitaciones(SDL2pp::Renderer& renderizador):
     fuente_titulo(RUTA_FUENTE, FELICITACIONES_TAMANIO_TITULO),
     fuente_texto(RUTA_FUENTE, FELICITACIONES_TAMANIO_TEXTO),
     texto_titulo(renderizador, fuente_titulo.RenderUTF8_Blended(
-        FELICITACIONES_TITULO, SDL2pp::Color(COLOR_DORADO, ALPHA_OPACO))),
+        FELICITACIONES_TITULO, SDL2pp::Color(COLOR_DORADO))),
     texto_fin(renderizador, fuente_texto.RenderUTF8_Blended(
-        FELICITACIONES_TEXTO, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+        FELICITACIONES_TEXTO, SDL2pp::Color(COLOR_BLANCO))),
     texto_boton(renderizador, fuente_texto.RenderUTF8_Blended(
-        FELICITACIONES_BOTON, SDL2pp::Color(COLOR_BLANCO, ALPHA_OPACO))),
+        FELICITACIONES_BOTON, SDL2pp::Color(COLOR_BLANCO))),
     visible(false) {}
 
 void PanelFelicitaciones::mostrar() { visible = true; }
@@ -50,7 +50,7 @@ void PanelFelicitaciones::dibujar() {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
 
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_PANTALLA_FELICITACIONES));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_PANTALLA_FELICITACIONES));
     renderizador.FillRect(SDL2pp::Rect(0, 0, ventana.x, ventana.y));
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
 
@@ -62,9 +62,9 @@ void PanelFelicitaciones::dibujar() {
 
     const SDL2pp::Rect boton = rect_boton();
 
-    renderizador.SetDrawColor(COLOR_MADERA_OSCURA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_OSCURA);
     renderizador.FillRect(boton);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(boton);
 
     dibujar_centrado(texto_boton, boton.x + boton.w / 2, boton.y + boton.h / 2);

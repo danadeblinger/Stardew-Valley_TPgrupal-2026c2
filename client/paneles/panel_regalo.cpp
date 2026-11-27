@@ -32,7 +32,7 @@ SDL2pp::Rect PanelRegalo::rect_rechazar() const {
 }
 
 void PanelRegalo::mostrar(const RegaloRecibidoMensaje& nuevo, const std::string& nombre_emisor) {
-    const SDL2pp::Color blanco(COLOR_BLANCO, ALPHA_OPACO);
+    const SDL2pp::Color blanco = COLOR_BLANCO;
     regalo = nuevo;
     texto_titulo.emplace(renderizador, fuente.RenderUTF8_Blended(
         nombre_emisor + REGALO_TEXTO_TITULO, blanco));
@@ -115,10 +115,10 @@ void PanelRegalo::dibujar() {
     const SDL2pp::Rect panel = rect_panel();
     
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_BLEND);
-    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO, ALPHA_FONDO_REGALO));
+    renderizador.SetDrawColor(SDL2pp::Color(COLOR_NEGRO.r, COLOR_NEGRO.g, COLOR_NEGRO.b, ALPHA_FONDO_REGALO));
     renderizador.FillRect(panel);
     renderizador.SetDrawBlendMode(SDL_BLENDMODE_NONE);
-    renderizador.SetDrawColor(COLOR_MADERA_CLARA, ALPHA_OPACO);
+    renderizador.SetDrawColor(COLOR_MADERA_CLARA);
     renderizador.DrawRect(panel);
     
     dibujar_centrado(*texto_titulo, panel.x + panel.w / 2, panel.y + REGALO_RELLENO);

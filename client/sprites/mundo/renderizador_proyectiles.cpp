@@ -12,10 +12,10 @@ RenderizadorProyectiles::RenderizadorProyectiles(SDL2pp::Renderer& renderizador)
 void RenderizadorProyectiles::aplicar_color(TipoLlama tipo) {
     switch (tipo) {
         case TipoLlama::AZUL:
-            llama.SetColorMod(COLOR_BLANCO); 
+            llama.SetColorMod(COLOR_BLANCO.r, COLOR_BLANCO.g, COLOR_BLANCO.b);
             break;
         case TipoLlama::VERDE:
-            llama.SetColorMod(COLOR_LLAMA_VERDE);
+            llama.SetColorMod(COLOR_LLAMA_VERDE.r, COLOR_LLAMA_VERDE.g, COLOR_LLAMA_VERDE.b);
             break;
         default:
             throw std::invalid_argument("Tipo de llama desconocido");

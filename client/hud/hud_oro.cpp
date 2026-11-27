@@ -10,7 +10,7 @@ HudOro::HudOro(SDL2pp::Renderer& renderizador):
     fuente(RUTA_FUENTE, HUD_ORO_TAMANIO_FUENTE) {}
 
 void HudOro::actualizar_texto(std::uint32_t oro) {
-    const SDL2pp::Color dorado(COLOR_DORADO, ALPHA_OPACO);
+    const SDL2pp::Color dorado = COLOR_DORADO;
     texto.emplace(renderizador, fuente.RenderText_Blended(std::to_string(oro), dorado));
     oro_renderizado = oro;
 }

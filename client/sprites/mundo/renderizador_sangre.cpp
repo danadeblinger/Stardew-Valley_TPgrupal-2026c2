@@ -13,8 +13,8 @@ SDL2pp::Texture RenderizadorSangre::crear_mancha() {
     renderizador.SetDrawColor(0, 0, 0, 0);
     renderizador.Clear();
 
-    const SDL2pp::Color oscura(COLOR_SANGRE_OSCURA, ALPHA_SANGRE);
-    const SDL2pp::Color clara(COLOR_SANGRE_CLARA, ALPHA_SANGRE);
+    const SDL2pp::Color oscura(COLOR_SANGRE_OSCURA.r, COLOR_SANGRE_OSCURA.g, COLOR_SANGRE_OSCURA.b, ALPHA_SANGRE);
+    const SDL2pp::Color clara(COLOR_SANGRE_CLARA.r, COLOR_SANGRE_CLARA.g, COLOR_SANGRE_CLARA.b, ALPHA_SANGRE);
 
     for (const auto& forma: SANGRE_MANCHAS) {
         renderizador.SetDrawColor(forma[4] == 0 ? oscura : clara);
