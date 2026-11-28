@@ -10,7 +10,6 @@
 #include "comando.h"
 
 // comandos que los hilos de la red le dejan al game loop
-// ver si no hacer un archivo para cada clase
 
 class ComandoCrearJugador: public Comando {
 private:
