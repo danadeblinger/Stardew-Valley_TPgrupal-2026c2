@@ -23,6 +23,14 @@ std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string
     return ResultadoUnion{sala, *id};
 }
 
+std::uint32_t MonitorLobby::reservar_id_partida() {
+    std::uint32_t id = persistencia.obtener_nuevo_id_partida();
+    while (partidas.count(id) > 0 || persistencia.existe_partida(id)) {
+        id = persistencia.obtener_nuevo_id_partida();
+    }
+    return id;
+}
+
 std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje,std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
     if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
@@ -43,7 +51,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& no
         }
     }
 
-    const std::uint32_t nuevo_id = persistencia.obtener_nuevo_id_partida();
+    const std::uint32_t nuevo_id = reservar_id_partida();
     const auto resultado = partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores, gestor_mapas,  registro_objetos, configuracion, std::nullopt, persistencia);
     if (!resultado.second) {
         return std::nullopt;
@@ -54,6 +62,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& no
     partida.iniciar();
     return unir_a(partida.obtener_sala(), nombre_personaje, cola);
 }
+
 std::optional<ResultadoUnion> MonitorLobby::unirse(uint32_t id_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
     const auto it = partidas.find(id_partida);
@@ -82,43 +91,6 @@ std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo, c
     lock.unlock();
     return retomar_partida(*id_partida, nombre_personaje, cola);
 }
-
-/* PARA TESTEAR PODER UNIRME, COMENTEN EN EL DE ARRIBA Y DESCOMENTEN ESTE
-std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(
-        uint32_t codigo,
-        const std::string& nombre_personaje,
-        const ColaActualizacionPtr& cola) {
-
-    std::unique_lock<std::mutex> lock(mtx);
-
-    // Si no se tiene el codigo, unirse a la unica partida existente.
-    if (codigo == 0) {
-
-        if (partidas.size() != 1) {
-            return std::nullopt;
-        }
-
-        Sala& sala = partidas.begin()->second.obtener_sala();
-
-        lock.unlock();
-
-        return unir_a(sala, nombre_personaje, cola);
-    }
-
-    const auto it = codigo_a_partida.find(codigo);
-
-    if (it == codigo_a_partida.end()) {
-        return std::nullopt;
-    }
-
-    const std::string nombre_partida = it->second;
-
-    lock.unlock();
-
-    return unirse(nombre_partida, nombre_personaje, cola);
-}
-*/
-
 
 std::vector<InfoPartida> MonitorLobby::listar(const std::string& nombre_personaje) const {
     std::lock_guard<std::mutex> lock(mtx);
@@ -201,5 +173,3 @@ std::optional<uint32_t> MonitorLobby::obtener_codigo(uint32_t id_partida) {
     lock.unlock();
     return codigo;
 }
-
-
