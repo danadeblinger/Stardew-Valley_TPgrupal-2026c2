@@ -12,8 +12,9 @@ PantallaJuego::PantallaJuego():
     hoja_minerales(renderizador),
     iconos(renderizador, hoja_minerales),
     contador_cantidades(renderizador),
+    audio(),
     escena(renderizador, hoja_minerales, iconos),
-    paneles(renderizador, iconos, contador_cantidades),
+    paneles(renderizador, iconos, contador_cantidades, audio),
     hud(renderizador, iconos, contador_cantidades),
     panel_chat(renderizador),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -108,6 +109,16 @@ void PantallaJuego::procesar_eventos() {
             if (previo.volver_al_titulo) {
                 siguiente = TipoPantalla::TITULO;
                 return;
+            }
+            if (previo.salir) {
+                siguiente = TipoPantalla::SALIR;
+                return;
+            }
+            if (previo.accion) {
+                if (std::holds_alternative<DetenerMovimientoMensaje>(*previo.accion)) {
+                    teclas.reiniciar();
+                }
+                acciones_pendientes.push_back(*previo.accion);
             }
             continue;
         }

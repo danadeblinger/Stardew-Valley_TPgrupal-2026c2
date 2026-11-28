@@ -16,6 +16,7 @@
 #include "client/paneles/panel_fin_dia.h"
 #include "client/paneles/panel_mapa_general.h"
 #include "client/paneles/panel_regalo.h"
+#include "client/paneles/panel_configuracion.h"
 #include "client/sprites/base/iconos_objetos.h"
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
@@ -24,6 +25,7 @@ struct ResultadoEventosPaneles {
     bool consumido = false;
     bool volver_al_titulo = false;
     std::optional<AccionCliente> accion;
+    bool salir = false;
 };
 
 class GestorPaneles {
@@ -34,6 +36,7 @@ private:
     PanelDormir panel_dormir;
     PanelCofre panel_cofre;
     PanelMapaGeneral panel_mapa_general;
+    PanelConfiguracion panel_configuracion;
 
     std::map<std::uint32_t, std::string> nombres_jugadores;
     std::uint32_t id_jugador_local;
@@ -42,7 +45,7 @@ private:
     std::uint32_t dia_actual;
 
 public:
-    GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, ContadorCantidades& contador_cantidades);
+    GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, ContadorCantidades& contador_cantidades, GestorAudio& audio);
 
     GestorPaneles(const GestorPaneles&) = delete;
     GestorPaneles& operator=(const GestorPaneles&) = delete;
