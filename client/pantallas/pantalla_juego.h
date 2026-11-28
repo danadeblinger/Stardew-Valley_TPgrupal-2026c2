@@ -30,7 +30,7 @@ private:
     HojaMinerales hoja_minerales;
     IconosObjetos iconos;
     ContadorCantidades contador_cantidades;
-    GestorAudio audio;
+    GestorAudio& audio;
 
     EscenaMundo escena;
     GestorPaneles paneles;
@@ -61,8 +61,11 @@ private:
     void detener_jugador_local();
     void seleccionar_slot(int slot);
 
+    int contar_objetos(const InventarioDTO& inventario, TipoObjeto tipo) const;
+    void reproducir_sonido_recoleccion(const InventarioDTO& inventario_nuevo);
+
 public:
-    PantallaJuego();
+    PantallaJuego(GestorAudio& gestor_audio);
 
     TipoPantalla pedido_cambio_pantalla() const override;
     std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;

@@ -21,6 +21,7 @@
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
+#include "client/audio/gestor_audio.h"
 
 class Cliente: public ServicioLobby  {
 private:
@@ -33,6 +34,7 @@ private:
     const std::string servicio;
 
     SDL2pp::SDL sdl;
+    GestorAudio audio;
     SDL2pp::SDLTTF ttf;
     QApplication qt;
 
