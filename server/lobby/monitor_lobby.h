@@ -17,6 +17,7 @@
 #include "server/juego_modelo/RNG.h"
 #include "server/persistencia/gestor_persistencia.h"
 
+
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
@@ -29,10 +30,12 @@ private:
     std::unordered_map<std::uint32_t, std::uint32_t> partida_a_codigo;
     std::unordered_map<std::uint32_t, std::uint32_t> codigo_a_partida;
     RNG rng;
- 
 
     std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
                                          const ColaActualizacionPtr& cola);
+
+    // Pide ids hasta encontrar uno que no este en memoria ni en disco 
+    std::uint32_t reservar_id_partida();
 
 public:
     explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
@@ -52,7 +55,7 @@ public:
     std::optional<ResultadoUnion> unirse(uint32_t id_partida,
                                          const std::string& nombre_personaje,
                                          const ColaActualizacionPtr& cola);
-    
+
     std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
 
     std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;

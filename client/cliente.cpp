@@ -21,6 +21,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         host(hostname),
         servicio(puerto),
         sdl(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
+        audio(),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
@@ -174,10 +175,11 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
     pantallaActual.reset();
     switch (tipo) {
         case TipoPantalla::TITULO:
+            audio.tocar_musica_lobby();
             pantallaActual = std::make_unique<PantallaTitulo>(*this);
             break;
         case TipoPantalla::JUEGO:
-            pantallaActual = std::make_unique<PantallaJuego>();
+            pantallaActual = std::make_unique<PantallaJuego>(audio);
             break;
         case TipoPantalla::CREAR_PARTIDA:
             pantallaActual = std::make_unique<PantallaCrearPartida>(*this);

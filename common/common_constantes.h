@@ -195,6 +195,11 @@ constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
 constexpr const char* RUTA_CAMA = "client/Assets/Decoraciones_ambiente/cama_1.png";
+static constexpr const char* RUTA_ICONO = "client/Assets/Misc/settings_icono.png";
+static constexpr const char* RUTA_MENU = "client/Assets/Misc/menu.png";
+static constexpr const char* RUTA_BOTON = "client/Assets/Misc/boton.png";
+static constexpr const char* RUTA_PISTA = "client/Assets/Misc/area_deslizable.png";
+static constexpr const char* RUTA_PERILLA = "client/Assets/Misc/deslizador.png";
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;
@@ -758,9 +763,12 @@ constexpr const char* CMD_CODIGO = "codigo";
 constexpr const char* MSG_CODIGO_SOLO_ADMIN = "Solo quien creó la partida puede ver el código.";
 
 // Audio
+constexpr const char* RUTA_MUSICA_LOBBY = "client/Assets/Audio/Musica/lobby.wav";
 constexpr const char* RUTA_MUSICA_GRANJA = "client/Assets/Audio/Musica/granja.ogg";
 constexpr const char* RUTA_MUSICA_PUEBLO = "client/Assets/Audio/Musica/pueblo.ogg";
 constexpr const char* RUTA_MUSICA_CAVERNA = "client/Assets/Audio/Musica/caverna.ogg";
+constexpr const char* RUTA_SFX_GALLINA = "client/Assets/Audio/Efectos/gallina.wav";
+constexpr const char* RUTA_SFX_VACA = "client/Assets/Audio/Efectos/vaca.wav";
 constexpr const char* RUTA_SFX_PASOS = "client/Assets/Audio/Efectos/pasos.wav";
 constexpr const char* RUTA_SFX_ATACAR = "client/Assets/Audio/Efectos/atacar.wav";
 constexpr const char* RUTA_SFX_PICAR = "client/Assets/Audio/Efectos/picar.wav";

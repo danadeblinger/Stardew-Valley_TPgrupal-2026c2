@@ -5,15 +5,16 @@
 #include <utility>
 #include <variant>
 
-PantallaJuego::PantallaJuego():
+PantallaJuego::PantallaJuego(GestorAudio& gestor_audio):
     ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
         ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
     renderizador(ventana, -1, SDL_RENDERER_ACCELERATED),
     hoja_minerales(renderizador),
     iconos(renderizador, hoja_minerales),
     contador_cantidades(renderizador),
+    audio(gestor_audio),
     escena(renderizador, hoja_minerales, iconos),
-    paneles(renderizador, iconos, contador_cantidades),
+    paneles(renderizador, iconos, contador_cantidades, audio),
     hud(renderizador, iconos, contador_cantidades),
     panel_chat(renderizador),
     slot_seleccionado(CASILLERO_INICIAL_ESPADA),
@@ -26,6 +27,29 @@ TipoPantalla PantallaJuego::pedido_cambio_pantalla() const { return siguiente; }
 void PantallaJuego::detener_jugador_local() {
     teclas.reiniciar();
     acciones_pendientes.push_back(DetenerMovimientoMensaje{});
+}
+
+int PantallaJuego::contar_objetos(const InventarioDTO& inventario, TipoObjeto tipo) const {
+    int cantidad_total = 0;
+    for (const CasilleroDTO& casillero : inventario.casilleros) {
+        if (!casillero.esta_vacio && casillero.objeto == tipo) {
+            cantidad_total += casillero.cantidad;
+        }
+    }
+    return cantidad_total;
+}
+
+void PantallaJuego::reproducir_sonido_recoleccion(const InventarioDTO& inventario_nuevo) {
+    int huevos_anteriores = contar_objetos(inventario_local, TipoObjeto::HUEVO);
+    int leche_anterior = contar_objetos(inventario_local, TipoObjeto::LECHE);
+    int huevos_nuevos = contar_objetos(inventario_nuevo, TipoObjeto::HUEVO);
+    int leche_nueva = contar_objetos(inventario_nuevo, TipoObjeto::LECHE);
+    if (huevos_nuevos > huevos_anteriores) {
+        audio.reproducir(EfectoSonido::GALLINA);
+    }
+    if (leche_nueva > leche_anterior) {
+        audio.reproducir(EfectoSonido::VACA);
+    }
 }
 
 void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
@@ -47,6 +71,7 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         escena.registrar_accion(*accion, audio);
     
     } else if (const InventarioActualizadoMensaje* inventario = std::get_if<InventarioActualizadoMensaje>(&mensaje)) {
+        reproducir_sonido_recoleccion(inventario->inventario);
         inventario_local = inventario->inventario;
     
     } else if (const ObjetoAgregadoMensaje* agregado = std::get_if<ObjetoAgregadoMensaje>(&mensaje)) {
@@ -108,6 +133,16 @@ void PantallaJuego::procesar_eventos() {
             if (previo.volver_al_titulo) {
                 siguiente = TipoPantalla::TITULO;
                 return;
+            }
+            if (previo.salir) {
+                siguiente = TipoPantalla::SALIR;
+                return;
+            }
+            if (previo.accion) {
+                if (std::holds_alternative<DetenerMovimientoMensaje>(*previo.accion)) {
+                    teclas.reiniciar();
+                }
+                acciones_pendientes.push_back(*previo.accion);
             }
             continue;
         }
