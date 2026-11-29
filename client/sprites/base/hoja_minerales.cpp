@@ -30,6 +30,7 @@ int HojaMinerales::obtener_fila(TipoObjeto mineral) const {
 
 bool HojaMinerales::tiene_sprite(TipoObjeto objeto) const { return fila_de(objeto).has_value(); }
 
+// dibuja la gema suelta
 void HojaMinerales::dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino) {
     const int fila = obtener_fila(mineral);
     renderizador.Copy(textura,
@@ -37,6 +38,7 @@ void HojaMinerales::dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino) {
         ORE_GEMA_LADO, ORE_GEMA_LADO), destino);
 }
 
+// dibuja la roca entera
 void HojaMinerales::dibujar_roca(TipoObjeto mineral, int etapa, const SDL2pp::Rect& destino) {
     const int fila = obtener_fila(mineral);
     renderizador.Copy(textura,

@@ -55,6 +55,7 @@ SDL2pp::Rect PanelCofre::rect_boton_cerrar() const {
     return SDL2pp::Rect(panel.x + panel.w - lado - 4, panel.y + 4, lado, lado);
 }
 
+// calcula a que indice de casillero del cofre corresponden las coords.
 std::optional<int> PanelCofre::slot_cofre_en(int x, int y) const {
     const SDL2pp::Point punto(x, y);
     for (int i = 0; i < INVENTARIO_COFRE_CAPACIDAD; ++i) {
@@ -90,6 +91,7 @@ std::optional<AccionCliente> PanelCofre::procesar_evento(const SDL_Event& evento
         return std::nullopt;
     }
 
+    // guardo las coord de donde se clickeo
     const int mx = evento.button.x;
     const int my = evento.button.y;
 
@@ -101,6 +103,7 @@ std::optional<AccionCliente> PanelCofre::procesar_evento(const SDL_Event& evento
 
     const bool mover_todo = (evento.button.button == SDL_BUTTON_RIGHT);
 
+    // retirar item
     if (const std::optional<int> slot_c = slot_cofre_en(mx, my)) {
         if (static_cast<std::size_t>(*slot_c) < cofre_abierto->inventario.casilleros.size()) {
             const CasilleroDTO& c = cofre_abierto->inventario.casilleros[*slot_c];
@@ -112,6 +115,7 @@ std::optional<AccionCliente> PanelCofre::procesar_evento(const SDL_Event& evento
         return std::nullopt;
     }
 
+    // poner item
     if (const std::optional<int> slot_j = slot_inventario_en(mx, my)) {
         if (static_cast<std::size_t>(*slot_j) < inventario_jugador.casilleros.size()) {
             const CasilleroDTO& c = inventario_jugador.casilleros[*slot_j];

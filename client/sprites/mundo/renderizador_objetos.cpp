@@ -19,7 +19,7 @@ RenderizadorObjetos::RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMin
             cargar_npcs();
         }
 
-// Carga prefijo1.png ... prefijoN.png.
+// Carga todos los frames
 std::vector<SDL2pp::Texture> RenderizadorObjetos::cargar_frames(const std::string& prefijo) {
     std::vector<SDL2pp::Texture> frames;
 
@@ -89,6 +89,7 @@ int RenderizadorObjetos::obtener_cantidad_etapas(TipoObjeto tipo) const {
     }
 }
 
+// registra un objeto interactivo
 void RenderizadorObjetos::agregar(const ObjetoAgregadoMensaje& mensaje) {
     if (es_objeto_fijo(mensaje.tipo_objeto) || es_cultivo(mensaje.tipo_objeto)) {
         objetos.insert_or_assign(
@@ -179,6 +180,7 @@ void RenderizadorObjetos::dibujar_cultivo(const ObjetoVisual& objeto,
 
 // ETAPA_0 = cofre cerrado / trampa inactiva.
 // ETAPA_1 = cofre abierto / trampa activa.
+// selecciona el frame exacto que le corresponde mostrar
 SDL2pp::Texture& RenderizadorObjetos::elegir_textura(const ObjetoVisual& objeto) {
     const int paso = objeto.animacion.frame(FRAMES_POR_ANIMACION, DURACION_FRAME_OBJETO, false);
     const bool activo = (objeto.estado == EstadoObjeto::ETAPA_1);
@@ -255,13 +257,14 @@ void RenderizadorObjetos::dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::
     const int centro_pies_x = static_cast<int>((objeto.x + NPC_ANCHO_HITBOX / 2) * ESCALA_MUNDO) - camara.x;
     const int suelo_y = static_cast<int>((objeto.y + NPC_ALTO_HITBOX) * ESCALA_MUNDO) - camara.y;
 
+    // defino los rectangulos donde se pone el sprite
     const SDL2pp::Rect origen(0, 0, ANCHO_SPRITE_NPC, ALTO_SPRITE_NPC);
     const SDL2pp::Rect destino(centro_pies_x - ancho / 2, suelo_y - alto, ancho, alto);
 
     renderizador.Copy(npcs.at(objeto.tipo), origen, destino);
 }
 
-// La roca se va achicando con los golpes y tiembla en el golpe del pico
+// La roca se va achicando con los golpes y tiembla horizontalmente en el golpe del pico
 void RenderizadorObjetos::dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara) {
     const int etapa = std::min(static_cast<int>(objeto.estado), ETAPAS_MINERAL - 1);
     const int frame = objeto.animacion.frame(FRAMES_TEMBLOR_ROCA, DURACION_FRAME_TEMBLOR_ROCA, false);

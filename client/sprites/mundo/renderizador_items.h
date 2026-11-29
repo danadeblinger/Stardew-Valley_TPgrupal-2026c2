@@ -14,7 +14,6 @@
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
 private:
-    // esto no se si esta bien así o conviene sacarlo afuera?
     struct ItemVisual {
         TipoObjeto tipo;
         float x;

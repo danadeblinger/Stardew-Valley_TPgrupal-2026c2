@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 
+// construye las combinaciones posibles
 CatalogoSpritesEnemigos::CatalogoSpritesEnemigos(SDL2pp::Renderer& renderizador) {
     const TipoEnemigo tipos[] = {TipoEnemigo::ESQUELETO, TipoEnemigo::ORCO, TipoEnemigo::VAMPIRO};
     const EstadoVisual estados[] = {EstadoVisual::QUIETO, EstadoVisual::CAMINANDO,
@@ -18,6 +19,7 @@ HojaSprites& CatalogoSpritesEnemigos::get_hoja(TipoEnemigo tipo, EstadoVisual es
     return hojas.at(std::make_pair(tipo, estado));
 }
 
+// traduce la combinacion (TipoEnemigo, EstadoVisual) en texto con la ruta del png
 std::string CatalogoSpritesEnemigos::ruta(TipoEnemigo tipo, EstadoVisual estado) const {
     const std::string base = RUTA_ENEMIGOS;
     const int i = static_cast<int>(estado);

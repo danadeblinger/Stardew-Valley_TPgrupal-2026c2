@@ -1,4 +1,4 @@
-proximo_id = 3
+proximo_id = 9
 
 [[partidas]]
 codigo = 0
@@ -15,3 +15,35 @@ id = 2
 jugadores = [ 'juanita', 'maria' ]
 max_jugadores = 4
 nombre = 'mariagranja23'
+
+[[partidas]]
+codigo = 0
+duenio = 'dana'
+id = 5
+jugadores = [ 'dana' ]
+max_jugadores = 4
+nombre = 'mi granja 1234'
+
+[[partidas]]
+codigo = 0
+duenio = 'danaaaa'
+id = 6
+jugadores = [ 'danaaaa' ]
+max_jugadores = 4
+nombre = 'danaaa'
+
+[[partidas]]
+codigo = 0
+duenio = 'dana'
+id = 7
+jugadores = [ 'dana' ]
+max_jugadores = 4
+nombre = 'partida467'
+
+[[partidas]]
+codigo = 0
+duenio = 'marta'
+id = 8
+jugadores = [ 'marta' ]
+max_jugadores = 4
+nombre = 'misada'

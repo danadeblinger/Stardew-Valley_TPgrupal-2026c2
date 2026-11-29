@@ -25,7 +25,7 @@ private:
     SDL2pp::Renderer& renderizador;
     SDL2pp::Font fuente;
     ParserChat parser;
-    std::deque<LineaChat> lineas;
+    std::deque<LineaChat> lineas;  // insertar y borrar en O(1) tanto por el final y inicio
     bool escribiendo;
     std::string entrada;
     std::optional<SDL2pp::Texture> textura_entrada;

@@ -6,9 +6,10 @@ RenderizadorSangre::RenderizadorSangre(SDL2pp::Renderer& renderizador):
     renderizador(renderizador), mancha(crear_mancha()) {}
 
 SDL2pp::Texture RenderizadorSangre::crear_mancha() {
+    // elijo que sea transparente y que se pueda bibujar dentro de ella
     SDL2pp::Texture textura(renderizador, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SANGRE_LADO, SANGRE_LADO);
 
-    textura.SetBlendMode(SDL_BLENDMODE_BLEND);
+    textura.SetBlendMode(SDL_BLENDMODE_BLEND); // se funda suavemente con el suelo
     renderizador.SetTarget(textura);
     renderizador.SetDrawColor(0, 0, 0, 0);
     renderizador.Clear();
@@ -22,7 +23,7 @@ SDL2pp::Texture RenderizadorSangre::crear_mancha() {
     }
  
     renderizador.SetTarget();
-    return textura;
+    return textura;  // se guarda en mancha
 }
 
 bool RenderizadorSangre::sangra(const JugadorDTO& jugador) const {

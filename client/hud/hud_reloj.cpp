@@ -6,14 +6,15 @@ HudReloj::HudReloj(SDL2pp::Renderer& renderizador):
         renderizador(renderizador), fuente(RUTA_FUENTE, RELOJ_TAMANIO_FUENTE) {}
 
 std::string HudReloj::formatear(std::uint32_t dia, std::uint8_t hora, std::uint8_t minuto) const {
-    const int hora_del_dia = hora % HORAS_EN_UN_DIA;
+    const int hora_del_dia = hora % HORAS_EN_UN_DIA;  // normalizo la hora en rg 0 a 23
     const bool es_pm = hora_del_dia >= HORAS_MEDIO_DIA;
-    int hora_12 = hora_del_dia % HORAS_MEDIO_DIA;
+    int hora_12 = hora_del_dia % HORAS_MEDIO_DIA; // formateo a que se vea todo de 0 a 12
 
     if (hora_12 == 0) {
         hora_12 = HORAS_MEDIO_DIA;
     }
 
+    // agrego un 0 ala izq si el min es menor a 10
     const std::string cero = (minuto < UMBRAL_DOS_DIGITOS) ? "0" : "";
 
     return "Día " + std::to_string(dia) + " - " + std::to_string(hora_12) + ":" + cero +
