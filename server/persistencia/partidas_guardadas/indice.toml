@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+proximo_id = 7
+=======
 proximo_id = 3
+>>>>>>> b6a709993e3396b2a9551fe09a1942c570da8b47
 
 [[partidas]]
 codigo = 0
@@ -9,9 +13,18 @@ max_jugadores = 4
 nombre = 'mi grnaja 123'
 
 [[partidas]]
+<<<<<<< HEAD
+codigo = 0
+duenio = 'Mau'
+id = 6
+jugadores = [ 'Mau' ]
+max_jugadores = 4
+nombre = 'La granja'
+=======
 codigo = 12577
 duenio = 'maria'
 id = 2
 jugadores = [ 'juanita', 'maria' ]
 max_jugadores = 4
 nombre = 'mariagranja23'
+>>>>>>> b6a709993e3396b2a9551fe09a1942c570da8b47

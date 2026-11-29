@@ -128,10 +128,10 @@ void PantallaCargarPartida::refrescar_lista() {
         this->layout_partidas->addWidget(boton);
 
         QObject::connect(boton, &QPushButton::clicked, &(this->ventana),
-            [this, nombre_partida = p.nombre, nombre_personaje]() {
+            [this, id_partida = p.id, nombre_partida = p.nombre, nombre_personaje]() {
                 try {
                     const RespuestaLobby r =
-                        this->lobby.retomar_partida(nombre_partida, nombre_personaje);
+                        this->lobby.retomar_partida(id_partida, nombre_partida, nombre_personaje);
                     if (!r.exito) return;
                     this->lobby.comenzar_partida(r);
                     this->siguiente = TipoPantalla::JUEGO;
