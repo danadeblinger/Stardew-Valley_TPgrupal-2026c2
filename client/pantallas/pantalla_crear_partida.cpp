@@ -18,68 +18,11 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
     PantallaQT(),
     lobby(_lobby)
 {
-    this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
-    this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
-    this->aplicar_fondo();
+    QVBoxLayout* layout_principal = this->crear_contenedor_principal();
 
-    QHBoxLayout* layout_ventana = new QHBoxLayout(&(this->ventana));
-    layout_ventana->setContentsMargins(0, 30, 0, 30);
-    
-    layout_ventana->addStretch(1);
-    QLabel* contenedor_principal = new QLabel();
-    layout_ventana->addWidget(contenedor_principal, 3);
-    contenedor_principal->setObjectName("contenedor");
-    layout_ventana->addStretch(1);
-
-    QVBoxLayout* layout_principal = new QVBoxLayout(contenedor_principal);
-    layout_principal->setContentsMargins(20, 20, 20, 20);
-    layout_principal->setSpacing(15);
-
-    //======================================================================
-
-    QHBoxLayout* primer_apartado = new QHBoxLayout;
-    layout_principal->addLayout(primer_apartado, 3);
-    primer_apartado->setSpacing(20);
-
-    QVBoxLayout* layout_nombre = new QVBoxLayout;
-    primer_apartado->addLayout(layout_nombre, 4);
-
-    QLabel* leyenda_nombre = new QLabel("Nombre: ");
-    layout_nombre->addWidget(leyenda_nombre);
-
-    QLineEdit* campo_nombre = new QLineEdit;
-    layout_nombre->addWidget(campo_nombre);
-
-    layout_nombre->addStretch();
-
-    QLabelConRatio* imagen_personaje = new QLabelConRatio(QSize(1, 1));
-    primer_apartado->addWidget(imagen_personaje, 1, Qt::AlignTop);
-    imagen_personaje->setObjectName("imagen_personaje");
-    const QPixmap hoja = this->cargar_imagen(RutasLobby::RUTA_PERSONAJE_FONDO);
-    imagen_personaje->setPixmap(hoja.copy(0, 0, hoja.width(), hoja.height()));
-    imagen_personaje->setScaledContents(true);
-
-    //======================================================================
-    QHBoxLayout* segundo_apartado = new QHBoxLayout;
-    layout_principal->addLayout(segundo_apartado, 3);
-
-    QLabel* placeholdier1 = new QLabel();
-    segundo_apartado->addWidget(placeholdier1);
-    placeholdier1->setText("placeholdier");
-    //======================================================================
-    QHBoxLayout* tercer_apartado = new QHBoxLayout;
-    layout_principal->addLayout(tercer_apartado, 3);
-
-    QVBoxLayout* layout_granja = new QVBoxLayout;
-    tercer_apartado->addLayout(layout_granja);
-
-    QLabel* leyenda_granja = new QLabel("Nombre de la granja:");
-    layout_granja->addWidget(leyenda_granja);
-
-    QLineEdit* campo_granja = new QLineEdit;
-    layout_granja->addWidget(campo_granja);
-
-    layout_granja->addStretch();
+    QLineEdit* campo_nombre = this->apartado_nombre_e_imagen_personje(layout_principal, 3);
+    this->apartado_personalizacion_de_personaje(layout_principal, 3);
+    QLineEdit* campo_granja = this->apartado_personalizacion_de_granja(layout_principal, 3);
     //======================================================================
     QHBoxLayout* cuarto_apartado = new QHBoxLayout;
     layout_principal->addLayout(cuarto_apartado, 1);

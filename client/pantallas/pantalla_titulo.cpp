@@ -25,10 +25,6 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
     boton_salir(this->crear_boton(
         RutasTitulo::RUTA_BTN_SALIR, QSize(this->ancho_boton, this->alto_boton)))
 {
-    this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
-    this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
-    this->aplicar_fondo();
-
     QLabel* logo = new QLabel(&(this->ventana));
     logo->setPixmap(this->imagen_logo);
     logo->setFixedSize(this->imagen_logo.size());
