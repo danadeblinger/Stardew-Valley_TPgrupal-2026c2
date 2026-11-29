@@ -7,6 +7,8 @@
 
 #include <QPixmap>
 #include <QPushButton>
+#include <QVBoxLayout>
+#include <QLineEdit>
 #include <QString>
 #include <QWidget>
 #include <QSize>
@@ -35,16 +37,15 @@ protected:
     TipoPantalla siguiente = TipoPantalla::NINGUNA;
 
     QPixmap cargar_imagen(const QString& nombre) const;
-
     void aplicar_fondo();
     void aplicar_estilo();
 
-    PantallaQT():
-        imagen_fondo_original(QString(RutasLobby::RUTA_FONDO))
-    {
-        QFontDatabase::addApplicationFont(QString(RutasLobby::RUTA_FUENTE));
-        this->aplicar_estilo();
-    }
+    QVBoxLayout* crear_contenedor_principal();
+    QLineEdit* apartado_nombre_e_imagen_personje(QVBoxLayout* layout_principal, int peso);
+    void apartado_personalizacion_de_personaje(QVBoxLayout* layout_principal, int peso);
+    QLineEdit* apartado_personalizacion_de_granja(QVBoxLayout* layout_principal, int peso);
+
+    explicit PantallaQT();
 };
 
 #endif
