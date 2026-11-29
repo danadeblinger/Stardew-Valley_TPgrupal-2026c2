@@ -201,6 +201,7 @@ static constexpr const char* RUTA_MENU = "client/Assets/Misc/menu.png";
 static constexpr const char* RUTA_BOTON = "client/Assets/Misc/boton.png";
 static constexpr const char* RUTA_PISTA = "client/Assets/Misc/area_deslizable.png";
 static constexpr const char* RUTA_PERILLA = "client/Assets/Misc/deslizador.png";
+constexpr const char* RUTA_ESTILO_EDITOR = "editor/editor_estilo.css";
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;

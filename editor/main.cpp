@@ -8,11 +8,12 @@
 
 int main(int argc, char* argv[]) {
     if (argc != EDITOR_ARGC) {
-        std::cerr << "Uso: " << argv[0] << " <hostname> <servicename>\n";
+        std::cerr << "el editor no recibe parametros" << "\n";
         return 1;
     }
     try {
         Editor editor(argc, argv);
+        editor.ejecutar();
     } catch (const std::exception& error) {
         std::cerr << "Error del cliente: " << error.what() << '\n';
         return 1;
