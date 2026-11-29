@@ -18,57 +18,10 @@ PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby):
     PantallaQT(),
     lobby(_lobby)
 {
-    this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
-    this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
-    this->aplicar_fondo();
+    QVBoxLayout* layout_principal = this->crear_contenedor_principal();
 
-    QHBoxLayout* layout_ventana = new QHBoxLayout(&(this->ventana));
-    layout_ventana->setContentsMargins(0, 30, 0, 30);
-    
-    layout_ventana->addStretch(1);
-    QLabel* contenedor_principal = new QLabel();
-    layout_ventana->addWidget(contenedor_principal, 3);
-    contenedor_principal->setObjectName("contenedor");
-    layout_ventana->addStretch(1);
-
-    QVBoxLayout* layout_principal = new QVBoxLayout(contenedor_principal);
-    layout_principal->setContentsMargins(20, 20, 20, 20);
-    layout_principal->setSpacing(15);
-
-    //======================================================================
-
-    QHBoxLayout* primer_apartado = new QHBoxLayout;
-    layout_principal->addLayout(primer_apartado, 3);
-    primer_apartado->setSpacing(20);
-
-    QVBoxLayout* layout_nombre = new QVBoxLayout;
-    primer_apartado->addLayout(layout_nombre, 4);
-
-    QLabel* leyenda_nombre = new QLabel("Nombre: ");
-    layout_nombre->addWidget(leyenda_nombre);
-
-    QLineEdit* campo_nombre = new QLineEdit;
-    layout_nombre->addWidget(campo_nombre);
-
-    layout_nombre->addStretch();
-
-    QLabelConRatio* imagen_personaje = new QLabelConRatio(QSize(1, 1));
-    primer_apartado->addWidget(imagen_personaje, 1, Qt::AlignTop);
-    imagen_personaje->setObjectName("imagen_personaje");
-    const QPixmap hoja = this->cargar_imagen(
-        QString(RutasPantallas::RUTA_BASE) + "Personalizacion/fondo_personaje_personalizado_dia.png");
-    imagen_personaje->setPixmap(hoja.copy(0, 0, hoja.width(), hoja.height()));
-    imagen_personaje->setScaledContents(true);
-
-    //======================================================================
-    QHBoxLayout* segundo_apartado = new QHBoxLayout;
-    layout_principal->addLayout(segundo_apartado, 3);
-
-    QLabel* placeholdier1 = new QLabel();
-    segundo_apartado->addWidget(placeholdier1);
-    placeholdier1->setText("placeholdier");
-    //======================================================================
-    //en "unirse a partida" no hay apartado para personalizar la granja
+    QLineEdit* campo_nombre = this->apartado_nombre_e_imagen_personje(layout_principal, 3);
+    this->apartado_personalizacion_de_personaje(layout_principal, 3);
     layout_principal->addStretch(3);
     //======================================================================
     QHBoxLayout* cuarto_apartado = new QHBoxLayout;
