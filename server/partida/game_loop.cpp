@@ -18,16 +18,21 @@ void GameLoop::run() {
     sala.cerrar();
 }
 
-// modularizar el loop y revisar si esta es la mejor manera para el tiempo
+// El juego intenta ejecutar sus actualizaciones a un ritmo constante
 void GameLoop::bucle() {
     const Duracion ritmo =
-            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_TICK));
+        std::chrono::duration_cast<Duracion>(
+            std::chrono::duration<double>(SEGUNDOS_POR_TICK)
+        );
+    
+    // toma un marca de tiempo antes de arrancar
     RelojSistema::time_point t1 = RelojSistema::now();
     std::uint64_t iteracion = 0;
 
     while (should_keep_running()) {
         tick(iteracion);
 
+        // mide el tiempo transcurrido
         Duracion descanso = ritmo - (RelojSistema::now() - t1);
         if (descanso < Duracion::zero()) {
             const Duracion atraso = -descanso;
@@ -49,7 +54,7 @@ void GameLoop::tick(std::uint64_t iteracion) {
     publicar_snapshot();
 }
 
-
+// obtiene loscomandos que enviaron losjugadores
 void GameLoop::procesar_comandos() {
     std::optional<ComandoPtr> comando = sala.sacar_comando();
     while (comando) {
@@ -58,14 +63,19 @@ void GameLoop::procesar_comandos() {
     }
 }
 
+
 void GameLoop::avanzar_juego(std::uint64_t iteracion) {
-    const std::uint64_t pendientes =
-            std::min(iteracion - proxima_iteracion + 1, MAX_ACTUALIZACIONES_POR_TICK);
-    for (std::uint64_t i = 0; i < pendientes; ++i) {
+    const std::uint64_t actualizaciones_pendientes =
+        std::min(iteracion - proxima_iteracion + 1, 
+            MAX_ACTUALIZACIONES_POR_TICK
+        );
+    for (std::uint64_t i = 0; i < actualizaciones_pendientes; ++i) {
         despachar(juego.actualizar(SEGUNDOS_POR_TICK));
     }
     proxima_iteracion = iteracion + 1;
 }
+
+// envía el estado actualizado del juego a los jugadores
 void GameLoop::publicar_snapshot() {
     for (const std::string& nombre: juego.nombres_mapas()) {
         const std::vector<std::uint32_t> ids = juego.ids_en_mapa(nombre);
@@ -79,6 +89,7 @@ void GameLoop::publicar_snapshot() {
     }
 }
 
+// procesa los resultados de las acciones del juego
 void GameLoop::despachar(const ResultadoAccionCliente& resultado) {
     for (const EnvioResultado& envio: resultado.get_envios()) {
         std::visit([&](const auto& destino) { enviar(destino, envio.mensaje); }, envio.destino);

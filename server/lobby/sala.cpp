@@ -49,99 +49,94 @@ void Sala::quitar_jugador(std::uint32_t id) {
 }
 
 ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
-    const std::uint32_t id = accion.id_jugador;
+    return std::visit([this, id = accion.id_jugador](const auto& mensaje) -> ComandoPtr {
+        return crear_comando_para(id, mensaje);
+    }, accion.accion);
+}
 
-    if (std::holds_alternative<IniciarMovimientoMensaje>(accion.accion)) {
-        const auto& inicio = std::get<IniciarMovimientoMensaje>(accion.accion);
-        return std::make_shared<ComandoIniciarMovimiento>(id, inicio.direccion);
-    }
-    if (std::holds_alternative<DetenerMovimientoMensaje>(accion.accion)) {
-        return std::make_shared<ComandoDetenerMovimiento>(id);
-    }
-    if (std::holds_alternative<ChatPublicoMensaje>(accion.accion)) {
-        const auto& chat = std::get<ChatPublicoMensaje>(accion.accion);
-        return std::make_shared<ComandoChatPublico>(id, chat.texto);
-    }
-    if (std::holds_alternative<ChatPrivadoMensaje>(accion.accion)) {
-        const auto& chat = std::get<ChatPrivadoMensaje>(accion.accion);
-        return std::make_shared<ComandoChatPrivado>(id, chat.destinatario, chat.texto);
-    }
-    if (std::holds_alternative<OfrecerRegaloMensaje>(accion.accion)) {
-        const auto& regalo = std::get<OfrecerRegaloMensaje>(accion.accion);
-        return std::make_shared<ComandoOfrecerRegalo>(id, regalo.id_objetivo, regalo.casillero,
-                                                      regalo.cantidad);
-    }
-    if (std::holds_alternative<ResponderRegaloMensaje>(accion.accion)) {
-        const auto& respuesta = std::get<ResponderRegaloMensaje>(accion.accion);
-        return std::make_shared<ComandoResponderRegalo>(id, respuesta.id_objetivo,
-                                                        respuesta.es_aceptado);
-    }
-    if (std::holds_alternative<InteractuarMensaje>(accion.accion)) {
-        const auto& interactuar = std::get<InteractuarMensaje>(accion.accion);
-        return std::make_shared<ComandoInteractuar>(id, interactuar.x_tile, interactuar.y_tile);
-    }
-    if (std::holds_alternative<DepositarEnCofreMensaje>(accion.accion)) {
-        const auto& deposito = std::get<DepositarEnCofreMensaje>(accion.accion);
-        return std::make_shared<ComandoDepositarEnCofre>(id, deposito.id_cofre, deposito.casillero,
-                                                         deposito.cantidad);
-    }
-    if (std::holds_alternative<RetirarDeCofreMensaje>(accion.accion)) {
-        const auto& retiro = std::get<RetirarDeCofreMensaje>(accion.accion);
-        return std::make_shared<ComandoRetirarDeCofre>(id, retiro.id_cofre, retiro.casillero,
-                                                       retiro.cantidad);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const IniciarMovimientoMensaje& mensaje) const {
+    return std::make_shared<ComandoIniciarMovimiento>(id, mensaje.direccion);
+}
 
-    if (std::holds_alternative<UsarObjetoMensaje>(accion.accion)) {
-        const auto& usar = std::get<UsarObjetoMensaje>(accion.accion);
-        return std::make_shared<ComandoUsarObjeto>(id, usar.casillero, usar.x_tile, usar.y_tile);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const DetenerMovimientoMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoDetenerMovimiento>(id);
+}
 
-    if (std::holds_alternative<IniciarDefensaMensaje>(accion.accion)) {
-        const auto& defensa = std::get<IniciarDefensaMensaje>(accion.accion);
-        return std::make_shared<ComandoIniciarDefensa>(id, defensa.casillero);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ChatPublicoMensaje& mensaje) const {
+    return std::make_shared<ComandoChatPublico>(id, mensaje.texto);
+}
 
-    if (std::holds_alternative<DetenerDefensaMensaje>(accion.accion)) {
-        return std::make_shared<ComandoDetenerDefensa>(id);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ChatPrivadoMensaje& mensaje) const {
+    return std::make_shared<ComandoChatPrivado>(id, mensaje.destinatario, mensaje.texto);
+}
 
-    if (std::holds_alternative<ConfirmarFinDiaMensaje>(accion.accion)) {
-        return std::make_shared<ComandoConfirmarFinDia>(id);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const OfrecerRegaloMensaje& mensaje) const {
+    return std::make_shared<ComandoOfrecerRegalo>(id, mensaje.id_objetivo, mensaje.casillero, mensaje.cantidad);
+}
 
-    if (std::holds_alternative<ConsultarCatalogoMensaje>(accion.accion)) {
-        return std::make_shared<ComandoConsultarCatalogo>(id);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ResponderRegaloMensaje& mensaje) const {
+    return std::make_shared<ComandoResponderRegalo>(id, mensaje.id_objetivo, mensaje.es_aceptado);
+}
 
-    if (std::holds_alternative<ComprarMensaje>(accion.accion)) {
-        const auto& compra = std::get<ComprarMensaje>(accion.accion);
-        return std::make_shared<ComandoComprar>(id, compra.item, compra.cantidad);
-    }
-    
-    if (std::holds_alternative<VenderMensaje>(accion.accion)) {
-        const auto& venta = std::get<VenderMensaje>(accion.accion);
-        return std::make_shared<ComandoVender>(id, venta.item, venta.cantidad);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const InteractuarMensaje& mensaje) const {
+    return std::make_shared<ComandoInteractuar>(id, mensaje.x_tile, mensaje.y_tile);
+}
 
-    if (std::holds_alternative<CheatMensaje>(accion.accion)) {
-        const auto& cheat = std::get<CheatMensaje>(accion.accion);
-        return std::make_shared<ComandoCheat>(id, cheat);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const DepositarEnCofreMensaje& mensaje) const {
+    return std::make_shared<ComandoDepositarEnCofre>(id, mensaje.id_cofre, mensaje.casillero, mensaje.cantidad);
+}
 
-    if (std::holds_alternative<AgregarASetMensaje>(accion.accion)) {
-        const auto& agregado = std::get<AgregarASetMensaje>(accion.accion);
-        return std::make_shared<ComandoAgregarASet>(id, agregado.item, agregado.cantidad);
-    }
-    
-    if (std::holds_alternative<ConsultarSetMensaje>(accion.accion)) {
-        return std::make_shared<ComandoConsultarSet>(id);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const RetirarDeCofreMensaje& mensaje) const {
+    return std::make_shared<ComandoRetirarDeCofre>(id, mensaje.id_cofre, mensaje.casillero, mensaje.cantidad);
+}
 
-    if (std::holds_alternative<DormirMensaje>(accion.accion)) {
-        return std::make_shared<ComandoDormir>(id);
-    }
+ComandoPtr Sala::crear_comando_para(uint32_t id, const UsarObjetoMensaje& mensaje) const {
+    return std::make_shared<ComandoUsarObjeto>(id, mensaje.casillero, mensaje.x_tile, mensaje.y_tile);
+}
 
-    throw std::invalid_argument("Accion desconocida");
+ComandoPtr Sala::crear_comando_para(uint32_t id, const IniciarDefensaMensaje& mensaje) const {
+    return std::make_shared<ComandoIniciarDefensa>(id, mensaje.casillero);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const DetenerDefensaMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoDetenerDefensa>(id);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ConfirmarFinDiaMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoConfirmarFinDia>(id);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ConsultarCatalogoMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoConsultarCatalogo>(id);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ComprarMensaje& mensaje) const {
+    return std::make_shared<ComandoComprar>(id, mensaje.item, mensaje.cantidad);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const VenderMensaje& mensaje) const {
+    return std::make_shared<ComandoVender>(id, mensaje.item, mensaje.cantidad);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t /*id*/, const GenerarCodigoMultiplayerMensaje& /*mensaje*/) const {
+    return nullptr;
+}
+
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const CheatMensaje& mensaje) const {
+    return std::make_shared<ComandoCheat>(id, mensaje);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const AgregarASetMensaje& mensaje) const {
+    return std::make_shared<ComandoAgregarASet>(id, mensaje.item, mensaje.cantidad);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const ConsultarSetMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoConsultarSet>(id);
+}
+
+ComandoPtr Sala::crear_comando_para(uint32_t id, const DormirMensaje& /*mensaje*/) const {
+    return std::make_shared<ComandoDormir>(id);
 }
 
 void Sala::encolar_accion(const AccionDeJugador& accion) {
@@ -156,12 +151,13 @@ std::optional<ComandoPtr> Sala::sacar_comando() {
     return comando;
 }
 
+// Para que el Juego envie msj a un jugador en particular
 void Sala::enviar_a(std::uint32_t id, const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
     enviar_confiable(id, mensaje);
 }
 
-
+// Para que el Juego envie msj a todos los jugadores
 void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
     std::vector<std::uint32_t> ids;  // copia de las claves ids
@@ -185,7 +181,7 @@ void Sala::enviar_confiable(std::uint32_t id, const MensajeServidor& mensaje) {
     }
 }
 
-// si no entra, se descarta a proposito
+// si no entra, se descarta a proposito, ej Snapshot
 void Sala::enviar_descartable_a(std::uint32_t id, const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
     const auto it = colas_jugadores.find(id);

@@ -1,0 +1,968 @@
+codigo = 12577
+dia_actual = 9
+duenio = 'maria'
+id = 2
+max_jugadores = 4
+nombre = 'mariagranja23'
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'juanita'
+oro = 1
+vida = 2000
+x = 74.0
+y = 312.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+    [[jugadores.inventario]]
+    calidad = 3
+    cantidad = 1
+    objeto = 9
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 3
+    objeto = 14
+
+    [[jugadores.inventario]]
+    calidad = 3
+    cantidad = 1
+    objeto = 11
+
+    [[jugadores.inventario]]
+    calidad = 2
+    cantidad = 1
+    objeto = 9
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'maria'
+oro = 198324
+vida = 2000
+x = 266.0
+y = 312.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 15
+    objeto = 18
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 30
+    objeto = 19
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 5
+    objeto = 16
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 5
+
+    [[jugadores.inventario]]
+    calidad = 4
+    cantidad = 3
+    objeto = 11
+
+[[mapas]]
+animales = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'interior_cabana'
+tiles_modificados = []
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 74.0
+    despertar_y = 312.0
+    duenio = 'juanita'
+    x = 32.0
+    y = 256.0
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 266.0
+    despertar_y = 312.0
+    duenio = 'maria'
+    x = 288.0
+    y = 256.0
+
+[[mapas]]
+camas = []
+cofres = []
+decoraciones = []
+nombre = 'granja'
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 64.000129699707031
+    y = 313.9996337890625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 207.33393859863281
+    y = 563.33148193359375
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 48.000160217285156
+    y = 636.66705322265625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 213.3338623046875
+    y = 244.66709899902344
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 112.66654968261719
+    y = 242.00041198730469
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 115.99980926513672
+    y = 395.99838256835938
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 64.000038146972656
+    y = 411.33148193359375
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 443.598388671875
+    y = 624.800048828125
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 379.99908447265625
+    y = 624.0
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 328.399658203125
+    y = 595.998291015625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 175.60171508789062
+    y = 276.79678344726562
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 272.0
+    y = 611.999267578125
+
+    [[mapas.cultivos]]
+    dias_actuales = 3
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 126.86507415771484
+    tolera_riego = false
+    x = 304.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 3
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 5
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 222.218505859375
+    tolera_riego = false
+    x = 320.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 6
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 336.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 8
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 358.53402709960938
+    tolera_riego = false
+    x = 368.0
+    y = 384.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 3
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 4
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 304.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 4
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 58.699447631835938
+    tolera_riego = false
+    x = 320.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 3
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 5
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 336.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 6
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 352.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 4
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 2
+    dias_retraso_riego = 6
+    fruto = 9
+    recosechable = true
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 368.0
+    y = 400.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 4
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 4
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 126.86507415771484
+    tolera_riego = false
+    x = 304.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 6
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 222.218505859375
+    tolera_riego = false
+    x = 320.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 8
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 413.75387573242188
+    tolera_riego = false
+    x = 336.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 8
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 414.98690795898438
+    tolera_riego = false
+    x = 352.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 0
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 8
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 417.41964721679688
+    tolera_riego = false
+    x = 368.0
+    y = 368.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 2
+    dias_crecimiento = 3
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 2
+    fruto = 11
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 2
+    salto_riego_ayer = true
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = true
+    x = 368.0
+    y = 352.0
+
+    [[mapas.cultivos]]
+    dias_actuales = 1
+    dias_crecimiento = 7
+    dias_listo_sin_cosechar = 0
+    dias_recosecha = 0
+    dias_retraso_riego = 7
+    fruto = 12
+    recosechable = false
+    riegos_hoy = 0
+    riegos_requeridos = 1
+    salto_riego_ayer = false
+    tiempo_listo_sin_cosechar = 0.0
+    tiempo_sin_regar = 19.433380126953125
+    tolera_riego = false
+    x = 352.0
+    y = 384.0
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 71.333343505859375
+    y = 411.33148193359375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 154.6666259765625
+    y = 395.99838256835938
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 159.33338928222656
+    y = 224.00027465820312
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 213.3338623046875
+    y = 250.66714477539062
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 48.000160217285156
+    y = 624.0
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 207.33393859863281
+    y = 629.33349609375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 64.000129699707031
+    y = 367.99880981445312
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 71.333343505859375
+    y = 457.9974365234375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 154.6666259765625
+    y = 315.33294677734375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 209.33377075195312
+    y = 224.00027465820312
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 213.3338623046875
+    y = 305.33309936523438
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 48.000160217285156
+    y = 624.0
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 207.33393859863281
+    y = 642.667236328125
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 64.000129699707031
+    y = 429.33120727539062
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 111.99985504150391
+    y = 501.99676513671875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 229.3338623046875
+    y = 315.33294677734375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 290.00027465820312
+    y = 226.66696166992188
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 167.33338928222656
+    y = 646.6673583984375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 163.33341979980469
+    y = 521.3302001953125
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 148.66670227050781
+    y = 622.6666259765625
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 128.66661071777344
+    y = 662.6678466796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 207.33393859863281
+    y = 528.66375732421875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 8.0704689025878906e-05
+    y = 472.66387939453125
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 99.333236694335938
+    y = 483.33038330078125
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 179.33348083496094
+    y = 654.6676025390625
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 122.66651153564453
+    y = 662.6678466796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 133.333251953125
+    y = 646.6673583984375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 106.00003051757812
+    y = 662.6678466796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 213.3338623046875
+    y = 224.00027465820312
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 162.66693115234375
+    y = 662.6678466796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 122.66663360595703
+    y = 662.6678466796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 64.000129699707031
+    y = 341.99920654296875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 207.33393859863281
+    y = 561.99810791015625
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 79.33331298828125
+    y = 576.66522216796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 8.0704689025878906e-05
+    y = 471.99722290039062
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 130.66668701171875
+    y = 624.0
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 146.666748046875
+    y = 609.3328857421875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 190.66702270507812
+    y = 629.33349609375
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 205.33367919921875
+    y = 605.332763671875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 15.999993324279785
+    y = 603.33270263671875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 64.000129699707031
+    y = 513.99664306640625
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 48.000213623046875
+    y = 624.0
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 207.33387756347656
+    y = 601.99932861328125
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 191.33369445800781
+    y = 494.66354370117188
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 101.33322906494141
+    y = 576.66522216796875
+
+    [[mapas.items_suelo]]
+    cantidad = 1
+    tipo = 14
+    x = 84.000053405761719
+    y = 433.33114624023438
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 23
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 23
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 23
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 23
+    y_tile = 25
+
+[[sets_comunitarios]]
+id = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
