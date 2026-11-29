@@ -31,6 +31,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         en_ejecucion(true),
         id_jugador(0) {}
 
+// El hilo principal extrae todos los msjs acumulados en la cola
 std::queue<MensajeServidor> Cliente::obtener_mensajes() {
     std::queue<MensajeServidor> mensajes;
     try {

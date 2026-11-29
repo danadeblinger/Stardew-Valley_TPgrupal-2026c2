@@ -14,7 +14,7 @@
 
 class GameLoop: public Thread {
 private:
-    // corre una partida a tiempo cte
+    // steady_clock es un reloj que avanza constantemente
     using RelojSistema = std::chrono::steady_clock;
     using Duracion = RelojSistema::duration;
 
