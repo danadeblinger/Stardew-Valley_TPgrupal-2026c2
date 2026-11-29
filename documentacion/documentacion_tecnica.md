@@ -21,7 +21,7 @@ A lo largo de este documento se detallan:
 
 Tanto el cliente como el servidor utilizan **multithreading** para atender múltiples jugadores, correr partidas en paralelo y mantener fluida la interfaz gráfica sin que la red bloquee el juego. La comunicación entre los distintos hilos se coordina mediante **monitores** y **colas de mensajes**.
 
-![Arquitectura General e Hilos Cliente-Servidor](documentacion/img/arquitectura_hilos.jpeg)
+![Arquitectura General e Hilos Cliente-Servidor](img/arquitectura_hilos.jpeg)
 
 ### Flujo de Comunicación entre Cliente y Servidor
 
@@ -52,13 +52,13 @@ El manejo de conexiones, salas y partidas simultáneas en el servidor se apoya e
   * Los *snapshots* periódicos usan `enviar_descartable_a()`: si la cola está llena, el snapshot se descarta porque en el siguiente *tick* se enviará una foto más nueva.
 
 #### Diagrama de Clases: Concurrencia, Lobby y Partida
-![Concurrencia, lobby y partidas](documentacion/img/flujo_server.png)
+![Concurrencia, lobby y partidas](img/flujo_server.png)
 
 
 #### Diagrama de Secuencia: Comunicación entre Threads
 El diagrama a continuación muestra el recorrido de una acción desde que es recibida por el hilo del cliente hasta que el `GameLoop` la ejecuta y transmite los cambios:
 
-![Comunicacion entre hilos en partida](documentacion/img/comunicacion_threads.png)
+![Comunicacion entre hilos en partida](img/comunicacion_threads.png)
 
 
 ### 2.2. Modelado del juego
@@ -81,7 +81,7 @@ Para combinar menús tradicionales en el lobby (Qt) con renderizado en tiempo re
 
 ### 3.2. Diagrama de Clases del Cliente
 
-![Arquitectura Cliente](documentacion/img/arquitectura_cliente.png)
+![Arquitectura Cliente](img/arquitectura_cliente.png)
 
 
 ## 4. Protocolo de Comunicación y archivos de configuración
@@ -99,7 +99,7 @@ La comunicación entre el cliente y el servidor utiliza un **protocolo binario p
 
 #### Diagrama de Secuencia: Conexión, Lobby e Inicio de Partida
 
-![Protocolo comunicacion: lobby e inicio de partida](documentacion/img/protocolo_comunicacion.png)
+![Protocolo comunicacion: lobby e inicio de partida](img/protocolo_comunicacion.png)
 
 ### 4.2. Formato de Archivos
 
