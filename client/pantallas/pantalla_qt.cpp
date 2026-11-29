@@ -41,7 +41,7 @@ void PantallaQT::aplicar_fondo() {
 
 void PantallaQT::aplicar_estilo() {
     const QString ruta =
-        QString(RutasPantallas::RUTA_BASE) + RutasPantallas::RUTA_ESTILO;
+        RutasLobby::RUTA_ESTILO;
 
     QFile archivo(ruta);
     if (!archivo.open(QIODevice::ReadOnly | QIODevice::Text))

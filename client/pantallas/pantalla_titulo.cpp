@@ -15,15 +15,15 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
     PantallaQT(),
     lobby(_lobby),
     imagen_logo(cargar_imagen(
-        QString(RutasPantallas::RUTA_BASE) + RutasPantallas::RUTA_LOGO)),
+        QString(RutasTitulo::RUTA_BASE) + RutasTitulo::RUTA_LOGO)),
     boton_nueva(this->crear_boton(
-        RutasPantallas::RUTA_BTN_NUEVA, QSize(this->ancho_boton, this->alto_boton))),
+        RutasTitulo::RUTA_BTN_NUEVA, QSize(this->ancho_boton, this->alto_boton))),
     boton_cargar(this->crear_boton(
-        RutasPantallas::RUTA_BTN_CARGAR, QSize(this->ancho_boton, this->alto_boton))),
+        RutasTitulo::RUTA_BTN_CARGAR, QSize(this->ancho_boton, this->alto_boton))),
     boton_unirse(this->crear_boton(
-        RutasPantallas::RUTA_BTN_UNIRSE, QSize(this->ancho_boton, this->alto_boton))),
+        RutasTitulo::RUTA_BTN_UNIRSE, QSize(this->ancho_boton, this->alto_boton))),
     boton_salir(this->crear_boton(
-        RutasPantallas::RUTA_BTN_SALIR, QSize(this->ancho_boton, this->alto_boton)))
+        RutasTitulo::RUTA_BTN_SALIR, QSize(this->ancho_boton, this->alto_boton)))
 {
     this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
     this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
@@ -71,11 +71,11 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
 }
 
 Boton PantallaTitulo::crear_boton(const QString& nombre, const QSize tamanio) {
-    const QString ruta_base = QString(RutasPantallas::RUTA_BASE) + nombre;
+    const QString ruta_base = QString(RutasTitulo::RUTA_BASE) + nombre;
     SpritesBoton sprites{
-        this->cargar_imagen(ruta_base + RutasPantallas::BTN_NORMAL),
-        this->cargar_imagen(ruta_base + RutasPantallas::BTN_HOVER),
-        this->cargar_imagen(ruta_base + RutasPantallas::BTN_PRESS),
+        this->cargar_imagen(ruta_base + RutasTitulo::BTN_NORMAL),
+        this->cargar_imagen(ruta_base + RutasTitulo::BTN_HOVER),
+        this->cargar_imagen(ruta_base + RutasTitulo::BTN_PRESS),
     };
 
     QPushButton* widget = new QPushButton(&(this->ventana));

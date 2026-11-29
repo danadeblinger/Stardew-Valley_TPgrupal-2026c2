@@ -55,8 +55,7 @@ PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby):
     QLabelConRatio* imagen_personaje = new QLabelConRatio(QSize(1, 1));
     primer_apartado->addWidget(imagen_personaje, 1, Qt::AlignTop);
     imagen_personaje->setObjectName("imagen_personaje");
-    const QPixmap hoja = this->cargar_imagen(
-        QString(RutasPantallas::RUTA_BASE) + "Personalizacion/fondo_personaje_personalizado_dia.png");
+    const QPixmap hoja = this->cargar_imagen(RutasLobby::RUTA_PERSONAJE_FONDO);
     imagen_personaje->setPixmap(hoja.copy(0, 0, hoja.width(), hoja.height()));
     imagen_personaje->setScaledContents(true);
 
