@@ -60,6 +60,7 @@ PantallaCargarPartida::PantallaCargarPartida(ServicioLobby& _lobby):
 
     QWidget* contenido = new QWidget();
     area_partidas->setWidget(contenido);
+    contenido->setAutoFillBackground(false);
     contenido->setObjectName("contenido_partidas");
 
     this->layout_partidas = new QVBoxLayout(contenido);

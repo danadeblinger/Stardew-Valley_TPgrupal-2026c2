@@ -91,9 +91,8 @@ std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config, c
                 (categoria != CategoriaObjeto::HERRAMIENTA && info.id != TipoObjeto::CAMA);
         info.precio_compra = parser.leer_uint16(*tabla, "precio_compra", 0);
         info.precio_venta = parser.leer_uint16(*tabla, "precio_venta", 0);
-        info.ancho = parser.leer_uint8(*tabla, "ancho", 1);
-        info.alto = parser.leer_uint8(*tabla, "alto", 1);
-
+        info.ancho_px = parser.leer_uint16(*tabla, "ancho_px", TAMANIO_TILE);
+        info.alto_px = parser.leer_uint16(*tabla, "alto_px", TAMANIO_TILE);
         resultado.push_back(info);
     }
     return resultado;

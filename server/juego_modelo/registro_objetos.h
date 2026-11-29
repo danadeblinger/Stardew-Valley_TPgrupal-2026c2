@@ -24,9 +24,10 @@ struct InfoObjeto {
     uint16_t precio_compra = 0;
     uint16_t precio_venta = 0;
 
-    // Tamaño en tiles, solo importa si es colocable
-    uint8_t ancho = 1;
-    uint8_t alto = 1;
+    // Tamaño en pixeles, informacion para los colocables
+    uint16_t ancho_px = TAMANIO_TILE;
+    uint16_t alto_px = TAMANIO_TILE;
+
 };
 
 class RegistroObjetos {
