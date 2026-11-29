@@ -31,6 +31,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         en_ejecucion(true),
         id_jugador(0) {}
 
+// El hilo principal extrae todos los msjs acumulados en la cola
 std::queue<MensajeServidor> Cliente::obtener_mensajes() {
     std::queue<MensajeServidor> mensajes;
     try {
@@ -125,9 +126,14 @@ RespuestaLobby Cliente::listar_partidas(const std::string& nombre_personaje) {
     return pedir_al_lobby(pedido);
 }
 
-RespuestaLobby Cliente::retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) {
+RespuestaLobby Cliente::retomar_partida(
+    const uint32_t id_partida,
+    const std::string& nombre_partida,
+    const std::string& nombre_personaje)
+{
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
+    pedido.id = id_partida;
     pedido.nombre_partida = nombre_partida;
     pedido.nombre_personaje = nombre_personaje;
     return pedir_al_lobby(pedido);

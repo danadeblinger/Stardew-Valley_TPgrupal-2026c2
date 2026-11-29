@@ -14,22 +14,7 @@ PantallaCargarPartida::PantallaCargarPartida(ServicioLobby& _lobby):
     PantallaQT(),
     lobby(_lobby)
 {
-    this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
-    this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
-    this->aplicar_fondo();
-
-    QHBoxLayout* layout_ventana = new QHBoxLayout(&(this->ventana));
-    layout_ventana->setContentsMargins(0, 30, 0, 30);
-    
-    layout_ventana->addStretch(1);
-    QLabel* contenedor_principal = new QLabel();
-    layout_ventana->addWidget(contenedor_principal, 3);
-    contenedor_principal->setObjectName("contenedor");
-    layout_ventana->addStretch(1);
-
-    QVBoxLayout* layout_principal = new QVBoxLayout(contenedor_principal);
-    layout_principal->setContentsMargins(20, 20, 20, 20);
-    layout_principal->setSpacing(15);
+    QVBoxLayout* layout_principal = this->crear_contenedor_principal();
 
     //======================================================================
 
@@ -128,10 +113,10 @@ void PantallaCargarPartida::refrescar_lista() {
         this->layout_partidas->addWidget(boton);
 
         QObject::connect(boton, &QPushButton::clicked, &(this->ventana),
-            [this, nombre_partida = p.nombre, nombre_personaje]() {
+            [this, id_partida = p.id, nombre_partida = p.nombre, nombre_personaje]() {
                 try {
                     const RespuestaLobby r =
-                        this->lobby.retomar_partida(nombre_partida, nombre_personaje);
+                        this->lobby.retomar_partida(id_partida, nombre_partida, nombre_personaje);
                     if (!r.exito) return;
                     this->lobby.comenzar_partida(r);
                     this->siguiente = TipoPantalla::JUEGO;

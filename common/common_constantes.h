@@ -196,11 +196,11 @@ constexpr const char* RUTA_ICONO_VIDA = "client/Assets/Misc/icono_corazon.png";
 constexpr const char* RUTA_ICONO_ENERGIA = "client/Assets/Misc/icono_rayo.png";
 constexpr const char* RUTA_MUEBLE_SET = "client/Assets/Decoraciones_ambiente/Golden_Scroll.png";
 constexpr const char* RUTA_CAMA = "client/Assets/Decoraciones_ambiente/cama_1.png";
-static constexpr const char* RUTA_ICONO = "client/Assets/Misc/settings_icono.png";
-static constexpr const char* RUTA_MENU = "client/Assets/Misc/menu.png";
-static constexpr const char* RUTA_BOTON = "client/Assets/Misc/boton.png";
-static constexpr const char* RUTA_PISTA = "client/Assets/Misc/area_deslizable.png";
-static constexpr const char* RUTA_PERILLA = "client/Assets/Misc/deslizador.png";
+constexpr const char* RUTA_ICONO = "client/Assets/Misc/settings_icono.png";
+constexpr const char* RUTA_MENU = "client/Assets/Misc/menu.png";
+constexpr const char* RUTA_BOTON = "client/Assets/Misc/boton.png";
+constexpr const char* RUTA_PISTA = "client/Assets/Misc/area_deslizable.png";
+constexpr const char* RUTA_PERILLA = "client/Assets/Misc/deslizador.png";
 constexpr const char* RUTA_ESTILO_EDITOR = "editor/editor_estilo.css";
 // Mundo
 constexpr int TAMANIO_TILE = 16;

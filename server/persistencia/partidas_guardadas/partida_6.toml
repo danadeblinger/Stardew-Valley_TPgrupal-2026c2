@@ -1,0 +1,261 @@
+codigo = 13482
+dia_actual = 4
+duenio = 'Mau'
+id = 6
+max_jugadores = 4
+nombre = 'La granja'
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+mapa = 'interior_cabana'
+nombre = 'Mau'
+oro = 0
+vida = 2000
+x = 266.0
+y = 312.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+[[mapas]]
+animales = []
+camas = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'granja'
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 18
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 19
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 19
+    y_tile = 27
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 18
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 19
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 145
+    plantable = true
+    x_tile = 20
+    y_tile = 21
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 23
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 26
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 20
+    y_tile = 27
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 25
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 21
+    y_tile = 27
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 145
+    plantable = true
+    x_tile = 22
+    y_tile = 17
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 19
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 22
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 24
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 26
+
+    [[mapas.tiles_modificados]]
+    id_suelo = 175
+    plantable = true
+    x_tile = 22
+    y_tile = 28
+
+[[mapas]]
+animales = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'interior_cabana'
+tiles_modificados = []
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 266.0
+    despertar_y = 312.0
+    duenio = 'Mau'
+    x = 288.0
+    y = 256.0
+
+[[sets_comunitarios]]
+id = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0

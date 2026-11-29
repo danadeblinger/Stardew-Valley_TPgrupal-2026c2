@@ -7,7 +7,7 @@ QLabel {
     font-weight: bold;
 }
 
-QLabel#contenedor {
+QLabel#contenedor_principal {
     background-color: #ffeed8;
     border: 3px solid #d8822c;
     border-radius: 10px;
