@@ -6,9 +6,9 @@
 #include <optional>
 #include <string>
 
-#include <SDL2pp/Chunk.hh>
-#include <SDL2pp/Mixer.hh>
-#include <SDL2pp/Music.hh>
+#include <SDL2pp/Chunk.hh> // efectos de sonidos cortos
+#include <SDL2pp/Mixer.hh> // motor mezclado de audio
+#include <SDL2pp/Music.hh> // pistas de musicas largas
 
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
@@ -33,10 +33,12 @@ enum class EfectoSonido : std::uint8_t {
     VENDER,
     RECIBIR_REGALO,
     REGALAR,
-    MUERTE_ESQUELETO
+    MUERTE_ESQUELETO,
+    GALLINA,
+    VACA
 };
 
-enum class Musica : std::uint8_t { GRANJA, PUEBLO, CAVERNA };
+enum class Musica : std::uint8_t { LOBBY, GRANJA, PUEBLO, CAVERNA };
 
 // Musica de fondo y efectos de sonido
 class GestorAudio {
@@ -80,6 +82,8 @@ public:
 
     int get_volumen_musica() const;
     int get_volumen_efectos() const;
+
+    void tocar_musica_lobby();
 
     std::optional<EfectoSonido> efecto_de_chat(TipoChat tipo) const;
 };

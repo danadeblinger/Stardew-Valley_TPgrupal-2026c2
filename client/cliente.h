@@ -21,6 +21,7 @@
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
+#include "client/audio/gestor_audio.h"
 
 class Cliente: public ServicioLobby  {
 private:
@@ -33,6 +34,7 @@ private:
     const std::string servicio;
 
     SDL2pp::SDL sdl;
+    GestorAudio audio;
     SDL2pp::SDLTTF ttf;
     QApplication qt;
 
@@ -73,7 +75,10 @@ public:
  
     RespuestaLobby listar_partidas(const std::string& nombre_personaje) override;
 
-    RespuestaLobby retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) override;
+    RespuestaLobby retomar_partida(
+        const uint32_t id_partida,
+        const std::string& nombre_partida,
+        const std::string& nombre_personaje) override;
  
     void comenzar_partida(const RespuestaLobby& respuesta) override;
 

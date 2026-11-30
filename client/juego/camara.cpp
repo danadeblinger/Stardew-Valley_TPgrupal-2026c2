@@ -4,6 +4,7 @@
 
 int Camara::calcular_eje(int centro_jugador, int tamanio_ventana, int tamanio_mundo) const {
     if (tamanio_mundo <= tamanio_ventana) {
+        // devuelve un offset negativo que para renderizar se vuelve positivo y queda centrado
         return (tamanio_mundo - tamanio_ventana) / 2;
     }
     return std::clamp(centro_jugador - tamanio_ventana / 2, 0, tamanio_mundo - tamanio_ventana);

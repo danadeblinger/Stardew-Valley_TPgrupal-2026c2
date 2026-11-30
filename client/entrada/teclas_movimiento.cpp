@@ -35,8 +35,9 @@ std::optional<AccionCliente> TeclasMovimiento::traducir(const SDL_Event& evento)
     if (presionadas.empty()) {
         return DetenerMovimientoMensaje{};
     }
+    // si soltas una tecla pero tenías mantenida otra antes
     if (era_la_activa) {
-        return IniciarMovimientoMensaje{presionadas.back()};  // vuelve a la que seguia apretada
+        return IniciarMovimientoMensaje{presionadas.back()};
     }
     return std::nullopt;  // si se soltó una que no mandaba que siga igual
 }

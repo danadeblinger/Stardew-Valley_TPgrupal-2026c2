@@ -2,13 +2,14 @@
 #include "common/common_constantes.h"
 
 GestorPaneles::GestorPaneles(SDL2pp::Renderer& renderizador, IconosObjetos& iconos,
-    ContadorCantidades& contador_cantidades):
+    ContadorCantidades& contador_cantidades, GestorAudio& audio):
     panel_fin_dia(renderizador),
     panel_regalo(renderizador, iconos),
     panel_felicitaciones(renderizador),
     panel_dormir(renderizador),
     panel_cofre(renderizador, iconos, contador_cantidades),
     panel_mapa_general(renderizador),
+    panel_configuracion(renderizador, audio),
     id_jugador_local(0),
     fin_de_dia(false),
     dia_actual(0) {}
@@ -87,8 +88,32 @@ void GestorPaneles::mostrar_cofre(const CofreDTO& cofre, GestorAudio& audio) {
 ResultadoEventosPaneles GestorPaneles::procesar_evento_previo_chat(const SDL_Event& evento) {
     if (panel_felicitaciones.esta_visible()) {
         const bool volver = panel_felicitaciones.procesar_evento(evento);
-        return ResultadoEventosPaneles{true, volver, std::nullopt};
+        return ResultadoEventosPaneles{true, volver, std::nullopt, false};
     }
+
+    const ResultadoConfiguracion settings = panel_configuracion.procesar_evento(evento);
+    if (settings.consumido) {
+        ResultadoEventosPaneles resultado;
+        resultado.consumido = true;
+        switch (settings.orden) {
+            case OrdenConfiguracion::ABRIO_MENU:
+                resultado.accion = DetenerMovimientoMensaje{};
+                break;
+            case OrdenConfiguracion::PEDIR_CODIGO:
+                resultado.accion = GenerarCodigoMultiplayerMensaje{};
+                break;
+            case OrdenConfiguracion::VOLVER_AL_TITULO:
+                resultado.volver_al_titulo = true;
+                break;
+            case OrdenConfiguracion::SALIR:
+                resultado.salir = true;
+                break;
+            case OrdenConfiguracion::NINGUNA:
+                break;
+        }
+        return resultado;
+    }
+
     return ResultadoEventosPaneles{};
 }
 
@@ -96,7 +121,7 @@ ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(
     const SDL_Event& evento, const InventarioDTO& inventario_jugador, GestorAudio& audio) {
     
     if (panel_dormir.esta_visible()) {
-        return ResultadoEventosPaneles{true, false, panel_dormir.procesar_evento(evento)};
+        return ResultadoEventosPaneles{true, false, panel_dormir.procesar_evento(evento), false};
     }
 
     if (panel_cofre.esta_visible()) {
@@ -107,11 +132,11 @@ ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(
         if (!panel_cofre.esta_visible() && !accion.has_value()) {
             accion = DetenerMovimientoMensaje{};
         }
-        return ResultadoEventosPaneles{true, false, accion};
+        return ResultadoEventosPaneles{true, false, accion, false};
     }
 
     if (const std::optional<AccionCliente> accion = panel_regalo.procesar_evento(evento)) {
-        return ResultadoEventosPaneles{true, false, accion};
+        return ResultadoEventosPaneles{true, false, accion, false};
     }
     
     if (fin_de_dia) {
@@ -119,11 +144,11 @@ ResultadoEventosPaneles GestorPaneles::procesar_evento_posterior_chat(
         if (accion) {
             audio.detener_fin_dia();
         }
-        return ResultadoEventosPaneles{true, false, accion};
+        return ResultadoEventosPaneles{true, false, accion, false};
     }
 
     if (panel_mapa_general.procesar_evento(evento)) {
-        return ResultadoEventosPaneles{true, false, std::nullopt};
+        return ResultadoEventosPaneles{true, false, std::nullopt, false};
     }
 
     return ResultadoEventosPaneles{};
@@ -138,5 +163,6 @@ void GestorPaneles::dibujar_modales() {
     panel_dormir.dibujar();
     panel_cofre.dibujar();
     panel_mapa_general.dibujar(id_jugador_local);
+    panel_configuracion.dibujar();
     panel_felicitaciones.dibujar();
 }

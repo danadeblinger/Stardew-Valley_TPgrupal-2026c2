@@ -32,6 +32,7 @@ void RenderizadorMapa::avanzar(float segundos) {
     tiempo += segundos; 
 }
 
+// "cache" de texturas, busca la ruta de la img en el mapa
 SDL2pp::Texture& RenderizadorMapa::obtener_textura(const std::string& ruta) {
     auto it = texturas.find(ruta);
     if (it == texturas.end()) {
@@ -44,6 +45,7 @@ SDL2pp::Point RenderizadorMapa::tamanio_en_pixeles() const {
     return SDL2pp::Point(mapa.ancho_tiles * LADO_TILE, mapa.alto_tiles * LADO_TILE);
 }
 
+// determina que textura se usa para un elem de decoracion
 SDL2pp::Texture& RenderizadorMapa::textura_de(const DecoracionVisual& decoracion) {
     if (decoracion.animada == nullptr) {
         return *decoracion.estatica;
@@ -65,15 +67,14 @@ std::vector<SDL2pp::Texture*> RenderizadorMapa::resolver_suelos( const std::vect
     return resueltas;
 }
 
-// La imagen de una decoracion puede ocupar varios tiles y arrancar desplazada del tile
-// donde esta su id (ancho_tile, alto_tile, offset_x, offset_y)
+// Un objde deco puede medir varios tiles o tenes desplazamientos
 std::vector<RenderizadorMapa::DecoracionVisual> RenderizadorMapa::resolver_decoraciones(const std::vector<std::uint32_t>& capa) {
     std::vector<DecoracionVisual> resueltas;
     for (std::size_t i = 0; i < capa.size(); ++i) {
         if (capa[i] == ID_SIN_TILE) {
             continue;
         }
-
+        // ajusto con el offset
         const InfoTile& info = catalogo.get_decoracion(capa[i]);
         const int columna = static_cast<int>(i % mapa.ancho_tiles) + info.offset_x;
         const int fila = static_cast<int>(i / mapa.ancho_tiles) + info.offset_y;
@@ -107,6 +108,7 @@ void RenderizadorMapa::establecer_mapa(const MapaDatosDTO& nuevo) {
 }
 
 void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna, int fila, const SDL2pp::Point& camara) {
+    // calculo del indice para encontrar latextura almacenada en esa pos del vector
     SDL2pp::Texture* imagen = capa[static_cast<std::size_t>(fila) * mapa.ancho_tiles + columna];
     if (imagen == nullptr) {
         return;
@@ -117,18 +119,22 @@ void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& c
     renderizador.Copy(*imagen, SDL2pp::NullOpt, destino);
 }
 
-// Solo se recorren los tiles que entran en la ventana
+// Solo se recorren los tiles que entran en la ventana (offset de la camara)
 void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
+    
+    // calculo que filas y col son visibles con la cámara
     const int columna_inicial = std::max(0, camara.x / LADO_TILE);
     const int fila_inicial = std::max(0, camara.y / LADO_TILE);
     const int columna_final =
             std::min<int>(mapa.ancho_tiles, (camara.x + ventana.x) / LADO_TILE + 1);
     const int fila_final = std::min<int>(mapa.alto_tiles, (camara.y + ventana.y) / LADO_TILE + 1);
+
+    // dibujo solo los tiles que entran en la ventana visible
     for (int fila = fila_inicial; fila < fila_final; ++fila) {
         for (int columna = columna_inicial; columna < columna_final; ++columna) {
-            dibujar_tile_suelo(texturas_suelo, columna, fila, camara);
-            dibujar_tile_suelo(texturas_detalles, columna, fila, camara);
+            dibujar_tile_suelo(texturas_suelo, columna, fila, camara); // base del terreno
+            dibujar_tile_suelo(texturas_detalles, columna, fila, camara); // superpuesta (pasto, tierra, agua)
         }
     }
 }

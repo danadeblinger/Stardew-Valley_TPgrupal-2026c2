@@ -13,6 +13,35 @@
 #include "pantalla_qt.h"
 #include "client/servicio_lobby.h"
 
+namespace RutasTitulo {
+    static constexpr const char* RUTA_BASE = "client/Assets/PantallaLobby/";
+
+    static constexpr const char* RUTA_LOGO = "Logo.png";
+
+    static constexpr const char* RUTA_BTN_NUEVA = "btn_nueva_partida";
+    static constexpr const char* RUTA_BTN_CARGAR = "btn_cargar_partida";
+    static constexpr const char* RUTA_BTN_UNIRSE = "btn_unirse_codigo";
+    static constexpr const char* RUTA_BTN_SALIR = "btn_salir";
+
+    static constexpr const char* BTN_NORMAL = ".png";
+    static constexpr const char* BTN_HOVER = "_hover.png";
+    static constexpr const char* BTN_PRESS = "_press.png";
+}
+
+enum class EstadoBoton { NORMAL, HOVER, PRESS };
+
+struct SpritesBoton {
+    QPixmap normal;
+    QPixmap hover;
+    QPixmap press;
+};
+
+struct Boton {
+    QPushButton* widget;
+    SpritesBoton sprites;
+    EstadoBoton estado;
+};
+
 class PantallaTitulo: public PantallaQT {
 private:
     ServicioLobby& lobby;

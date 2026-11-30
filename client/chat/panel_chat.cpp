@@ -130,6 +130,7 @@ std::optional<AccionCliente> PanelChat::enviar_entrada() {
 
 std::optional<AccionCliente> PanelChat::procesar_evento(const SDL_Event& evento,
     bool puede_abrirse) {
+    // cuando se presiona la tecla t se ejecuta el start text input
     if (!escribiendo) {
         if (puede_abrirse && evento.type == SDL_KEYDOWN && !evento.key.repeat &&
             evento.key.keysym.sym == SDLK_t) {
@@ -161,6 +162,7 @@ std::optional<AccionCliente> PanelChat::procesar_evento(const SDL_Event& evento,
     }
 }
 
+// avanza en tiempo
 void PanelChat::avanzar(float segundos) {
     for (LineaChat& linea: lineas) {
         if (linea.segundos_restantes > 0) {
@@ -212,14 +214,16 @@ void PanelChat::dibujar() {
     
     dibujar_fondo(y_inicial, alto_total);
 
+    //recorre las lineas mas recientes que deben mostrarse en pantalla
     for (std::size_t i = 0; i < cantidad; ++i) {
-        LineaChat& linea = lineas[lineas.size() - cantidad + i];
+        LineaChat& linea = lineas[lineas.size() - cantidad + i]; // calcula el indice
         const SDL2pp::Point tamanio = linea.textura.GetSize();
         renderizador.Copy(linea.textura, SDL2pp::NullOpt,
             SDL2pp::Rect(CHAT_MARGEN, y_inicial + static_cast<int>(i) * CHAT_ALTO_LINEA,
             tamanio.x, tamanio.y));
     }
 
+    // renderizado de la barra de entrada de txt
     if (escribiendo) {
         actualizar_textura_entrada();
         const SDL2pp::Point tamanio = textura_entrada->GetSize();

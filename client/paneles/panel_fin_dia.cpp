@@ -14,7 +14,6 @@ PanelFinDia::PanelFinDia(SDL2pp::Renderer& renderizador):
     confirmado(false) {}
 
 // corta por palabras para que cada linea entre en FIN_DIA_ANCHO_MAXIMO_TEXTO pixeles
-// puede ser q haya otra manera, pero no se me ocurrio
 std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& contenido) const {
     std::vector<std::string> lineas;
     std::istringstream palabras(contenido);
@@ -37,7 +36,7 @@ std::vector<std::string> PanelFinDia::cortar_en_lineas(const std::string& conten
     return lineas;
 }
 
-// una textura con todas las lineas una abajo de otra
+// crea el lienzo con todas las lineas una abajo de otra
 SDL2pp::Texture PanelFinDia::crear_texto(const std::string& contenido) {
     
     const SDL2pp::Color blanco(COLOR_BLANCO);
@@ -89,9 +88,7 @@ SDL2pp::Rect PanelFinDia::rect_boton() const {
         FIN_DIA_ANCHO_BOTON, FIN_DIA_ALTO_BOTON);
 }
 
-
 std::optional<AccionCliente> PanelFinDia::procesar_evento(const SDL_Event& evento) {
-    
     if (!visible || confirmado) {
         return std::nullopt;
     }
@@ -118,7 +115,6 @@ void PanelFinDia::dibujar_centrado(SDL2pp::Texture& textura, int centro_x, int c
 }
 
 void PanelFinDia::dibujar() {
-    
     if (!visible) {
         return;
     }

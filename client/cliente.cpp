@@ -21,6 +21,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         host(hostname),
         servicio(puerto),
         sdl(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
+        audio(),
         ttf(),
         qt(qt_argc, argv),
         protocolo(Socket(hostname, puerto)),
@@ -30,6 +31,7 @@ Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puert
         en_ejecucion(true),
         id_jugador(0) {}
 
+// El hilo principal extrae todos los msjs acumulados en la cola
 std::queue<MensajeServidor> Cliente::obtener_mensajes() {
     std::queue<MensajeServidor> mensajes;
     try {
@@ -67,8 +69,9 @@ void Cliente::bucle_principal() {
             break;
         }
 
-        const std::vector<AccionCliente> acciones =
-            pantallaActual->actualizar(std::move(mensajes));
+        // Le pasa los mensajes a la pantalla y recopila las acciones del jugador, "prepara" para renderizar
+        const std::vector<AccionCliente> acciones = pantallaActual->actualizar(std::move(mensajes));
+
         for (const AccionCliente& accion: acciones) {
             enviar_accion(accion);
         }
@@ -87,6 +90,7 @@ void Cliente::bucle_principal() {
             pantallaActual->dibujar();
         }
 
+        // controla el tiempo a 60FPS
         const Duracion t_transcurrido = RelojSistema::now() - t_inicio;
         if (t_transcurrido < delta) {
             std::this_thread::sleep_for(delta - t_transcurrido);
@@ -124,9 +128,14 @@ RespuestaLobby Cliente::listar_partidas(const std::string& nombre_personaje) {
     return pedir_al_lobby(pedido);
 }
 
-RespuestaLobby Cliente::retomar_partida(const std::string& nombre_partida, const std::string& nombre_personaje) {
+RespuestaLobby Cliente::retomar_partida(
+    const uint32_t id_partida,
+    const std::string& nombre_partida,
+    const std::string& nombre_personaje)
+{
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
+    pedido.id = id_partida;
     pedido.nombre_partida = nombre_partida;
     pedido.nombre_personaje = nombre_personaje;
     return pedir_al_lobby(pedido);
@@ -173,10 +182,11 @@ void Cliente::cambiar_pantalla(TipoPantalla tipo) {
     pantallaActual.reset();
     switch (tipo) {
         case TipoPantalla::TITULO:
+            audio.tocar_musica_lobby();
             pantallaActual = std::make_unique<PantallaTitulo>(*this);
             break;
         case TipoPantalla::JUEGO:
-            pantallaActual = std::make_unique<PantallaJuego>();
+            pantallaActual = std::make_unique<PantallaJuego>(audio);
             break;
         case TipoPantalla::CREAR_PARTIDA:
             pantallaActual = std::make_unique<PantallaCrearPartida>(*this);

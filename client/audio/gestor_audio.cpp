@@ -13,7 +13,7 @@ GestorAudio::GestorAudio(): volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efec
     if (!mixer) {
         return;
     }
-
+    cargar_pista(Musica::LOBBY, RUTA_MUSICA_LOBBY);
     cargar_pista(Musica::GRANJA, RUTA_MUSICA_GRANJA);
     cargar_pista(Musica::PUEBLO, RUTA_MUSICA_PUEBLO);
     cargar_pista(Musica::CAVERNA, RUTA_MUSICA_CAVERNA);
@@ -37,6 +37,8 @@ GestorAudio::GestorAudio(): volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efec
     cargar_efecto(EfectoSonido::RECIBIR_REGALO, RUTA_SFX_RECIBIR_REGALO);
     cargar_efecto(EfectoSonido::REGALAR, RUTA_SFX_REGALAR);
     cargar_efecto(EfectoSonido::MUERTE_ESQUELETO, RUTA_SFX_MUERTE_ESQUELETO);
+    cargar_efecto(EfectoSonido::GALLINA, RUTA_SFX_GALLINA);
+    cargar_efecto(EfectoSonido::VACA, RUTA_SFX_VACA);
 
     musica_de_mapa = {
         {NOMBRE_MAPA_GRANJA, Musica::GRANJA},
@@ -188,7 +190,23 @@ std::optional<EfectoSonido> GestorAudio::efecto_de_chat(TipoChat tipo) const {
     }
 }
 
-// Si el mapa no esta suena la musica de la granja (para los interiores y eso)
+void GestorAudio::tocar_musica_lobby() {
+    if (!mixer || sonando == Musica::LOBBY) {
+        return;
+    }
+    const auto pista = pistas.find(Musica::LOBBY);
+    if (pista == pistas.end()) {
+        return;
+    }
+    try {
+        mixer->PlayMusic(pista->second, REPETIR_INFINITAMENTE);
+        sonando = Musica::LOBBY;
+    } catch (const std::exception& error) {
+        std::cerr << MSG_AUDIO_NO_DISPONIBLE << error.what() << '\n';
+    }
+}
+
+// Si el mapa no esta suena la musica de la granja
 void GestorAudio::tocar_musica_de_mapa(const std::string& nombre_mapa) {
     if (!mixer) {
         return;
