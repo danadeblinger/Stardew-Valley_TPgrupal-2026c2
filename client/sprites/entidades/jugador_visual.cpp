@@ -8,6 +8,7 @@ JugadorVisual::JugadorVisual(const JugadorDTO& dto):
     inconsciente(false),
     en_servidor(true),
     estado(EstadoJugador::QUIETO),
+    estilo(EstiloPelo::LONG),
     animacion() {
         sincronizar(dto);
 }
@@ -62,6 +63,7 @@ void JugadorVisual::sincronizar(const JugadorDTO& dto) {
     moviendose = dto.esta_moviendose;
     inconsciente = dto.esta_inconsciente;
     en_servidor = true;
+    estilo = dto.estilo_pelo;
     mirar_hacia(dto.dir);
 
     if (inconsciente || !es_de_un_solo_disparo()) {
@@ -103,6 +105,8 @@ void JugadorVisual::avanzar(float segundos, int frames_del_estado) {
 int JugadorVisual::frame(int frames_del_estado) const {
     return animacion.frame(frames_del_estado, duracion_frame(), se_repite());
 }
+
+EstiloPelo JugadorVisual::get_estilo_pelo() { return estilo; }
 
 bool JugadorVisual::esta_en_servidor() const { return en_servidor; }
 

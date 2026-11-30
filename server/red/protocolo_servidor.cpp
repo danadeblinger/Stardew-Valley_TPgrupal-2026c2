@@ -17,6 +17,9 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     pedido.tipo = OpcodeCS::CREAR_PARTIDA;
     pedido.nombre_partida = recibir_string();
     pedido.nombre_personaje = recibir_string();
+    const std::uint8_t pelo = recibir_uint8();
+    pedido.estilo_pelo =
+        (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     pedido.max_jugadores = recibir_uint8();
     return pedido;
 }
@@ -26,6 +29,9 @@ PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     pedido.tipo = OpcodeCS::UNIRSE;
     pedido.codigo = recibir_uint32();
     pedido.nombre_personaje = recibir_string();
+    const std::uint8_t pelo = recibir_uint8();
+    pedido.estilo_pelo =
+        (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     return pedido;
 }
 
@@ -283,6 +289,7 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_uint16(jugador.energia_maxima);
         enviar_bool(jugador.esta_inconsciente);
         enviar_bool(jugador.esta_grave);
+        enviar_uint8(static_cast<std::uint8_t>(jugador.estilo_pelo));
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {

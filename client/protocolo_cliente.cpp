@@ -187,12 +187,14 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
         case OpcodeCS::CREAR_PARTIDA:
             enviar_string(pedido.nombre_partida);
             enviar_string(pedido.nombre_personaje);
+            enviar_uint8(static_cast<std::uint8_t>(pedido.estilo_pelo));
             enviar_uint8(pedido.max_jugadores);
             break;
 
         case OpcodeCS::UNIRSE:
             enviar_uint32(pedido.codigo);
             enviar_string(pedido.nombre_personaje);
+            enviar_uint8(static_cast<std::uint8_t>(pedido.estilo_pelo));
             break;
 
         case OpcodeCS::LISTAR:
@@ -227,6 +229,7 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.energia_maxima = recibir_uint16();
         jugador.esta_inconsciente = recibir_bool();
         jugador.esta_grave = recibir_bool();
+        jugador.estilo_pelo = static_cast<EstiloPelo>(recibir_uint8());
         jugadores.push_back(jugador);
     }
 

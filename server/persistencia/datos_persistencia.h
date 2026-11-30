@@ -18,6 +18,7 @@ struct DataJugador{
     uint16_t vida =0 ;
     uint16_t energia = 0;
     InventarioDTO inventario{};
+    EstiloPelo estilo_pelo = EstiloPelo::LONG;
 };
 
 

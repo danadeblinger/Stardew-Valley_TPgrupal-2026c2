@@ -15,9 +15,11 @@ class ComandoCrearJugador: public Comando {
 private:
     const uint32_t id_jugador;
     const std::string nombre_personaje;
+    const EstiloPelo estilo_pelo;
 
 public:
-    ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje);
+    ComandoCrearJugador(
+        uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 

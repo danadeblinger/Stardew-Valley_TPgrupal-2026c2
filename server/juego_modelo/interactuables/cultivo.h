@@ -4,12 +4,12 @@
 #include <cstdint>
 
 #include "common/common_constantes.h"
+#include "server/juego_modelo/entidades/hitbox.h"
+#include "server/juego_modelo/entidades/jugador.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/persistencia/datos_persistencia.h"
 
-#include "interactuable.h"
-
-
-class Cultivo: public Interactuable {
+class Cultivo {
 private:
     TipoObjeto tipo_fruto;
 
@@ -21,12 +21,10 @@ private:
     bool tolera_saltear_riego;
     bool es_recosechable;
     uint8_t dias_recosecha_extra;
-    uint8_t dias_desde_ultima_cosecha;
     bool salto_riego_ayer;
 
     uint8_t dias_retraso_riego;
     uint8_t dias_listo_sin_cosechar;
-    Calidad calidad_actual;
 
     bool cosechado;
 
@@ -38,25 +36,23 @@ private:
     Calidad calidad_segun_tirada(int puntos, int tirada) const;
 
 public:
-    Cultivo(uint32_t id, const Hitbox& hitbox, TipoObjeto fruto,
-            uint8_t dias_totales, uint8_t riegos_requeridos, bool tolera_riego = false,
-            bool recosechable = false, uint8_t dias_recosecha = 0);
+    Cultivo(TipoObjeto fruto, uint8_t dias_totales, uint8_t riegos_requeridos,
+            bool tolera_riego = false, bool recosechable = false, uint8_t dias_recosecha = 0);
 
-
-    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    void al_terminar_dia(ResultadoAccionCliente& resultado) override;
-    void actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) override;
-    bool debe_ser_eliminado() const override;
-
-    bool regar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
+    TipoObjeto get_fruto() const;
     bool necesita_riego() const;
     bool esta_listo() const;
-    bool responde_a_herramienta(TipoObjeto herramienta) const override;
-    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    EstadoObjeto get_estado() const override;
+    bool debe_ser_eliminado() const;
+    EstadoObjeto get_estado() const;
+
+    bool regar(uint32_t id, const  Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cuidar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado);
+    void al_terminar_dia();
+    void actualizar(uint32_t id, float dt, ResultadoAccionCliente& resultado);
 
     void cargar_data(const DataCultivo& data);
-    DataCultivo obtener_data() const;
+    DataCultivo obtener_data(const Hitbox& hitbox) const;
 };
 
 #endif
