@@ -2,43 +2,34 @@
 #define COFRE_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
 
-#include "server/juego_modelo/inventario.h"
-#include "server/juego_modelo/jugador.h"
+#include "common/common_constantes.h"
+#include "common/common_dtos.h"
+#include "server/juego_modelo/entidades/hitbox.h"
+#include "server/juego_modelo/entidades/inventario.h"
 #include "server/persistencia/datos_persistencia.h"
 
-
-#include "interactuable.h"
-
-
-class Cofre: public Interactuable {
+class Cofre {
 private:
     std::string nombre_duenio;
     Inventario inventario_cofre;
 
 public:
-    Cofre(uint32_t id, const Hitbox& hitbox, const std::string& nombre_duenio);
+    explicit Cofre(const std::string& duenio);
 
-    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-
-    void recibir_deposito(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
-        ResultadoAccionCliente& resultado) override;
-
-    void entregar_retiro(Jugador& jugador, uint8_t casillero, uint8_t cantidad,
-        ResultadoAccionCliente& resultado) override;
-
+    bool pertenece_a(const std::string& nombre_jugador) const;
     bool guardar(const std::string& nombre_jugador, TipoObjeto objeto, Calidad calidad,
                  uint8_t cantidad);
     std::optional<Casillero> retirar(const std::string& nombre_jugador, uint8_t indice,
                                      uint8_t cantidad);
-    bool pertenece_a(const std::string& nombre_jugador) const;
-    CofreDTO get_dto() const;
+    bool hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
+    std::optional<Casillero> obtener(uint8_t casillero) const;
 
-    DataCofre obtener_data() const;
+    CofreDTO get_dto(uint32_t id) const;
+    DataCofre obtener_data(const Hitbox& hitbox) const;
     void cargar_data(const DataCofre& data);
-
-    TipoObjeto get_tipo_para_cliente() const override;
 };
 
 #endif

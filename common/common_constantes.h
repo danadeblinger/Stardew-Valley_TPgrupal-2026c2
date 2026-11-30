@@ -176,7 +176,7 @@ constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
-constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas/mapas_toml";
+constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas/estructura/mapas_toml";
 constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";
 constexpr const char* NOMBRE_MAPA_DESPERTAR = "interior_cabana";
@@ -241,8 +241,8 @@ constexpr float COOLDOWN_JUGADOR = 0.4F;
 constexpr float RANGO_ACCION_JUGADOR = 24.0F;
 constexpr float ANCHO_HITBOX_JUGADOR = 12.0F;
 constexpr float ALTO_HITBOX_JUGADOR = 8.0F;
-constexpr float MITAD_ANCHO_HITBOX_JUGADOR = 6.0F;
-constexpr float MITAD_ALTO_HITBOX_JUGADOR = 4.0F;
+constexpr float MITAD_ANCHO_HITBOX_JUGADOR = ANCHO_HITBOX_JUGADOR / 2;
+constexpr float MITAD_ALTO_HITBOX_JUGADOR = ALTO_HITBOX_JUGADOR / 2;
 constexpr float OFFSET_VISUAL_PIES_Y = 3.0F;
 constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
 constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
@@ -251,6 +251,45 @@ constexpr int ORO_INICIAL_MAXIMO = 100;
 constexpr const char* TEXTO_VIDA_GRAVE = "HERIDO (50% DANO)";
 constexpr int HUD_ESTADO_TAMANIO_FUENTE = 14;
 
+//Chat
+constexpr const char* MSG_JUGADOR_NO_ENCONTRADO = "No se encontró al jugador";
+constexpr const char* EMISOR_ERROR = "ERROR";
+
+//Cofres y camas 
+constexpr const char* EMISOR_COFRE ="Cofre";
+constexpr const char* MSG_COFRE_NO_EXISTE = "El cofre no existe.";
+constexpr const char* MSG_COFRE_LEJOS = "Estás demasiado lejos del cofre.";
+constexpr const char* MSG_COFRE_AJENO = "Este cofre no te pertenece.";
+constexpr const char* MSG_COFRE_LLENO = "El cofre está lleno.";
+constexpr const char* MSG_COFRE_CASILLERO_INVALIDO = "El casillero está vacío o no tiene esa cantidad.";
+constexpr const char* MSG_COFRE_RETIRO_INVALIDO =
+        "No se pudo retirar: casillero vacío, cantidad inválida o cofre ajeno.";
+constexpr const char* MSG_CAMA_AJENA = "Esta cama pertenece a "; 
+constexpr const char* MSG_COFRE_CAVERNA_VACIO = "Este cofre ya esta vacio.";
+constexpr const char* MSG_COFRE_CAVERNA_ENCONTRASTE = "Encontraste ";
+constexpr const char* SUFIJO_MONEDAS_ORO = " monedas de oro.";
+constexpr const char* MSG_INVENTARIO_LLENO = "Tu inventario esta lleno";
+
+// Trampas
+constexpr const char* MSG_TRAMPA = "Es una trampa, cuidado.";
+
+
+// interacción y decoraciones
+constexpr const char* MSG_LEJOS = "Estás demasiado lejos.";
+constexpr const char* MSG_LUGAR_OCUPADO = "Ya hay un objeto en ese lugar.";
+constexpr const char* MSG_ENCIMA_TUYO = "No podés colocar un objeto encima tuyo.";
+constexpr const char* MSG_DECO_COLOCAR_INVALIDO = "No podes colocar esa decoracion en ese lugar.";
+
+// NPCs
+constexpr const char* NOMBRE_NPC_MARNIE = "Marnie";
+constexpr const char* SALUDO_NPC_MARNIE = "Hola! Soy Marnie, la ganadera del pueblo.";
+constexpr const char* NOMBRE_NPC_CLINT = "Clint";
+constexpr const char* SALUDO_NPC_CLINT = "Soy Clint, el herrero. Compro todos tus minerales.";
+constexpr const char* NOMBRE_NPC_PIERRE = "Pierre";
+constexpr const char* SALUDO_NPC_PIERRE =
+        "Bienvenido a Pierre's General Store. Semillas y cosechas.";
+constexpr const char* NOMBRE_NPC_ROBIN = "Robin";
+constexpr const char* SALUDO_NPC_ROBIN = "Hola, soy Robin, la carpintera.";
 // Pantalla de fin de día
 constexpr int FIN_DIA_TAMANIO_FUENTE = 22;
 constexpr int FIN_DIA_ANCHO_MAXIMO_TEXTO = 600;
@@ -376,6 +415,7 @@ constexpr const char* MSG_USO_VENDER = "Uso: /vender <item> <cantidad>  (por ej 
 constexpr const char* MSG_COMANDO_DESCONOCIDO = "Comando desconocido. Probá con /consultar_catalogo, /comprar o /vender";
 constexpr const char* MSG_NPC_NO_COMPRA = "No compro eso. Solo compro: ";
 constexpr const char* MSG_NPC_NO_COMPRA_NADA = "No compro nada, solo vendo.";
+constexpr const char* MSG_CANTIDAD_MAYOR_CERO = "La cantidad debe ser mayor que cero.";
 constexpr const char* SEPARADOR_CATEGORIAS = ", ";
 constexpr const char* NOMBRE_CATEGORIA_HERRAMIENTA = "herramientas";
 constexpr const char* NOMBRE_CATEGORIA_MINERAL = "minerales";
@@ -473,6 +513,8 @@ constexpr std::uint32_t INICIO_ID_MINERAL = 70000;
 constexpr const char* EMISOR_MINA = "Mina";
 constexpr const char* MSG_LAPISLAZULI_ROTO = "El lapislazuli se rompio y no obtuviste nada :(";
 constexpr const char* MSG_MANADA_ORCOS = "Se acerca una manada de orcos, cuidado!";
+constexpr const char* MSG_MINERAL_USAR_PICO = "Debes usar un pico para picar el mineral.";
+
 // Vecinos (dx, dy) alrededor de un pto para poder ubicar grupos de enemigos
 constexpr std::array<std::pair<int, int>, 8> VECINOS_GRUPO{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}};
 
@@ -566,13 +608,30 @@ constexpr const char* MSG_REGALO_ACEPTADO = " aceptó tu regalo.";
 constexpr const char* MSG_REGALO_RECHAZADO = " rechazó tu regalo.";
 constexpr const char* MSG_DECORAR_SOLO_CABANA = "Solo podés decorar el interior de tu cabaña.";
 
-// Dormir
+constexpr const char* MSG_REGALO_NO_SE_ENCONTRO_JUGADOR = "No se encontró al jugador destino.";
+constexpr const char* MSG_REGALO_JUGADOR_CON_REGALO_PENDIENTE =  "Ese jugador ya tiene un regalo pendiente de responder.";
+constexpr const char* MSG_REGALO_SELECCIONADO_INVALIDO = "El casillero seleccionado está vacío o es inválido.";
+constexpr const char* MSG_REGALO_HERRAMIENTAS_INVALIDO = "Las herramientas de trabajo no se pueden regalar.";
+constexpr const char* MSG_REGALO_NO_DISPONIBLE_EN_INV = "El regalo ya no esta disponible en tu inventario.";
+constexpr const char* MSG_REGALO_NO_DISPONIBLE = "El regalo ya no esta disponible.";
+constexpr const char* MSG_REGALO_INVENTARIO_DESTINATARIO_LLENO = "Tu inventario esta lleno. No se pudo recibir el regalo.";
+constexpr const char* MSG_REGALO_JUGADOR_SIN_SOLICITUD = "Este jugador no tiene ningun solicitud de regalo pendiente a responder.";
+// Dormir 
 constexpr std::uint32_t INICIO_ID_CAMA = 100000;
 constexpr const char* EMISOR_CABANA = "Cabaña";
 constexpr const char* MSG_DORMIR_ACOSTADO = "Te acostaste a dormir. El día terminará cuando todos hayan terminado el suyo.";
 constexpr const char* MSG_FIN_DIA_TODOS_DESCANSAN =
     "El día terminó porque todos los jugadores están durmiendo. "
     "Cliquea OK para empezar un nuevo día.";
+
+constexpr const char* MSG_FIN_DIA_INCONSCIENTES = 
+    "Todos los jugadores quedaron inconscientes."
+    "Cliquea Ok para empezar un nuevo día.";
+
+constexpr const char* MSG_FIN_DIA_TIEMPO = 
+    "El día terminó. Son las 2:00 AM."
+    "Cliquee OK para empezar un nuevo día.";
+
 // Panel de dormir (cliente)
 constexpr const char* DORMIR_TEXTO_TITULO = "Querés dormir hasta mañana?";
 constexpr int DORMIR_TAMANIO_FUENTE = 18;
@@ -606,7 +665,7 @@ constexpr const char* RUTA_IMAGEN_GRANJA = "client/Assets/Mapas/mapa_granja.png"
 constexpr const char* RUTA_IMAGEN_PUEBLO = "client/Assets/Mapas/mapa_pueblo.png";
 constexpr const char* MAPA_GENERAL_TITULO_GRANJA = "Mapa Granja";
 constexpr const char* MAPA_GENERAL_TITULO_PUEBLO = "Mapa Pueblo";
-constexpr const char* MAPA_GENERAL_SUBTITULO_AYUDA = "Haz click sobre un mapa para ampliarlo";
+constexpr const char* MAPA_GENERAL_SUBTITULO_AYUDA = "Hacé click sobre un mapa para ampliarlo";;
 constexpr const char* MAPA_GENERAL_TEXTO_VOLVER = "Volver";
 constexpr const char* MAPA_GENERAL_TEXTO_CERRAR = "Cerrar";
 
@@ -658,6 +717,7 @@ constexpr std::uint32_t CANTIDAD_MAXIMA_CHAT = 1000000000;
 constexpr const char* MSG_CANTIDAD_INVALIDA = "La cantidad tiene que ser un número entero mayor que cero.";
 constexpr const char* MSG_CANTIDAD_MAXIMA = "La cantidad máxima permitida es ";
 constexpr const char* MSG_CHEAT_CANTIDAD = "La cantidad del cheat debe estar entre 1 y ";
+constexpr const char* MSG_CHEAT_INVALIDO = "Cheat invalido.";
 constexpr const char* CHEAT_DINERO = "dinero";
 constexpr const char* CHEAT_TODOS = "todos";
 
@@ -670,6 +730,8 @@ constexpr std::uint32_t PORCENTAJE_DESCUENTO_MERCADO = 50;
 constexpr std::uint32_t PORCENTAJE_VENTA_DOBLE = 200;
 constexpr std::uint32_t PORCENTAJE_MEJORA_PELEA = 25;
 constexpr float ESCALA_MUEBLE_SET = 0.5F;
+
+constexpr std::size_t ITEMS_CATALOGO_DEL_DIA = 7;
 
 // Requisitos de cada set
 constexpr std::uint32_t SET_CULTIVO_REQUERIDO = 3;

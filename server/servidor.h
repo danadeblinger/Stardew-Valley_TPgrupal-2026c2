@@ -4,9 +4,9 @@
 #include <string>
 
 #include "common/catalogo_tiles.h"
-#include "server/juego_modelo/configuracion_juego.h"
-#include "server/juego_modelo/gestor_mapas.h"
-#include "server/juego_modelo/registro_objetos.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
+#include "server/juego_modelo/mapas/gestores/gestor_mapas.h"
+#include "server/juego_modelo/utiles/registro_objetos.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/red/aceptador.h"
 #include "server/red/consola_servidor.h"

@@ -1,20 +1,17 @@
 #include "gestor_granja.h"
 
-#include <cmath>
-#include <utility>
-
-#include "server/juego_modelo/jugador.h"
+#include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
-#include "server/juego_modelo/interactuables/animal.h"
-#include "server/juego_modelo/interactuables/cultivo.h"
 
-GestorGranja::GestorGranja(MundoMapa& mundo, const Interactuables& interactuables):
+GestorGranja::GestorGranja(MundoMapa& mundo, ObjetosMundo& objetos,
+                           const ConfiguracionJuego& config):
         mundo(mundo),
-        interactuables(interactuables),
-        id_cultivo(INICIO_ID_CULTIVO),
-        id_animal(INICIO_ID_ANIMAL) {}
+        objetos(objetos),
+        config(config),
+        cultivos(mundo, objetos),
+        animales(mundo, objetos, config) {}
 
-bool GestorGranja::cavar_en(const Hitbox& zona, Jugador& jugador,
+bool GestorGranja::cavar_en(const Hitbox& zona, const Jugador& jugador,
                             ResultadoAccionCliente& resultado) {
     if (!mundo.get_mapa().es_granja()) {
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
@@ -37,7 +34,7 @@ bool GestorGranja::cavar_en(const Hitbox& zona, Jugador& jugador,
         return false;
     }
 
-    if (mundo.interactuable_en_tile(tile_x, tile_y) != nullptr) {
+    if (objetos.hay_en_zona(zona)) {
         resultado.a_jugador(jugador.get_id(),
                             MensajeChat{TipoChat::ERROR, "ERROR", "No se puede cavar."});
         return false;
@@ -51,41 +48,24 @@ bool GestorGranja::cavar_en(const Hitbox& zona, Jugador& jugador,
     return true;
 }
 
-std::optional<DatosCultivo> GestorGranja::datos_cultivo(TipoObjeto semilla) const {
-    switch (semilla) {
-        case TipoObjeto::SEMILLA_FRUTILLA:
-            return DatosCultivo{TipoObjeto::FRUTILLA, FRUTILLA_DIAS, FRUTILLA_RIEGOS, false, true,
-                                FRUTILLA_DIAS_RECOSECHA};
-        case TipoObjeto::SEMILLA_CEBOLLA_VERDEO:
-            return DatosCultivo{TipoObjeto::CEBOLLA_VERDEO, CEBOLLA_DIAS, CEBOLLA_RIEGOS, false,
-                                false, 0};
-        case TipoObjeto::SEMILLA_PAPA:
-            return DatosCultivo{TipoObjeto::PAPA, PAPA_DIAS, PAPA_RIEGOS, true, false, 0};
-        case TipoObjeto::SEMILLA_CALABAZA:
-            return DatosCultivo{TipoObjeto::CALABAZA, CALABAZA_DIAS, CALABAZA_RIEGOS, false, false,
-                                0};
-        default:
-            return std::nullopt;
-    }
-}
+
 
 bool GestorGranja::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona,
-                                 const DatosCultivo& datos, ResultadoAccionCliente& resultado) {
-    auto cultivo = std::make_unique<Cultivo>(
-            id_cultivo, zona, datos.fruto, datos.dias_crecimiento, datos.riegos_requeridos,
-            datos.tolera_riego, datos.recosechable, datos.dias_recosecha);
+                                 const ConfigCultivo& datos, ResultadoAccionCliente& resultado) {
     if (!jugador.retirar_objeto(casillero, 1)) {
         return false;
     }
-    mundo.agregar_interactuable(std::move(cultivo));
+    Cultivo cultivo(datos.fruto, datos.dias_crecimiento, datos.riegos_requeridos,
+                    datos.tolera_riego, datos.recosechable, datos.dias_recosecha);
+    const uint32_t id = cultivos.agregar(zona, cultivo);
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     resultado.a_mapa(mundo.get_nombre(),
-                     ObjetoAgregadoMensaje{id_cultivo, datos.fruto, zona.get_posicion().get_x(),
+                     ObjetoAgregadoMensaje{id, datos.fruto, zona.get_posicion().get_x(),
                                            zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
-    ++id_cultivo;
     return true;
 }
+
 
 bool GestorGranja::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla,
                               uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {
@@ -112,63 +92,40 @@ bool GestorGranja::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto se
                                                           "Estas demasiado lejos para plantar."});
         return false;
     }
-    if (mundo.interactuable_en_tile(tile_x, tile_y) != nullptr) {
+    if (objetos.hay_en_zona(zona)) {
         resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
                                                           "Ya hay algo plantado en este lugar."});
         return false;
     }
-    const std::optional<DatosCultivo> datos = datos_cultivo(semilla);
-    if (!datos.has_value()) {
+    const ConfigCultivo* datos = config.get_cultivo(semilla);
+    if (datos == nullptr) {
         return false;
     }
     return crear_cultivo(jugador, casillero, zona, *datos, resultado);
 }
+   
 
 bool GestorGranja::regar_en(const Hitbox& zona, Jugador& jugador,
                             ResultadoAccionCliente& resultado) {
-    for (const auto& [id, interactuable]: interactuables) {
-        if (interactuable->get_hitbox().colisiona_con(zona)) {
-            return interactuable->regar(jugador, resultado);
-        }
+    ObjetoMundo* obj = objetos.en_zona(zona);
+    if (obj != nullptr && obj->trabajable != nullptr) {
+        return obj->trabajable->trabajar(obj->id, TipoObjeto::REGADERA, jugador,
+                                                         resultado);
     }
     return false;
 }
-
-uint8_t GestorGranja::contar_animales(TipoObjeto especie) const {
-    uint8_t cantidad = 0;
-    for (const auto& [id, interactuable]: interactuables) {
-        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL &&
-            interactuable->get_subtipo() == especie) {
-            ++cantidad;
-        }
-    }
-    return cantidad;
-}
-
 
 bool GestorGranja::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
     if (especie == TipoObjeto::VACA) {
-        return contar_animales(especie) + cantidad <= MAX_VACAS_POR_GRANJA;
+        return animales.contar(especie) + cantidad <= config.get_animales().vaca.max_por_granja;
     }
     if (especie == TipoObjeto::GALLINA) {
-        return contar_animales(especie) + cantidad <= MAX_GALLINAS_POR_GRANJA;
+        return animales.contar(especie) + cantidad <=
+               config.get_animales().gallina.max_por_granja;
     }
     return false;
 }
 
-bool GestorGranja::animal_puede_ocupar(const Hitbox& hitbox_animal,
-                                       uint32_t id_animal_actual) const {
-    if (!mundo.get_mapa().puede_ocupar(hitbox_animal)) {
-        return false;
-    }
-    for (const auto& [id, interactuable]: interactuables) {
-        if (id != id_animal_actual && interactuable->bloquea() &&
-            hitbox_animal.colisiona_con(interactuable->get_hitbox())) {
-            return false;
-        }
-    }
-    return true;
-}
 
 Hitbox GestorGranja::hitbox_de_animal(TipoObjeto especie, const Posicion& pos) const {
     if (especie == TipoObjeto::VACA) {
@@ -176,7 +133,6 @@ Hitbox GestorGranja::hitbox_de_animal(TipoObjeto especie, const Posicion& pos) c
     }
     return Hitbox(pos, ANCHO_HITBOX_GALLINA, ALTO_HITBOX_GALLINA);
 }
-
 
 std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie) const {
     const uint16_t x_inicial =
@@ -207,93 +163,58 @@ bool GestorGranja::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
         const auto posicion = buscar_posicion_animal(especie);
         if (!posicion.has_value()) {
             for (uint32_t id: ids_creados) {
-                mundo.eliminar_interactuable(id);
+                animales.quitar(id);
             }
             return false;
         }
-        const float tamanio = static_cast<float>(TAMANIO_TILE);
-        const Hitbox hitbox(posicion.value(), tamanio, tamanio);
-        mundo.agregar_interactuable(std::make_unique<Animal>(id_animal, especie, hitbox));
-        ids_creados.push_back(id_animal);
-        ++id_animal;
+        const Hitbox hitbox = hitbox_de_animal(especie, posicion.value());
+        ids_creados.push_back(animales.agregar(especie, hitbox));
     }
     return true;
 }
 
 bool GestorGranja::vender_animales(TipoObjeto especie, uint8_t cantidad,
                                    ResultadoAccionCliente& resultado) {
-    if (!mundo.get_mapa().es_granja() || cantidad == 0 || contar_animales(especie) < cantidad) {
+    if (!mundo.get_mapa().es_granja() || cantidad == 0 || animales.contar(especie) < cantidad) {
         return false;
     }
-    std::vector<uint32_t> a_vender;
-    for (const auto& [id, interactuable]: interactuables) {
-        if (interactuable->get_tipo() == TipoInteractuable::ANIMAL &&
-            interactuable->get_subtipo() == especie) {
-            a_vender.push_back(id);
-            if (a_vender.size() == cantidad) {
-                break;
-            }
-        }
-    }
+    const std::vector<uint32_t> a_vender = animales.ids_de_especie(especie, cantidad);
     for (uint32_t id: a_vender) {
         resultado.a_mapa(mundo.get_nombre(), ObjetoEliminadoMensaje{id});
-        mundo.eliminar_interactuable(id);
+        animales.quitar(id);
     }
     return a_vender.size() == cantidad;
 }
 
-void GestorGranja::cargar_cultivo(const DataCultivo& data) {
-    const Hitbox hitbox(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE);
-    auto cultivo = std::make_unique<Cultivo>(
-            id_cultivo++, hitbox, data.fruto, data.dias_crecimiento, data.riegos_requeridos,
-            data.tolera_riego, data.recosechable, data.dias_recosecha);
-    cultivo->cargar_data(data);
-    mundo.agregar_interactuable(std::move(cultivo));
+void GestorGranja::cargar_cultivo(const DataCultivo& data) { cultivos.cargar(data); }
+
+void GestorGranja::cargar_animal(const DataAnimal& data) { animales.cargar(data); }
+
+void GestorGranja::actualizar(float dt, std::unordered_map<uint32_t, Jugador>& jugadores,
+                              ResultadoAccionCliente& resultado) {
+    cultivos.actualizar(dt, resultado);
+    animales.actualizar(dt, jugadores, resultado);
 }
 
-void GestorGranja::cargar_animal(const DataAnimal& data) {
-    const Hitbox hitbox(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE);
-    auto animal = std::make_unique<Animal>(id_animal++, data.tipo, hitbox);
-    animal->cargar_data(data);
-    mundo.agregar_interactuable(std::move(animal));
+void GestorGranja::al_terminar_dia() {
+    cultivos.al_terminar_dia();
+    animales.al_terminar_dia();
 }
 
-void GestorGranja::cuidar_todos(TipoInteractuable tipo, Jugador& jugador,
-                                ResultadoAccionCliente& resultado) {
-    for (const auto& [id, interactuable]: interactuables) {
-        if (interactuable->get_tipo() == tipo) {
-            interactuable->cuidar(jugador, resultado);
-        }
-    }
+void GestorGranja::cuidar_cultivos(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    cultivos.cuidar_todos(jugador, resultado);
 }
 
-bool GestorGranja::esta_en_sector_animal(const Hitbox& hitbox, TipoObjeto especie) const {
-    const Posicion& posicion = hitbox.get_posicion();
-    float x_min;
-    float x_max;
-
-    if (especie == TipoObjeto::GALLINA) {
-        x_min = 3 * TAMANIO_TILE;
-        x_max = 14 * TAMANIO_TILE;
-    } else {
-        x_min = 17 * TAMANIO_TILE;
-        x_max = 34 * TAMANIO_TILE;
-    }
-
-    const float y_min = 32 * TAMANIO_TILE;
-    const float y_max = 42 * TAMANIO_TILE;
-    return posicion.get_x() >= x_min && posicion.get_y() >= y_min &&
-           posicion.get_x() + hitbox.get_ancho() <= x_max &&
-           posicion.get_y() + hitbox.get_alto() <= y_max;
+void GestorGranja::cuidar_animales(Jugador& jugador, ResultadoAccionCliente& resultado) {
+    animales.cuidar_todos(jugador, resultado);
 }
 
-std::vector<AnimalDTO> GestorGranja::get_animales_dto() const {
-    std::vector<AnimalDTO> dtos;
-    for (const auto& [id, interactuable]: interactuables) {
-        const std::optional<AnimalDTO> animal = interactuable->get_animal_dto();
-        if (animal) {
-            dtos.push_back(*animal);
-        }
-    }
-    return dtos;
+std::vector<AnimalDTO> GestorGranja::get_animales_dto() const { return animales.get_dtos(); }
+
+std::vector<DataCultivo> GestorGranja::obtener_datos_cultivos() const {
+    return cultivos.obtener_datos();
+}
+
+std::vector<DataAnimal> GestorGranja::obtener_datos_animales() const {
+    return animales.obtener_datos();
 }

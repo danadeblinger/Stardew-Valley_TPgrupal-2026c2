@@ -1,0 +1,24 @@
+target_sources(taller_server
+    PRIVATE
+    objetos_mundo.cpp
+    objetos_fijos.cpp
+    minerales.cpp
+    trampas.cpp
+    npcs.cpp
+    cofres.cpp
+    cultivos.cpp
+    animales.cpp
+    PUBLIC
+    objetos_mundo.h
+    objetos_fijos.h
+    objeto_mundo.h 
+    minerales.h
+    trampas.h
+    npcs.h
+    cofres.h
+    cultivos.h
+    animales.h
+    interfaces/trabajable.h 
+    interfaces/clickeable.h
+)
+

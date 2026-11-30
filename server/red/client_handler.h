@@ -11,7 +11,7 @@
 #include "server/lobby/monitor_lobby.h"
 #include "server/lobby/resultado_union.h"
 #include "server/lobby/sala.h"
-
+#include <iostream>
 #include "emisor.h"
 #include "protocolo_servidor.h"
 
@@ -36,7 +36,7 @@ private:
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);
     void rechazar_cheat();
-    void enviar_codigo(Sala& sala);
+    void enviar_codigo(const Sala& sala);
 public:
     ClientHandler(Socket&& socket, MonitorLobby& lobby);
     void matar();

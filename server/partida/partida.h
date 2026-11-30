@@ -5,7 +5,7 @@
 #include <string>
 
 #include "common/common_mensajes.h"
-#include "server/juego_modelo/configuracion_juego.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/persistencia/gestor_persistencia.h"
 #include "server/lobby/sala.h"
 

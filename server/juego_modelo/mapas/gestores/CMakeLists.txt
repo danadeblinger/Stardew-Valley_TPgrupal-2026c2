@@ -1,0 +1,18 @@
+target_sources(taller_server
+    PRIVATE
+    gestor_combate.cpp
+    gestor_granja.cpp
+    gestor_mapas.cpp
+    gestor_mundos.cpp
+    gestor_decoraciones.cpp
+    gestor_items_suelo.cpp
+    colisiones_mapa.cpp
+    PUBLIC
+    gestor_combate.h
+    gestor_granja.h
+    gestor_mapas.h
+    gestor_mundos.h
+    gestor_decoraciones.h
+    gestor_items_suelo.cpp
+    colisiones_mapa.h
+)

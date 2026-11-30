@@ -1,21 +1,23 @@
-#include "animal.h"
+#include "server/juego_modelo/interactuables/animal.h"
 
-#include "server/juego_modelo/jugador.h"
+#include "server/juego_modelo/mapas/mundo_mapa.h"
 
-Animal::Animal(uint32_t id, TipoObjeto especie, const Hitbox& hitbox):
-        Interactuable(id, TipoInteractuable::ANIMAL, especie, true, hitbox),
+Animal::Animal(TipoObjeto especie, const ConfigAnimal& cfg):
+        especie(especie),
         direccion(Direccion::ABAJO),
         esta_moviendo(false),
-        velocidad(especie == TipoObjeto::VACA ? VELOCIDAD_VACA : VELOCIDAD_GALLINA),
+        velocidad(cfg.velocidad),
         tiempo_hasta_cambiar(0),
         producto(especie == TipoObjeto::VACA ? TipoObjeto::LECHE : TipoObjeto::HUEVO),
-        dias_para_producir(especie == TipoObjeto::VACA ? DIAS_PARA_PRODUCIR_LECHE :
-                                                         DIAS_PARA_PRODUCIR_HUEVO),
+        dias_para_producir(cfg.dias_produccion),
         dias_sin_producir(0),
         producto_listo(false),
         aviso_pendiente(false) {}
 
-void Animal::caminar(float dt, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores) {
+TipoObjeto Animal::get_especie() const { return especie; }
+
+void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mundo,
+                     const std::unordered_map<uint32_t, Jugador>& jugadores) {
     tiempo_hasta_cambiar -= dt;
     if (tiempo_hasta_cambiar <= 0) {
         esta_moviendo = !esta_moviendo;
@@ -24,13 +26,13 @@ void Animal::caminar(float dt, MundoMapa& mundo, const std::unordered_map<uint32
                                              Direccion::IZQUIERDA, Direccion::DERECHA};
             direccion = direcciones[rng.obtener_entre(0, 3)];
         }
-        tiempo_hasta_cambiar =
-                rng.obtener_entre(TIEMPO_MIN_HASTA_CAMBIAR_ACCION, TIEMPO_MAX_HASTA_CAMBIAR_ACCION);
+        tiempo_hasta_cambiar = rng.obtener_entre(TIEMPO_MIN_HASTA_CAMBIAR_ACCION,
+                                                 TIEMPO_MAX_HASTA_CAMBIAR_ACCION);
     }
 
     if (esta_moviendo) {
-        Posicion pos_actual = hitbox.get_posicion();
-        Posicion futura_pos = pos_actual.trasladar(direccion, velocidad * dt);
+        const Posicion pos_actual = hitbox.get_posicion();
+        const Posicion futura_pos = pos_actual.trasladar(direccion, velocidad * dt);
         Hitbox hb_futura = hitbox;
         hb_futura.actualizar_posicion(futura_pos);
         if (mundo.animal_puede_ocupar(hb_futura, id, jugadores)) {
@@ -41,35 +43,31 @@ void Animal::caminar(float dt, MundoMapa& mundo, const std::unordered_map<uint32
     }
 }
 
-void Animal::manejar_producto_listo(MundoMapa& mundo, ResultadoAccionCliente& resultado) {
+void Animal::manejar_producto_listo(uint32_t id, const Hitbox& hitbox, MundoMapa& mundo,
+                                    ResultadoAccionCliente& resultado) {
     if (!producto_listo) {
         return;
     }
-
-    if (subtipo == TipoObjeto::GALLINA) {
+    if (especie == TipoObjeto::GALLINA) {
         mundo.soltar_item(producto, 1, hitbox.get_posicion(), resultado);
         producto_listo = false;
         dias_sin_producir = 0;
         return;
     }
-
     if (aviso_pendiente) {
         aviso_pendiente = false;
-        resultado.a_mapa(mundo.get_nombre(),
-                         NotificacionMensaje{TipoNotificacion::VACA_LISTA, id});
+        resultado.a_todos(NotificacionMensaje{TipoNotificacion::VACA_LISTA, id});
     }
 }
 
-
 void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (subtipo == TipoObjeto::GALLINA) {
+    if (especie == TipoObjeto::GALLINA) {
         resultado.a_jugador(jugador.get_id(),
                             MensajeChat{TipoChat::ERROR, "ERROR",
                                         "Las gallinas dejan sus huevos en el suelo, camina sobre "
                                         "ellos para recogerlos."});
         return;
     }
-
     if (!producto_listo) {
         resultado.a_jugador(jugador.get_id(),
                             MensajeChat{TipoChat::ERROR, "ERROR",
@@ -85,49 +83,48 @@ void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.guardar_objeto(producto, Calidad::BASE, 1);
     producto_listo = false;
     dias_sin_producir = 0;
-
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 }
 
-
-void Animal::actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
-    caminar(delta_time, mundo, jugadores);
-    manejar_producto_listo(mundo, resultado);
+void Animal::actualizar(uint32_t id, Hitbox& hitbox, float delta_time, MundoMapa& mundo,
+                        const std::unordered_map<uint32_t, Jugador>& jugadores,
+                        ResultadoAccionCliente& resultado) {
+    caminar(id, hitbox, delta_time, mundo, jugadores);
+    manejar_producto_listo(id, hitbox, mundo, resultado);
 }
 
 void Animal::cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (subtipo == TipoObjeto::VACA && producto_listo) {
+    if (especie == TipoObjeto::VACA && producto_listo) {
         interactuar(jugador, resultado);
     }
 }
 
-void Animal::al_terminar_dia(ResultadoAccionCliente& /*resultado*/) {
+void Animal::al_terminar_dia() {
     if (producto_listo) {
         return;
     }
     dias_sin_producir++;
-
     if (dias_sin_producir >= dias_para_producir) {
         producto_listo = true;
-        if (subtipo == TipoObjeto::VACA) {
+        if (especie == TipoObjeto::VACA) {
             aviso_pendiente = true;
         }
         dias_sin_producir = 0;
     }
 }
 
-std::optional<AnimalDTO> Animal::get_animal_dto() const {
+AnimalDTO Animal::get_dto(uint32_t id, const Hitbox& hitbox) const {
     const Posicion pos = hitbox.get_posicion();
-    return AnimalDTO{id, subtipo, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
+    return AnimalDTO{id, especie, pos.get_x(), pos.get_y(), direccion, esta_moviendo};
 }
 
-DataAnimal Animal::obtener_data() const {
+DataAnimal Animal::obtener_data(const Hitbox& hitbox) const {
     DataAnimal data;
     const Posicion pos = hitbox.get_posicion();
     data.x = pos.get_x();
     data.y = pos.get_y();
-    data.tipo = subtipo;
+    data.tipo = especie;
     data.dias_sin_producir = dias_sin_producir;
     data.producto_listo = producto_listo;
     data.aviso_pendiente = aviso_pendiente;

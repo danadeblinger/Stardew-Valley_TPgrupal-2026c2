@@ -1,0 +1,10 @@
+target_sources(taller_server
+    PRIVATE
+    lector_mapa.cpp
+    mapa.cpp
+    PUBLIC
+    lector_mapa.h
+    mapa.h
+    spawns.h
+    tile.h
+)

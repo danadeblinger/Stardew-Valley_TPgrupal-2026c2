@@ -68,3 +68,41 @@ segundos_activa = 2
 [cofres_mazmorra]
 oro_minimo = 20
 oro_maximo = 100
+
+[cultivos.frutilla]
+dias_crecimiento = 4
+riegos_requeridos = 2
+tolera_riego = false
+recosechable = true
+dias_recosecha = 2
+
+[cultivos.cebolla]
+dias_crecimiento = 2
+riegos_requeridos = 3
+tolera_riego = false
+recosechable = false
+dias_recosecha = 0
+
+[cultivos.papa]
+dias_crecimiento = 3
+riegos_requeridos = 2
+tolera_riego = true
+recosechable = false
+dias_recosecha = 0
+
+[cultivos.calabaza]
+dias_crecimiento = 7
+riegos_requeridos = 1
+tolera_riego = false
+recosechable = false
+dias_recosecha = 0
+
+[animales.vaca]
+velocidad = 12
+dias_produccion = 2
+max_por_granja = 5
+
+[animales.gallina]
+velocidad = 20
+dias_produccion = 1
+max_por_granja = 10

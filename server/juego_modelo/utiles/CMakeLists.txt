@@ -1,0 +1,12 @@
+target_sources(taller_server
+    PRIVATE
+    configuracion_juego.cpp
+    registro_objetos.cpp
+    reloj.cpp
+    RNG.cpp
+    PUBLIC
+    configuracion_juego.h
+    registro_objetos.h
+    reloj.h
+    RNG.h
+)

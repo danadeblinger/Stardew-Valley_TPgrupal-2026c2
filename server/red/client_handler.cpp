@@ -125,7 +125,7 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
 }
 
 void ClientHandler::rechazar_cheat() {
-    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CHEAT_SOLO_ADMIN});
+    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CHEAT_SOLO_ADMIN});
 }
 
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {
@@ -133,9 +133,9 @@ void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emiso
     emisor.join();
 }
 
-void ClientHandler::enviar_codigo(Sala& sala) {
+void ClientHandler::enviar_codigo(const Sala& sala) {
     if (!es_creador) {
-        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CODIGO_SOLO_ADMIN});
+        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CODIGO_SOLO_ADMIN});
         return;
     }
     const auto codigo = lobby.obtener_codigo(sala.obtener_info().id);

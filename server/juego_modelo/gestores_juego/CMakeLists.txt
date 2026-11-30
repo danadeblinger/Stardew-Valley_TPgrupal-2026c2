@@ -1,0 +1,14 @@
+target_sources(taller_server
+    PRIVATE
+    gestor_centro_comunitario.cpp
+    gestor_cheats.cpp
+    gestor_comercio.cpp
+    gestor_regalos.cpp
+    gestor_tiempo.cpp
+    PUBLIC
+    gestor_centro_comunitario.h
+    gestor_cheats.h
+    gestor_comercio.h
+    gestor_regalos.h
+    gestor_tiempo.h
+)

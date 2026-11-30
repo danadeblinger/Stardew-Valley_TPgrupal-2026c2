@@ -19,6 +19,7 @@ bool GestorPersistencia::existe_partida(uint32_t id_partida) const {
 }
 
 uint32_t GestorPersistencia::obtener_nuevo_id_partida() const {
+    std::lock_guard<std::mutex> lock(mtx_indice);
     const std::filesystem::path ruta = ruta_indice();
 
     toml::table tabla = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string())  : toml::table{};
@@ -30,6 +31,7 @@ uint32_t GestorPersistencia::obtener_nuevo_id_partida() const {
 
 bool GestorPersistencia::existe_partida_de(const std::string& duenio,
                                            const std::string& nombre_partida) const {
+    std::lock_guard<std::mutex> lock(mtx_indice);
     const std::filesystem::path ruta = ruta_indice();
     if (!std::filesystem::exists(ruta)) {
         return false;
@@ -377,6 +379,7 @@ DataDecoracion GestorPersistencia::leer_decoracion(const toml::table& tabla) con
 
 //Guarda la metadata de la partida en indice.toml 
 void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
+    std::lock_guard<std::mutex> lock(mtx_indice);
     const std::filesystem::path ruta = ruta_indice();
 
     toml::table raiz = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string()) : toml::table{};
@@ -473,6 +476,7 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida(uint32_t id_partid
 }
 
 std::vector<InfoPartida> GestorPersistencia::listar_partidas_de( const std::string& nombre_personaje) const {
+    std::lock_guard<std::mutex> lock(mtx_indice);
     std::vector<InfoPartida> resultado;
     const std::filesystem::path ruta = ruta_indice();
     if (!std::filesystem::exists(ruta)) {
@@ -513,6 +517,7 @@ std::vector<InfoPartida> GestorPersistencia::listar_partidas_de( const std::stri
 }
 
 std::optional<uint32_t> GestorPersistencia::buscar_partida_por_codigo(uint32_t codigo) const {
+    std::lock_guard<std::mutex> lock(mtx_indice);
     if (codigo == 0) {
         return std::nullopt;
     }

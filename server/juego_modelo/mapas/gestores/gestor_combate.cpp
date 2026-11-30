@@ -1,16 +1,16 @@
 #include "gestor_combate.h"
 
+#include <algorithm>
 #include <optional>
 #include <stdexcept>
 #include <utility>
-#include <algorithm>
 
-#include "server/juego_modelo/jugador.h"
+#include "server/juego_modelo/entidades/enemigos/calavera.h"
+#include "server/juego_modelo/entidades/enemigos/esqueleto.h"
+#include "server/juego_modelo/entidades/enemigos/orco.h"
+#include "server/juego_modelo/entidades/enemigos/vampiro.h"
+#include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
-#include "server/juego_modelo/enemigos/calavera.h"
-#include "server/juego_modelo/enemigos/esqueleto.h"
-#include "server/juego_modelo/enemigos/orco.h"
-#include "server/juego_modelo/enemigos/vampiro.h"
 
 GestorCombate::GestorCombate(MundoMapa& mundo, const ConfiguracionJuego& config, RNG& rng):
         mundo(mundo),
@@ -18,11 +18,7 @@ GestorCombate::GestorCombate(MundoMapa& mundo, const ConfiguracionJuego& config,
         rng(rng),
         id_enemigo(INICIO_ID_ENEMIGO),
         id_proyectil(1),
-        racha_esqueletos(0),
-        ultima_sala_esqueleto(SIN_SALA_ESQUELETO),
-        id_grupo_manada(INICIO_ID_GRUPO_MANADA),
-        sala_con_calavera(false),
-        danio_recibido_en_sala(false) {}
+        id_grupo_manada(INICIO_ID_GRUPO_MANADA) {}
 
 void GestorCombate::limpiar() {
     enemigos.clear();
@@ -30,17 +26,12 @@ void GestorCombate::limpiar() {
 }
 
 void GestorCombate::cargar_nivel() {
-    sala_con_calavera = hay_enemigo_de_tipo(TipoEnemigo::CALAVERA);
-    danio_recibido_en_sala = false;
+    seguimiento.al_cargar_nivel(hay_enemigo_de_tipo(TipoEnemigo::CALAVERA));
 }
 
-void GestorCombate::reiniciar_caverna() {
-    reiniciar_seguimiento_pelea();
-}
+void GestorCombate::reiniciar_caverna() { seguimiento.al_reiniciar_caverna(); }
 
-void GestorCombate::subir_nivel() {
-    registrar_sala_sin_danio();
-}
+void GestorCombate::subir_nivel() { seguimiento.al_subir_nivel(); }
 
 void GestorCombate::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
                                   ResultadoAccionCliente& resultado) const {
@@ -78,7 +69,6 @@ void GestorCombate::crear_enemigo(const SpawnEnemigo& spawn) {
     }
 }
 
-// Los ids de la pareja son consecutivos y cada uno guarda el del otro
 void GestorCombate::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
     if (!spawn.posicion_pareja) {
         throw std::invalid_argument("Mapa '" + mundo.get_nombre() +
@@ -106,10 +96,8 @@ void GestorCombate::avisar_muerte_a_pareja(const Enemigo& caido) {
     }
 }
 
-
-// Intenta mover el enemigo y si no entra prueba solo en x y solo en y
-// Si ninguno entra, el enemigo deja de caminar
-void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura, const Jugadores& jugadores) {
+void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
+                                  const std::unordered_map<uint32_t, Jugador>& jugadores) {
     const Posicion actual = enemigo.get_hitbox().get_posicion();
     const Posicion candidatas[] = {futura, Posicion(futura.get_x(), actual.get_y()),
                                    Posicion(actual.get_x(), futura.get_y())};
@@ -123,7 +111,6 @@ void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura, cons
     }
     enemigo.detener_movimiento();
 }
-
 
 void GestorCombate::disparar(const Enemigo& origen, const Jugador& objetivo, float velocidad,
                              uint16_t danio, TipoLlama tipo) {
@@ -142,7 +129,8 @@ void GestorCombate::disparar(const Enemigo& origen, const Jugador& objetivo, flo
     ++id_proyectil;
 }
 
-void GestorCombate::actualizar(float delta_time, Jugadores& jugadores,
+void GestorCombate::actualizar(float delta_time,
+                               std::unordered_map<uint32_t, Jugador>& jugadores,
                                ResultadoAccionCliente& resultado) {
     notificar_sangre(jugadores);
     actualizar_enemigos(delta_time, jugadores, resultado);
@@ -150,7 +138,8 @@ void GestorCombate::actualizar(float delta_time, Jugadores& jugadores,
     eliminar_enemigos_muertos();
 }
 
-void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
+void GestorCombate::actualizar_enemigos(float delta_time,
+                                        std::unordered_map<uint32_t, Jugador>& jugadores,
                                         ResultadoAccionCliente& resultado) {
     for (auto& [id, enemigo]: enemigos) {
         const bool esperaba_revivir = enemigo->esta_esperando_revivir();
@@ -169,7 +158,7 @@ void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
             if (enemigo->debe_droppear_plata()) {
                 mundo.soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
             }
-            registrar_baja_para_set(*enemigo);
+            seguimiento.registrar_baja(*enemigo, mundo.get_nivel_actual());
             enemigo->recompensa_ya_entregada();
         }
 
@@ -198,8 +187,8 @@ void GestorCombate::actualizar_enemigos(float delta_time, Jugadores& jugadores,
     }
 }
 
-
-void GestorCombate::actualizar_proyectiles(float delta_time, Jugadores& jugadores,
+void GestorCombate::actualizar_proyectiles(float delta_time,
+                                           std::unordered_map<uint32_t, Jugador>& jugadores,
                                            ResultadoAccionCliente& resultado) {
     const std::string& nombre_mapa = mundo.get_nombre();
 
@@ -222,7 +211,7 @@ void GestorCombate::actualizar_proyectiles(float delta_time, Jugadores& jugadore
                 }
                 if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
                     jugador.recibir_danio(proyectil.danio);
-                    danio_recibido_en_sala = true;
+                    seguimiento.registrar_danio_recibido();
                     enviar_accion(jugador.get_id(), AccionAnimada::RECIBIR_GOLPE,
                                   jugador.get_direccion(), resultado);
                     eliminar = true;
@@ -239,8 +228,8 @@ void GestorCombate::actualizar_proyectiles(float delta_time, Jugadores& jugadore
     }
 }
 
-
-Jugador* GestorCombate::elegir_objetivo(const Enemigo& enemigo, Jugadores& jugadores) const {
+Jugador* GestorCombate::elegir_objetivo(
+        const Enemigo& enemigo, std::unordered_map<uint32_t, Jugador>& jugadores) const {
     const std::string& nombre_mapa = mundo.get_nombre();
     Jugador* elegido = nullptr;
     float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
@@ -266,13 +255,13 @@ void GestorCombate::atacar_jugador(Enemigo& enemigo, Jugador& objetivo,
     if (!enemigo.atacar(objetivo)) {
         return;
     }
-    danio_recibido_en_sala = true;
+    seguimiento.registrar_danio_recibido();
     enviar_accion(enemigo.get_id(), AccionAnimada::ATACAR, enemigo.get_direccion(), resultado);
     enviar_accion(objetivo.get_id(), AccionAnimada::RECIBIR_GOLPE, objetivo.get_direccion(),
                   resultado);
 }
 
-void GestorCombate::notificar_sangre(const Jugadores& jugadores) {
+void GestorCombate::notificar_sangre(const std::unordered_map<uint32_t, Jugador>& jugadores) {
     const std::string& nombre_mapa = mundo.get_nombre();
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() != nombre_mapa || !jugador.esta_grave()) {
@@ -303,7 +292,7 @@ void GestorCombate::eliminar_enemigos_muertos() {
     }
 }
 
-bool GestorCombate::atacar_en(const Hitbox& zona, Jugador& jugador,
+bool GestorCombate::atacar_en(const Hitbox& zona, const Jugador& jugador,
                               ResultadoAccionCliente& resultado) {
     for (auto& [id, enemigo]: enemigos) {
         if (!enemigo->es_atacable() || !enemigo->get_hitbox().colisiona_con(zona)) {
@@ -350,84 +339,14 @@ bool GestorCombate::intentar_agregar_orco(const Posicion& posicion, uint32_t id_
     return true;
 }
 
-void GestorCombate::registrar_baja_para_set(const Enemigo& enemigo) {
-    switch (enemigo.get_tipo()) {
-        case TipoEnemigo::ESQUELETO:
-            registrar_esqueleto_caido();
-            break;
-        case TipoEnemigo::VAMPIRO:
-            registrar_vampiro_caido(enemigo);
-            break;
-        case TipoEnemigo::ORCO:
-            registrar_orco_caido(enemigo);
-            break;
-        default:
-            break;
-    }
-}
-void GestorCombate::registrar_esqueleto_caido() {
-    const uint32_t nivel_actual = mundo.get_nivel_actual();
-    if (nivel_actual == ultima_sala_esqueleto) {
-        return;  // otro de la misma sala no suma
-    }
-
-    const bool es_consecutiva =
-            ultima_sala_esqueleto != SIN_SALA_ESQUELETO && nivel_actual == ultima_sala_esqueleto + 1;
-
-    racha_esqueletos = es_consecutiva ? racha_esqueletos + 1 : 1;
-    ultima_sala_esqueleto = nivel_actual;
-    avances_pelea_pendientes.push_back(AvancePelea{INDICE_REQ_PELEA_ESQUELETOS, racha_esqueletos});
-}
-
-// Vampiros distintos de la misma pareja
-void GestorCombate::registrar_vampiro_caido(const Enemigo& vampiro) {
-    const std::optional<uint32_t> id_pareja = vampiro.get_id_pareja();
-
-    if (!id_pareja) {
-        return;
-    }
-
-    std::set<uint32_t>& caidos =
-            vampiros_caidos_por_pareja[std::min(vampiro.get_id(), *id_pareja)];
-    caidos.insert(vampiro.get_id());
-    avances_pelea_pendientes.push_back(
-            AvancePelea{INDICE_REQ_PELEA_VAMPIROS, static_cast<uint32_t>(caidos.size())});
-}
-
-// Orcos del mismo grupo
-void GestorCombate::registrar_orco_caido(const Enemigo& orco) {
-    const std::optional<uint32_t> grupo = orco.get_id_grupo();
-
-    if (!grupo) {
-        return;
-    }
-
-    avances_pelea_pendientes.push_back(
-            AvancePelea{INDICE_REQ_PELEA_ORCOS, ++orcos_caidos_por_grupo[*grupo]});
-}
-
-// Se llama al dejar una sala por la escalera
-void GestorCombate::registrar_sala_sin_danio() {
-    if (sala_con_calavera && !danio_recibido_en_sala) {
-        avances_pelea_pendientes.push_back(
-            AvancePelea{INDICE_REQ_PELEA_CALAVERAS, PELEA_CALAVERAS_REQUERIDAS});
-    }
-}
-
-void GestorCombate::reiniciar_seguimiento_pelea() {
-    racha_esqueletos = 0;
-    ultima_sala_esqueleto = SIN_SALA_ESQUELETO;
-    orcos_caidos_por_grupo.clear();
-    vampiros_caidos_por_pareja.clear();
-}
-
 bool GestorCombate::hay_enemigo_de_tipo(TipoEnemigo tipo) const {
     return std::any_of(enemigos.begin(), enemigos.end(), [tipo](const auto& entrada) {
         return entrada.second->get_tipo() == tipo;
     });
 }
 
-bool GestorCombate::colisiona_con_enemigos(const Hitbox& hitbox,  const Enemigo* enemigo_a_comparar) const {
+bool GestorCombate::colisiona_con_enemigos(const Hitbox& hitbox,
+                                          const Enemigo* enemigo_a_comparar) const {
     for (const auto& [id, enemigo]: enemigos) {
         if (enemigo.get() == enemigo_a_comparar || !enemigo->esta_vivo() ||
             enemigo->esta_esperando_revivir()) {
@@ -445,9 +364,7 @@ bool GestorCombate::colisiona_con_enemigos(const Hitbox& hitbox,  const Enemigo*
 }
 
 std::vector<AvancePelea> GestorCombate::get_avances_pelea() {
-    std::vector<AvancePelea> pendientes = std::move(avances_pelea_pendientes);
-    avances_pelea_pendientes.clear();
-    return pendientes;
+    return seguimiento.recoger_avances();
 }
 
 std::vector<EnemigoDTO> GestorCombate::get_enemigos_dto() const {
