@@ -16,8 +16,10 @@ Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& dueni
         cola_comandos(MAX_ACCIONES_PENDIENTES) {}
 
 
-std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje,
-                                                   const ColaActualizacionPtr& cola) {
+std::optional<std::uint32_t> Sala::agregar_jugador(
+    const std::string& nombre_personaje,
+    const ColaActualizacionPtr& cola,
+    EstiloPelo estilo_pelo) {
     std::uint32_t id_jugador = 0;
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -28,20 +30,20 @@ std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_per
         colas_jugadores.emplace(id_jugador, cola);
     }
     // lo dejo fuera del lock porque push puede bloquear si la cola esta llena
-    cola_comandos.push(std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje));
+    cola_comandos.push(std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje, estilo_pelo));
     return id_jugador;
 }
-void Sala::quitar_jugador(std::uint32_t id) {
+void Sala::quitar_jugador(std::uint32_t id_jugador) {
     {
         std::lock_guard<std::mutex> lock(mtx);
-        const auto it = colas_jugadores.find(id);
+        const auto it = colas_jugadores.find(id_jugador);
         if (it != colas_jugadores.end()) {
             it->second->close();  // despierta al Emisor
             colas_jugadores.erase(it);
         }
     }
     try {
-        cola_comandos.push(std::make_shared<ComandoRemoverJugador>(id));
+        cola_comandos.push(std::make_shared<ComandoRemoverJugador>(id_jugador));
     } catch (const ClosedQueue&) {
         // la partida termino
     }

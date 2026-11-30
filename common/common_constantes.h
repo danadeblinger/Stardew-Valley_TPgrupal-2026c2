@@ -138,6 +138,24 @@ enum class ObjetivoCheat : uint8_t {
     DIA
 };
 
+enum class EstiloPelo : uint8_t {
+    BOWL = 0x00,
+    CURLY = 0x01,
+    LONG = 0x02,
+    MOP = 0x03,
+    SHORT = 0x04,
+    SPIKEY = 0x05
+};
+
+//personalizacion
+constexpr const char* PELO_BOWLHAIR = "bowlhair";
+constexpr const char* PELO_CURLYHAIR = "curlyhair";
+constexpr const char* PELO_LONGHAIR = "longhair";
+constexpr const char* PELO_MOPHAIR = "mophair";
+constexpr const char* PELO_SHORTHAIR = "shorthair";
+constexpr const char* PELO_SPIKEYHAIR = "spikeyhair";
+constexpr uint8_t CANTIDAD_ESTILOS_PELO = 6;
+
 // Ventana
 constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
 constexpr int ANCHO_VENTANA = 800;

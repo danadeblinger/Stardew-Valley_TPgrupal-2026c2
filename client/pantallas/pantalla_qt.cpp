@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QLayout>
 #include <QIODevice>
+#include <QButtonGroup>
 #include <QSize>
 #include <QLabel>
 #include <QPalette>
@@ -70,7 +71,33 @@ QLineEdit* PantallaQT::apartado_nombre_e_imagen_personje(QVBoxLayout* layout_pri
 }
 
 void PantallaQT::apartado_personalizacion_de_personaje(QVBoxLayout* layout_principal, int peso) {
-    layout_principal->addStretch(peso);
+    //layout_principal->addStretch(peso);
+    QVBoxLayout* segundo_apartado = new QVBoxLayout;
+    layout_principal->addLayout(segundo_apartado, peso);
+
+    segundo_apartado->addWidget(new QLabel("Peinado:"));
+
+    QHBoxLayout* fila_botones = new QHBoxLayout;
+    segundo_apartado->addLayout(fila_botones);
+
+    QButtonGroup* grupo = new QButtonGroup(&(this->ventana));
+    grupo->setExclusive(true);
+
+    for (int i = 0; i < CANTIDAD_ESTILOS_PELO; ++i) {
+        QPushButton* boton = new QPushButton(QString::number(i + 1));
+        boton->setCheckable(true);
+        boton->setChecked(i == static_cast<int>(this->estilo_elegido));
+        grupo->addButton(boton);
+        fila_botones->addWidget(boton);
+
+        QObject::connect(
+            boton, &QPushButton::clicked, &(this->ventana),
+            [this, i]() {
+                this->estilo_elegido = static_cast<EstiloPelo>(i);
+        });
+    }
+
+    segundo_apartado->addStretch();
 }
 
 QLineEdit* PantallaQT::apartado_personalizacion_de_granja(QVBoxLayout* layout_principal, int peso) {

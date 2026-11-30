@@ -52,7 +52,7 @@ Jugador& Juego::cargar_jugador(uint32_t id_jugador, const DataJugador& guardado)
                                           : elegir_spawn(*gestor_mundos.get_mundo(nombre_mapa));
 
     auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, posicion,
-                                           guardado.nombre, guardado.oro, config.get_jugador());
+                                           guardado.nombre, guardado.oro, config.get_jugador(), guardado.estilo_pelo);
     Jugador& jugador = insercion.first->second;
     if (gestor_centro.esta_completo(IdSet::PELEA)) {
         jugador.mejorar_vida_y_energia();
@@ -61,7 +61,8 @@ Jugador& Juego::cargar_jugador(uint32_t id_jugador, const DataJugador& guardado)
     return jugador;
 }
 
-Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje) {
+Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje,
+                                    EstiloPelo estilo_pelo) {
     const MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_INICIAL);
 
     const uint32_t oro_inicial =
@@ -69,13 +70,14 @@ Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nomb
 
     auto insercion = jugadores.try_emplace(id_jugador, id_jugador, mundo->get_nombre(),
                                            elegir_spawn(*mundo), nombre_personaje, oro_inicial,
-                                           config.get_jugador());
+                                           config.get_jugador(), estilo_pelo);
     Jugador& jugador = insercion.first->second;
     if (gestor_centro.esta_completo(IdSet::PELEA)) {
         jugador.mejorar_vida_y_energia();
     }
     return jugador;
 }
+
 
 std::optional<uint32_t> Juego::buscar_id_por_nombre(const std::string& nombre) const {
     for (const auto& [id, jugador]: jugadores) {
@@ -223,15 +225,17 @@ Jugador* Juego::buscar_jugador(uint32_t id) {
 
 //=====METODOS PUBLICOS======
 ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
-                                            const std::string& nombre_personaje) {
+                                            const std::string& nombre_personaje,
+                                            EstiloPelo estilo_pelo) {
     const DataJugador* guardado = nullptr;
     if (partida_guardada.has_value()) {
         guardado = partida_guardada->buscar_jugador(nombre_personaje);
     }
 
-    Jugador& jugador = (guardado != nullptr) ? cargar_jugador(id_jugador, *guardado)
-                                             : crear_jugador_nuevo(id_jugador, nombre_personaje);
-
+    Jugador& jugador = (guardado != nullptr)
+                               ? cargar_jugador(id_jugador, *guardado)
+                               : crear_jugador_nuevo(id_jugador, nombre_personaje, estilo_pelo);
+  
     const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
 
     ResultadoAccionCliente resultado;

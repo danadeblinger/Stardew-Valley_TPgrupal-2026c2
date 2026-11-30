@@ -26,14 +26,16 @@ private:
     float tiempo_acumulado_defensa;
     bool durmiendo;
     std::optional<uint32_t> npc_actual;
+    EstiloPelo estilo_pelo;
 
     void detener_si_inconsciente();
 
 public:
     Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
-            const ConfigJugador& config);
+        const ConfigJugador& config, EstiloPelo estilo_pelo);
 
     const std::string& get_nombre() const;
+    EstiloPelo get_estilo_pelo() const;
     uint32_t get_oro() const;
     JugadorDTO get_jugador_dto() const;
     InventarioDTO get_inventario_dto() const;

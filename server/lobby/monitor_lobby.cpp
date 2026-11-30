@@ -14,9 +14,10 @@ MonitorLobby::~MonitorLobby() {
     }
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string& nombre_personaje,
-                                                   const ColaActualizacionPtr& cola) {
-    const std::optional<std::uint32_t> id = sala.agregar_jugador(nombre_personaje, cola);
+std::optional<ResultadoUnion> MonitorLobby::unir_a(
+    Sala& sala, const std::string& nombre_personaje,
+    EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola) {
+    const std::optional<std::uint32_t> id = sala.agregar_jugador(nombre_personaje, cola, estilo_pelo);
     if (!id) {
         return std::nullopt;
     }
@@ -49,7 +50,7 @@ void MonitorLobby::limpiar_partidas_vacias() {
 }
 
 
-std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje,std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
     if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
     }
@@ -78,10 +79,13 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& no
     Partida& partida = resultado.first->second;
     lock.unlock();
     partida.iniciar();
-    return unir_a(partida.obtener_sala(), nombre_personaje, cola);
+    return unir_a(partida.obtener_sala(), nombre_personaje, estilo_pelo, cola);
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unirse(uint32_t id_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::unirse(uint32_t id_partida,
+                                                   const std::string& nombre_personaje,
+                                                   EstiloPelo estilo_pelo,
+                                                   const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
     limpiar_partidas_vacias();
     const auto it = partidas.find(id_partida);
@@ -90,17 +94,20 @@ std::optional<ResultadoUnion> MonitorLobby::unirse(uint32_t id_partida, const st
     }
     Sala& sala = it->second.obtener_sala();
     lock.unlock();
-    return unir_a(sala, nombre_personaje, cola);
+    return unir_a(sala, nombre_personaje, estilo_pelo, cola);
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo,
+                                                              const std::string& nombre_personaje,
+                                                              EstiloPelo estilo_pelo,
+                                                              const ColaActualizacionPtr& cola) {
     std::unique_lock<std::mutex> lock(mtx);
     limpiar_partidas_vacias();
     const auto it = codigo_a_partida.find(codigo);
     if (it != codigo_a_partida.end()) {
         const std::uint32_t id_partida = it->second;
         lock.unlock();
-        return unirse(id_partida, nombre_personaje, cola);
+        return unirse(id_partida, nombre_personaje, estilo_pelo, cola);
     }
 
     const std::optional<std::uint32_t> id_partida = persistencia.buscar_partida_por_codigo(codigo);
@@ -134,7 +141,7 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
     if (it != partidas.end()) {
         Sala& sala = it->second.obtener_sala();
         lock.unlock();
-        return unir_a(sala, nombre_personaje, cola);
+        return unir_a(sala, nombre_personaje, EstiloPelo::LONG, cola);
     }
 
     // Si no esta en memoria, la cargamos
@@ -164,7 +171,7 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
 
     lock.unlock();
     partida.iniciar();
-    return unir_a(partida.obtener_sala(), nombre_personaje, cola);
+    return unir_a(partida.obtener_sala(), nombre_personaje, EstiloPelo::LONG, cola);
 }
 
 std::optional<uint32_t> MonitorLobby::obtener_codigo(uint32_t id_partida) {

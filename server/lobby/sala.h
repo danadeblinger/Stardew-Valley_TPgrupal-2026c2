@@ -10,6 +10,7 @@
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
 #include "common/common_queue.h"
+#include "common/common_constantes.h"
 #include "server/partida/comandos/comando.h"
 
 #include "accion_de_jugador.h"
@@ -76,8 +77,10 @@ private:
 public:
     Sala(std::uint32_t id, const std::string& nombre, const std::string& duenio,std::uint8_t max_jugadores);
 
-    std::optional<std::uint32_t> agregar_jugador(const std::string& nombre_personaje,
-                                                 const ColaActualizacionPtr& cola);
+    std::optional<std::uint32_t> agregar_jugador(
+        const std::string& nombre_personaje,
+        const ColaActualizacionPtr& cola,
+        EstiloPelo estilo_pelo);
 
     void quitar_jugador(std::uint32_t id);
 
