@@ -50,8 +50,6 @@ public:
     void establecer_mapa(const MapaDatosDTO& nuevo);
     SDL2pp::Point tamanio_en_pixeles() const;
 
-    // implemento la camara, que sería la esquina superior izquierda de lo que se ve, en pixeles del
-    // mundo
     void dibujar_suelo(const SDL2pp::Point& camara);
     void dibujar_decoracion(const SDL2pp::Point& camara);
     void dibujar_techo(const SDL2pp::Point& camara);

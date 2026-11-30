@@ -18,6 +18,7 @@ bool RenderizadorItems::es_item_de_suelo(TipoObjeto tipo) const {
 
 void RenderizadorItems::agregar(const ObjetoAgregadoMensaje& mensaje) {
     if (es_item_de_suelo(mensaje.tipo_objeto)) {
+        // agregamos o sobreescribimos el item
         items.insert_or_assign(mensaje.id, ItemVisual{mensaje.tipo_objeto, mensaje.x, mensaje.y});
     }
 }

@@ -77,7 +77,7 @@ ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::is
     ResultadoParseoChat resultado;
 
     const auto accion = acciones_cheat.find(nombre);
-    if (accion == acciones_cheat.end()) {
+    if (accion == acciones_cheat.end()) { // si no existe
         resultado.error = MSG_CHEAT_DESCONOCIDO;
         return resultado;
     }
@@ -118,7 +118,7 @@ ResultadoParseoChat ParserChat::parsear(const std::string& linea) const {
     }
 
     if (primera.front() == PREFIJO_COMANDO_CHAT) {
-        return parsear_comando(primera.substr(1), palabras);
+        return parsear_comando(primera.substr(1), palabras);  // pasamos sin el prefijo
     }
 
     if (primera.front() == PREFIJO_CHAT_PRIVADO) {
@@ -137,7 +137,7 @@ ResultadoParseoChat ParserChat::parsear_privado(const std::string& destinatario,
     
     ResultadoParseoChat resultado;
     std::string texto;
-    std::getline(palabras >> std::ws, texto);
+    std::getline(palabras >> std::ws, texto); // Lee omitiendo espacios en blanco iniciales
 
     if (destinatario.empty() || texto.empty()) {
         resultado.error = MSG_USO_CHAT_PRIVADO;

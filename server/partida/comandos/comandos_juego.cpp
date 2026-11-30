@@ -2,11 +2,12 @@
 
 #include "server/juego_modelo/juego.h"
 
-ComandoCrearJugador::ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje):
-        id_jugador(id_jugador), nombre_personaje(nombre_personaje) {}
+ComandoCrearJugador::ComandoCrearJugador(
+    uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo):
+        id_jugador(id_jugador), nombre_personaje(nombre_personaje), estilo_pelo(estilo_pelo) {}
 
 ResultadoAccionCliente ComandoCrearJugador::ejecutar(Juego& juego) {
-    return juego.crear_jugador(id_jugador, nombre_personaje);
+    return juego.crear_jugador(id_jugador, nombre_personaje, estilo_pelo);
 }
 
 ComandoRemoverJugador::ComandoRemoverJugador(uint32_t id_jugador): id_jugador(id_jugador) {}

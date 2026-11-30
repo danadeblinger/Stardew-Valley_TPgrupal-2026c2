@@ -36,6 +36,7 @@ void HudJuego::dibujar_barras_estado(const std::vector<JugadorDTO>& jugadores, s
         renderizador.SetDrawColor(color_vida);
         renderizador.FillRect(SDL2pp::Rect(BARRA_X, BARRA_VIDA_Y, ancho_vida, BARRA_ALTO));
 
+        // cuando el server nos dice que esta grave, escribimos al lado la reduccion de daño del ataque
         if (jugador.esta_grave) {
             const SDL2pp::Point tam = texto_vida_grave.GetSize();
             renderizador.Copy(texto_vida_grave, SDL2pp::NullOpt,
@@ -116,6 +117,7 @@ void HudJuego::dibujar_barra_inventario(const InventarioDTO& inventario, int slo
     }
 }
 
+// cuando termina el día, se oscurece el mapa de fondo y se ubica un reloj de arena
 void HudJuego::dibujar_overlay_fin_dia(GestorPaneles& paneles) {
     if (!paneles.esta_en_fin_de_dia()) {
         return;

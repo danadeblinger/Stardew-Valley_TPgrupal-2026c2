@@ -1,6 +1,6 @@
 #include "herramientas.h"
 
-#include "server/juego_modelo/jugador.h"
+#include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 
 bool Espada::usar(Jugador& jugador, const Hitbox& zona, MundoMapa& mundo,

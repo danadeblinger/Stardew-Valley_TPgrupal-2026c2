@@ -1,41 +1,55 @@
 #ifndef ANIMAL_H
 #define ANIMAL_H
 
+#include <cstdint>
+#include <unordered_map>
+
+#include "common/common_constantes.h"
 #include "common/common_direccion.h"
-#include "server/juego_modelo/RNG.h"
+#include "common/common_dtos.h"
+#include "server/juego_modelo/entidades/hitbox.h"
+#include "server/juego_modelo/entidades/jugador.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
+#include "server/juego_modelo/utiles/RNG.h"
 #include "server/persistencia/datos_persistencia.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 
+class MundoMapa;
 
-#include "interactuable.h"
-class Animal: public Interactuable {
+class Animal {
 private:
+    TipoObjeto especie;
     Direccion direccion;
     bool esta_moviendo;
     float velocidad;
-    float tiempo_hasta_cambiar;  // para que camine durante un tiempo y luego pare
+    float tiempo_hasta_cambiar;
 
-    TipoObjeto producto;  // Leche o huevo
+    TipoObjeto producto;
     uint8_t dias_para_producir;
     uint8_t dias_sin_producir;
     bool producto_listo;
-    bool aviso_pendiente;  // para avisar una sola vez que la vaca está lista
+    bool aviso_pendiente;
 
     RNG rng;
-    void caminar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores);
-    void manejar_producto_listo(MundoMapa& mundo, ResultadoAccionCliente& resultado);
+    void caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mundo,
+                 const std::unordered_map<uint32_t, Jugador>& jugadores);
+    void manejar_producto_listo(uint32_t id, const Hitbox& hitbox, MundoMapa& mundo,
+                                ResultadoAccionCliente& resultado);
 
 public:
-    Animal(uint32_t id, TipoObjeto especie, const Hitbox& hitbox);
+    Animal(TipoObjeto especie, const ConfigAnimal& cfg);
 
-    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    void actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) override;
-    void al_terminar_dia(ResultadoAccionCliente& resultado) override;
-    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
+    TipoObjeto get_especie() const;
+    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado);
+    void actualizar(uint32_t id, Hitbox& hitbox, float delta_time, MundoMapa& mundo,
+                    const std::unordered_map<uint32_t, Jugador>& jugadores,
+                    ResultadoAccionCliente& resultado);
+    void al_terminar_dia();
+    void cuidar(Jugador& jugador, ResultadoAccionCliente& resultado);
 
-    std::optional<AnimalDTO> get_animal_dto() const override;
-
+    AnimalDTO get_dto(uint32_t id, const Hitbox& hitbox) const;
     void cargar_data(const DataAnimal& data);
-    DataAnimal obtener_data() const;
+    DataAnimal obtener_data(const Hitbox& hitbox) const;
 };
 
 #endif

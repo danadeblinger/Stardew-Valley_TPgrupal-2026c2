@@ -6,9 +6,9 @@
 #include <optional>
 #include <string>
 
-#include <SDL2pp/Chunk.hh>
-#include <SDL2pp/Mixer.hh>
-#include <SDL2pp/Music.hh>
+#include <SDL2pp/Chunk.hh> // efectos de sonidos cortos
+#include <SDL2pp/Mixer.hh> // motor mezclado de audio
+#include <SDL2pp/Music.hh> // pistas de musicas largas
 
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"

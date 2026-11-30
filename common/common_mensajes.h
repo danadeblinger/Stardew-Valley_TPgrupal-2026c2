@@ -18,6 +18,7 @@ struct PedidoLobby {
     uint32_t id =0;
     std::string nombre_partida;
     std::string nombre_personaje;
+    EstiloPelo estilo_pelo = EstiloPelo::LONG;
     uint8_t max_jugadores = 0;
     uint32_t codigo = 0;
 };

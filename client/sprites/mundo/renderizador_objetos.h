@@ -15,7 +15,7 @@
 #include "client/sprites/base/hoja_minerales.h"
 #include "client/sprites/base/iconos_objetos.h"
 
-// Dibuja los objetos fijos de la mazmorra (cofres con oro y trampas)
+// Dibuja los objetos fijos
 class RenderizadorObjetos {
 private:
     struct ObjetoVisual {

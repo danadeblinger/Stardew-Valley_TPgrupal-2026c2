@@ -5,7 +5,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
-
+#include <mutex>
 #include <toml++/toml.hpp>
 
 #include "common/common_mensajes.h"
@@ -14,6 +14,10 @@
 #include "datos_persistencia.h"
 class GestorPersistencia {
 private:
+    // Evita que el lobby (al crear o listar partidas) y una partida activa
+    // (al guardar al final del dia) lean o escriban indice.toml al mismo tiempo.
+    mutable std::mutex mtx_indice;
+
     std::filesystem::path directorio;
     ParserToml parser;
 

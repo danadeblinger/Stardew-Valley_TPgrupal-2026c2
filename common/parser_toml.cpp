@@ -107,7 +107,6 @@ void ParserToml::guardar_tabla(toml::table& tabla, std::string_view clave, toml:
 void ParserToml::guardar_array(toml::table& tabla, std::string_view clave,  toml::array&& array) const {
     tabla.insert_or_assign(clave, std::move(array));
 }
-
 void ParserToml::guardar_archivo(const std::string& ruta, const toml::table& tabla) const {
     const std::filesystem::path ruta_fs(ruta);
     if (ruta_fs.has_parent_path()) {

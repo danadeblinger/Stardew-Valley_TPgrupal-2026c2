@@ -45,14 +45,14 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCS::CREAR_PARTIDA:{ 
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores, cola_actualizacion));
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.estilo_pelo, pedido.max_jugadores, cola_actualizacion));
             es_creador = ingreso.has_value();
             return ingreso;
         }
         case OpcodeCS::UNIRSE:
             return responder_ingreso(pedido.tipo,
                                      lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
-                                                  cola_actualizacion));
+                                                  pedido.estilo_pelo, cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado(pedido.nombre_personaje);
             return std::nullopt;
@@ -125,7 +125,7 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
 }
 
 void ClientHandler::rechazar_cheat() {
-    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CHEAT_SOLO_ADMIN});
+    cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CHEAT_SOLO_ADMIN});
 }
 
 void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor) {
@@ -133,9 +133,9 @@ void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emiso
     emisor.join();
 }
 
-void ClientHandler::enviar_codigo(Sala& sala) {
+void ClientHandler::enviar_codigo(const Sala& sala) {
     if (!es_creador) {
-        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, "ERROR", MSG_CODIGO_SOLO_ADMIN});
+        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CODIGO_SOLO_ADMIN});
         return;
     }
     const auto codigo = lobby.obtener_codigo(sala.obtener_info().id);

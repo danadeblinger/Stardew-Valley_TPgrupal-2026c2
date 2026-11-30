@@ -3,11 +3,7 @@
 #include <memory>
 #include <utility>
 
-#include "mundo_mapa.h"
-#include "server/juego_modelo/interactuables/animal.h"
-#include "server/juego_modelo/interactuables/cofre.h"
-#include "server/juego_modelo/interactuables/cultivo.h"
-#include "server/juego_modelo/interactuables/cama.h"
+#include "server/juego_modelo/mapas/mundo_mapa.h"
 
 void PersistenciaMundoMapa::cargar(MundoMapa& mundo, const DataMapa& datos) const {
     cargar_tiles(mundo, datos.tiles_modificados);
@@ -67,41 +63,13 @@ DataMapa PersistenciaMundoMapa::exportar(const MundoMapa& mundo) const {
     DataMapa datos;
     datos.nombre = mundo.get_nombre();
     datos.tiles_modificados = mundo.get_mapa().obtener_tiles_modificados();
-
-    for (const auto& [id, item]: mundo.get_items_suelo()) {
-        const Posicion pos = item.hitbox.get_posicion();
-        datos.items_suelo.push_back(DataItemSuelo{item.tipo, item.cantidad, pos.get_x(), pos.get_y()});}
-
-    for (const auto& [id, deco]: mundo.get_decoraciones()) {
-        const Posicion pos = deco.hitbox.get_posicion();
-        datos.decoraciones.push_back(DataDecoracion{deco.tipo, pos.get_x(), pos.get_y()});
-    }
-    for (const auto& [id, interactuable]: mundo.get_interactuables()) {
-        switch (interactuable->get_tipo()) {
-            case TipoInteractuable::CULTIVO: {
-                const auto* cultivo = static_cast<const Cultivo*>(interactuable.get());
-                datos.cultivos.push_back(cultivo->obtener_data());
-                break;
-            }
-            case TipoInteractuable::ANIMAL: {
-                const auto* animal = static_cast<const Animal*>(interactuable.get());
-                datos.animales.push_back(animal->obtener_data());
-                break;
-            }
-            case TipoInteractuable::COFRE: {
-                const auto* cofre = static_cast<const Cofre*>(interactuable.get());
-                datos.cofres.push_back(cofre->obtener_data());
-                break;
-            }
-            case TipoInteractuable::CAMA: {
-                const auto* cama = static_cast<const Cama*>(interactuable.get());
-                datos.camas.push_back(cama->obtener_data());
-                break;
-            }
-            default:
-                break;
-        }
-    }
-
+    datos.cultivos = mundo.get_granja().obtener_datos_cultivos();
+    datos.animales = mundo.get_granja().obtener_datos_animales();
+    datos.cofres = mundo.get_cofres().obtener_datos();
+    datos.camas = mundo.get_objetos_fijos().obtener_datos_camas();
+    datos.items_suelo = mundo.get_items_suelo().obtener_datos();
+    datos.decoraciones = mundo.get_decoraciones().obtener_datos();
     return datos;
 }
+
+

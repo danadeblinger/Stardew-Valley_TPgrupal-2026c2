@@ -6,15 +6,17 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
+#include "common/common_constantes.h"
 #include "common/common_mensajes.h"
-#include "server/juego_modelo/configuracion_juego.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/partida/partida.h"
 
 #include "cola_actualizacion.h"
 #include "resultado_union.h"
-#include "server/juego_modelo/RNG.h"
+#include "server/juego_modelo/utiles/RNG.h"
 #include "server/persistencia/gestor_persistencia.h"
 
 
@@ -31,11 +33,13 @@ private:
     std::unordered_map<std::uint32_t, std::uint32_t> codigo_a_partida;
     RNG rng;
 
-    std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
-                                         const ColaActualizacionPtr& cola);
+    std::optional<ResultadoUnion> unir_a(
+        Sala& sala, const std::string& nombre_personaje,
+        EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola);
 
     // Pide ids hasta encontrar uno que no este en memoria ni en disco 
-    std::uint32_t reservar_id_partida();
+    uint32_t reservar_id_partida();
+    void limpiar_partidas_vacias();
 
 public:
     explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
@@ -49,14 +53,19 @@ public:
     // crea la partida, arranca su game loop y agrega al creador
     std::optional<ResultadoUnion> crear_partida(const std::string& nombre,
                                                 const std::string& nombre_personaje,
+                                                EstiloPelo estilo_pelo,
                                                 std::uint8_t max_jugadores,
                                                 const ColaActualizacionPtr& cola);
 
     std::optional<ResultadoUnion> unirse(uint32_t id_partida,
                                          const std::string& nombre_personaje,
+                                         EstiloPelo estilo_pelo,
                                          const ColaActualizacionPtr& cola);
 
-    std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,const std::string& nombre_personaje, const ColaActualizacionPtr& cola);
+    std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,
+                                                    const std::string& nombre_personaje,
+                                                    EstiloPelo estilo_pelo,
+                                                    const ColaActualizacionPtr& cola);
 
     std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;
 

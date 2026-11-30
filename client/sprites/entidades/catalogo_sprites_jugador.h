@@ -28,16 +28,17 @@ private:
         int frames;
     };
     std::map<EstadoJugador, HojaSprites> cuerpos;
-    std::map<EstadoJugador, HojaSprites> pelos;
+    std::map<EstiloPelo, std::map<EstadoJugador, HojaSprites>> pelos;
     std::map<EstadoJugador, HojaSprites> herramientas;
 
     DescriptorSprite describir(EstadoJugador estado) const;
     std::string ruta_capa(const DescriptorSprite& descriptor, const std::string& capa) const;
+    std::string nombre_pelo(EstiloPelo estilo) const;
 
 public:
     explicit CatalogoSpritesJugador(SDL2pp::Renderer& renderizador);
     HojaSprites& get_cuerpo(EstadoJugador estado);
-    HojaSprites& get_pelo(EstadoJugador estado);
+    HojaSprites& get_pelo(EstadoJugador estado, EstiloPelo estilo);
     HojaSprites& get_herramienta(EstadoJugador estado);
 };
 

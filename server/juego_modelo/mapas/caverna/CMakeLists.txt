@@ -1,0 +1,13 @@
+target_sources(taller_server
+    PRIVATE
+    generador_nivel.cpp
+    seguimiento_pelea.cpp
+    nivel_caverna.cpp
+    PUBLIC
+    avance_pelea.h
+    generador_nivel.h
+    nivel_caverna.h
+    nivel_generado.h
+    seguimiento_pelea.h
+    proyectil.h
+)

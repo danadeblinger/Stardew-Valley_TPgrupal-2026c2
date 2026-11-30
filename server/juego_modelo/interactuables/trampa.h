@@ -4,29 +4,26 @@
 #include <cstdint>
 #include <unordered_set>
 
-#include "server/juego_modelo/configuracion_juego.h"
+#include "common/common_constantes.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 
-#include "interactuable.h"
-
-// Se activa y desactiva por tiempo
-class Trampa: public Interactuable {
+class Trampa {
 private:
-    const uint16_t danio;
-    const float segundos_inactiva;
-    const float segundos_activa;
+    uint16_t danio;
+    float segundos_inactiva;
+    float segundos_activa;
     float temporizador;
     bool activa;
     std::unordered_set<uint32_t> golpeados;
-    const Direccion orientacion;
 
 public:
-    Trampa(uint32_t id, TipoObjeto tipo, const Hitbox& hitbox, const ConfigTrampa& config, Direccion orientacion);
-    void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) override;
-    void actualizar(float delta_time, MundoMapa& mundo, const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) override;
-    EstadoObjeto get_estado() const override;
-    uint16_t danio_actual() const override;
-    bool registrar_golpe(uint32_t id_jugador) override;
-    Direccion get_orientacion() const override;
+    explicit Trampa(const ConfigTrampa& config);
+
+    // Devuelve true si cambió de estado (activa <-> inactiva)
+    bool actualizar(float delta_time);
+    EstadoObjeto get_estado() const;
+    uint16_t danio_actual() const;
+    bool registrar_golpe(uint32_t id_jugador);
 };
 
 #endif

@@ -6,12 +6,29 @@ CatalogoSpritesJugador::CatalogoSpritesJugador(SDL2pp::Renderer& renderizador) {
     const EstadoJugador estados[] = {EstadoJugador::QUIETO, EstadoJugador::CAMINANDO,
         EstadoJugador::ATACANDO, EstadoJugador::PICANDO, EstadoJugador::CAVANDO, 
         EstadoJugador::REGANDO, EstadoJugador::MURIENDO};
+    const EstiloPelo estilos_pelo[] = {
+        EstiloPelo::BOWL, EstiloPelo::CURLY, EstiloPelo::LONG,
+        EstiloPelo::MOP, EstiloPelo::SHORT, EstiloPelo::SPIKEY};
     for (const EstadoJugador estado: estados) {
         const DescriptorSprite d = describir(estado);
         cuerpos.try_emplace(estado, renderizador, ruta_capa(d, CAPA_CUERPO), d.frames);
-        pelos.try_emplace(estado, renderizador, ruta_capa(d, ESTILO_PELO_JUGADOR), d.frames);
+        for (const EstiloPelo estilo : estilos_pelo) {
+            pelos[estilo].try_emplace(estado, renderizador, ruta_capa(d, nombre_pelo(estilo)), d.frames);
+        }
         herramientas.try_emplace(estado, renderizador, ruta_capa(d, CAPA_HERRAMIENTAS), d.frames);
     }
+}
+
+std::string CatalogoSpritesJugador::nombre_pelo(EstiloPelo estilo) const {
+    switch (estilo) {
+        case EstiloPelo::BOWL:   return PELO_BOWLHAIR;
+        case EstiloPelo::CURLY:  return PELO_CURLYHAIR;
+        case EstiloPelo::LONG:   return PELO_LONGHAIR;
+        case EstiloPelo::MOP:    return PELO_MOPHAIR;
+        case EstiloPelo::SHORT:  return PELO_SHORTHAIR;
+        case EstiloPelo::SPIKEY: return PELO_SPIKEYHAIR;
+    }
+    return PELO_LONGHAIR;
 }
 
 std::string CatalogoSpritesJugador::ruta_capa(const DescriptorSprite& d,
@@ -42,7 +59,9 @@ CatalogoSpritesJugador::DescriptorSprite CatalogoSpritesJugador::describir(
     }
 }
 
-HojaSprites& CatalogoSpritesJugador::get_pelo(EstadoJugador estado) { return pelos.at(estado); }
+HojaSprites& CatalogoSpritesJugador::get_pelo(EstadoJugador estado, EstiloPelo estilo) {
+    return pelos.at(estilo).at(estado);
+}
 
 HojaSprites& CatalogoSpritesJugador::get_herramienta(EstadoJugador estado) {
     return herramientas.at(estado);
