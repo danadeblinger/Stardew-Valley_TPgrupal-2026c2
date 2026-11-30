@@ -18,6 +18,7 @@ private:
     bool inconsciente;
     bool en_servidor;
     EstadoJugador estado;
+    EstiloPelo estilo;
     Animacion animacion;
 
     EstadoJugador estado_base() const;
@@ -38,6 +39,7 @@ public:
     int frame(int frames_del_estado) const;
     float get_y_pies() const;
 
+    EstiloPelo get_estilo_pelo();
     bool esta_en_servidor() const;
     EstadoJugador get_estado() const;
     bool esta_mirando_izquierda() const;

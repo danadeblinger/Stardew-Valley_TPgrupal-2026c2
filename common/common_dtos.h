@@ -48,6 +48,7 @@ struct JugadorDTO {
     uint16_t energia_maxima;
     bool esta_inconsciente;
     bool esta_grave;
+    EstiloPelo estilo_pelo;
 };
 
 struct EnemigoDTO {

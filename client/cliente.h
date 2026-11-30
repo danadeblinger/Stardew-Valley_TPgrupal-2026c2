@@ -68,11 +68,17 @@ public:
 
     void ejecutar();
 
-    RespuestaLobby crear_partida(const std::string& nombre_partida,
-        const std::string& nombre_personaje, std::uint8_t max_jugadores) override;
+    RespuestaLobby crear_partida(
+        const std::string& nombre_partida,
+        const std::string& nombre_personaje,
+        EstiloPelo estilo_pelo,
+        std::uint8_t max_jugadores) override;
  
-    RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje) override;
- 
+    RespuestaLobby unirse(
+        std::uint32_t codigo,
+        const std::string& nombre_personaje,
+        EstiloPelo estilo_pelo) override;
+
     RespuestaLobby listar_partidas(const std::string& nombre_personaje) override;
 
     RespuestaLobby retomar_partida(

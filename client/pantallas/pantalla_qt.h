@@ -35,6 +35,7 @@ protected:
     QPixmap imagen_fondo_original;
 
     TipoPantalla siguiente = TipoPantalla::NINGUNA;
+    EstiloPelo estilo_elegido;
 
     QPixmap cargar_imagen(const QString& nombre) const;
     void aplicar_fondo();

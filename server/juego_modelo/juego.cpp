@@ -26,18 +26,23 @@ Jugador& Juego::cargar_jugador(uint32_t id_jugador, const DataJugador& guardado)
     const std::string nombre_mapa = mapa_valido ? guardado.mapa : std::string(NOMBRE_MAPA_INICIAL);
     const Posicion posicion = mapa_valido ? Posicion(guardado.x, guardado.y) : elegir_spawn(*gestor_mundos.get_mundo(nombre_mapa));
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, posicion,  guardado.nombre, guardado.oro, config.get_jugador());
+    auto insercion = jugadores.try_emplace(
+        id_jugador, id_jugador, nombre_mapa, posicion, guardado.nombre,
+        guardado.oro, config.get_jugador(), guardado.estilo_pelo);
     Jugador& jugador = insercion.first->second;
     jugador.cargar_datos(guardado);
     return jugador;
 }
 
-Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje) {
+Jugador& Juego::crear_jugador_nuevo(
+    uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo) {
     const MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_INICIAL);
 
     const uint32_t oro_inicial = static_cast<uint32_t>( rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO));
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, mundo->get_nombre(), elegir_spawn(*mundo), nombre_personaje, oro_inicial, config.get_jugador());
+    auto insercion = jugadores.try_emplace(
+        id_jugador, id_jugador, mundo->get_nombre(), elegir_spawn(*mundo),
+        nombre_personaje, oro_inicial, config.get_jugador(), estilo_pelo);
     return insercion.first->second;
 }
 
@@ -90,13 +95,16 @@ bool Juego::todos_confirmaron() const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
 }
 
-ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje) {
+ResultadoAccionCliente Juego::crear_jugador(
+    uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo) {
     const DataJugador* guardado = nullptr;
     if (partida_guardada.has_value()) {
         guardado = partida_guardada->buscar_jugador(nombre_personaje);
     }
 
-    Jugador& jugador = (guardado != nullptr) ? cargar_jugador(id_jugador, *guardado) : crear_jugador_nuevo(id_jugador, nombre_personaje);
+    Jugador& jugador = (guardado != nullptr)
+        ? cargar_jugador(id_jugador, *guardado)
+        : crear_jugador_nuevo(id_jugador, nombre_personaje, estilo_pelo);
     
     const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
 

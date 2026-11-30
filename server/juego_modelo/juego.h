@@ -48,7 +48,8 @@ private:
     bool beneficio_dinero_pendiente = false;
 
     Jugador& cargar_jugador(uint32_t id_jugador, const DataJugador& guardado);
-    Jugador& crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje);
+    Jugador& crear_jugador_nuevo(
+        uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
     
     Jugador* buscar_jugador(uint32_t id);
     Interactuable* buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& resultado);
@@ -102,7 +103,8 @@ public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
                    const ConfiguracionJuego& config, std::optional<DataPartida> data);
 
-    ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje);
+    ResultadoAccionCliente crear_jugador(
+        uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
 
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);

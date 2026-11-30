@@ -45,14 +45,14 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCS::CREAR_PARTIDA:{ 
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.max_jugadores, cola_actualizacion));
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.estilo_pelo, pedido.max_jugadores, cola_actualizacion));
             es_creador = ingreso.has_value();
             return ingreso;
         }
         case OpcodeCS::UNIRSE:
             return responder_ingreso(pedido.tipo,
                                      lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
-                                                  cola_actualizacion));
+                                                  pedido.estilo_pelo, cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado(pedido.nombre_personaje);
             return std::nullopt;
