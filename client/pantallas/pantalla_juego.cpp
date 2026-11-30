@@ -6,7 +6,7 @@
 #include <variant>
 
 PantallaJuego::PantallaJuego(GestorAudio& gestor_audio):
-    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ANCHO_VENTANA,
+    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ANCHO_VENTANA,
         ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
     renderizador(ventana, -1, SDL_RENDERER_ACCELERATED),
     hoja_minerales(renderizador),
@@ -167,10 +167,12 @@ void PantallaJuego::procesar_eventos() {
             return;
         }
 
+        // traduce las teclas en movimiento
         if (const std::optional<AccionCliente> accion = teclas.traducir(evento)) {
             acciones_pendientes.push_back(*accion);
         }
 
+        // traduce el click del mouse y la seleccion de herramientas
         if (const std::optional<AccionCliente> accion =
                     traductor.traducir(evento, escena.get_camara())) {
             acciones_pendientes.push_back(*accion);

@@ -69,8 +69,9 @@ void Cliente::bucle_principal() {
             break;
         }
 
-        const std::vector<AccionCliente> acciones =
-            pantallaActual->actualizar(std::move(mensajes));
+        // Le pasa los mensajes a la pantalla y recopila las acciones del jugador, "prepara" para renderizar
+        const std::vector<AccionCliente> acciones = pantallaActual->actualizar(std::move(mensajes));
+
         for (const AccionCliente& accion: acciones) {
             enviar_accion(accion);
         }
@@ -89,6 +90,7 @@ void Cliente::bucle_principal() {
             pantallaActual->dibujar();
         }
 
+        // controla el tiempo a 60FPS
         const Duracion t_transcurrido = RelojSistema::now() - t_inicio;
         if (t_transcurrido < delta) {
             std::this_thread::sleep_for(delta - t_transcurrido);

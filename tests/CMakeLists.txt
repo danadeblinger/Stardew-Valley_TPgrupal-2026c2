@@ -11,6 +11,7 @@ target_sources(taller_tests
         test_errores.cpp
         test_dormir.cpp
         test_comercio_y_cheats.cpp
+        test_interaccion.cpp
         ../client/protocolo_cliente.cpp
         ../server/red/protocolo_servidor.cpp
     PUBLIC

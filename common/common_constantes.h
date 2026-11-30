@@ -97,8 +97,8 @@ enum class EstadoObjeto : std::uint8_t {
     ETAPA_1,
     ETAPA_2,
     ETAPA_3,
-    ETAPA_4,  // Ya listo para los minerales
-    ETAPA_5,  // Listo para algunos cultivos
+    ETAPA_4, 
+    ETAPA_5, 
     ETAPA_6
 };
 

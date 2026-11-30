@@ -16,7 +16,7 @@ struct ResultadoParseoChat {
     std::string error;  // vacio si la linea estaba bien
 };
 
-// Traduce lo que escribe el usuario a la accion que se le manda al server
+// Interpreta una cadena de txt y la traduce al Struct AccionCliente que se le manda al server
 class ParserChat {
 private:
     const std::map<std::string, AccionCheat> acciones_cheat;

@@ -206,7 +206,7 @@ void GestorAudio::tocar_musica_lobby() {
     }
 }
 
-// Si el mapa no esta suena la musica de la granja (para los interiores y eso)
+// Si el mapa no esta suena la musica de la granja
 void GestorAudio::tocar_musica_de_mapa(const std::string& nombre_mapa) {
     if (!mixer) {
         return;

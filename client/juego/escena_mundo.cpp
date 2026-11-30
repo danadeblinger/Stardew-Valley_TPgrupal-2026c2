@@ -186,6 +186,7 @@ void EscenaMundo::dibujar_jugadores_y_animales(const SDL2pp::Point& offset) {
 }
 
 void EscenaMundo::dibujar() {
+    // Calcula hacia donde está mirando la camara
     const SDL2pp::Point offset = get_camara();
 
     renderizador_mapa.dibujar_suelo(offset);
