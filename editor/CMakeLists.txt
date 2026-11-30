@@ -6,4 +6,6 @@ target_sources(taller_editor
     PUBLIC
     # .h files
     editor.h
-    )
+)
+
+add_subdirectory(tool)

@@ -14,10 +14,10 @@ private:
     QApplication qtApp;
     QMainWindow ventana;
 
-    QToolBar* barraHerramientas;
-    QGraphicsScene* escenaMapa;
-    QGraphicsView* vistaMapa;
-    QDockWidget* panelPropiedades;
+    QToolBar* barra_herramientas;
+    QGraphicsScene* escena_mapa;
+    QGraphicsView* vista_mapa;
+    QDockWidget* panel_propiedades;
 
     void configurar_menus();
     void configurar_barra_herramientas();

@@ -28,66 +28,66 @@ void Editor::ejecutar() {
 
 void Editor::configurar_menus() {
 
-    QMenu* menuArchivo = ventana.menuBar()->addMenu("Archivo");
-    menuArchivo->addAction("Nuevo");
-    menuArchivo->addAction("Abrir");
-    menuArchivo->addAction("Guardar");
+    QMenu* menu_archivo = this->ventana.menuBar()->addMenu("Archivo");
+    menu_archivo->addAction("Nuevo");
+    menu_archivo->addAction("Abrir");
+    menu_archivo->addAction("Guardar");
 
-    QMenu* menuMapa = ventana.menuBar()->addMenu("Mapa");
-    menuMapa->addAction("Cambiar Tamaño");
+    QMenu* menu_mapa = this->ventana.menuBar()->addMenu("Mapa");
+    menu_mapa->addAction("Cambiar Tamaño");
 
-    QMenu* menuVista = ventana.menuBar()->addMenu("Vista");
-    menuVista->addAction("Acercar");
-    menuVista->addAction("Alejar");
+    QMenu* menu_vista = this->ventana.menuBar()->addMenu("Vista");
+    menu_vista->addAction("Acercar");
+    menu_vista->addAction("Alejar");
 }
 
 void Editor::configurar_barra_herramientas() {
-    barraHerramientas = new QToolBar("Herramientas", &(this->ventana));
-    barraHerramientas->setMovable(false);
-    ventana.addToolBar(Qt::LeftToolBarArea, barraHerramientas);
+    this->barra_herramientas = new QToolBar("Herramientas", &(this->ventana));
+    this->barra_herramientas->setMovable(false);
+    this->ventana.addToolBar(Qt::LeftToolBarArea, this->barra_herramientas);
 
-    QActionGroup* grupoHerramientas = new QActionGroup(barraHerramientas);
+    QActionGroup* grupo_herramientas = new QActionGroup(this->barra_herramientas);
 
-    QAction* accionSuelo = barraHerramientas->addAction("Suelo");
-    grupoHerramientas->addAction(accionSuelo);
-    accionSuelo->setCheckable(true);
-    accionSuelo->setChecked(true);
+    QAction* accion_suelo = this->barra_herramientas->addAction("Suelo");
+    grupo_herramientas->addAction(accion_suelo);
+    accion_suelo->setCheckable(true);
+    accion_suelo->setChecked(true);
 
-    QAction* accionSueloDetalles = barraHerramientas->addAction("Suelo Detalles");
-    grupoHerramientas->addAction(accionSueloDetalles);
-    accionSueloDetalles->setCheckable(true);
+    QAction* accion_suelo_detalles = this->barra_herramientas->addAction("Suelo Detalles");
+    grupo_herramientas->addAction(accion_suelo_detalles);
+    accion_suelo_detalles->setCheckable(true);
 }
 
 void Editor::configurar_vista_central() {
-    vistaMapa = new QGraphicsView(&ventana);
+    this->vista_mapa = new QGraphicsView(&ventana);
     
     // La escena pertenece directamente a la vista que la muestra
-    escenaMapa = new QGraphicsScene(vistaMapa);
-    escenaMapa->setSceneRect(0, 0, 800, 600);
-    escenaMapa->setBackgroundBrush(QColor(45, 45, 45));
+    this->escena_mapa = new QGraphicsScene(this->vista_mapa);
+    this->escena_mapa->setSceneRect(0, 0, 800, 600);
+    this->escena_mapa->setBackgroundBrush(QColor(45, 45, 45));
 
-    vistaMapa->setScene(escenaMapa);
-    ventana.setCentralWidget(vistaMapa);
+    this->vista_mapa->setScene(this->escena_mapa);
+    ventana.setCentralWidget(this->vista_mapa);
 }
 
 void Editor::configurar_panel_derecho() {
-    panelPropiedades = new QDockWidget("Propiedades", &ventana);
+    this->panel_propiedades = new QDockWidget("Propiedades", &(this->ventana));
 
-    panelPropiedades->setAllowedAreas(Qt::RightDockWidgetArea);
-    panelPropiedades->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    this->panel_propiedades->setAllowedAreas(Qt::RightDockWidgetArea);
+    this->panel_propiedades->setFeatures(QDockWidget::NoDockWidgetFeatures);
 
-    QLabel* placeholder = new QLabel("Sin herramienta seleccionada", panelPropiedades);
+    QLabel* placeholder = new QLabel("Sin herramienta seleccionada", this->panel_propiedades);
+    this->panel_propiedades->setWidget(placeholder);
     placeholder->setAlignment(Qt::AlignCenter);
-    panelPropiedades->setWidget(placeholder);
 
-    ventana.addDockWidget(Qt::RightDockWidgetArea, panelPropiedades);
+    this->ventana.addDockWidget(Qt::RightDockWidgetArea, this->panel_propiedades);
 }
 
 void Editor::cargar_hoja_de_estilos() {
-    QFile archivo(RUTA_ESTILO_EDITOR);
-    if (archivo.open(QFile::ReadOnly | QFile::Text)) {
-        QTextStream flujo(&archivo);
-        qtApp.setStyleSheet(flujo.readAll());
-        archivo.close();
-    }
+    const QString ruta = RUTA_ESTILO_EDITOR;
+    QFile archivo(ruta);
+    if (!archivo.open(QIODevice::ReadOnly | QIODevice::Text))
+        throw std::runtime_error(
+            "No se pudo abrir el estilo: " + ruta.toStdString());
+    this->ventana.setStyleSheet(QString::fromUtf8(archivo.readAll()));
 }
