@@ -68,7 +68,7 @@ En la granja se puede preparar la tierra, sembrar y cosechar frutas y verduras s
 5. **Cosechar:** una vez que el cultivo haya crecido por completo, hacer **Click Derecho** sobre él para recolectarlo y guardarlo en el inventario con la calidad obtenida. Luego se puede vender a **Pierre** o donarla en el [Centro Comunitario ](#-centro-comunitario-y-progreso).
 
 <p align="center">
-  <img src="documentacion/gifs/cultivos.gif" width="300" alt="Granja y cultivos">
+  <img src="gifs/cultivos.gif" width="500" alt="Granja y cultivos">
 </p>
 
 > Es recomendable regar todos los días los cultivos para mejorar la calidad de la cosecha.
@@ -95,12 +95,13 @@ La caverna permite explorar distintos niveles para extraer minerales y enfrentar
 * **Cofres de mazmorra:** hacer **Click Derecho** sobre los cofres distribuidos en los niveles para obtener botín adicional.
 
 **gif en caverna**
+
 ---
 
 ### Comerciantes (NPCs)
 
 <p align="center">
-  <img src="img/npcs.png" width="500" alt="Npcs del mercado">
+  <img src="img/npcs.png" width="850" alt="Npcs del mercado">
 </p>
 
 Para interactuar con un comerciante, acercarse a él y hacer **Click Derecho** sobre el personaje. El comerciante saludará por chat y habilitará los comandos correspondientes según su rubro:
@@ -118,6 +119,7 @@ Para interactuar con un comerciante, acercarse a él y hacer **Click Derecho** s
 * `/vender <nombre_item> <cantidad>` — Vende ítems del inventario al comerciante.
 
 **gif de comercio**
+
 ---
 
 ### Centro Comunitario y progreso
@@ -142,6 +144,7 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
 * **Cofres:** hacer **Click Derecho** sobre un cofre colocado para depositar o retirar ítems y compartir almacenamiento entre los jugadores.
 
 **gif en decoracion**
+
 ---
 
 ### Interacción Multijugador (Chat y Regalos)
@@ -151,6 +154,7 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
 * **Ofrecer regalos:** acercarse a otro jugador, seleccionar en la barra rápida el ítem que se desea regalar (las herramientas no pueden regalarse) y hacer **Click Izquierdo** sobre el otro jugador. El destinatario recibirá una notificación para aceptar o rechazar el regalo.
 
 **gif de chat y regalos**
+
 ---
 
 ### Ciclo del día
