@@ -1,9 +1,15 @@
 #include "animales.h"
 
-#include "server/juego_modelo/mapas/mundo_mapa.h"
+#include "server/juego_modelo/mapas/gestores/colisiones_mapa.h"
+#include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
-Animales::Animales(MundoMapa& mundo, ObjetosMundo& objetos, const ConfiguracionJuego& config):
-        mundo(mundo), objetos(objetos), config(config), siguiente_id(INICIO_ID_ANIMAL) {}
+Animales::Animales(ObjetosMundo& objetos, const ColisionesMapa& colisiones,
+                   GestorItemsSuelo& items_suelo, const ConfiguracionJuego& config):
+        objetos(objetos),
+        colisiones(colisiones),
+        items_suelo(items_suelo),
+        config(config),
+        siguiente_id(INICIO_ID_ANIMAL) {}
 
 uint32_t Animales::agregar(TipoObjeto especie, const Hitbox& hitbox) {
     const uint32_t id = siguiente_id++;
@@ -59,11 +65,12 @@ void Animales::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente
 }
 
 void Animales::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
-                        ResultadoAccionCliente& resultado) {
+                          ResultadoAccionCliente& resultado) {
     for (auto& [id, animal]: animales) {
         ObjetoMundo* obj = objetos.buscar(id);
         if (obj != nullptr) {
-            animal.actualizar(id, obj->hitbox, delta_time, mundo, jugadores, resultado);
+            animal.actualizar(id, obj->hitbox, delta_time, colisiones, items_suelo, jugadores,
+                              resultado);
         }
     }
 }

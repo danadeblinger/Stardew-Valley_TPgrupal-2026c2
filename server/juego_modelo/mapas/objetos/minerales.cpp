@@ -2,28 +2,58 @@
 
 #include "common/common_dtos.h"
 #include "server/juego_modelo/entidades/jugador.h"
-#include "server/juego_modelo/mapas/mundo_mapa.h"
+#include "server/juego_modelo/mapas/gestores/gestor_combate.h"
+#include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
-Minerales::Minerales(MundoMapa& mundo, ObjetosMundo& objetos):
-        mundo(mundo), objetos(objetos), siguiente_id(INICIO_ID_MINERAL) {}
+Minerales::Minerales(const std::string& nombre_mapa, ObjetosMundo& objetos,
+                     GestorItemsSuelo& items_suelo, GestorCombate& combate,
+                     const ConfiguracionJuego& config, RNG& rng):
+        nombre_mapa(nombre_mapa),
+        objetos(objetos),
+        items_suelo(items_suelo),
+        combate(combate),
+        config(config),
+        rng(rng),
+        siguiente_id(INICIO_ID_MINERAL) {}
 
 void Minerales::agregar(const SpawnMineral& spawn) {
+    const ConfigMineral* cfg = config.get_mineral(spawn.tipo);
+    if (cfg == nullptr) {
+        throw std::invalid_argument("Tipo de mineral desconocido");
+    }
+
     const uint32_t id = siguiente_id++;
-    Mineral mineral(spawn.tipo);
+    Mineral mineral(*cfg);
     const TipoObjeto tipo_roca = mineral.get_tipo_roca();
     minerales.emplace(id, mineral);
 
     const Hitbox hitbox(spawn.posicion, TAMANIO_TILE, TAMANIO_TILE);
     ObjetoMundo obj{id, tipo_roca, hitbox, true};
-    obj.clickeable= this;
+    obj.clickeable = this;
     obj.trabajable = this;
     objetos.agregar(obj);
 }
 
 void Minerales::limpiar() { minerales.clear(); }
 
+void Minerales::soltar_recurso(TipoObjeto recurso, const Posicion& pos, const Jugador& jugador,
+                               ResultadoAccionCliente& resultado) {
+    if (recurso == TipoObjeto::LAPISLAZULI &&
+        rng.evaluar_probabilidad(PROBABILIDAD_ROTURA_LAPISLAZULI)) {
+        resultado.a_jugador(jugador.get_id(),
+                            MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_LAPISLAZULI_ROTO});
+        return;
+    }
+
+    items_suelo.soltar(recurso, 1, pos, resultado);
+
+    if (recurso == TipoObjeto::PLATA && rng.evaluar_probabilidad(PROBABILIDAD_MANADA_ORCOS)) {
+        combate.invocar_manada_orcos(jugador.get_hitbox(), resultado);
+    }
+}
+
 bool Minerales::trabajar(uint32_t id, TipoObjeto herramienta, Jugador& jugador,
-                                    ResultadoAccionCliente& resultado) {
+                         ResultadoAccionCliente& resultado) {
     if (herramienta != TipoObjeto::PICO) {
         return false;
     }
@@ -40,14 +70,14 @@ bool Minerales::trabajar(uint32_t id, TipoObjeto herramienta, Jugador& jugador,
         const Posicion pos = obj->hitbox.get_posicion();
         minerales.erase(it);
         objetos.quitar(id);
-        resultado.a_mapa(mundo.get_nombre(), ObjetoEliminadoMensaje{id});
-        mundo.soltar_mineral_roto(recurso, pos, jugador, resultado);
+        resultado.a_mapa(nombre_mapa, ObjetoEliminadoMensaje{id});
+        soltar_recurso(recurso, pos, jugador, resultado);
         return true;
     }
 
     const EstadoObjeto nuevo_estado = it->second.get_estado();
     obj->estado = nuevo_estado;
-    resultado.a_mapa(mundo.get_nombre(), ObjetoActualizadoMensaje{id, nuevo_estado});
+    resultado.a_mapa(nombre_mapa, ObjetoActualizadoMensaje{id, nuevo_estado});
     return true;
 }
 

@@ -67,8 +67,8 @@ bool GestorItemsSuelo::hay_en_zona(const Hitbox& zona) const {
 
 void GestorItemsSuelo::limpiar() { items.clear(); }
 
-void GestorItemsSuelo::cargar(const DataItemSuelo& data) {
-    agregar(data.tipo, data.cantidad, Posicion(data.x, data.y));
+void GestorItemsSuelo::cargar_items(const std::vector<DataItemSuelo>& items) {
+    for (const DataItemSuelo& item: items) { agregar(item.tipo, item.cantidad, Posicion(item.x, item.y)); }
 }
 
 std::vector<DataItemSuelo> GestorItemsSuelo::obtener_datos() const {

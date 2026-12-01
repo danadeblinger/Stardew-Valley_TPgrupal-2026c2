@@ -12,15 +12,15 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
         objetos(),
         cofres(objetos),
         objetos_fijos(objetos),
-        minerales(*this, objetos),
-        trampas(*this, objetos),
+        trampas(nombre, objetos),
         npcs(objetos, registro),
         items_suelo(nombre),
         decoraciones(this->mapa, registro, cofres),
-        combate(*this, config, rng),
-        granja(*this, objetos, config),
-        colisiones(this->mapa, objetos, decoraciones, items_suelo, combate),
-        caverna(*this, this->mapa, config, rng, objetos, objetos_fijos, minerales, trampas,
+        colisiones(this->mapa, objetos, decoraciones, items_suelo),
+        combate(this->mapa, nombre, colisiones, items_suelo, config, rng),
+        minerales(nombre, objetos, items_suelo, combate, config, rng),
+        granja(this->mapa, nombre, objetos, colisiones, items_suelo, config),
+        caverna(nombre, this->mapa, config, rng, objetos, objetos_fijos, minerales, trampas,
                 combate, items_suelo) {
     caverna.inicializar();
 
@@ -31,6 +31,14 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
     for (const SpawnSetComunitario& spawn: this->mapa.get_spawns_sets()) {
         objetos_fijos.agregar_mueble_set(spawn.id_set, spawn.zona);
     }
+}
+
+bool MundoMapa::jugador_puede_ocupar(
+        const Hitbox& hitbox, const Jugador& jugador,
+        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
+    return colisiones.esta_libre_de_obstaculos(hitbox) &&
+           !combate.colisiona_con_enemigos(hitbox, nullptr) &&
+           !colisiones.colisiona_con_jugadores(hitbox, &jugador, jugadores);
 }
 
 void MundoMapa::actualizar_jugadores(float delta_time,
@@ -57,7 +65,7 @@ void MundoMapa::actualizar_jugadores(float delta_time,
             continue;
         }
 
-        if (!colisiones.jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
+        if (!jugador_puede_ocupar(hitbox_futura, jugador, jugadores)) {
             continue;
         }
 
@@ -89,55 +97,42 @@ ObjetoMundo* MundoMapa::objeto_en_tile(uint16_t x_tile, uint16_t y_tile) {
     return (debajo != nullptr && npcs.buscar(debajo->id) != nullptr) ? debajo : nullptr;
 }
 
-void MundoMapa::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
-                              ResultadoAccionCliente& resultado) {
-    resultado.a_mapa(nombre, AccionRealizadaMensaje{id_personaje, accion, direccion});
-}
-
-void MundoMapa::soltar_mineral_roto(TipoObjeto mineral, const Posicion& pos,
-                                    const Jugador& jugador, ResultadoAccionCliente& resultado) {
-    if (mineral == TipoObjeto::LAPISLAZULI &&
-        rng.evaluar_probabilidad(PROBABILIDAD_ROTURA_LAPISLAZULI)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_LAPISLAZULI_ROTO});
-        return;
-    }
-
-    items_suelo.soltar(mineral, 1, pos, resultado);
-
-    if (mineral == TipoObjeto::PLATA && rng.evaluar_probabilidad(PROBABILIDAD_MANADA_ORCOS)) {
-        combate.invocar_manada_orcos(jugador.get_hitbox(), resultado);
-    }
-}
-
 void MundoMapa::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
                            ResultadoAccionCliente& resultado) {
     actualizar_jugadores(delta_time, jugadores);
-    caverna.resolver(jugadores, resultado);
+
+    // Si la caverna subio de nivel, los jugadores de este mapa ya fueron reubicados en los
+    // puntos de aparicion. Se  manda el mapa nuevo con sus objetos
+    if (caverna.resolver(jugadores, resultado)) {
+        for (auto& [id, jugador]: jugadores) {
+            if (jugador.get_mapa() == nombre) {
+                presentar_a(id, jugador.get_hitbox().get_posicion(), resultado);
+            }
+        }
+    }
+
     granja.actualizar(delta_time, jugadores, resultado);
     trampas.actualizar(delta_time, jugadores, resultado);
-    combate.actualizar(delta_time, jugadores, resultado);
+    combate.actualizar(delta_time, caverna.get_nivel_actual(), jugadores, resultado);
     items_suelo.procesar_recoleccion(jugadores, resultado);
 }
 
-bool MundoMapa::atacar_en(const Hitbox& zona, const  Jugador& jugador, ResultadoAccionCliente& resultado) {
+bool MundoMapa::atacar_en(const Hitbox& zona, const Jugador& jugador,
+                          ResultadoAccionCliente& resultado) {
     return combate.atacar_en(zona, jugador, resultado);
 }
 
-bool MundoMapa::regar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
-    return granja.regar_en(zona, jugador, resultado);
-}
-
-bool MundoMapa::picar_en(const Hitbox& zona, Jugador& jugador, ResultadoAccionCliente& resultado) {
+bool MundoMapa::trabajar_en(const Hitbox& zona, TipoObjeto herramienta, Jugador& jugador,
+                            ResultadoAccionCliente& resultado) {
     ObjetoMundo* obj = objetos.en_zona(zona);
-    if (obj != nullptr && obj->trabajable != nullptr) {
-        return obj->trabajable->trabajar(obj->id, TipoObjeto::PICO, jugador,
-                                                         resultado);
+    if (obj == nullptr || obj->trabajable == nullptr) {
+        return false;
     }
-    return false;
+    return obj->trabajable->trabajar(obj->id, herramienta, jugador, resultado);
 }
 
-bool MundoMapa::cavar_en(const Hitbox& zona, const  Jugador& jugador, ResultadoAccionCliente& resultado) {
+bool MundoMapa::cavar_en(const Hitbox& zona, const Jugador& jugador,
+                         ResultadoAccionCliente& resultado) {
     return granja.cavar_en(zona, jugador, resultado);
 }
 
@@ -165,27 +160,6 @@ void MundoMapa::interactuar_con(Jugador& jugador, uint16_t x_tile, uint16_t y_ti
     if (obj != nullptr && obj->clickeable != nullptr) {
         obj->clickeable->interactuar(obj->id, jugador, resultado);
     }
-}
-
-bool MundoMapa::enemigo_puede_ocupar(
-        const Hitbox& hitbox, const Enemigo& enemigo,
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    return colisiones.enemigo_puede_ocupar(hitbox, enemigo, jugadores);
-}
-
-bool MundoMapa::es_zona_libre_de_obstaculos(const Hitbox& hitbox) const {
-    return colisiones.esta_libre_de_obstaculos(hitbox);
-}
-
-void MundoMapa::establecer_suelo_tile(uint16_t tile_x, uint16_t tile_y, uint32_t nuevo_id_suelo,
-                                      bool es_plantable) {
-    mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, es_plantable);
-}
-
-bool MundoMapa::animal_puede_ocupar(
-        const Hitbox& hitbox_animal, uint32_t id_animal_actual,
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    return colisiones.animal_puede_ocupar(hitbox_animal, id_animal_actual, jugadores);
 }
 
 bool MundoMapa::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
@@ -222,24 +196,30 @@ const Mapa& MundoMapa::get_mapa() const { return mapa; }
 
 uint32_t MundoMapa::get_nivel_actual() const { return caverna.get_nivel_actual(); }
 
-void MundoMapa::cargar_datos(const DataMapa& datos) { persistencia.cargar(*this, datos); }
-
-DataMapa MundoMapa::obtener_datos() const { return persistencia.exportar(*this); }
-
-void MundoMapa::cargar_item_suelo(const DataItemSuelo& item) { items_suelo.cargar(item); }
-
-void MundoMapa::cargar_cultivo(const DataCultivo& data) { granja.cargar_cultivo(data); }
-
-void MundoMapa::cargar_animal(const DataAnimal& data) { granja.cargar_animal(data); }
-
-void MundoMapa::cargar_cofre(const DataCofre& data) {
-    const Hitbox hitbox(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE);
-    cofres.cargar(hitbox, data);
+void MundoMapa::cargar_datos(const DataMapa& datos) {
+    for (const DataTileModificado& t: datos.tiles_modificados) {
+        mapa.establecer_suelo(t.x_tile, t.y_tile, t.id_suelo, t.plantable);
+    }
+    items_suelo.cargar_items(datos.items_suelo);
+    granja.cargar_cultivos(datos.cultivos);
+    granja.cargar_animales(datos.animales);
+    cofres.cargar_cofres(datos.cofres);
+    objetos_fijos.cargar_camas(datos.camas);
+    decoraciones.cargar_decoraciones(datos.decoraciones);
 }
 
-void MundoMapa::cargar_cama(const DataCama& data) { objetos_fijos.cargar_cama(data); }
-
-void MundoMapa::cargar_decoracion(const DataDecoracion& data) { decoraciones.cargar(data); }
+DataMapa MundoMapa::obtener_datos() const {
+    DataMapa datos;
+    datos.nombre = nombre;
+    datos.tiles_modificados = mapa.obtener_tiles_modificados();
+    datos.cultivos = granja.obtener_datos_cultivos();
+    datos.animales = granja.obtener_datos_animales();
+    datos.cofres = cofres.obtener_datos();
+    datos.camas = objetos_fijos.obtener_datos_camas();
+    datos.items_suelo = items_suelo.obtener_datos();
+    datos.decoraciones = decoraciones.obtener_datos();
+    return datos;
+}
 
 void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
                             ResultadoAccionCliente& resultado) const {
@@ -248,11 +228,6 @@ void MundoMapa::presentar_a(uint32_t id_jugador, const Posicion& llegada,
     for (const ObjetoAgregadoMensaje& objeto: get_objetos_agregados()) {
         resultado.a_jugador(id_jugador, objeto);
     }
-}
-
-void MundoMapa::soltar_item(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
-                            ResultadoAccionCliente& resultado) {
-    items_suelo.soltar(tipo, cantidad, pos, resultado);
 }
 
 Posicion MundoMapa::asignar_cama_a(const std::string& duenio, ResultadoAccionCliente& resultado) {
@@ -311,12 +286,6 @@ bool MundoMapa::es_interaccion(uint16_t x_tile, uint16_t y_tile, TipoObjeto en_m
 
 const ObjetosFijos& MundoMapa::get_objetos_fijos() const { return objetos_fijos; }
 
-const GestorGranja& MundoMapa::get_granja() const { return granja; }
-
-const GestorItemsSuelo& MundoMapa::get_items_suelo() const { return items_suelo; }
-
-const GestorDecoraciones& MundoMapa::get_decoraciones() const { return decoraciones; }
-
 std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
     return combate.get_avances_pelea();
 }
@@ -324,7 +293,5 @@ std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
 Cofres& MundoMapa::get_cofres() { return cofres; }
 
 Npcs& MundoMapa::get_npcs() { return npcs; }
-
-const Cofres& MundoMapa::get_cofres() const { return cofres; }
 
 const ObjetoMundo* MundoMapa::buscar_objeto(uint32_t id) const { return objetos.buscar(id); }

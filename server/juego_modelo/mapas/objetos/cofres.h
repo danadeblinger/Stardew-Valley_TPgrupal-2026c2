@@ -17,12 +17,13 @@ private:
     std::unordered_map<uint32_t, Cofre> cofres;
 
     Cofre* buscar_al_alcance(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado);
-
+    void cargar(const Hitbox& hitbox, const DataCofre& data);
 public:
     explicit Cofres(ObjetosMundo& objetos);
 
     uint32_t agregar(const Hitbox& hitbox, const std::string& duenio);
-    void cargar(const Hitbox& hitbox, const DataCofre& data);
+    
+    void cargar_cofres(const std::vector<DataCofre>& datos);
 
     void interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado) override;
     void depositar(uint32_t id, Jugador& jugador, uint8_t casillero, uint8_t cantidad,

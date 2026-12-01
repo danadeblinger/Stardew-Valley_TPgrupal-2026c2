@@ -38,6 +38,7 @@ private:
     bool ubicacion_valida(TipoObjeto tipo, const Hitbox& zona,
                           const ColisionesMapa& colisiones) const;
     uint32_t agregar(TipoObjeto tipo, const Posicion& pos, const Hitbox& zona);
+    void cargar(const DataDecoracion& data);
 
 public:
     GestorDecoraciones(const Mapa& mapa, const RegistroObjetos& registro, Cofres& cofres);
@@ -49,7 +50,7 @@ public:
     bool bloquea_en(const Hitbox& hitbox) const;
     bool hay_en_zona(const Hitbox& zona) const;
 
-    void cargar(const DataDecoracion& data);
+    void cargar_decoraciones(const std::vector<DataDecoracion>& datos);
     std::vector<DataDecoracion> obtener_datos() const;
     void agregar_a_snapshot(std::vector<ObjetoAgregadoMensaje>& salida) const;
 };

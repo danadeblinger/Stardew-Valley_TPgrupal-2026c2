@@ -90,6 +90,13 @@ std::optional<Casillero> Jugador::retirar_objeto(uint8_t casillero, uint8_t cant
     return inventario.retirar(casillero, cantidad);
 }
 
+
+std::vector<Casillero> Jugador::retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
+                                                Calidad calidad_minima) {
+    return inventario.retirar_objetos(objeto, cantidad, calidad_minima);
+}
+
+
 bool Jugador::tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const {
     return inventario.hay_lugar_para(objeto, calidad, cantidad);
 }
@@ -97,6 +104,8 @@ bool Jugador::tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_
 bool Jugador::guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) {
     return inventario.guardar(objeto, calidad, cantidad);
 }
+
+uint32_t Jugador::contar_objeto(TipoObjeto objeto) const { return inventario.contar(objeto); }
 
 void Jugador::agregar_oro(uint32_t cantidad) {
     const uint32_t disponible = std::numeric_limits<uint32_t>::max() - oro;

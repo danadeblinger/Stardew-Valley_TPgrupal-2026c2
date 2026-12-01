@@ -100,6 +100,12 @@ void Cofres::retirar_a(uint32_t id, Jugador& jugador, uint8_t casillero, uint8_t
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 }
 
+void Cofres::cargar_cofres(const std::vector<DataCofre>& datos) {
+    for (const DataCofre& data: datos) {
+        cargar(Hitbox(Posicion(data.x, data.y), TAMANIO_TILE, TAMANIO_TILE), data);
+    }
+}
+
 std::vector<DataCofre> Cofres::obtener_datos() const {
     std::vector<DataCofre> datos;
     for (const auto& [id, cofre]: cofres) {

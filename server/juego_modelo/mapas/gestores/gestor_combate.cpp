@@ -10,10 +10,16 @@
 #include "server/juego_modelo/entidades/enemigos/orco.h"
 #include "server/juego_modelo/entidades/enemigos/vampiro.h"
 #include "server/juego_modelo/entidades/jugador.h"
-#include "server/juego_modelo/mapas/mundo_mapa.h"
+#include "server/juego_modelo/mapas/gestores/colisiones_mapa.h"
+#include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
-GestorCombate::GestorCombate(MundoMapa& mundo, const ConfiguracionJuego& config, RNG& rng):
-        mundo(mundo),
+GestorCombate::GestorCombate(const Mapa& mapa, const std::string& nombre_mapa,
+                             const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+                             const ConfiguracionJuego& config, RNG& rng):
+        mapa(mapa),
+        nombre_mapa(nombre_mapa),
+        colisiones(colisiones),
+        items_suelo(items_suelo),
         config(config),
         rng(rng),
         id_enemigo(INICIO_ID_ENEMIGO),
@@ -33,14 +39,9 @@ void GestorCombate::reiniciar_caverna() { seguimiento.al_reiniciar_caverna(); }
 
 void GestorCombate::subir_nivel() { seguimiento.al_subir_nivel(); }
 
-void GestorCombate::enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
-                                  ResultadoAccionCliente& resultado) const {
-    resultado.a_mapa(mundo.get_nombre(), AccionRealizadaMensaje{id_personaje, accion, direccion});
-}
-
 void GestorCombate::agregar_enemigo(std::unique_ptr<Enemigo> enemigo) {
-    if (!mundo.get_mapa().puede_ocupar(enemigo->get_hitbox())) {
-        throw std::invalid_argument("Mapa '" + mundo.get_nombre() +
+    if (!mapa.puede_ocupar(enemigo->get_hitbox())) {
+        throw std::invalid_argument("Mapa '" + nombre_mapa +
                                     "': un enemigo se superpone con un obstaculo o una pared");
     }
     enemigos.emplace(id_enemigo, std::move(enemigo));
@@ -71,7 +72,7 @@ void GestorCombate::crear_enemigo(const SpawnEnemigo& spawn) {
 
 void GestorCombate::crear_pareja_vampiros(const SpawnEnemigo& spawn) {
     if (!spawn.posicion_pareja) {
-        throw std::invalid_argument("Mapa '" + mundo.get_nombre() +
+        throw std::invalid_argument("Mapa '" + nombre_mapa +
                                     "': un vampiro necesita la posicion de su pareja");
     }
     const uint32_t id_vampira = id_enemigo;
@@ -96,6 +97,14 @@ void GestorCombate::avisar_muerte_a_pareja(const Enemigo& caido) {
     }
 }
 
+bool GestorCombate::enemigo_puede_ocupar(
+        const Hitbox& hitbox, const Enemigo& enemigo,
+        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
+    return colisiones.esta_libre_de_obstaculos(hitbox) &&
+           !colisiona_con_enemigos(hitbox, &enemigo) &&
+           !colisiones.hay_jugadores_en(hitbox, jugadores);
+}
+
 void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
                                   const std::unordered_map<uint32_t, Jugador>& jugadores) {
     const Posicion actual = enemigo.get_hitbox().get_posicion();
@@ -104,7 +113,7 @@ void GestorCombate::mover_enemigo(Enemigo& enemigo, const Posicion& futura,
     for (const Posicion& candidata: candidatas) {
         Hitbox hitbox = enemigo.get_hitbox();
         hitbox.actualizar_posicion(candidata);
-        if (mundo.enemigo_puede_ocupar(hitbox, enemigo, jugadores)) {
+        if (enemigo_puede_ocupar(hitbox, enemigo, jugadores)) {
             enemigo.mover_a(candidata);
             return;
         }
@@ -129,16 +138,16 @@ void GestorCombate::disparar(const Enemigo& origen, const Jugador& objetivo, flo
     ++id_proyectil;
 }
 
-void GestorCombate::actualizar(float delta_time,
+void GestorCombate::actualizar(float delta_time, uint32_t nivel_actual,
                                std::unordered_map<uint32_t, Jugador>& jugadores,
                                ResultadoAccionCliente& resultado) {
     notificar_sangre(jugadores);
-    actualizar_enemigos(delta_time, jugadores, resultado);
+    actualizar_enemigos(delta_time, nivel_actual, jugadores, resultado);
     actualizar_proyectiles(delta_time, jugadores, resultado);
     eliminar_enemigos_muertos();
 }
 
-void GestorCombate::actualizar_enemigos(float delta_time,
+void GestorCombate::actualizar_enemigos(float delta_time, uint32_t nivel_actual,
                                         std::unordered_map<uint32_t, Jugador>& jugadores,
                                         ResultadoAccionCliente& resultado) {
     for (auto& [id, enemigo]: enemigos) {
@@ -147,18 +156,19 @@ void GestorCombate::actualizar_enemigos(float delta_time,
         enemigo->actualizar(delta_time);
 
         if (esperaba_revivir && !enemigo->esta_esperando_revivir()) {
-            enviar_accion(id, AccionAnimada::REVIVIR, enemigo->get_direccion(), resultado);
+            resultado.envio_accion_en_mapa_a(id,nombre_mapa, AccionAnimada::REVIVIR,
+                                     enemigo->get_direccion());
         }
 
         if (enemigo->debe_entregar_recompensa()) {
             const Posicion pos = enemigo->get_hitbox().get_posicion();
             if (enemigo->debe_droppear_oro()) {
-                mundo.soltar_item(TipoObjeto::MONEDA_ORO, enemigo->sortear_oro(), pos, resultado);
+                items_suelo.soltar(TipoObjeto::MONEDA_ORO, enemigo->sortear_oro(), pos, resultado);
             }
             if (enemigo->debe_droppear_plata()) {
-                mundo.soltar_item(TipoObjeto::PLATA, 1, pos, resultado);
+                items_suelo.soltar(TipoObjeto::PLATA, 1, pos, resultado);
             }
-            seguimiento.registrar_baja(*enemigo, mundo.get_nivel_actual());
+            seguimiento.registrar_baja(*enemigo, nivel_actual);
             enemigo->recompensa_ya_entregada();
         }
 
@@ -178,7 +188,8 @@ void GestorCombate::actualizar_enemigos(float delta_time,
         if (objetivo) {
             const std::optional<DisparoLlama> disparo = enemigo->debe_disparar();
             if (disparo) {
-                enviar_accion(id, AccionAnimada::DISPARAR, enemigo->get_direccion(), resultado);
+                resultado.envio_accion_en_mapa_a(id, nombre_mapa, AccionAnimada::DISPARAR,
+                                         enemigo->get_direccion());
                 disparar(*enemigo, *objetivo, disparo->velocidad, disparo->danio, disparo->tipo);
             } else {
                 atacar_jugador(*enemigo, *objetivo, resultado);
@@ -190,8 +201,6 @@ void GestorCombate::actualizar_enemigos(float delta_time,
 void GestorCombate::actualizar_proyectiles(float delta_time,
                                            std::unordered_map<uint32_t, Jugador>& jugadores,
                                            ResultadoAccionCliente& resultado) {
-    const std::string& nombre_mapa = mundo.get_nombre();
-
     for (auto it = proyectiles.begin(); it != proyectiles.end();) {
         Proyectil& proyectil = it->second;
         proyectil.tiempo_vida -= delta_time;
@@ -201,8 +210,7 @@ void GestorCombate::actualizar_proyectiles(float delta_time,
                 Posicion(pos.get_x() + proyectil.direccion.x * proyectil.velocidad * delta_time,
                          pos.get_y() + proyectil.direccion.y * proyectil.velocidad * delta_time));
 
-        bool eliminar =
-                proyectil.tiempo_vida <= 0 || !mundo.get_mapa().puede_ocupar(proyectil.hitbox);
+        bool eliminar = proyectil.tiempo_vida <= 0 || !mapa.puede_ocupar(proyectil.hitbox);
 
         if (!eliminar) {
             for (auto& [id, jugador]: jugadores) {
@@ -212,8 +220,9 @@ void GestorCombate::actualizar_proyectiles(float delta_time,
                 if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
                     jugador.recibir_danio(proyectil.danio);
                     seguimiento.registrar_danio_recibido();
-                    enviar_accion(jugador.get_id(), AccionAnimada::RECIBIR_GOLPE,
-                                  jugador.get_direccion(), resultado);
+                    resultado.envio_accion_en_mapa_a(jugador.get_id(),nombre_mapa,
+                                             AccionAnimada::RECIBIR_GOLPE,
+                                             jugador.get_direccion());
                     eliminar = true;
                     break;
                 }
@@ -230,7 +239,6 @@ void GestorCombate::actualizar_proyectiles(float delta_time,
 
 Jugador* GestorCombate::elegir_objetivo(
         const Enemigo& enemigo, std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    const std::string& nombre_mapa = mundo.get_nombre();
     Jugador* elegido = nullptr;
     float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
 
@@ -256,13 +264,13 @@ void GestorCombate::atacar_jugador(Enemigo& enemigo, Jugador& objetivo,
         return;
     }
     seguimiento.registrar_danio_recibido();
-    enviar_accion(enemigo.get_id(), AccionAnimada::ATACAR, enemigo.get_direccion(), resultado);
-    enviar_accion(objetivo.get_id(), AccionAnimada::RECIBIR_GOLPE, objetivo.get_direccion(),
-                  resultado);
+    resultado.envio_accion_en_mapa_a(enemigo.get_id(),nombre_mapa,  AccionAnimada::ATACAR,
+                             enemigo.get_direccion());
+    resultado.envio_accion_en_mapa_a( objetivo.get_id(),nombre_mapa,  AccionAnimada::RECIBIR_GOLPE,
+                             objetivo.get_direccion());
 }
 
 void GestorCombate::notificar_sangre(const std::unordered_map<uint32_t, Jugador>& jugadores) {
-    const std::string& nombre_mapa = mundo.get_nombre();
     for (const auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() != nombre_mapa || !jugador.esta_grave()) {
             continue;
@@ -301,7 +309,7 @@ bool GestorCombate::atacar_en(const Hitbox& zona, const Jugador& jugador,
         enemigo->recibir_danio(jugador.get_danio());
         const bool cayo = enemigo->esta_caido();
         const AccionAnimada accion = cayo ? AccionAnimada::MORIR : AccionAnimada::RECIBIR_GOLPE;
-        enviar_accion(id, accion, enemigo->get_direccion(), resultado);
+        resultado.envio_accion_en_mapa_a(id,nombre_mapa,  accion, enemigo->get_direccion());
         if (cayo) {
             avisar_muerte_a_pareja(*enemigo);
         }
@@ -325,13 +333,12 @@ void GestorCombate::invocar_manada_orcos(const Hitbox& cerca_de,
         }
     }
 
-    resultado.a_mapa(mundo.get_nombre(),
-                     MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_MANADA_ORCOS});
+    resultado.a_mapa(nombre_mapa, MensajeChat{TipoChat::SISTEMA, EMISOR_MINA, MSG_MANADA_ORCOS});
 }
 
 bool GestorCombate::intentar_agregar_orco(const Posicion& posicion, uint32_t id_grupo) {
     const Hitbox hitbox(posicion, ANCHO_HITBOX_ORCO, ALTO_HITBOX_ORCO);
-    if (!mundo.es_zona_libre_de_obstaculos(hitbox)) {
+    if (!colisiones.esta_libre_de_obstaculos(hitbox)) {
         return false;
     }
     agregar_enemigo(

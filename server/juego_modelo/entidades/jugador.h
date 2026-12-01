@@ -54,7 +54,10 @@ public:
     void agregar_energia(uint32_t cantidad);
     void quitar_energia(uint32_t cantidad);
     std::optional<Casillero> retirar_objeto(uint8_t casillero, uint8_t cantidad);
+    std::vector<Casillero> retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
+                                       Calidad calidad_minima = Calidad::BASE);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
+    uint32_t contar_objeto(TipoObjeto objeto) const;
     bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
     std::optional<Casillero> get_objeto_usado(uint8_t casillero) const;
 

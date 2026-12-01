@@ -3,12 +3,9 @@
 
 #include <cstdint>
 #include <unordered_map>
-
-#include "server/juego_modelo/entidades/enemigos/enemigo.h"
 #include "server/juego_modelo/entidades/hitbox.h"
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/mapas/estructura/mapa.h"
-#include "server/juego_modelo/mapas/gestores/gestor_combate.h"
 #include "server/juego_modelo/mapas/gestores/gestor_decoraciones.h"
 #include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 #include "server/juego_modelo/mapas/objetos/objetos_mundo.h"
@@ -19,22 +16,16 @@ private:
     const ObjetosMundo& objetos;
     const GestorDecoraciones& decoraciones;
     const GestorItemsSuelo& items_suelo;
-    const GestorCombate& combate;
-
-    bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* ignorado,
-                                 const std::unordered_map<uint32_t, Jugador>& jugadores) const;
 
 public:
     ColisionesMapa(const Mapa& mapa, const ObjetosMundo& objetos,
-                   const GestorDecoraciones& decoraciones, const GestorItemsSuelo& items_suelo,
-                   const GestorCombate& combate);
+                   const GestorDecoraciones& decoraciones, const GestorItemsSuelo& items_suelo);
 
     bool esta_libre_de_obstaculos(const Hitbox& hitbox, uint32_t id_objeto =0) const;
+    
+    bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* j,
+                                 const std::unordered_map<uint32_t, Jugador>& jugadores) const;
 
-    bool jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
-                              const std::unordered_map<uint32_t, Jugador>& jugadores) const;
-    bool enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
-                              const std::unordered_map<uint32_t, Jugador>& jugadores) const;
     bool animal_puede_ocupar(const Hitbox& hitbox, uint32_t id_animal,
                              const std::unordered_map<uint32_t, Jugador>& jugadores) const;
 

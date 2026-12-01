@@ -24,10 +24,7 @@ Npc* GestorComercio::buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& res
 
     if (obj == nullptr || npc == nullptr) {
         jugador.dejar_de_hablar();
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR",
-                            "Acercate a un comerciante y hacele click para hablarle."});
+        resultado.envio_error_a(jugador.get_id(), MSG_ACERCARSE_COMERCIANTE);
         return nullptr;
     }
 
@@ -48,43 +45,35 @@ void GestorComercio::comprar_animales_a_marnie(Jugador& jugador, TipoObjeto anim
                                                uint8_t cantidad,
                                                ResultadoAccionCliente& resultado) {
     if (cantidad == 0) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "Marnie",
-                                        "La cantidad debe ser mayor que cero."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_CANTIDAD_MAYOR_CERO);
         return;
     }
 
     MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_INICIAL);
     if (mundo == nullptr || !mundo->puede_agregar_animales(animal, cantidad)) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{
-                        TipoChat::ERROR, "Marnie",
-                        "No podes comprar esa cantidad. Revisa el limite de animales de tu granja."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_LIMITE_ANIMALES_GRANJA);
         return;
     }
     const uint32_t precio = registro_objetos[animal].precio_compra * cantidad *
                             mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
     if (!jugador.gastar_oro(precio)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "Marnie",
-                                        "No tenes suficiente oro. Necesitas " +
-                                                std::to_string(precio) + " monedas."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE,
+                                std::string(MSG_ORO_INSUFICIENTE_PREFIJO) +
+                                        std::to_string(precio) + MSG_MONEDAS_SUFIJO);
         return;
     }
     if (!mundo->agregar_animal(animal, cantidad)) {
         jugador.agregar_oro(precio);
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "Marnie",
-                                        "No hay suficiente espacio libre en la granja."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_SIN_ESPACIO_GRANJA);
         return;
     }
     resultado.a_jugador(jugador.get_id(),
-                        MensajeChat{TipoChat::NPC, "Marnie",
-                                    "Compra exitosa: " + std::to_string(cantidad) +
-                                            " animales por " + std::to_string(precio) +
-                                            " monedas."});
+                        MensajeChat{TipoChat::NPC, EMISOR_MARNIE,
+                                    std::string(MSG_COMPRA_PREFIJO) +
+                                            std::to_string(cantidad) + MSG_ANIMALES_POR +
+                                            std::to_string(precio) + MSG_MONEDAS_SUFIJO});
 }
+
 
 void GestorComercio::comprar_a_npc(Jugador& jugador, const std::string& item, uint8_t cantidad,
                                    ResultadoAccionCliente& resultado) {
@@ -98,15 +87,12 @@ void GestorComercio::comprar_a_npc(Jugador& jugador, const std::string& item, ui
     }
     const auto objeto = registro_objetos.buscar_por_nombre(item);
     if (!objeto) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "No existe ese objeto."});
+        resultado.envio_error_a(jugador.get_id(), MSG_OBJETO_INEXISTENTE);
         return;
     }
     if (*objeto == TipoObjeto::VACA || *objeto == TipoObjeto::GALLINA) {
         if (npc->get_tipo() != TipoObjeto::NPC_MARNIE) {
-            resultado.a_jugador(jugador.get_id(),
-                                MensajeChat{TipoChat::ERROR, "ERROR",
-                                            "Solamente Marnie vende animales."});
+            resultado.envio_error_a(jugador.get_id(), MSG_SOLO_MARNIE_VENDE_ANIMALES);
             return;
         }
         comprar_animales_a_marnie(jugador, *objeto, cantidad, resultado);
@@ -120,15 +106,11 @@ void GestorComercio::vender_animales_a_marnie(Jugador& jugador, const Npc& npc,
                                               TipoObjeto animal, uint8_t cantidad,
                                               ResultadoAccionCliente& resultado) {
     if (npc.get_tipo() != TipoObjeto::NPC_MARNIE) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Solamente Marnie compra animales."});
+        resultado.envio_error_a(jugador.get_id(), MSG_SOLO_MARNIE_COMPRA_ANIMALES);
         return;
     }
     if (cantidad == 0) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "Marnie",
-                                        "La cantidad debe ser mayor que cero."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_CANTIDAD_MAYOR_CERO);
         return;
     }
     MundoMapa* mundo = gestor_mundos.get_mundo(NOMBRE_MAPA_INICIAL);
@@ -138,17 +120,12 @@ void GestorComercio::vender_animales_a_marnie(Jugador& jugador, const Npc& npc,
     const uint32_t precio = static_cast<uint32_t>(registro_objetos[animal].precio_venta) *
                             cantidad * mercado.porcentaje_venta / DIVISOR_PORCENTAJE;
     if (!mundo->vender_animales(animal, cantidad, resultado)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "Marnie",
-                                        "No tenes suficientes animales de esa especie en la granja."});
+        resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_ANIMALES_INSUFICIENTES);
         return;
     }
     jugador.agregar_oro(precio);
-    resultado.a_jugador(jugador.get_id(),
-                        MensajeChat{TipoChat::NPC, "Marnie",
-                                    "Venta exitosa: " + std::to_string(cantidad) +
-                                            " animales por " + std::to_string(precio) +
-                                            " monedas."});
+    resultado.a_jugador(jugador.get_id(),MensajeChat{TipoChat::NPC, EMISOR_MARNIE,std::string(MSG_VENTA_PREFIJO) + 
+        std::to_string(cantidad) + MSG_ANIMALES_POR +std::to_string(precio) + MSG_MONEDAS_SUFIJO});
 }
 
 void GestorComercio::vender_a_npc(Jugador& jugador, const std::string& item, uint8_t cantidad,
@@ -163,8 +140,7 @@ void GestorComercio::vender_a_npc(Jugador& jugador, const std::string& item, uin
     }
     const auto objeto = registro_objetos.buscar_por_nombre(item);
     if (!objeto) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "No existe ese objeto."});
+        resultado.envio_error_a(jugador.get_id(), MSG_OBJETO_INEXISTENTE);
         return;
     }
     if (*objeto == TipoObjeto::VACA || *objeto == TipoObjeto::GALLINA) {

@@ -11,10 +11,11 @@
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/utiles/RNG.h"
-#include "server/persistencia/datos_persistencia.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
+#include "server/persistencia/datos_persistencia.h"
 
-class MundoMapa;
+class ColisionesMapa;
+class GestorItemsSuelo;
 
 class Animal {
 private:
@@ -31,9 +32,10 @@ private:
     bool aviso_pendiente;
 
     RNG rng;
-    void caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mundo,
+
+    void caminar(uint32_t id, Hitbox& hitbox, float dt, const ColisionesMapa& colisiones,
                  const std::unordered_map<uint32_t, Jugador>& jugadores);
-    void manejar_producto_listo(uint32_t id, const Hitbox& hitbox, MundoMapa& mundo,
+    void manejar_producto_listo(uint32_t id, const Hitbox& hitbox, GestorItemsSuelo& items_suelo,
                                 ResultadoAccionCliente& resultado);
 
 public:
@@ -41,7 +43,8 @@ public:
 
     TipoObjeto get_especie() const;
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado);
-    void actualizar(uint32_t id, Hitbox& hitbox, float delta_time, MundoMapa& mundo,
+    void actualizar(uint32_t id, Hitbox& hitbox, float delta_time,
+                    const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
                     const std::unordered_map<uint32_t, Jugador>& jugadores,
                     ResultadoAccionCliente& resultado);
     void al_terminar_dia();

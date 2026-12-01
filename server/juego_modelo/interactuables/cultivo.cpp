@@ -60,17 +60,13 @@ Calidad Cultivo::calidad_segun_tirada(int puntos, int tirada) const {
 
 void Cultivo::cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado) {
     if (cosechado || !esta_listo()) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Este cultivo aún no está listo para cosechar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_CULTIVO_NO_LISTO);
         return;
     }
 
     const Calidad calidad = calcular_calidad_final();
     if (!jugador.tiene_lugar_para_objeto(tipo_fruto, calidad, 1)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "No tienes espacio en el inventario para cosechar esto."});
+        resultado.envio_error_a(jugador.get_id(), MSG_SIN_ESPACIO);
         return;
     }
 
@@ -92,21 +88,18 @@ void Cultivo::cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& re
     }
 }
 
+
 bool Cultivo::necesita_riego() const { return !esta_listo() && riegos_actuales < riegos_por_dia; }
 
 bool Cultivo::esta_listo() const { return dias_crecimiento >= dias_totales; }
 
-bool Cultivo::regar(uint32_t id, const  Jugador& jugador, ResultadoAccionCliente& resultado) {
+bool Cultivo::regar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado) {
     if (esta_listo()) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR", "Este cultivo ya esta listo para cosechar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_CULTIVO_YA_LISTO);
         return false;
     }
     if (riegos_actuales >= riegos_por_dia) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Este cultivo ya tiene todos los riegos de hoy."});
+        resultado.envio_error_a(jugador.get_id(), MSG_CULTIVO_YA_REGADO);
         return false;
     }
 

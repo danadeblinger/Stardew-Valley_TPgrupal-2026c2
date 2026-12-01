@@ -75,6 +75,9 @@ void ObjetosFijos::agregar_cofre_mazmorra(const SpawnCofre& spawn, uint32_t oro)
     objetos.agregar(obj);
 }
 
+void ObjetosFijos::cargar_camas(const std::vector<DataCama>& datos) {
+    for (const DataCama& data: datos) { cargar_cama(data); }
+}
 
 void ObjetosFijos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado) {
     if (obtener_set(id).has_value()) {

@@ -75,6 +75,29 @@ bool Inventario::hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cant
 
 const Casillero& Inventario::operator[](uint8_t indice) const { return casilleros[indice]; }
 
+
+
+std::vector<Casillero> Inventario::retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
+                                                   Calidad calidad_minima) {
+    std::vector<Casillero> retirados;
+    uint8_t restante = cantidad;
+
+    for (uint8_t i = 0; i < capacidad_maxima && restante > 0; ++i) {
+        if (casilleros[i].esta_vacio() || casilleros[i].objeto != objeto ||
+            casilleros[i].calidad < calidad_minima) {
+            continue;
+        }
+
+        const uint8_t a_retirar = std::min(restante, casilleros[i].cantidad);
+        const Calidad calidad = casilleros[i].calidad;
+        retirar(i, a_retirar);
+        retirados.push_back(Casillero{objeto, calidad, a_retirar});
+        restante -= a_retirar;
+    }
+
+    return retirados;
+}
+
 InventarioDTO Inventario::get_dto() const {
     InventarioDTO dto;
     dto.capacidad_maxima = capacidad_maxima;
@@ -88,6 +111,16 @@ InventarioDTO Inventario::get_dto() const {
         dto.casilleros.push_back(casillero_dto);
     }
     return dto;
+}
+
+uint32_t Inventario::contar(TipoObjeto objeto) const {
+    uint32_t total = 0;
+    for (const auto& casillero: casilleros) {
+        if (!casillero.esta_vacio() && casillero.objeto == objeto) {
+            total += casillero.cantidad;
+        }
+    }
+    return total;
 }
 
 std::optional<Casillero> Inventario::obtener(uint8_t indice) const {

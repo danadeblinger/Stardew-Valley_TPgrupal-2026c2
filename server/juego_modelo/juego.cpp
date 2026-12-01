@@ -253,7 +253,7 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     if (gestor_tiempo.esta_detenido()) {
         resultado.a_jugador(
                 id_jugador,
-                FinDiaMensaje{"El día terminó. Presiona Enter para empezar un nuevo día."});
+                FinDiaMensaje{MSG_FIN_DIA_TIEMPO});
     }
     return resultado;
 }

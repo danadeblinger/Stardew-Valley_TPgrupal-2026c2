@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -12,17 +13,23 @@
 #include "server/juego_modelo/mapas/caverna/avance_pelea.h"
 #include "server/juego_modelo/mapas/caverna/proyectil.h"
 #include "server/juego_modelo/mapas/caverna/seguimiento_pelea.h"
+#include "server/juego_modelo/mapas/estructura/mapa.h"
 #include "server/juego_modelo/mapas/estructura/spawns.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/utiles/RNG.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
 
 class Jugador;
-class MundoMapa;
+class ColisionesMapa;
+class GestorItemsSuelo;
 
 class GestorCombate {
 private:
-    MundoMapa& mundo;
+   
+    const Mapa& mapa;
+    const std::string& nombre_mapa;
+    const ColisionesMapa& colisiones;
+    GestorItemsSuelo& items_suelo;
     const ConfiguracionJuego& config;
     RNG& rng;
 
@@ -34,12 +41,15 @@ private:
     std::unordered_map<uint32_t, Proyectil> proyectiles;
     SeguimientoPelea seguimiento;
 
-    void actualizar_enemigos(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
+    void actualizar_enemigos(float delta_time, uint32_t nivel_actual,
+                             std::unordered_map<uint32_t, Jugador>& jugadores,
                              ResultadoAccionCliente& resultado);
     void actualizar_proyectiles(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
                                 ResultadoAccionCliente& resultado);
     void eliminar_enemigos_muertos();
 
+    bool enemigo_puede_ocupar(const Hitbox& hitbox, const Enemigo& enemigo,
+                              const std::unordered_map<uint32_t, Jugador>& jugadores) const;
     void mover_enemigo(Enemigo& enemigo, const Posicion& futura,
                        const std::unordered_map<uint32_t, Jugador>& jugadores);
     Jugador* elegir_objetivo(const Enemigo& enemigo,
@@ -55,14 +65,15 @@ private:
 
     void notificar_sangre(const std::unordered_map<uint32_t, Jugador>& jugadores);
     void notificar_sangre_en_zona(const Hitbox& pos_sangre, Enemigo& vampiro);
-    void enviar_accion(uint32_t id_personaje, AccionAnimada accion, Direccion direccion,
-                       ResultadoAccionCliente& resultado) const;
     bool hay_enemigo_de_tipo(TipoEnemigo tipo) const;
 
 public:
-    GestorCombate(MundoMapa& mundo, const ConfiguracionJuego& config, RNG& rng);
+    GestorCombate(const Mapa& mapa, const std::string& nombre_mapa,
+                  const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+                  const ConfiguracionJuego& config, RNG& rng);
 
-    void actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
+    void actualizar(float delta_time, uint32_t nivel_actual,
+                    std::unordered_map<uint32_t, Jugador>& jugadores,
                     ResultadoAccionCliente& resultado);
 
     void crear_enemigo(const SpawnEnemigo& spawn);

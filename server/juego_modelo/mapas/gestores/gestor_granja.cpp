@@ -1,21 +1,24 @@
 #include "gestor_granja.h"
 
 #include "server/juego_modelo/entidades/jugador.h"
-#include "server/juego_modelo/mapas/mundo_mapa.h"
+#include "server/juego_modelo/mapas/gestores/colisiones_mapa.h"
+#include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
-GestorGranja::GestorGranja(MundoMapa& mundo, ObjetosMundo& objetos,
+GestorGranja::GestorGranja(Mapa& mapa, const std::string& nombre_mapa, ObjetosMundo& objetos,
+                           const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
                            const ConfiguracionJuego& config):
-        mundo(mundo),
+        mapa(mapa),
+        nombre_mapa(nombre_mapa),
         objetos(objetos),
+        colisiones(colisiones),
         config(config),
-        cultivos(mundo, objetos),
-        animales(mundo, objetos, config) {}
+        cultivos(nombre_mapa, objetos),
+        animales(objetos, colisiones, items_suelo, config) {}
 
 bool GestorGranja::cavar_en(const Hitbox& zona, const Jugador& jugador,
                             ResultadoAccionCliente& resultado) {
-    if (!mundo.get_mapa().es_granja()) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "Solo puedes cavar en la granja."});
+    if (!mapa.es_granja()) {
+        resultado.envio_error_a(jugador.get_id(), MSG_SOLO_CAVAR_EN_GRANJA);
         return false;
     }
 
@@ -23,32 +26,27 @@ bool GestorGranja::cavar_en(const Hitbox& zona, const Jugador& jugador,
     const uint16_t tile_x = static_cast<uint16_t>(posicion.get_x()) / TAMANIO_TILE;
     const uint16_t tile_y = static_cast<uint16_t>(posicion.get_y()) / TAMANIO_TILE;
 
-    if (!mundo.get_mapa().tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
         return false;
     }
 
-    const Tile& tile = mundo.get_mapa().get_tile(tile_x, tile_y);
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
     if (tile.tile_al_cavar == 0) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "Este suelo no se puede cavar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_SUELO_NO_CAVABLE);
         return false;
     }
 
     if (objetos.hay_en_zona(zona)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", "No se puede cavar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_NO_SE_PUEDE_CAVAR);
         return false;
     }
 
-    const uint32_t nuevo_id_suelo_d = tile.tile_al_cavar;
-    mundo.establecer_suelo_tile(tile_x, tile_y, nuevo_id_suelo_d, true);
+    const uint32_t nuevo_id_suelo = tile.tile_al_cavar;
+    mapa.establecer_suelo(tile_x, tile_y, nuevo_id_suelo, true);
 
-    resultado.a_mapa(mundo.get_nombre(),
-                     TerrenoActualizadoMensaje{nuevo_id_suelo_d, tile_x, tile_y});
+    resultado.a_mapa(nombre_mapa, TerrenoActualizadoMensaje{nuevo_id_suelo, tile_x, tile_y});
     return true;
 }
-
-
 
 bool GestorGranja::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona,
                                  const ConfigCultivo& datos, ResultadoAccionCliente& resultado) {
@@ -60,41 +58,35 @@ bool GestorGranja::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitb
     const uint32_t id = cultivos.agregar(zona, cultivo);
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
-    resultado.a_mapa(mundo.get_nombre(),
+    resultado.a_mapa(nombre_mapa,
                      ObjetoAgregadoMensaje{id, datos.fruto, zona.get_posicion().get_x(),
                                            zona.get_posicion().get_y(), EstadoObjeto::ETAPA_0});
     return true;
 }
 
-
 bool GestorGranja::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla,
-                              uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {
-    if (!mundo.get_mapa().es_granja()) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "Solo puedes plantar en la granja."});
+                              uint16_t tile_x, uint16_t tile_y,
+                              ResultadoAccionCliente& resultado) {
+    if (!mapa.es_granja()) {
+        resultado.envio_error_a(jugador.get_id(), MSG_SOLO_PLANTAR_EN_GRANJA);
         return false;
     }
-    if (!mundo.get_mapa().tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
+    if (!mapa.tile_esta_dentro_de_los_limites(tile_x, tile_y)) {
         return false;
     }
-    const Tile& tile = mundo.get_mapa().get_tile(tile_x, tile_y);
+    const Tile& tile = mapa.get_tile(tile_x, tile_y);
     if (!tile.plantable) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR",
-                            "Primero tienes que preparar el terreno con la pala."});
+        resultado.envio_error_a(jugador.get_id(), MSG_PREPARAR_TERRENO);
         return false;
     }
     const Hitbox zona(Posicion(tile_x * TAMANIO_TILE, tile_y * TAMANIO_TILE), TAMANIO_TILE,
                       TAMANIO_TILE);
     if (!jugador.esta_al_alcance(zona)) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "Estas demasiado lejos para plantar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_LEJOS_PARA_PLANTAR);
         return false;
     }
     if (objetos.hay_en_zona(zona)) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "Ya hay algo plantado en este lugar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_YA_PLANTADO);
         return false;
     }
     const ConfigCultivo* datos = config.get_cultivo(semilla);
@@ -102,17 +94,6 @@ bool GestorGranja::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto se
         return false;
     }
     return crear_cultivo(jugador, casillero, zona, *datos, resultado);
-}
-   
-
-bool GestorGranja::regar_en(const Hitbox& zona, Jugador& jugador,
-                            ResultadoAccionCliente& resultado) {
-    ObjetoMundo* obj = objetos.en_zona(zona);
-    if (obj != nullptr && obj->trabajable != nullptr) {
-        return obj->trabajable->trabajar(obj->id, TipoObjeto::REGADERA, jugador,
-                                                         resultado);
-    }
-    return false;
 }
 
 bool GestorGranja::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) const {
@@ -125,7 +106,6 @@ bool GestorGranja::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) 
     }
     return false;
 }
-
 
 Hitbox GestorGranja::hitbox_de_animal(TipoObjeto especie, const Posicion& pos) const {
     if (especie == TipoObjeto::VACA) {
@@ -144,7 +124,7 @@ std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie)
         for (uint16_t x = x_inicial; x < x_final; ++x) {
             const Posicion posicion(x * TAMANIO_TILE, y * TAMANIO_TILE);
             const Hitbox hitbox = hitbox_de_animal(especie, posicion);
-            if (!mundo.es_zona_libre_de_obstaculos(hitbox)) {
+            if (!colisiones.esta_libre_de_obstaculos(hitbox)) {
                 continue;
             }
             return posicion;
@@ -154,8 +134,7 @@ std::optional<Posicion> GestorGranja::buscar_posicion_animal(TipoObjeto especie)
 }
 
 bool GestorGranja::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
-    if (!mundo.get_mapa().es_granja() || cantidad == 0 ||
-        !puede_agregar_animales(especie, cantidad)) {
+    if (!mapa.es_granja() || cantidad == 0 || !puede_agregar_animales(especie, cantidad)) {
         return false;
     }
     std::vector<uint32_t> ids_creados;
@@ -175,20 +154,28 @@ bool GestorGranja::agregar_animal(TipoObjeto especie, uint8_t cantidad) {
 
 bool GestorGranja::vender_animales(TipoObjeto especie, uint8_t cantidad,
                                    ResultadoAccionCliente& resultado) {
-    if (!mundo.get_mapa().es_granja() || cantidad == 0 || animales.contar(especie) < cantidad) {
+    if (!mapa.es_granja() || cantidad == 0 || animales.contar(especie) < cantidad) {
         return false;
     }
     const std::vector<uint32_t> a_vender = animales.ids_de_especie(especie, cantidad);
     for (uint32_t id: a_vender) {
-        resultado.a_mapa(mundo.get_nombre(), ObjetoEliminadoMensaje{id});
+        resultado.a_mapa(nombre_mapa, ObjetoEliminadoMensaje{id});
         animales.quitar(id);
     }
     return a_vender.size() == cantidad;
 }
 
-void GestorGranja::cargar_cultivo(const DataCultivo& data) { cultivos.cargar(data); }
+void GestorGranja::cargar_cultivos(const std::vector<DataCultivo>& datos) {
+    for (const DataCultivo& data: datos) {
+        cultivos.cargar(data);
+    }
+}
 
-void GestorGranja::cargar_animal(const DataAnimal& data) { animales.cargar(data); }
+void GestorGranja::cargar_animales(const std::vector<DataAnimal>& datos) {
+    for (const DataAnimal& data: datos) {
+        animales.cargar(data);
+    }
+}
 
 void GestorGranja::actualizar(float dt, std::unordered_map<uint32_t, Jugador>& jugadores,
                               ResultadoAccionCliente& resultado) {

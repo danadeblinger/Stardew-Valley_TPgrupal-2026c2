@@ -106,3 +106,15 @@ max_por_granja = 5
 velocidad = 20
 dias_produccion = 1
 max_por_granja = 10
+
+[minerales.carbon]
+golpes = 3
+
+[minerales.lapislazuli]
+golpes = 6
+
+[minerales.plata]
+golpes = 10
+
+[minerales.oro]
+golpes = 15

@@ -13,10 +13,6 @@
 
 class GestorMundos {
 private:
-    const GestorMapas& gestor_mapas;
-    const ConfiguracionJuego& config;
-    const RegistroObjetos& registro;
-
     std::unordered_map<std::string, MundoMapa> mapas_activos;
     
     
