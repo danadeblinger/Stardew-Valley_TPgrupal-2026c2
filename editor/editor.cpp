@@ -59,15 +59,14 @@ void Editor::configurar_barra_herramientas() {
 }
 
 void Editor::configurar_vista_central() {
-    this->vista_mapa = new QGraphicsView(&ventana);
-    
-    // La escena pertenece directamente a la vista que la muestra
-    this->escena_mapa = new QGraphicsScene(this->vista_mapa);
-    this->escena_mapa->setSceneRect(0, 0, 800, 600);
-    this->escena_mapa->setBackgroundBrush(QColor(45, 45, 45));
+    this->vista = new QGraphicsView(&ventana);
+    ventana.setCentralWidget(this->vista);
 
-    this->vista_mapa->setScene(this->escena_mapa);
-    ventana.setCentralWidget(this->vista_mapa);
+    this->escena = new QGraphicsScene(this->vista);
+    this->vista->setScene(this->escena);
+    this->escena->setBackgroundBrush(QColor(45, 45, 45));
+
+    this->mapa_vista = std::make_unique<MapaVista>(this->escena, this->vista);
 }
 
 void Editor::configurar_panel_derecho() {

@@ -9,15 +9,19 @@
 #include <QGraphicsView>
 #include <QDockWidget>
 
+#include "mapa_vista.h"
+
 class Editor {
 private:
     QApplication qtApp;
     QMainWindow ventana;
 
     QToolBar* barra_herramientas;
-    QGraphicsScene* escena_mapa;
-    QGraphicsView* vista_mapa;
+    QGraphicsScene* escena;
+    QGraphicsView* vista;
     QDockWidget* panel_propiedades;
+
+    std::unique_ptr<MapaVista> mapa_vista; 
 
     void configurar_menus();
     void configurar_barra_herramientas();
