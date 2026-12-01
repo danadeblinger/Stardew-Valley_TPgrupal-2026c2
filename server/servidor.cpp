@@ -4,10 +4,10 @@
 #include "common/common_socket.h"
 
 Servidor::Servidor(const std::string& puerto):
-        gestor_mapas(RUTA_DIRECTORIO_MAPAS),
         registro_objetos(),
         configuracion(RUTA_CONFIG_JUEGO),
-        lobby(gestor_mapas, registro_objetos, configuracion),
+        catalogo_mundos(RUTA_DIRECTORIO_MUNDOS, configuracion.get_max_jugadores()),
+        lobby(catalogo_mundos, registro_objetos, configuracion),
         aceptador(Socket(puerto.c_str()), lobby) {}
 
 void Servidor::ejecutar() {

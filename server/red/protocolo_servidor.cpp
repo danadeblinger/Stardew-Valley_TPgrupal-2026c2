@@ -21,6 +21,7 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     pedido.estilo_pelo =
         (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     pedido.max_jugadores = recibir_uint8();
+    pedido.nombre_mundo = recibir_string();
     return pedido;
 }
 
@@ -39,6 +40,12 @@ PedidoLobby ProtocoloServidor::recibir_pedido_listar() {
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::LISTAR;
     pedido.nombre_personaje = recibir_string();
+    return pedido;
+}
+
+PedidoLobby ProtocoloServidor::recibir_pedido_listar_mundos() {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::LISTAR_MUNDOS;
     return pedido;
 }
 
@@ -65,6 +72,8 @@ std::optional<PedidoLobby> ProtocoloServidor::recibir_pedido() {
             return recibir_pedido_listar();
         case OpcodeCS::RETOMAR_PARTIDA:
             return recibir_pedido_retomar();
+        case OpcodeCS::LISTAR_MUNDOS:
+            return recibir_pedido_listar_mundos();
         default:
             throw std::invalid_argument("Opcode de lobby desconocido recibido del cliente");
     }
@@ -253,6 +262,8 @@ void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) 
         }
     } else if (respuesta.tipo == OpcodeCS::LISTAR) {
         enviar_partidas(respuesta.partidas);
+    } else if (respuesta.tipo == OpcodeCS::LISTAR_MUNDOS) {
+        enviar_mundos(respuesta.mundos);
     }
 }
 
@@ -270,6 +281,13 @@ void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas
         enviar_uint8(partida.jugadores_actuales);
         enviar_uint8(partida.max_jugadores);
         enviar_bool(partida.es_multiplayer);
+    }
+}
+
+void ProtocoloServidor::enviar_mundos(const std::vector<std::string>& mundos) {
+    enviar_uint16(static_cast<std::uint16_t>(mundos.size()));
+    for (const std::string& mundo: mundos) {
+        enviar_string(mundo);
     }
 }
 

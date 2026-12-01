@@ -9,6 +9,7 @@ Juego::Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_ob
              const ConfiguracionJuego& config, std::optional<DataPartida> data):
         gestor_mundos(gestor_mapas, config, registro_objetos,
                       data ? data->mapas : std::vector<DataMapa>{}),
+        nombre_mundo(gestor_mapas.get_nombre_mundo()),
         registro_objetos(registro_objetos),
         config(config),
         partida_guardada(std::move(data)),
@@ -553,6 +554,7 @@ DataPartida Juego::obtener_datos() {
     if (partida_guardada.has_value()) {
         data = *partida_guardada;
     }
+    data.mundo = nombre_mundo;
     data.dia_actual = gestor_tiempo.get_dia();
     data.mapas = gestor_mundos.obtener_datos_mapas();
     data.sets_comunitarios = gestor_centro.obtener_datos();

@@ -4,6 +4,7 @@
 #include <queue>
 #include <vector>
 #include <QPixmap>
+#include <QComboBox>
 #include <QPushButton>
 #include <QSize>
 #include <QString>
@@ -17,8 +18,10 @@ class PantallaCrearPartida: public PantallaQT {
 private:
     ServicioLobby& lobby;
 
+    QComboBox* selector_mundo;
     QPushButton* boton_volver;
     QPushButton* boton_crear;
+    void cargar_mundos();
 public:
     PantallaCrearPartida(ServicioLobby& lobby);
 

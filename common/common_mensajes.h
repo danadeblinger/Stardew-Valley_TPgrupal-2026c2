@@ -21,6 +21,7 @@ struct PedidoLobby {
     EstiloPelo estilo_pelo = EstiloPelo::LONG;
     uint8_t max_jugadores = 0;
     uint32_t codigo = 0;
+    std::string nombre_mundo;  // solo CREAR_PARTIDA
 };
 
 // ---- Juego: lo que arma el cliente para enviar ----
@@ -139,6 +140,7 @@ struct RespuestaLobby {
     bool exito = false;
     uint32_t id_jugador = 0;
     std::vector<InfoPartida> partidas;
+    std::vector<std::string> mundos;  // solo LISTAR_MUNDOS
 };
 
 // ---- Juego ----

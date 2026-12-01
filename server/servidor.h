@@ -5,7 +5,7 @@
 
 #include "common/catalogo_tiles.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
-#include "server/juego_modelo/mapas/gestores/gestor_mapas.h"
+#include "server/juego_modelo/catalogo_mundos.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/red/aceptador.h"
@@ -13,9 +13,9 @@
 
 class Servidor {
 private:
-    GestorMapas gestor_mapas;
     RegistroObjetos registro_objetos;
     ConfiguracionJuego configuracion;
+    CatalogoMundos catalogo_mundos;
     MonitorLobby lobby;
     Aceptador aceptador;
     ConsolaServidor consola;

@@ -103,7 +103,8 @@ RespuestaLobby Cliente::pedir_al_lobby(const PedidoLobby& pedido) {
     return protocolo.recibir_respuesta_lobby();
 }
 RespuestaLobby Cliente::crear_partida(const std::string& nombre_partida,
-    const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores) {
+    const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores,
+    const std::string& nombre_mundo) {
     
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::CREAR_PARTIDA;
@@ -111,7 +112,14 @@ RespuestaLobby Cliente::crear_partida(const std::string& nombre_partida,
     pedido.nombre_personaje = nombre_personaje;
     pedido.estilo_pelo = estilo_pelo;
     pedido.max_jugadores = max_jugadores;
+    pedido.nombre_mundo = nombre_mundo;
     return pedir_al_lobby(pedido);
+}
+
+std::vector<std::string> Cliente::listar_mundos() {
+    PedidoLobby pedido;
+    pedido.tipo = OpcodeCS::LISTAR_MUNDOS;
+    return pedir_al_lobby(pedido).mundos;
 }
 
 RespuestaLobby Cliente::unirse(std::uint32_t codigo, const std::string& nombre_personaje, EstiloPelo estilo_pelo) {
