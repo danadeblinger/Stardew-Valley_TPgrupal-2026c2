@@ -21,22 +21,90 @@
    * [Ciclo del día ](#ciclo-del-día-)
    * [Cheats](#cheats-)
 
-##  Instalación 💻
+## Instalación 💻
 
-El proyecto está desarrollado para **Linux (Ubuntu 22.04 LTS)** 
+El proyecto está desarrollado para **Linux (Ubuntu 24.04 LTS)**.
 
-El repositorio cuenta con un **instalador automático** que instala todas las dependencias necesarias, compila el proyecto y deja listo el juego para ejecutar.
+El repositorio cuenta con un **instalador automático**, implementado mediante un `Makefile`, que instala las dependencias necesarias, compila el proyecto, ejecuta los tests unitarios y deja listo el juego para ejecutar.
 
-1. Abrir la terminal en la carpeta raíz del proyecto.
-2. Ejecutá el instalador:
+1. Abrir una terminal en la carpeta raíz del proyecto.
+2. Ejecutar el instalador:
+
+   ```bash
+   make install
    ```
-   codigo para ejecutar
+
+3. Una vez finalizado el proceso, los ejecutables y los archivos necesarios quedan instalados en sus respectivos directorios y el juego estará listo para ejecutarse.
+
+## Ejecutar el juego 🎮
+
+Para iniciar el juego es necesario ejecutar primero el servidor y luego el cliente, utilizando dos terminales diferentes.
+
+### Iniciar el servidor
+
+1. Abrir una terminal.
+2. Ejecutar el siguiente comando:
+
+   ```bash
+   ~/.local/bin/taller_server 8080
    ```
-3. Una vez finalizado el proceso, el juego ya estará listo para ejecutarse
 
-## Ejecutar el juego 🎮 
+El servidor quedará en funcionamiento esperando conexiones de los clientes.
 
----
+### Iniciar el cliente
+
+1. Abrir una segunda terminal.
+2. Ejecutar:
+
+   ```bash
+   ~/.local/bin/taller_client localhost 8080
+   ```
+
+El cliente se conectará al servidor local utilizando el puerto `8080`.
+
+Una vez establecida la conexión, se mostrará el menú principal del juego.
+
+## Menú principal
+
+Desde el menú principal, el usuario puede acceder a las siguientes opciones:
+
+- **Nueva partida:** permite crear una partida y configurar el personaje y el mundo.
+- **Cargar partida:** permite buscar y retomar una partida existente.
+- **Unirse por código:** permite ingresar el código de invitación para unirse a una partida.
+- **Salir:** cierra el juego.
+
+![Menú principal](img/inicio.png)
+
+## Nueva partida
+
+Al seleccionar esta opción, el usuario puede configurar su personaje y los datos necesarios para crear una nueva partida.
+
+![Crear partida](img/crear_partida.png)
+
+## Cargar partida
+
+Esta opción permite buscar partidas existentes y seleccionar una para continuar jugando.
+
+![Cargar partida](img/cargar_partida.png)
+
+## Unirse por código
+
+Permite ingresar los datos del personaje y el código de invitación para incorporarse a una partida creada por otro jugador.
+
+![Unirse por código](img/unirse.png)
+
+## Dentro del juego
+
+Una vez iniciada o retomada una partida, se muestra el mundo del juego, donde el usuario puede controlar a su personaje e interactuar con los distintos elementos disponibles.
+
+![Dentro del juego](img/dentro_del_juego.png)
+
+## Cierre del juego
+
+Para cerrar el cliente, utilizar el botón de salida disponible dentro del juego.
+
+Para detener el servidor, ingresar la letra `q` en la terminal donde se encuentra ejecutándose.
+
 
 ## Guia de jugabilidad 🕹️ 
 
