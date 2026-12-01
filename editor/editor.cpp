@@ -1,5 +1,7 @@
 #include "editor.h"
 
+#include <vector>
+
 #include <QLabel>
 #include <QFile>
 #include <QTextStream>
@@ -8,6 +10,7 @@
 #include <QSpinBox>
 #include <QDialogButtonBox>
 #include <QFileDialog>
+#include <QMessageBox>
 
 #include "common/common_constantes.h"
 
@@ -25,12 +28,6 @@ Editor::Editor(int argc, char* argv[]):
     cargar_hoja_de_estilos();
 
     this->ventana.show();
-
-    std::optional<Mapa> mapa = this->gestor_archivo_mapa.cargar("server/juego_modelo/mapas/estructura/mapas_toml/granja.toml");
-    if (mapa.has_value()) {
-        this->mapa_actual = std::move(mapa.value());
-        this->mapa_vista->setear_nuevo_mapa(this->mapa_actual.value());
-    }
 }
 
 void Editor::ejecutar() {
@@ -50,7 +47,7 @@ void Editor::configurar_menus() {
         const QString ruta = QFileDialog::getOpenFileName(
             &this->ventana,
             "Abrir mapa",
-            "server/juego_modelo/mapas/estructura/mapas_toml",
+            RUTA_DIRECTORIO_MAPAS,
             "Mapas TOML (*.toml);;Todos los archivos (*)"
         );
 
@@ -59,29 +56,32 @@ void Editor::configurar_menus() {
         }
 
         std::optional<Mapa> mapa = this->gestor_archivo_mapa.cargar(ruta.toStdString());
-        if (mapa.has_value()) {
-            this->mapa_actual = std::move(mapa.value());
-            this->mapa_vista->setear_nuevo_mapa(this->mapa_actual.value());
+        if (!mapa.has_value()) {
+            QMessageBox::warning(&this->ventana, "No se pudo abrir",
+                                "El archivo no es un mapa válido:\n" + ruta);
+            return;
         }
+        this->mapa_actual = std::move(mapa.value());
+        this->mapa_vista->setear_nuevo_mapa(this->mapa_actual.value());
     });
 
     QObject::connect(accion_guardar, &QAction::triggered, [this]() {
         if (!this->mapa_actual.has_value()) {
             return;
         }
-
-        const QString ruta = QFileDialog::getSaveFileName(
-            &this->ventana,
-            "Guardar mapa",
-            "server/juego_modelo/mapas/estructura/mapas_toml/nuevo_mapa.toml",
-            "Mapas TOML (*.toml);;Todos los archivos (*)"
-        );
-
-        if (ruta.isEmpty()) {
+        const QString carpeta = QFileDialog::getExistingDirectory(
+                &this->ventana,
+                "Guardar mapa en la carpeta",
+                RUTA_DIRECTORIO_MAPAS);
+        if (carpeta.isEmpty()) {
             return;
         }
-
-        this->gestor_archivo_mapa.guardar(this->mapa_actual.value(), ruta.toStdString());
+        try {
+            this->gestor_archivo_mapa.guardar(this->mapa_actual.value(), carpeta.toStdString());
+        } catch (const std::exception& error) {
+            QMessageBox::warning(&this->ventana, "No se pudo guardar",
+                                QString::fromUtf8(error.what()));
+        }
     });
 
     // ====== MAPA ======
@@ -100,11 +100,11 @@ void Editor::configurar_menus() {
         QFormLayout layout(&dialogo);
 
         QSpinBox spin_ancho(&dialogo);
-        spin_ancho.setRange(1, 500);
+        spin_ancho.setRange(TAMANIO_MINIMO_MAPA, TAMANIO_MAXIMO_MAPA);
         spin_ancho.setValue(this->mapa_actual->ancho);
 
         QSpinBox spin_alto(&dialogo);
-        spin_alto.setRange(1, 500);
+        spin_alto.setRange(TAMANIO_MINIMO_MAPA, TAMANIO_MAXIMO_MAPA);
         spin_alto.setValue(this->mapa_actual->alto);
 
         layout.addRow("Ancho (tiles):", &spin_ancho);
@@ -152,11 +152,28 @@ void Editor::cambiar_tamanio_mapa(int nuevo_ancho, int nuevo_alto) {
 
     mapa.ancho = nuevo_ancho;
     mapa.alto = nuevo_alto;
+    quitar_elementos_fuera_del_mapa();
 
-    // 3. Avisamos a Qt y al item gráfico para que recalculen boundingRect y el área scrolleable
-    this->escena->setSceneRect(0, 0, nuevo_ancho * TAMANIO_TILE, nuevo_alto * TAMANIO_TILE);
     this->mapa_vista->notificar_cambio_tamanio_mapa();
-    this->mapa_vista->refresco_completo();
+}
+
+void Editor::quitar_elementos_fuera_del_mapa() {
+    Mapa& mapa = this->mapa_actual.value();
+    const auto fuera = [&mapa](const auto& elemento) {
+        return elemento.x >= mapa.ancho || elemento.y >= mapa.alto;
+    };
+    std::erase_if(mapa.apariciones, fuera);
+    std::erase_if(mapa.portales, fuera);
+    std::erase_if(mapa.trampas, fuera);
+    std::erase_if(mapa.cofres_oro, fuera);
+    std::erase_if(mapa.minerales, fuera);
+    std::erase_if(mapa.npcs, fuera);
+    std::erase_if(mapa.camas, fuera);
+    std::erase_if(mapa.sets_comunitarios, fuera);
+    std::erase_if(mapa.enemigos, [&](const Enemigo& e) {
+        return fuera(e) || (e.pareja.has_value() && (e.pareja->first >= mapa.ancho ||
+                                                     e.pareja->second >= mapa.alto));
+    });
 }
 
 void Editor::configurar_barra_herramientas() {

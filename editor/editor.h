@@ -36,6 +36,7 @@ private:
     void cargar_hoja_de_estilos();
 
     void cambiar_tamanio_mapa(int nuevo_ancho, int nuevo_alto);
+    void quitar_elementos_fuera_del_mapa();
 
 public:
     Editor(int argc, char* argv[]);

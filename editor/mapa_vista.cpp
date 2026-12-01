@@ -1,6 +1,7 @@
 #include "mapa_vista.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -76,9 +77,11 @@ void MapaVista::setear_nuevo_mapa(Mapa& mapa) {
 }
 
 void MapaVista::notificar_cambio_tamanio_mapa() {
-    this->escena_mapa->setSceneRect(
-        0, 0, this->mapa->ancho * TAMANIO_TILE, this->mapa->alto * TAMANIO_TILE);
+    if (this->mapa == nullptr) return;
     this->capas->cambiar_tamanio();
+    this->escena_mapa->setSceneRect(0, 0, this->mapa->ancho * TAMANIO_TILE,
+                                    this->mapa->alto * TAMANIO_TILE);
+    refresco_completo();
 }
 
 void MapaVista::setear_tool(Tool* tool) {

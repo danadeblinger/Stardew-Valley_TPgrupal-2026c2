@@ -20,6 +20,7 @@ void ItemCapasMapa::setear_mapa(const Mapa* nuevo_mapa) {
 }
 
 void ItemCapasMapa::cambiar_tamanio() {
+    if (this->mapa == nullptr) return;
     this->prepareGeometryChange();
     this->ancho = this->mapa->ancho;
     this->alto = this->mapa->alto;
@@ -48,9 +49,9 @@ void ItemCapasMapa::paint(QPainter* pintor, const QStyleOptionGraphicsItem* opci
     const QRectF zona = opcion->exposedRect;
     const int izquierda = std::max(0, static_cast<int>(std::floor(zona.left() / TAMANIO_TILE)));
     const int arriba = std::max(0, static_cast<int>(std::floor(zona.top() / TAMANIO_TILE)));
-    const int derecha = std::min(this->mapa->ancho,
+    const int derecha = std::min(this->ancho,
                                  static_cast<int>(std::ceil(zona.right() / TAMANIO_TILE)));
-    const int abajo = std::min(this->mapa->alto,
+    const int abajo = std::min(this->alto,
                                static_cast<int>(std::ceil(zona.bottom() / TAMANIO_TILE)));
     const QRect tiles_visibles(izquierda, arriba, derecha - izquierda, abajo - arriba);
 
@@ -78,7 +79,7 @@ void ItemCapasMapa::dibujar_suelos(QPainter* pintor, const QRect& tiles_visibles
 void ItemCapasMapa::dibujar_decoraciones(
     QPainter* pintor, Capa capa, const QRect& tiles_visibles)
 {
-    const QRect limites(0, 0, this->mapa->ancho, this->mapa->alto);
+    const QRect limites(0, 0, this->ancho, this->alto);
     const QRect a_recorrer = tiles_visibles.adjusted(-MARGEN_DECORACION, -MARGEN_DECORACION,
                                                      MARGEN_DECORACION, MARGEN_DECORACION)
                                      .intersected(limites);
