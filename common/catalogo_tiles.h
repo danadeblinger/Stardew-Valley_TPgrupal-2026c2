@@ -1,9 +1,11 @@
 #ifndef CATALOGO_TILES_H
 #define CATALOGO_TILES_H
 
+#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "common_constantes.h"
 #include "parser_toml.h"
@@ -36,12 +38,17 @@ private:
 
     std::unordered_map<uint32_t, InfoTile> cargar_tiles(const std::string& ruta,
                                                         const std::string& clave);
+    static std::vector<uint32_t> ids_ordenados(
+            const std::unordered_map<uint32_t, InfoTile>& tiles);
 
 public:
     CatalogoTiles();
 
     const InfoTile& get_suelo(uint32_t id) const;
     const InfoTile& get_decoracion(uint32_t id) const;
+
+    std::vector<uint32_t> get_ids_suelos() const;
+    std::vector<uint32_t> get_ids_decoraciones() const;
 };
 
 

@@ -187,6 +187,7 @@ constexpr SDL_Color COLOR_NEGRO{0, 0, 0, 255};
 constexpr char TECLA_SALIDA_SERVER = 'q';
 constexpr int ARGC_SERVIDOR = 2;
 constexpr int CLIENTE_ARGC = 3;
+constexpr int EDITOR_ARGC = 1;
 constexpr std::uint8_t RESPUESTA_EXITO = 1;
 constexpr std::uint8_t RESPUESTA_ERROR = 0;
 constexpr unsigned int MAX_ACCIONES_PENDIENTES = 256; // limite cola de acciones
@@ -219,6 +220,7 @@ constexpr const char* RUTA_MENU = "client/Assets/Misc/menu.png";
 constexpr const char* RUTA_BOTON = "client/Assets/Misc/boton.png";
 constexpr const char* RUTA_PISTA = "client/Assets/Misc/area_deslizable.png";
 constexpr const char* RUTA_PERILLA = "client/Assets/Misc/deslizador.png";
+constexpr const char* RUTA_ESTILO_EDITOR = "editor/editor_estilo.css";
 // Mundo
 constexpr int TAMANIO_TILE = 16;
 constexpr int ESCALA_MUNDO = 2;

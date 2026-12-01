@@ -1,0 +1,53 @@
+QMainWindow {
+    background-color: #1e1e1e;
+}
+
+QMenuBar {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+    border-bottom: 1px solid #3c3c3c;
+}
+QMenuBar::item:selected {
+    background-color: #3e3e42;
+}
+
+QToolBar {
+    background-color: #252526;
+    border-right: 1px solid #3c3c3c;
+    spacing: 6px;
+    padding: 4px;
+}
+QToolButton {
+    color: #cccccc;
+    background-color: transparent;
+    border-radius: 4px;
+    padding: 6px;
+}
+QToolButton:hover {
+    background-color: #3e3e42;
+}
+QToolButton:checked {
+    background-color: #007acc;
+    color: white;
+}
+
+QDockWidget {
+    color: #e0e0e0;
+    background-color: #252526;
+}
+QDockWidget::title {
+    background-color: #2d2d2d;
+    padding: 6px;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+QListWidget {
+    background-color: #1e1e1e;
+    border: 1px solid #3c3c3c;
+}
+QListWidget::item:selected {
+    background-color: #007acc;
+}
+QGroupBox, QLabel {
+    color: #e0e0e0;
+}
