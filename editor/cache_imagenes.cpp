@@ -54,3 +54,15 @@ const InfoTile* CacheImagenes::info_decoracion(uint32_t id) const {
         return nullptr;
     }
 }
+
+std::vector<uint32_t> CacheImagenes::ids_suelos() const {
+    return this->catalogo.get_ids_suelos();
+}
+
+const InfoTile* CacheImagenes::info_suelo(uint32_t id) const {
+    try {
+        return &this->catalogo.get_suelo(id);
+    } catch (const std::out_of_range&) {
+        return nullptr;
+    }
+}

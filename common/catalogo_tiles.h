@@ -1,6 +1,7 @@
 #ifndef CATALOGO_TILES_H
 #define CATALOGO_TILES_H
 
+#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -42,6 +43,8 @@ public:
 
     const InfoTile& get_suelo(uint32_t id) const;
     const InfoTile& get_decoracion(uint32_t id) const;
+
+    std::vector<uint32_t> get_ids_suelos() const;
 };
 
 

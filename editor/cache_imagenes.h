@@ -29,6 +29,9 @@ public:
 
     //Cuantos tiles mide y cuanto se desplaza una decoracion. nullptr si el id no existe
     const InfoTile* info_decoracion(uint32_t id) const;
+
+    std::vector<uint32_t> ids_suelos() const;
+    const InfoTile* info_suelo(uint32_t id) const; 
 };
 
 #endif

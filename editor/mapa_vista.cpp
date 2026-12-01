@@ -8,10 +8,12 @@
 
 #include "common/common_constantes.h"
 
-MapaVista::MapaVista(QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa):
+MapaVista::MapaVista(
+    QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa, CacheImagenes& imagenes):
     QObject(nullptr),
     escena_mapa(escena_mapa),
-    vista_mapa(vista_mapa)
+    vista_mapa(vista_mapa),
+    imagenes(imagenes)
 {
     //para no arruinar el pixel art
     this->vista_mapa->setRenderHint(QPainter::Antialiasing, false);

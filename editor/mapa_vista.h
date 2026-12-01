@@ -24,14 +24,15 @@ private:
     Mapa* mapa = nullptr;
     Tool* tool_actual = nullptr;
 
-    CacheImagenes imagenes;
+    CacheImagenes& imagenes;
     ItemCapasMapa* capas = nullptr; 
 
     std::optional<QPoint> tile_en(const QPoint& pos_viewport) const;
     void aplicar_zoom(double factor);
 
 public:
-    MapaVista(QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa);
+    MapaVista(
+        QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa, CacheImagenes& imagenes);
     MapaVista(const MapaVista&) = delete;
     MapaVista& operator=(const MapaVista&) = delete;
 

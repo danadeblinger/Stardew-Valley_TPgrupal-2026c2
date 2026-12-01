@@ -40,3 +40,14 @@ QDockWidget::title {
     padding: 6px;
     border-bottom: 1px solid #3c3c3c;
 }
+
+QListWidget {
+    background-color: #1e1e1e;
+    border: 1px solid #3c3c3c;
+}
+QListWidget::item:selected {
+    background-color: #007acc;
+}
+QGroupBox, QLabel {
+    color: #e0e0e0;
+}

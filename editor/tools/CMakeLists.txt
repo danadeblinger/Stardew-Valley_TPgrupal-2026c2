@@ -3,6 +3,7 @@ target_sources(taller_editor
     # .cpp files
     tool_suelo_detalles.cpp
     tool_suelo.cpp
+    tool.cpp
     PUBLIC
     # .h files
     tool_suelo_detalles.h

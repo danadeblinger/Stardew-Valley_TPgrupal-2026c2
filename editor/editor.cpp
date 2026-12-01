@@ -24,6 +24,7 @@ Editor::Editor(int argc, char* argv[]):
     configurar_barra_herramientas();
     configurar_vista_central();
     configurar_panel_derecho();
+    configurar_selector();
 
     cargar_hoja_de_estilos();
 
@@ -178,19 +179,8 @@ void Editor::quitar_elementos_fuera_del_mapa() {
 
 void Editor::configurar_barra_herramientas() {
     this->barra_herramientas = new QToolBar("Herramientas", &(this->ventana));
-    this->barra_herramientas->setMovable(false);
     this->ventana.addToolBar(Qt::LeftToolBarArea, this->barra_herramientas);
-
-    QActionGroup* grupo_herramientas = new QActionGroup(this->barra_herramientas);
-
-    QAction* accion_suelo = this->barra_herramientas->addAction("Suelo");
-    grupo_herramientas->addAction(accion_suelo);
-    accion_suelo->setCheckable(true);
-    accion_suelo->setChecked(true);
-
-    QAction* accion_suelo_detalles = this->barra_herramientas->addAction("Suelo Detalles");
-    grupo_herramientas->addAction(accion_suelo_detalles);
-    accion_suelo_detalles->setCheckable(true);
+    this->barra_herramientas->setMovable(false);
 }
 
 void Editor::configurar_vista_central() {
@@ -201,20 +191,29 @@ void Editor::configurar_vista_central() {
     this->vista->setScene(this->escena);
     this->escena->setBackgroundBrush(QColor(45, 45, 45));
 
-    this->mapa_vista = std::make_unique<MapaVista>(this->escena, this->vista);
+    this->mapa_vista = std::make_unique<MapaVista>(
+        this->escena, this->vista, this->cache_imagenes);
 }
 
 void Editor::configurar_panel_derecho() {
-    this->panel_propiedades = new QDockWidget("Propiedades", &(this->ventana));
+    this->panel_herramienta = new QDockWidget("Herramienta", &(this->ventana));
+    this->panel_herramienta->setAllowedAreas(Qt::RightDockWidgetArea);
+    this->panel_herramienta->setFeatures(QDockWidget::NoDockWidgetFeatures);
 
-    this->panel_propiedades->setAllowedAreas(Qt::RightDockWidgetArea);
-    this->panel_propiedades->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    this->pila_paneles = new QStackedWidget(this->panel_herramienta);
 
-    QLabel* placeholder = new QLabel("Sin herramienta seleccionada", this->panel_propiedades);
-    this->panel_propiedades->setWidget(placeholder);
+    QLabel* placeholder = new QLabel("Sin herramienta seleccionada", this->pila_paneles);
+    this->pila_paneles->addWidget(placeholder);
     placeholder->setAlignment(Qt::AlignCenter);
 
-    this->ventana.addDockWidget(Qt::RightDockWidgetArea, this->panel_propiedades);
+    this->panel_herramienta->setWidget(this->pila_paneles);
+    this->ventana.addDockWidget(Qt::RightDockWidgetArea, this->panel_herramienta);
+}
+
+void Editor::configurar_selector() {
+    this->selector = std::make_unique<Selector>(
+        this->barra_herramientas, this->pila_paneles,
+        *this->mapa_vista, this->cache_imagenes);
 }
 
 void Editor::cargar_hoja_de_estilos() {

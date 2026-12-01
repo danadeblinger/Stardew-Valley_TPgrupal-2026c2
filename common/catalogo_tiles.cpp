@@ -39,3 +39,13 @@ std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::st
 const InfoTile& CatalogoTiles::get_suelo(uint32_t id) const { return suelos.at(id); }
 
 const InfoTile& CatalogoTiles::get_decoracion(uint32_t id) const { return decoraciones.at(id); }
+
+std::vector<uint32_t> CatalogoTiles::get_ids_suelos() const {
+    std::vector<uint32_t> ids;
+    ids.reserve(suelos.size());
+    for (const auto& par: suelos) {
+        ids.push_back(par.first);
+    }
+    std::sort(ids.begin(), ids.end());
+    return ids;
+}

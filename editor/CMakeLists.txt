@@ -6,6 +6,7 @@ target_sources(taller_editor
     mapa_vista.cpp
     gestor_archivo_mapa.cpp
     cache_imagenes.cpp
+    selector.cpp
     PUBLIC
     # .h files
     editor.h
@@ -13,6 +14,7 @@ target_sources(taller_editor
     gestor_archivo_mapa.h
     definiciones_de_mapa.h
     cache_imagenes.h
+    selector.h
 )
 
 add_subdirectory(tools)
