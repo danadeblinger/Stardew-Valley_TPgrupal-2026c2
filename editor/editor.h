@@ -9,7 +9,9 @@
 #include <QGraphicsView>
 #include <QDockWidget>
 
+#include "definiciones_de_mapa.h"
 #include "mapa_vista.h"
+#include "gestor_archivo_mapa.h"
 
 class Editor {
 private:
@@ -21,7 +23,10 @@ private:
     QGraphicsView* vista;
     QDockWidget* panel_propiedades;
 
-    std::unique_ptr<MapaVista> mapa_vista; 
+    GestorArchivoMapa gestor_archivo_mapa;
+
+    std::optional<Mapa> mapa_actual;
+    std::unique_ptr<MapaVista> mapa_vista;
 
     void configurar_menus();
     void configurar_barra_herramientas();
@@ -29,6 +34,8 @@ private:
     void configurar_panel_derecho();
 
     void cargar_hoja_de_estilos();
+
+    void cambiar_tamanio_mapa(int nuevo_ancho, int nuevo_alto);
 
 public:
     Editor(int argc, char* argv[]);

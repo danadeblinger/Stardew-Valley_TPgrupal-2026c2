@@ -10,15 +10,26 @@
 
 #include "definiciones_de_mapa.h"
 #include "editor/tools/tool.h"
+#include "editor/items_graficos/item_capas_mapa.h"
+#include "cache_imagenes.h"
 
 class MapaVista: public QObject {
 private:
+    static constexpr double FACTOR_ZOOM = 1.25;
+    static constexpr double MIN_ZOOM = 0.25;
+    static constexpr double MAX_ZOOM = 4.0;
+
     QGraphicsScene* escena_mapa;
     QGraphicsView* vista_mapa;
     Mapa* mapa = nullptr;
     Tool* tool_actual = nullptr;
 
+    CacheImagenes imagenes;
+    ItemCapasMapa* capas = nullptr; 
+
     std::optional<QPoint> tile_en(const QPoint& pos_viewport) const;
+    void aplicar_zoom(double factor);
+
 public:
     MapaVista(QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa);
     MapaVista(const MapaVista&) = delete;
@@ -27,10 +38,15 @@ public:
     bool eventFilter(QObject* objeto, QEvent* evento) override;
 
     void setear_nuevo_mapa(Mapa& mapa);
+    void notificar_cambio_tamanio_mapa();
     void setear_tool(Tool* tool);
 
     void refrescar_tile(int x, int y);
     void refresco_completo();
+
+    void acercar();
+    void alejar();
+    void resetear_zoom();
 };
 
 #endif

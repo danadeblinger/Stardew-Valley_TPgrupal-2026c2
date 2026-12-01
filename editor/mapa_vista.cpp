@@ -1,6 +1,6 @@
 #include "mapa_vista.h"
 
-#include <cmath>
+#include <algorithm>
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -20,6 +20,9 @@ MapaVista::MapaVista(QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa):
     this->vista_mapa->setDragMode(QGraphicsView::NoDrag);
 
     this->vista_mapa->viewport()->installEventFilter(this);
+
+    this->capas = new ItemCapasMapa(this->imagenes);
+    this->escena_mapa->addItem(this->capas);
 }
 
 std::optional<QPoint> MapaVista::tile_en(const QPoint& pos_vista) const {
@@ -67,18 +70,45 @@ bool MapaVista::eventFilter(QObject* objeto, QEvent* evento) {
 
 void MapaVista::setear_nuevo_mapa(Mapa& mapa) {
     this->mapa = &mapa;
+    this->capas->setear_mapa(&mapa);
     this->escena_mapa->setSceneRect(0, 0, mapa.ancho * TAMANIO_TILE, mapa.alto * TAMANIO_TILE);
     refresco_completo();
+}
+
+void MapaVista::notificar_cambio_tamanio_mapa() {
+    this->escena_mapa->setSceneRect(
+        0, 0, this->mapa->ancho * TAMANIO_TILE, this->mapa->alto * TAMANIO_TILE);
+    this->capas->cambiar_tamanio();
 }
 
 void MapaVista::setear_tool(Tool* tool) {
     this->tool_actual = tool;
 }
 
-void MapaVista::refrescar_tile(int, int) {
-    //TODO
+void MapaVista::refrescar_tile(int x, int y) {
+    this->capas->refrescar_tile(x, y);
 }
 
 void MapaVista::refresco_completo() {
-    //TODO
+    this->capas->update();
+}
+
+void MapaVista::aplicar_zoom(double factor) {
+    const double escala_actual = this->vista_mapa->transform().m11();
+    double escala_nueva = std::clamp(escala_actual * factor, this->MIN_ZOOM, this->MAX_ZOOM);
+
+    const double factor_ajustado = escala_nueva / escala_actual;
+    this->vista_mapa->scale(factor_ajustado, factor_ajustado);
+}
+
+void MapaVista::acercar() {
+    aplicar_zoom(FACTOR_ZOOM);
+}
+
+void MapaVista::alejar() {
+    aplicar_zoom(1.0 / FACTOR_ZOOM);
+}
+
+void MapaVista::resetear_zoom() {
+    this->vista_mapa->resetTransform();
 }

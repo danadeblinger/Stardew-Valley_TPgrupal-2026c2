@@ -5,12 +5,15 @@ target_sources(taller_editor
     main.cpp
     mapa_vista.cpp
     gestor_archivo_mapa.cpp
+    cache_imagenes.cpp
     PUBLIC
     # .h files
     editor.h
     mapa_vista.h
     gestor_archivo_mapa.h
     definiciones_de_mapa.h
+    cache_imagenes.h
 )
 
 add_subdirectory(tools)
+add_subdirectory(items_graficos)

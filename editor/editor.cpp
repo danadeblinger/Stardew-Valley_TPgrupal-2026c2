@@ -3,6 +3,11 @@
 #include <QLabel>
 #include <QFile>
 #include <QTextStream>
+#include <QDialog>
+#include <QFormLayout>
+#include <QSpinBox>
+#include <QDialogButtonBox>
+#include <QFileDialog>
 
 #include "common/common_constantes.h"
 
@@ -20,6 +25,12 @@ Editor::Editor(int argc, char* argv[]):
     cargar_hoja_de_estilos();
 
     this->ventana.show();
+
+    std::optional<Mapa> mapa = this->gestor_archivo_mapa.cargar("server/juego_modelo/mapas/estructura/mapas_toml/granja.toml");
+    if (mapa.has_value()) {
+        this->mapa_actual = std::move(mapa.value());
+        this->mapa_vista->setear_nuevo_mapa(this->mapa_actual.value());
+    }
 }
 
 void Editor::ejecutar() {
@@ -28,17 +39,124 @@ void Editor::ejecutar() {
 
 void Editor::configurar_menus() {
 
+    // ====== ARCHIVO ======
+
     QMenu* menu_archivo = this->ventana.menuBar()->addMenu("Archivo");
     menu_archivo->addAction("Nuevo");
-    menu_archivo->addAction("Abrir");
-    menu_archivo->addAction("Guardar");
+    QAction* accion_abrir = menu_archivo->addAction("Abrir");
+    QAction* accion_guardar = menu_archivo->addAction("Guardar");
+
+    QObject::connect(accion_abrir, &QAction::triggered, [this]() {
+        const QString ruta = QFileDialog::getOpenFileName(
+            &this->ventana,
+            "Abrir mapa",
+            "server/juego_modelo/mapas/estructura/mapas_toml",
+            "Mapas TOML (*.toml);;Todos los archivos (*)"
+        );
+
+        if (ruta.isEmpty()) {
+            return;
+        }
+
+        std::optional<Mapa> mapa = this->gestor_archivo_mapa.cargar(ruta.toStdString());
+        if (mapa.has_value()) {
+            this->mapa_actual = std::move(mapa.value());
+            this->mapa_vista->setear_nuevo_mapa(this->mapa_actual.value());
+        }
+    });
+
+    QObject::connect(accion_guardar, &QAction::triggered, [this]() {
+        if (!this->mapa_actual.has_value()) {
+            return;
+        }
+
+        const QString ruta = QFileDialog::getSaveFileName(
+            &this->ventana,
+            "Guardar mapa",
+            "server/juego_modelo/mapas/estructura/mapas_toml/nuevo_mapa.toml",
+            "Mapas TOML (*.toml);;Todos los archivos (*)"
+        );
+
+        if (ruta.isEmpty()) {
+            return;
+        }
+
+        this->gestor_archivo_mapa.guardar(this->mapa_actual.value(), ruta.toStdString());
+    });
+
+    // ====== MAPA ======
 
     QMenu* menu_mapa = this->ventana.menuBar()->addMenu("Mapa");
-    menu_mapa->addAction("Cambiar Tamaño");
+    QAction* accion_cambiar_tamanio = menu_mapa->addAction("Cambiar Tamaño");
+
+    QObject::connect(accion_cambiar_tamanio, &QAction::triggered, [this]() {
+        if (!this->mapa_actual.has_value()) {
+            return;
+        }
+
+        QDialog dialogo(&this->ventana);
+        dialogo.setWindowTitle("Cambiar Tamaño del Mapa");
+
+        QFormLayout layout(&dialogo);
+
+        QSpinBox spin_ancho(&dialogo);
+        spin_ancho.setRange(1, 500);
+        spin_ancho.setValue(this->mapa_actual->ancho);
+
+        QSpinBox spin_alto(&dialogo);
+        spin_alto.setRange(1, 500);
+        spin_alto.setValue(this->mapa_actual->alto);
+
+        layout.addRow("Ancho (tiles):", &spin_ancho);
+        layout.addRow("Alto (tiles):", &spin_alto);
+
+        QDialogButtonBox botones(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialogo);
+        layout.addRow(&botones);
+
+        QObject::connect(&botones, &QDialogButtonBox::accepted, &dialogo, &QDialog::accept);
+        QObject::connect(&botones, &QDialogButtonBox::rejected, &dialogo, &QDialog::reject);
+
+        if (dialogo.exec() == QDialog::Accepted) {
+            cambiar_tamanio_mapa(spin_ancho.value(), spin_alto.value());
+        }
+    });
+
+    // ====== VISTA ======
 
     QMenu* menu_vista = this->ventana.menuBar()->addMenu("Vista");
-    menu_vista->addAction("Acercar");
-    menu_vista->addAction("Alejar");
+    QAction* accion_acercar = menu_vista->addAction("Acercar");
+    QAction* accion_alejar = menu_vista->addAction("Alejar");
+    accion_acercar->setShortcut(QKeySequence::ZoomIn);
+    accion_alejar->setShortcut(QKeySequence::ZoomOut);
+    QObject::connect(accion_acercar, &QAction::triggered, [this]() {
+        this->mapa_vista->acercar();
+    });
+    QObject::connect(accion_alejar, &QAction::triggered, [this]() {
+        this->mapa_vista->alejar();
+    });
+}
+
+void Editor::cambiar_tamanio_mapa(int nuevo_ancho, int nuevo_alto) {
+     if (!this->mapa_actual.has_value() || nuevo_ancho <= 0 || nuevo_alto <= 0) {
+        return;
+    }
+
+    Mapa& mapa = this->mapa_actual.value();
+
+    for (auto& capa : mapa.tiles) {
+        capa.resize(nuevo_alto, std::vector<int>(nuevo_ancho, ID_SIN_TILE));
+        for (int fila = 0; fila < nuevo_alto; ++fila) {
+            capa[fila].resize(nuevo_ancho, ID_SIN_TILE);
+        }
+    }
+
+    mapa.ancho = nuevo_ancho;
+    mapa.alto = nuevo_alto;
+
+    // 3. Avisamos a Qt y al item gráfico para que recalculen boundingRect y el área scrolleable
+    this->escena->setSceneRect(0, 0, nuevo_ancho * TAMANIO_TILE, nuevo_alto * TAMANIO_TILE);
+    this->mapa_vista->notificar_cambio_tamanio_mapa();
+    this->mapa_vista->refresco_completo();
 }
 
 void Editor::configurar_barra_herramientas() {
