@@ -25,6 +25,7 @@
 class Juego {
 private:
     GestorMundos gestor_mundos;
+    const std::string nombre_mundo;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& config;
     std::unordered_map<uint32_t, Jugador> jugadores;

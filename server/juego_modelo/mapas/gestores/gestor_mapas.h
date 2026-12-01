@@ -10,6 +10,7 @@
 // Dueño de los mapas del juego. Se carga una vez al arrancar el servidor
 class GestorMapas {
 private:
+    std::string nombre_mundo;
     std::unordered_map<std::string, Mapa> mapas;
 
     void cargar_mapas(const std::string& directorio);
@@ -21,6 +22,9 @@ public:
     GestorMapas(const GestorMapas&) = delete;
     GestorMapas& operator=(const GestorMapas&) = delete;
 
+
+    // Nombre del mundo: el de la carpeta de la que se cargaron los mapas
+    const std::string& get_nombre_mundo() const;
 
     const std::unordered_map<std::string, Mapa>& get_mapas() const;
 };

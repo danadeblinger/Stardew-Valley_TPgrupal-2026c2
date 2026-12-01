@@ -55,6 +55,7 @@ public:
     const std::vector<SpawnMineral>& get_spawns_minerales() const;
     const std::vector<SpawnSetComunitario>& get_spawns_sets() const;
     const std::vector<SpawnCama>& get_spawns_camas() const;
+    const std::vector<Portal>& get_portales() const;
 
     bool es_granja() const;
     uint16_t get_ancho_tiles() const;

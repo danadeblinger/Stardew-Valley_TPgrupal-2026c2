@@ -32,6 +32,7 @@ private:
                                                     const std::optional<ResultadoUnion>& ingreso);
 
     void responder_listado(const std::string& nombre_personaje);
+    void responder_listado_mundos();
     void jugar(Sala& sala, std::uint32_t id_jugador);
     void recibir_acciones(Sala& sala, std::uint32_t id_jugador);
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);

@@ -72,7 +72,10 @@ public:
         const std::string& nombre_partida,
         const std::string& nombre_personaje,
         EstiloPelo estilo_pelo,
-        std::uint8_t max_jugadores) override;
+        std::uint8_t max_jugadores,
+        const std::string& nombre_mundo) override;
+
+    std::vector<std::string> listar_mundos() override;
  
     RespuestaLobby unirse(
         std::uint32_t codigo,

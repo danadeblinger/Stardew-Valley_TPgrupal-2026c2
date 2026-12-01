@@ -145,6 +145,15 @@ std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
 }
 
 
+std::vector<std::string> ProtocoloCliente::recibir_lista_mundos() {
+    std::vector<std::string> mundos;
+    const std::uint16_t cantidad = recibir_uint16();
+    for (std::uint16_t i = 0; i < cantidad; i++) {
+        mundos.push_back(recibir_string());
+    }
+    return mundos;
+}
+
 RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
     const std::uint8_t opcode = recibir_uint8();
     if (opcode != static_cast<std::uint8_t>(OpcodeSC::RESPUESTA_LOBBY)) {
@@ -173,6 +182,10 @@ RespuestaLobby ProtocoloCliente::recibir_respuesta_lobby() {
             respuesta.partidas = recibir_lista_partidas();
             break;
 
+        case OpcodeCS::LISTAR_MUNDOS:
+            respuesta.mundos = recibir_lista_mundos();
+            break;
+
         default:
             throw std::runtime_error("error: opcode desconocido en la respuesta del lobby");
     }
@@ -189,6 +202,7 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             enviar_string(pedido.nombre_personaje);
             enviar_uint8(static_cast<std::uint8_t>(pedido.estilo_pelo));
             enviar_uint8(pedido.max_jugadores);
+            enviar_string(pedido.nombre_mundo);
             break;
 
         case OpcodeCS::UNIRSE:
@@ -204,6 +218,9 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             enviar_uint32(pedido.id);
             enviar_string(pedido.nombre_personaje);
             break;
+
+        case OpcodeCS::LISTAR_MUNDOS:
+            break;  // solo el opcode
 
         default:
             throw std::runtime_error("error: opcode desconocido en el envio al lobby");

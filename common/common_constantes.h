@@ -194,6 +194,7 @@ constexpr unsigned int MAX_MENSAJES_PENDIENTES = 256;
 constexpr float FACTOR_COORDENADA_RED = 100.0F;
 
 // Rutas
+constexpr const char* RUTA_DIRECTORIO_MUNDOS = "server/juego_modelo/mundos";
 constexpr const char* RUTA_DIRECTORIO_MAPAS = "server/juego_modelo/mapas/estructura/mapas_toml";
 constexpr const char* RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA ="server/persistencia/partidas_guardadas";
 constexpr const char* NOMBRE_MAPA_INICIAL = "granja";

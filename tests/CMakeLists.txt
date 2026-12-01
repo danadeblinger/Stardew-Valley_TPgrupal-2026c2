@@ -5,6 +5,7 @@ target_sources(taller_tests
         test_crear_partida.cpp
         test_unirse.cpp
         test_listar.cpp
+        test_mundos.cpp
         test_movimiento.cpp
         test_snapshot.cpp
         test_jugador_creado.cpp

@@ -11,6 +11,7 @@
 
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
+#include "server/juego_modelo/catalogo_mundos.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/partida/partida.h"
 
@@ -23,7 +24,7 @@
 class MonitorLobby {
 private:
     mutable std::mutex mtx;
-    const GestorMapas& gestor_mapas;
+    const CatalogoMundos& catalogo_mundos;
     const RegistroObjetos& registro_objetos;
     const ConfiguracionJuego& configuracion;
     GestorPersistencia persistencia;
@@ -42,7 +43,7 @@ private:
     void limpiar_partidas_vacias();
 
 public:
-    explicit MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+    explicit MonitorLobby(const CatalogoMundos& catalogo_mundos, const RegistroObjetos& registro_objetos,
                           const ConfiguracionJuego& configuracion);
     MonitorLobby(const MonitorLobby&) = delete;
     MonitorLobby& operator=(const MonitorLobby&) = delete;
@@ -55,6 +56,7 @@ public:
                                                 const std::string& nombre_personaje,
                                                 EstiloPelo estilo_pelo,
                                                 std::uint8_t max_jugadores,
+                                                const std::string& nombre_mundo,
                                                 const ColaActualizacionPtr& cola);
 
     std::optional<ResultadoUnion> unirse(uint32_t id_partida,
@@ -68,6 +70,9 @@ public:
                                                     const ColaActualizacionPtr& cola);
 
     std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;
+
+    // Mundos entre los que se puede elegir al crear una partida, ordenados alfabeticamente
+    std::vector<std::string> listar_mundos() const;
 
     std::optional<ResultadoUnion> retomar_partida(uint32_t id_partida, const std::string& nombre_personaje,const ColaActualizacionPtr& cola);
     std::optional<uint32_t> obtener_codigo(uint32_t id_partida);

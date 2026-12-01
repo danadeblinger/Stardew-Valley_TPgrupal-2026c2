@@ -2,10 +2,14 @@ target_sources(taller_server
     PRIVATE
     juego.cpp
     resultado_accion_cliente.cpp
+    catalogo_mundos.cpp
+    validador_mundo.cpp
     PUBLIC
     envio_resultado.h
     juego.h
     resultado_accion_cliente.h
+    catalogo_mundos.h
+    validador_mundo.h
 )
 
 add_subdirectory(utiles)
