@@ -20,7 +20,7 @@ Hitbox GestorDecoraciones::hitbox_de(TipoObjeto tipo, uint16_t x_tile, uint16_t 
         ancho_px = info.ancho_px;
         alto_px = info.alto_px;
     }
-
+    //En cliente se dibuja centrado en x y sobre en el borde inferior de y_tile hacia arriba
     const float pos_x = static_cast<float>(x_tile * TAMANIO_TILE) +
                         static_cast<float>(TAMANIO_TILE - static_cast<int>(ancho_px)) / 2.0F;
     const float pos_y =
@@ -34,13 +34,17 @@ uint32_t GestorDecoraciones::agregar(TipoObjeto tipo, const Posicion& pos, const
     return id;
 }
 
+void GestorDecoraciones::cargar(const DataDecoracion& data) {
+    const uint16_t tile_x = static_cast<uint16_t>(data.x) / TAMANIO_TILE;
+    const uint16_t tile_y = static_cast<uint16_t>(data.y) / TAMANIO_TILE;
+    const Posicion posicion(data.x, data.y);
+    agregar(data.tipo, posicion, hitbox_de(data.tipo, tile_x, tile_y));
+}
+
 bool GestorDecoraciones::ubicacion_valida(TipoObjeto tipo, const Hitbox& zona,
                                           const ColisionesMapa& colisiones) const {
     const Posicion pos = zona.get_posicion();
-    if (pos.get_x() < 0.0F || pos.get_y() < 0.0F) {
-        return false;
-    }
-
+ 
     const uint16_t x_ini = static_cast<uint16_t>(pos.get_x()) / TAMANIO_TILE;
     const uint16_t y_ini = static_cast<uint16_t>(pos.get_y()) / TAMANIO_TILE;
     const uint16_t x_fin =
@@ -55,7 +59,7 @@ bool GestorDecoraciones::ubicacion_valida(TipoObjeto tipo, const Hitbox& zona,
                 return false;
             }
             const Tile& tile = mapa.get_tile(tx, ty);
-            const bool pared = tile.id_suelo >= 186 && tile.id_suelo <= 246;
+            const bool pared = tile.id_suelo >= ID_SUELO_PARED_MIN && tile.id_suelo <= ID_SUELO_PARED_MAX;
             if (cuadro) {
                 if (!pared) {
                     return false;
@@ -145,13 +149,10 @@ bool GestorDecoraciones::hay_en_zona(const Hitbox& zona) const {
     return false;
 }
 
-void GestorDecoraciones::cargar(const DataDecoracion& data) {
-    const uint16_t tile_x = static_cast<uint16_t>(data.x) / TAMANIO_TILE;
-    const uint16_t tile_y = static_cast<uint16_t>(data.y) / TAMANIO_TILE;
-    const Posicion posicion(data.x, data.y);
-    agregar(data.tipo, posicion, hitbox_de(data.tipo, tile_x, tile_y));
-}
 
+void GestorDecoraciones::cargar_decoraciones(const std::vector<DataDecoracion>& datos) {
+    for (const DataDecoracion& data: datos) { cargar(data); }
+}
 std::vector<DataDecoracion> GestorDecoraciones::obtener_datos() const {
     std::vector<DataDecoracion> datos;
     for (const auto& [id, dec]: decoraciones) {

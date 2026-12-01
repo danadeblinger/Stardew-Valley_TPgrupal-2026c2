@@ -2,6 +2,7 @@
 #define NIVEL_CAVERNA_H
 
 #include <cstdint>
+#include <string>
 #include <unordered_map>
 
 #include "server/juego_modelo/entidades/jugador.h"
@@ -17,11 +18,12 @@
 #include "server/juego_modelo/utiles/RNG.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
 
-class MundoMapa;
+// Maneja los niveles de la caverna: genera cada nivel, instancia sus enemigos, trampas,
+// cofres y minerales, y decide cuando subir de nivel o reiniciar.
 
 class NivelCaverna {
 private:
-    MundoMapa& mundo;
+    const std::string& nombre_mapa;     
     const Mapa& mapa;
     const ConfiguracionJuego& config;
     RNG& rng;
@@ -44,14 +46,18 @@ private:
     void subir(std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
 
 public:
-    NivelCaverna(MundoMapa& mundo, const Mapa& mapa, const ConfiguracionJuego& config, RNG& rng,
-                 ObjetosMundo& objetos, ObjetosFijos& objetos_fijos, Minerales& minerales,
-                 Trampas& trampas, GestorCombate& combate, GestorItemsSuelo& items_suelo);
+    NivelCaverna(const std::string& nombre_mapa, const Mapa& mapa,const ConfiguracionJuego& config, RNG& rng, 
+                ObjetosMundo& objetos, ObjetosFijos& objetos_fijos, Minerales& minerales, Trampas& trampas,
+                GestorCombate& combate, GestorItemsSuelo& items_suelo);
 
     void instanciar(const NivelGenerado& nivel);
     void inicializar();
-    void resolver(std::unordered_map<uint32_t, Jugador>& jugadores,
+    
+    // Devuelve true si en este tick se subio de nivel, para que quien la llamo sepa
+    // que tiene que presentarle el mapa nuevo a los jugadores que fueron reubicados
+    bool resolver(std::unordered_map<uint32_t, Jugador>& jugadores,
                   ResultadoAccionCliente& resultado);
+
     bool solicitar_subida();
     uint32_t get_nivel_actual() const;
 };

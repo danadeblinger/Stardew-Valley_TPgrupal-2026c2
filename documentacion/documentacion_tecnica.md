@@ -63,6 +63,27 @@ El diagrama a continuación muestra el recorrido de una acción desde que es rec
 
 ### 2.2. Modelado del juego
 
+El estado de la partida se organiza alrededor de `Juego` y `MundoMapa`, separando los pedidos a realizar de la partida de lo que ocurre físicamente dentro de los mapas:
+
+* **`Juego`:** `Juego` recibe los comandos que saca el `GameLoop` de la cola y coordina el avance de la partida. Para no concentrar toda la logica en una sola clase, delega las distintas áreas del juego en gestores::
+  * **`GestorTiempo`:** Lleva el reloj interno de la partida, el cambio de días y los eventos relacionados al paso del tiempo.
+  * **`GestorComercio`:** Resuelve las peticiones de compra y venta, validando precios, dinero disponible e inventario.
+  * **`GestorRegalos`:** Maneja la entrega de ítems entre jugadores
+  * **`GestorCheats`:** Procesa los comandos especiales ingresados por chat (como sumar dinero, obtener ítems o avanzar el tiempo).
+
+* **`Mapa` y `MundoMapa`:** Cada zona del juego (granja, pueblo, caverna, interiores) tiene un `Mapa` que define su estructura: un vector de `Tile`, los puntos de aparición, los portales entre sectores y los *spawns* iniciales en los niveles de la caverna. Sobre esa base, `MundoMapa` administra lo que ocurre dinámicamente coordinando con sus gestores internos:
+  * **`ObjetosMundo`:** Es el registro central de todo lo que se coloca o aparece en el mapa durante la partida (cultivos, minerales, trampas, ítems tirados en el suelo). Permite consultar qué objetos hay alrededor de una posición, verificar si una celda está bloqueada.
+  * **`ObjetosFijos`:** Administra las estructuras y muebles estáticos del mapa (como camas, cofres de mazmorra o los sets del centro comunitario). A diferencia de los elementos de `ObjetosMundo`, estos no se consumen ni desaparecen al interactuar, pero sí ocupan espacio físico. Por eso `ObjetosFijos` guarda sus áreas de colisión dentro de `ObjetosMundo` para que todas las verificaciones de paso se resuelvan en un mismo lugar.
+  * **`Npcs`:** Gestiona los personajes no jugables que habitan cada mapa, controlando su ubicación, sus diálogos o entregas y las interacciones que los jugadores pueden iniciar al acercarse a ellos.
+  * **Persistencia del escenario:** Para guardar y retomar partidas, `MundoMapa` junta en `DataMapa` todo el progreso del escenario (tiles modificados, cultivos, animales, cofres, camas, ítems y decoraciones) y, a partir de esos datos, vuelve a armar el mapa al reanudar una partida.
+
+
+* **Colisiones e interacciones:** Tanto el movimiento como el uso de herramientas trabajan con una hitbox. Antes de mover a un jugador, `MundoMapa` verifica si pisó un `Portal` para cambiar de escenario o subir de nivel en la caverna, y valida el desplazamiento mediante **`ColisionesMapa`**.
+
+#### Diagrama de Clases: Modelo del Juego 
+
+![Modelo del juego y MundoMapa](img/modelo_juego.png)
+
 ## 3. Diseño Interno del Cliente
 
 El cliente funciona como una interfaz gráfica que alterna entre distintas vistas (Pantalla) y delega la comunicación por red en los hilos Emisor y Receptor
@@ -106,11 +127,11 @@ La comunicación entre el cliente y el servidor utiliza un **protocolo binario p
 Toda la configuración, definición de mapas y guardado de partidas del proyecto utiliza archivos de texto en formato **`.toml`**:
 
 #### 1. Configuración y Catálogo del Juego 
-Al iniciar el servidor, se cargan desde disco los parámetros que definen las reglas y el balanceo del juego.
+Para permitir ajustar el balanceo del juego, el servidor carga sus parámetros desde archivos de configuración al iniciar: 
 
-* **Parámetros Generales (`ConfiguracionJuego`):** Define la duración de cada jornada en el juego, los atributos iniciales del personaje (vida máxima, energía, velocidad de desplazamiento y alcance de interacción), las estadísticas de combate de cada tipo de enemigo (vida, daño, velocidad, rango de visión y enfriamiento de ataque) y el comportamiento de las trampas de mazmorra (tiempos de activación e inactividad).
+* **Parámetros Generales (`ConfiguracionJuego`):** Define la duración de cada jornada en el juego, los atributos iniciales del personaje (vida máxima, energía, velocidad de desplazamiento y alcance de interacción), las estadísticas de combate de cada tipo de enemigo (vida, daño, velocidad, rango de visión y cooldown), el comportamiento de las trampas de mazmorra (tiempos de activación e inactividad), los tiempos de crecimiento y riego de cada cultivo, la producción de los animales de granja y la resistencia de cada tipo de mineral.
+
 * **Catálogo de Objetos (`RegistroObjetos`):** Define cada `TipoObjeto` disponible en el juego mediante su id numérico, nombre, categoría (`HERRAMIENTA`, `SEMILLA`, `PRODUCTO_GRANJA`, `MINERAL`, `DECORATIVO`, `ANIMAL`), precio base de compra/venta y si puede ser regalado a otros jugadores.
-
 
 #### 2. Definición de  Mapas 
 Cada mapa del mundo (granja, pueblo, interior de la cabaña, centro comunitario y caverna) se describe en un archivo `.toml` independiente dentro del directorio de mapas. Al arrancar, `GestorMapas` recorre dicho directorio y utiliza `LectorMapa` junto con `CatalogoTiles` para construir las instancias de `Mapa` en memoria.
@@ -130,13 +151,11 @@ Las partidas guardadas son archivos dinámicos administrados por `GestorPersiste
   Registra la información básica de todas las partidas guardadas. Guarda un contador (`proximo_id`) para asignar IDs únicos y una lista (`[[partidas]]`) con los datos principales de cada partida (`id`, `nombre`, `duenio`, `max_jugadores`, `codigo` y los nombres de sus `jugadores`). Así, el servidor puede listar partidas o buscar por código sin tener que abrir los archivos completos de cada partida.
 
 * **Archivos de Partida (`partida_<id>.toml`):**
-  Cada partida posee su propio archivo identificado por su `id`, donde `guardar_partida()` y `cargar_partida()` serializan la estructura `DataPartida` completa:
-  * **Metadata de la Partida:** `id`, `nombre`, `duenio`, `dia_actual`, `max_jugadores` y `codigo` (si es multiplayer).
-  * **Progreso de los Jugadores (`[[jugadores]]`):** Se guarda por cada jugador participante su `nombre`, último `mapa` visitado, posición `(x, y)`, `vida`, `energia`, `oro` y un arreglo `[[jugadores.inventario]]` (con `objeto`, `cantidad` y `calidad` de cada casillero ocupado).
-  * **Estado del Centro Comunitario (`[[sets_comunitarios]]`):** Se identifica cada set por un id  y se guarda los `progresos` acumulados.
-  * **Cambios en los Mapas Persistentes (`[[mapas]]`):** Solo se guardan las modificaciones realizadas en los mapas persistentes (`GRANJA` e `INTERIOR_CABANA`):
-    * *Terreno modificado (`tiles_modificados`):* Coordenadas `(x_tile, y_tile)`, `id_suelo` y estado `plantable`.
-    * *Cultivos activos (`cultivos`):* Posición `(x, y)`, `fruto`, días de crecimiento (`dias_crecimiento`, `dias_actuales`), estado de riego (`riegos_requeridos`, `riegos_hoy`, `salto_riego_ayer`, `dias_retraso_riego`) y tiempos acumulados.
-    * *Animales (`animales`):* Posición `(x, y)`, `tipo` de especie, `dias_sin_producir`, `producto_listo` y `aviso_pendiente`.
-    * *Cofres y Camas (`cofres` y `camas`):* Posición, `duenio`, inventario almacenado en cada cofre y coordenadas de despertar (`despertar_x`, `despertar_y`) de cada cama.
-    * *Decoraciones e item en el suelo (`decoraciones` e `items_suelo`):* Tipo, cantidad y coordenadas `(x, y)` de muebles colocados y objetos tirados sin recoger.
+  Cada partida tiene su propio archivo individual donde se vuelca todo el progreso acumulado a través del struct `DataPartida`, permitiendo pausar y retomar una sesión exactamente desde donde quedó:
+  * **Datos generales de la partida:** id, nombre de la partida, dueño, día actual, límite de jugadores y código de invitación en caso de ser multijugador.
+  * **Estado de cada jugador:** Para cada participante se conserva su nombre, el último mapa en el que estuvo y sus coordenadas exactas, junto con sus estadísticas actuales (vida, energía, oro) y el contenido de su inventario (qué objeto, qué cantidad y qué calidad tiene en cada casillero ocupado).
+  * **Progreso del Centro Comunitario:** Se registra el avance acumulado en cada uno de los sets comunitarios para conservar los objetivos ya completados.
+  * **Estado de los mapas persistentes:** Solo se persisten los mapas donde el jugador modifica el entorno (`GRANJA` e `INTERIOR_CABANA`), registrando únicamente aquello que cambió respecto al mapa original:
+    * *Terreno modificado:* Los tiles que fueron preparados para plantar con sus coordenadas.
+    * *Cultivos y animales:* Las plantas activas en la granja (especie, días de crecimiento y estado de riego) y los animales criados (especie, posicióN y estado de producción).
+    * *Mobiliario e ítems:* Los cofres colocados junto con los objetos guardados en su interior, las camas asignadas a cada jugador con su punto de aparición al despertar, las decoraciones ubicadas y los ítems que quedaron tirados en el suelo sin recoger.

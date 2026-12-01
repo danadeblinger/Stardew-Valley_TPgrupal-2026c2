@@ -46,6 +46,11 @@ struct ConfigAnimales {
     ConfigAnimal gallina;
 };
 
+struct ConfigMineral {
+    TipoObjeto recurso;
+    TipoObjeto tipo_roca;
+    uint8_t golpes_totales;
+};
 struct ConfigCalavera {
     uint16_t vida;
     uint16_t danio_llama;  // el de la llama azul
@@ -92,6 +97,7 @@ private:
     ConfigCodigos codigos_info{};
     ConfigAnimales animales{};
     std::unordered_map<TipoObjeto, ConfigCultivo> cultivos;
+    std::unordered_map<TipoObjeto, ConfigMineral> minerales;
 
     const toml::table& leer_tabla(const toml::table& padre, std::string_view nombre) const;
     ConfigEnemigo leer_enemigo(const toml::table& tabla) const;
@@ -104,7 +110,8 @@ private:
     void leer_enemigos(const toml::table& config);
     void leer_trampas_y_cofres(const toml::table& config);
     void leer_cultivos_y_animales(const toml::table& config);
-
+    ConfigMineral leer_mineral(const toml::table& tabla, TipoObjeto recurso, TipoObjeto tipo_roca) const;
+    void leer_minerales(const toml::table& config);
 public:
     explicit ConfiguracionJuego(const std::string& ruta);
     ConfiguracionJuego(const ConfiguracionJuego&) = delete;
@@ -119,6 +126,7 @@ public:
     const ConfigCodigos& get_codigos_info() const;
     const ConfigAnimales& get_animales() const;
     const ConfigCultivo* get_cultivo(TipoObjeto semilla) const;
+    const ConfigMineral* get_mineral(TipoObjeto recurso) const;
 };
 
 #endif

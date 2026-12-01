@@ -1,10 +1,10 @@
 #include "server/juego_modelo/mapas/objetos/cultivos.h"
 
 #include "common/common_dtos.h"
-#include "server/juego_modelo/mapas/mundo_mapa.h"
 
-Cultivos::Cultivos(MundoMapa& mundo, ObjetosMundo& objetos):
-        mundo(mundo), objetos(objetos), siguiente_id(INICIO_ID_CULTIVO) {}
+Cultivos::Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos, const RegistroObjetos& registro):
+        nombre_mapa(nombre_mapa), objetos(objetos), siguiente_id(INICIO_ID_CULTIVO), registro(registro) {}
+
 
 void Cultivos::actualizar_objeto_mundo(uint32_t id, const Cultivo& cultivo) {
     ObjetoMundo* obj = objetos.buscar(id);
@@ -42,7 +42,7 @@ void Cultivos::eliminar_si_cosechado(uint32_t id, ResultadoAccionCliente& result
     if (it != cultivos.end() && it->second.debe_ser_eliminado()) {
         cultivos.erase(it);
         objetos.quitar(id);
-        resultado.a_mapa(mundo.get_nombre(), ObjetoEliminadoMensaje{id});
+        resultado.a_mapa(nombre_mapa, ObjetoEliminadoMensaje{id});
     }
 }
 
@@ -51,7 +51,7 @@ void Cultivos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente
     if (it == cultivos.end()) {
         return;
     }
-    it->second.cosechar(id, jugador, resultado);
+    it->second.cosechar(id, jugador,registro, resultado);
     actualizar_objeto_mundo(id, it->second);
     eliminar_si_cosechado(id, resultado);
 }

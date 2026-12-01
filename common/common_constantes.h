@@ -271,7 +271,7 @@ constexpr float MITAD_ANCHO_HITBOX_JUGADOR = ANCHO_HITBOX_JUGADOR / 2;
 constexpr float MITAD_ALTO_HITBOX_JUGADOR = ALTO_HITBOX_JUGADOR / 2;
 constexpr float OFFSET_VISUAL_PIES_Y = 3.0F;
 constexpr std::uint16_t COSTO_ENERGIA_HERRAMIENTA = 2;
-constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 2;
+constexpr uint16_t COSTO_ENERGIA_POR_ACCION= 5;
 constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 constexpr const char* TEXTO_VIDA_GRAVE = "HERIDO (50% DANO)";
@@ -493,17 +493,7 @@ constexpr const char* PREFIJO_ANIM_BANDERA = "flag/flag_";
 constexpr const char* PREFIJO_ANIM_ANTORCHA_LATERAL = "torch/side_torch_";
 constexpr const char* PREFIJO_ANIM_ANTORCHA = "torch/torch_";
 
-// Cultivos 
-constexpr std::uint8_t FRUTILLA_DIAS = 4;
-constexpr std::uint8_t FRUTILLA_RIEGOS = 2;
-constexpr std::uint8_t FRUTILLA_DIAS_RECOSECHA = 2;
-constexpr std::uint8_t CEBOLLA_DIAS = 2;
-constexpr std::uint8_t CEBOLLA_RIEGOS = 3;
-constexpr std::uint8_t PAPA_DIAS = 3;
-constexpr std::uint8_t PAPA_RIEGOS = 2;
-constexpr std::uint8_t CALABAZA_DIAS = 7;
-constexpr std::uint8_t CALABAZA_RIEGOS = 1;
-
+//Cultivos
 constexpr int ICONO_COSECHA_X = 128;
 constexpr int ICONO_COSECHA_Y_FRUTILLA = 16;
 constexpr int ICONO_COSECHA_Y_CEBOLLA = 48;
@@ -525,10 +515,7 @@ constexpr int UMBRAL_3_BUENO = 60;
 constexpr int UMBRAL_2_BUENO = 70;
 
 // Mineria (server)
-constexpr std::uint8_t GOLPES_CARBON = 3;
-constexpr std::uint8_t GOLPES_LAPISLAZULI = 6;
-constexpr std::uint8_t GOLPES_PLATA = 10;
-constexpr std::uint8_t GOLPES_ORO = 15;
+
 constexpr int ETAPAS_MINERAL = 3;
 constexpr int PROBABILIDAD_ROTURA_LAPISLAZULI = 15;
 constexpr int PROBABILIDAD_MANADA_ORCOS = 10;
@@ -787,6 +774,62 @@ constexpr std::uint8_t PREMIO_SEMILLAS_POR_TIPO = 5;
 constexpr std::uint8_t PREMIO_VACAS = 1;
 constexpr std::uint8_t PREMIO_GALLINAS = 2;
 
+//Granja
+
+constexpr const char* MSG_GALLINAS_HUEVOS = "Las gallinas dejan sus huevos en el suelo, caminá sobre ellos para recogerlos.";
+constexpr const char* MSG_VACA_SIN_LECHE  = "Esta vaca todavía no tiene leche para entregar.";
+constexpr const char* MSG_SIN_ESPACIO = "No tenés espacio en el inventario.";
+constexpr const char* MSG_SOLO_CAVAR_EN_GRANJA = "Solo podés cavar en la granja.";
+constexpr const char* MSG_SUELO_NO_CAVABLE = "Este suelo no se puede cavar.";
+constexpr const char* MSG_NO_SE_PUEDE_CAVAR  = "No se puede cavar.";
+constexpr const char* MSG_SOLO_PLANTAR_EN_GRANJA = "Solo podés plantar en la granja.";
+constexpr const char* MSG_PREPARAR_TERRENO  = "Primero tenés que preparar el terreno con la pala.";
+constexpr const char* MSG_LEJOS_PARA_PLANTAR  = "Estás demasiado lejos para plantar.";
+constexpr const char* MSG_YA_PLANTADO = "Ya hay algo plantado en este lugar.";
+constexpr const char* MSG_CULTIVO_NO_LISTO = "Este cultivo todavia no esta listo para cosechar.";
+constexpr const char* MSG_CULTIVO_YA_LISTO = "Este cultivo ya esta listo para cosechar.";
+constexpr const char* MSG_CULTIVO_YA_REGADO = "Este cultivo ya tiene todos los riegos de hoy.";
+constexpr const char* EMISOR_GRANJA = "Granja";
+constexpr const char* MSG_COSECHA_PREFIJO = "Cosechaste una ";
+constexpr const char* MSG_CALIDAD_PREFIJO = " de calidad ";
+constexpr const char* NOMBRE_CALIDAD_BASE = "base";
+constexpr const char* NOMBRE_CALIDAD_BUENO = "buena";
+constexpr const char* NOMBRE_CALIDAD_EXCELENTE = "excelente";
+constexpr const char* NOMBRE_CALIDAD_INCREIBLE = "increíble";
+constexpr const char* NOMBRE_CALIDAD_PERFECTA = "perfecta";
+
+
+
+//Comercio
+constexpr const char* EMISOR_MARNIE = "Marnie";
+constexpr const char* PREFIJO_COMANDOS_NPC = "\nComandos:";
+constexpr const char* CMD_NPC_COMPRA = " /consultar_catalogo, /comprar <item> <cantidad>";
+constexpr const char* CMD_NPC_VENTA = " /vender <item> <cantidad>";
+constexpr const char* PREFIJO_CATALOGO_NPC = "Catálogo de ";
+constexpr const char* SEPARADOR_PRECIO_CATALOGO = ": $";
+constexpr const char* MSG_ACERCARSE_COMERCIANTE = "Acercate a un comerciante y hacele click para hablarle.";
+constexpr const char* MSG_OBJETO_INEXISTENTE = "No existe ese objeto.";
+constexpr const char* MSG_SOLO_MARNIE_VENDE_ANIMALES = "Solamente Marnie vende animales.";
+constexpr const char* MSG_SOLO_MARNIE_COMPRA_ANIMALES = "Solamente Marnie compra animales.";
+constexpr const char* MSG_LIMITE_ANIMALES_GRANJA = "No podes comprar esa cantidad. Revisa el limite de animales de tu granja.";
+constexpr const char* MSG_SIN_ESPACIO_GRANJA = "No hay suficiente espacio libre en la granja.";
+constexpr const char* MSG_ANIMALES_INSUFICIENTES = "No tenes suficientes animales de esa especie en la granja.";
+constexpr const char* MSG_ORO_INSUFICIENTE_PREFIJO = "No tenes suficiente oro. Necesitas ";
+constexpr const char* MSG_COMPRA_PREFIJO = "Compra exitosa: ";
+constexpr const char* MSG_VENTA_PREFIJO = "Venta exitosa: ";
+constexpr const char* MSG_ANIMALES_POR = " animales por ";
+constexpr const char* MSG_MONEDAS_SUFIJO = " monedas.";
+constexpr const char* MSG_NPC_NO_VENDE_NADA = "No vendo nada, solo compro.";
+constexpr const char* MSG_NPC_NO_VENDE_PREFIJO = "No vendo '";
+constexpr const char* MSG_NPC_NO_VENDE_SUFIJO = "'. Probá con /consultar_catalogo.";
+constexpr const char* MSG_NPC_OBJETO_DESCONOCIDO_PREFIJO = "No conozco ningún objeto llamado '";
+constexpr const char* MSG_NPC_ORO_INSUFICIENTE_PREFIJO = "No te alcanza el oro: necesitás ";
+constexpr const char* MSG_NPC_ITEMS_INSUFICIENTES_PREFIJO = "No tenés ";
+constexpr const char* SEPARADOR_CANTIDAD_ITEM = " x ";
+constexpr const char* MSG_PREFIJO_POR = " por ";
+constexpr const char* SEPARADOR_DE = " de ";
+
+
 // Textos
 constexpr const char* NOMBRE_SET_CULTIVOS = "Set de cultivos";
 constexpr const char* NOMBRE_SET_METALES = "Set de metales";
@@ -969,4 +1012,8 @@ constexpr int COFRE_FILAS = 3;
 constexpr int COFRE_MARGEN_TITULO = 28;
 constexpr const char* COFRE_TITULO_PANEL = "Cofre (Click izq: 1 unidad | Click der: todo | ESC: cerrar)";
 
+
+//Paredes (server)
+constexpr int ID_SUELO_PARED_MIN = 186;
+constexpr int ID_SUELO_PARED_MAX = 246;
 #endif

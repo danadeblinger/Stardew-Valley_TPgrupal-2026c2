@@ -85,35 +85,27 @@ RequisitoSet* CentroComunitario::buscar_requisito(SetComunitario& set, TipoObjet
     return it == set.requisitos.end() ? nullptr : &(*it);
 }
 
-bool CentroComunitario::calidad_sirve(const RequisitoSet& requisito, Calidad calidad) const {
-    if (!requisito.exige_calidad_alta) {
-        return true;
-    }
-    return calidad == Calidad::INCREIBLE || calidad == Calidad::PERFECTA;
-}
 
 // Saca del inventario solo las unidades que sirven y no mas de las que faltan
-std::uint32_t CentroComunitario::donar_desde_inventario(Jugador& jugador, RequisitoSet& requisito, std::uint32_t cantidad) {
-    std::uint32_t restante = std::min(cantidad, requisito.requerido - requisito.progreso);
-    std::uint32_t donado = 0;
+std::uint32_t CentroComunitario::donar_desde_inventario(Jugador& jugador, RequisitoSet& requisito,
+                                                        std::uint32_t cantidad) {
+    const std::uint32_t faltante = requisito.requerido - requisito.progreso;
+    const std::uint8_t a_retirar = static_cast<std::uint8_t>(std::min(cantidad, faltante));
+    const Calidad calidad_minima =
+            requisito.exige_calidad_alta ? Calidad::INCREIBLE : Calidad::BASE;
 
-    for (std::uint8_t i = 0; i < INVENTARIO_JUGADOR_CAPACIDAD && restante > 0; ++i) {
-        const std::optional<Casillero> casillero = jugador.get_objeto_usado(i);
-        
-        if (!casillero || casillero->objeto != requisito.objeto ||
-            !calidad_sirve(requisito, casillero->calidad)) {
-            continue;
-        }
-        
-        const std::uint8_t a_donar = static_cast<std::uint8_t>(std::min<std::uint32_t>(restante, casillero->cantidad));
-        jugador.retirar_objeto(i, a_donar);
-        donado += a_donar;
-        restante -= a_donar;
+    const std::vector<Casillero> retirados =
+            jugador.retirar_objetos(requisito.objeto, a_retirar, calidad_minima);
+
+    std::uint32_t donado = 0;
+    for (const Casillero& retirado : retirados) {
+        donado += retirado.cantidad;
     }
 
     requisito.progreso += donado;
     return donado;
 }
+
 
 void CentroComunitario::revisar_completo(SetComunitario& set) {
     set.completo = std::all_of(set.requisitos.begin(), set.requisitos.end(),

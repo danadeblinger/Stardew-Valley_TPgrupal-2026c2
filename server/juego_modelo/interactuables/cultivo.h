@@ -8,6 +8,8 @@
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/persistencia/datos_persistencia.h"
+#include "server/juego_modelo/utiles/registro_objetos.h"
+
 
 class Cultivo {
 private:
@@ -34,6 +36,7 @@ private:
 
     Calidad calcular_calidad_final();
     Calidad calidad_segun_tirada(int puntos, int tirada) const;
+    const char* nombre_calidad(Calidad calidad) const;
 
 public:
     Cultivo(TipoObjeto fruto, uint8_t dias_totales, uint8_t riegos_requeridos,
@@ -46,7 +49,8 @@ public:
     EstadoObjeto get_estado() const;
 
     bool regar(uint32_t id, const  Jugador& jugador, ResultadoAccionCliente& resultado);
-    void cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cosechar(uint32_t id, Jugador& jugador, const RegistroObjetos& registro,ResultadoAccionCliente& resultado);
+
     void cuidar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado);
     void al_terminar_dia();
     void actualizar(uint32_t id, float dt, ResultadoAccionCliente& resultado);

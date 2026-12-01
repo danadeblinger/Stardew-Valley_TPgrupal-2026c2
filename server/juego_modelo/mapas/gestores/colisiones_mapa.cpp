@@ -4,13 +4,11 @@
 
 ColisionesMapa::ColisionesMapa(const Mapa& mapa, const ObjetosMundo& objetos,
                                const GestorDecoraciones& decoraciones,
-                               const GestorItemsSuelo& items_suelo,
-                               const GestorCombate& combate):
+                               const GestorItemsSuelo& items_suelo):
         mapa(mapa),
         objetos(objetos),
         decoraciones(decoraciones),
-        items_suelo(items_suelo),
-        combate(combate) {}
+        items_suelo(items_suelo){}
 
 bool ColisionesMapa::esta_libre_de_obstaculos(const Hitbox& hitbox,
                                               uint32_t id_objeto) const {
@@ -34,22 +32,6 @@ bool ColisionesMapa::colisiona_con_jugadores(
         }
     }
     return false;
-}
-
-bool ColisionesMapa::jugador_puede_ocupar(
-        const Hitbox& hitbox, const Jugador& jugador,
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    return esta_libre_de_obstaculos(hitbox) &&
-           !combate.colisiona_con_enemigos(hitbox, nullptr) &&
-           !colisiona_con_jugadores(hitbox, &jugador, jugadores);
-}
-
-bool ColisionesMapa::enemigo_puede_ocupar(
-        const Hitbox& hitbox, const Enemigo& enemigo,
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    return esta_libre_de_obstaculos(hitbox) &&
-           !combate.colisiona_con_enemigos(hitbox, &enemigo) &&
-           !colisiona_con_jugadores(hitbox, nullptr, jugadores);
 }
 
 bool ColisionesMapa::animal_puede_ocupar(

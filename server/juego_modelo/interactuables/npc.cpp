@@ -24,7 +24,7 @@ Npc::Npc(TipoObjeto tipo_npc, const RegistroObjetos& registro, const std::string
 void Npc::renovar_catalogo() {
     catalogo_del_dia = catalogo_completo;
     rng.mezclar(catalogo_del_dia);
-    catalogo_del_dia.resize(7);
+    catalogo_del_dia.resize(ITEMS_CATALOGO_DEL_DIA);
 }
 
 void Npc::al_terminar_dia() {
@@ -40,24 +40,25 @@ void Npc::decir(const Jugador& jugador, const std::string& texto,
 
 void Npc::saludar(uint32_t id_npc, Jugador& jugador, ResultadoAccionCliente& resultado) {
     jugador.hablar_con(id_npc);
-    std::string texto_completo = mensaje_bienvenida + "\nComandos:";
+    std::string texto_completo = mensaje_bienvenida + PREFIJO_COMANDOS_NPC;
 
     if (!catalogo_completo.empty()) {
-        texto_completo += " /consultar_catalogo, /comprar <item> <cantidad>";
+        texto_completo += CMD_NPC_COMPRA;
     }
 
     if (!categorias_comprables.empty()) {
-        texto_completo += " /vender <item> <cantidad>";
+        texto_completo += CMD_NPC_VENTA;
     }
 
     decir(jugador, texto_completo, resultado);
     jugador.gastar_energia(COSTO_ENERGIA_POR_ACCION);
 }
 
-void Npc::consultar_catalogo(const  Jugador& jugador, const Mercado& mercado,
+
+void Npc::consultar_catalogo(const Jugador& jugador, const Mercado& mercado,
                              ResultadoAccionCliente& resultado) {
     if (catalogo_del_dia.empty()) {
-        decir(jugador, "No vendo nada, solo compro.", resultado);
+        decir(jugador, MSG_NPC_NO_VENDE_NADA, resultado);
         return;
     }
     decir(jugador, armar_mensaje_catalogo(mercado), resultado);
@@ -68,7 +69,8 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
 
     if (!objeto || !vende(*objeto)) {
-        decir(jugador, "No vendo '" + item + "'. Probá con /consultar_catalogo.", resultado);
+        decir(jugador, std::string(MSG_NPC_NO_VENDE_PREFIJO) + item + MSG_NPC_NO_VENDE_SUFIJO,
+              resultado);
         return;
     }
 
@@ -76,12 +78,13 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
     const uint32_t precio_total = precio_de_compra(*objeto, mercado) * cantidad;
 
     if (!jugador.tiene_lugar_para_objeto(*objeto, Calidad::BASE, cantidad)) {
-        decir(jugador, "No tenés lugar en el inventario para eso.", resultado);
+        decir(jugador, MSG_SIN_ESPACIO, resultado);
         return;
     }
 
     if (!jugador.gastar_oro(precio_total)) {
-        decir(jugador, "No te alcanza el oro: necesitás " + std::to_string(precio_total) + ".",
+        decir(jugador,
+              std::string(MSG_NPC_ORO_INSUFICIENTE_PREFIJO) + std::to_string(precio_total) + ".",
               resultado);
         return;
     }
@@ -91,16 +94,19 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 
     decir(jugador,
-          "Compra exitosa: " + std::to_string(cantidad) + " x " + info.nombre + " por " +
-                  std::to_string(precio_total) + " monedas.",
+          std::string(MSG_COMPRA_PREFIJO) + std::to_string(cantidad) +
+                  SEPARADOR_CANTIDAD_ITEM + info.nombre + MSG_PREFIJO_POR +
+                  std::to_string(precio_total) + MSG_MONEDAS_SUFIJO,
           resultado, TipoChat::COMPRA);
 }
+
+
 
 void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
                  const Mercado& mercado, ResultadoAccionCliente& resultado) {
     const std::optional<TipoObjeto> objeto = registro.buscar_por_nombre(item);
     if (!objeto) {
-        decir(jugador, "No conozco ningun objeto llamado '" + item + "'.", resultado);
+        decir(jugador, std::string(MSG_NPC_OBJETO_DESCONOCIDO_PREFIJO) + item + "'.", resultado);
         return;
     }
 
@@ -116,8 +122,10 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
         return;
     }
 
-    if (contar_en_inventario(jugador, *objeto) < cantidad) {
-        decir(jugador, "No tenés " + std::to_string(cantidad) + " de " + info.nombre + ".",
+    if (jugador.contar_objeto(*objeto) < cantidad) {
+        decir(jugador,
+              std::string(MSG_NPC_ITEMS_INSUFICIENTES_PREFIJO) + std::to_string(cantidad) +
+                      SEPARADOR_DE + info.nombre + ".",
               resultado);
         return;
     }
@@ -127,22 +135,10 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     decir(jugador,
-          "Venta exitosa: " + std::to_string(cantidad) + " x " + info.nombre + " por " +
-                  std::to_string(ganancia) + " monedas.",
+          std::string(MSG_VENTA_PREFIJO) + std::to_string(cantidad) +
+                  SEPARADOR_CANTIDAD_ITEM + info.nombre + MSG_PREFIJO_POR +
+                  std::to_string(ganancia) + MSG_MONEDAS_SUFIJO,
           resultado, TipoChat::VENTA);
-}
-
-uint32_t Npc::contar_en_inventario(const Jugador& jugador, TipoObjeto objeto) const {
-    uint32_t total = 0;
-
-    for (uint8_t i = 0; i < INVENTARIO_JUGADOR_CAPACIDAD; ++i) {
-        const std::optional<Casillero> casillero = jugador.get_objeto_usado(i);
-        if (casillero && casillero->objeto == objeto) {
-            total += casillero->cantidad;
-        }
-    }
-
-    return total;
 }
 
 uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const {
@@ -155,21 +151,11 @@ uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado&
 
 uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad,
                                const Mercado& mercado) const {
+    const std::vector<Casillero> retirados = jugador.retirar_objetos(objeto, cantidad);
+
     uint32_t ganancia = 0;
-    uint8_t restante = cantidad;
-
-    for (uint8_t i = 0; i < INVENTARIO_JUGADOR_CAPACIDAD && restante > 0; ++i) {
-        const std::optional<Casillero> casillero = jugador.get_objeto_usado(i);
-
-        if (!casillero || casillero->objeto != objeto) {
-            continue;
-        }
-
-        const uint8_t a_vender = std::min(restante, casillero->cantidad);
-
-        jugador.retirar_objeto(i, a_vender);
-        ganancia += precio_de_venta(objeto, casillero->calidad, mercado) * a_vender;
-        restante -= a_vender;
+    for (const Casillero& retirado : retirados) {
+        ganancia += precio_de_venta(objeto, retirado.calidad, mercado) * retirado.cantidad;
     }
 
     return ganancia;
@@ -192,11 +178,11 @@ uint32_t Npc::precio_de_compra(TipoObjeto objeto, const Mercado& mercado) const 
 }
 
 std::string Npc::armar_mensaje_catalogo(const Mercado& mercado) const {
-    std::string mensaje = "Catálogo de " + nombre + ":\n";
+    std::string mensaje = std::string(PREFIJO_CATALOGO_NPC) + nombre + ":\n";
 
     for (TipoObjeto id_item: catalogo_del_dia) {
         if (registro.existe(id_item)) {
-            mensaje += "- " + registro[id_item].nombre + ": $" +
+            mensaje += "- " + registro[id_item].nombre + SEPARADOR_PRECIO_CATALOGO +
                        std::to_string(precio_de_compra(id_item, mercado)) + "\n";
         }
     }

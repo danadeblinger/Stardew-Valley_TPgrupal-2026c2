@@ -1,6 +1,7 @@
 #include "server/juego_modelo/interactuables/animal.h"
 
-#include "server/juego_modelo/mapas/mundo_mapa.h"
+#include "server/juego_modelo/mapas/gestores/colisiones_mapa.h"
+#include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
 Animal::Animal(TipoObjeto especie, const ConfigAnimal& cfg):
         especie(especie),
@@ -16,7 +17,7 @@ Animal::Animal(TipoObjeto especie, const ConfigAnimal& cfg):
 
 TipoObjeto Animal::get_especie() const { return especie; }
 
-void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mundo,
+void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const ColisionesMapa& colisiones,
                      const std::unordered_map<uint32_t, Jugador>& jugadores) {
     tiempo_hasta_cambiar -= dt;
     if (tiempo_hasta_cambiar <= 0) {
@@ -35,7 +36,7 @@ void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mun
         const Posicion futura_pos = pos_actual.trasladar(direccion, velocidad * dt);
         Hitbox hb_futura = hitbox;
         hb_futura.actualizar_posicion(futura_pos);
-        if (mundo.animal_puede_ocupar(hb_futura, id, jugadores)) {
+        if (colisiones.animal_puede_ocupar(hb_futura, id, jugadores)) {
             hitbox.actualizar_posicion(futura_pos);
         } else {
             esta_moviendo = false;
@@ -43,13 +44,14 @@ void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const MundoMapa& mun
     }
 }
 
-void Animal::manejar_producto_listo(uint32_t id, const Hitbox& hitbox, MundoMapa& mundo,
+void Animal::manejar_producto_listo(uint32_t id, const Hitbox& hitbox,
+                                    GestorItemsSuelo& items_suelo,
                                     ResultadoAccionCliente& resultado) {
     if (!producto_listo) {
         return;
     }
     if (especie == TipoObjeto::GALLINA) {
-        mundo.soltar_item(producto, 1, hitbox.get_posicion(), resultado);
+        items_suelo.soltar(producto, 1, hitbox.get_posicion(), resultado);
         producto_listo = false;
         dias_sin_producir = 0;
         return;
@@ -62,21 +64,15 @@ void Animal::manejar_producto_listo(uint32_t id, const Hitbox& hitbox, MundoMapa
 
 void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
     if (especie == TipoObjeto::GALLINA) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Las gallinas dejan sus huevos en el suelo, camina sobre "
-                                        "ellos para recogerlos."});
+        resultado.envio_error_a(jugador.get_id(), MSG_GALLINAS_HUEVOS);
         return;
     }
     if (!producto_listo) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR",
-                                        "Esta vaca todavia no tiene leche para entregar."});
+        resultado.envio_error_a(jugador.get_id(), MSG_VACA_SIN_LECHE);
         return;
     }
     if (!jugador.tiene_lugar_para_objeto(producto, Calidad::BASE, 1)) {
-        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::ERROR, "ERROR",
-                                                          "No tienes espacio en el inventario."});
+        resultado.envio_error_a(jugador.get_id(), MSG_SIN_ESPACIO);
         return;
     }
 
@@ -87,11 +83,12 @@ void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 }
 
-void Animal::actualizar(uint32_t id, Hitbox& hitbox, float delta_time, MundoMapa& mundo,
+void Animal::actualizar(uint32_t id, Hitbox& hitbox, float delta_time,
+                        const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
                         const std::unordered_map<uint32_t, Jugador>& jugadores,
                         ResultadoAccionCliente& resultado) {
-    caminar(id, hitbox, delta_time, mundo, jugadores);
-    manejar_producto_listo(id, hitbox, mundo, resultado);
+    caminar(id, hitbox, delta_time, colisiones, jugadores);
+    manejar_producto_listo(id, hitbox, items_suelo, resultado);
 }
 
 void Animal::cuidar(Jugador& jugador, ResultadoAccionCliente& resultado) {

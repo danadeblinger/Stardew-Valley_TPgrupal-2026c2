@@ -1,22 +1,16 @@
 #ifndef MINERAL_H
 #define MINERAL_H
 
-
-
-#include <cstdint>
-
 #include "common/common_constantes.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 
 class Mineral {
 private:
-    TipoObjeto recurso;
+    ConfigMineral config;
     uint8_t golpes_actuales;
-    uint8_t golpes_totales;
-
-    static uint8_t golpes_necesarios(TipoObjeto recurso);
 
 public:
-    explicit Mineral(TipoObjeto recurso);
+    explicit Mineral(const ConfigMineral& config);
 
     void picar();
     bool esta_roto() const;
@@ -26,4 +20,3 @@ public:
 };
 
 #endif
-

@@ -1,10 +1,9 @@
 #include "trampas.h"
 
 #include "common/common_dtos.h"
-#include "server/juego_modelo/mapas/mundo_mapa.h"
 
-Trampas::Trampas(MundoMapa& mundo, ObjetosMundo& objetos):
-        mundo(mundo), objetos(objetos), siguiente_id(INICIO_ID_TRAMPA) {}
+Trampas::Trampas(const std::string& nombre_mapa, ObjetosMundo& objetos):
+        nombre_mapa(nombre_mapa), objetos(objetos), siguiente_id(INICIO_ID_TRAMPA) {}
 
 void Trampas::agregar(const SpawnTrampa& spawn, const ConfigTrampas& config) {
     const ConfigTrampa& cfg =
@@ -27,7 +26,7 @@ void Trampas::interactuar(uint32_t, Jugador& jugador, ResultadoAccionCliente& re
 }
 
 void Trampas::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
-                       ResultadoAccionCliente& resultado) {
+                         ResultadoAccionCliente& resultado) {
     for (auto& [id, trampa]: trampas) {
         ObjetoMundo* obj = objetos.buscar(id);
         if (obj == nullptr) {
@@ -37,7 +36,7 @@ void Trampas::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>
         if (trampa.actualizar(delta_time)) {
             const EstadoObjeto nuevo_estado = trampa.get_estado();
             obj->estado = nuevo_estado;
-            resultado.a_mapa(mundo.get_nombre(), ObjetoActualizadoMensaje{id, nuevo_estado});
+            resultado.a_mapa(nombre_mapa, ObjetoActualizadoMensaje{id, nuevo_estado});
         }
 
         const uint16_t danio = trampa.danio_actual();
@@ -47,12 +46,12 @@ void Trampas::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>
 
         for (auto& [id_jugador, jugador]: jugadores) {
             const bool en_zona =
-                    jugador.get_mapa() == mundo.get_nombre() && !jugador.esta_inconsciente() &&
+                    jugador.get_mapa() == nombre_mapa && !jugador.esta_inconsciente() &&
                     obj->hitbox.contiene(jugador.get_hitbox().get_centro());
             if (en_zona && trampa.registrar_golpe(id_jugador)) {
                 jugador.recibir_danio(danio);
-                mundo.enviar_accion(id_jugador, AccionAnimada::RECIBIR_GOLPE,
-                                    jugador.get_direccion(), resultado);
+                resultado.envio_accion_en_mapa_a(id_jugador,nombre_mapa, AccionAnimada::RECIBIR_GOLPE,
+                                         jugador.get_direccion());
             }
         }
     }
