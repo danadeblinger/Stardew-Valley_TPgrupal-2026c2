@@ -151,7 +151,7 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
 
 * **Colocar objetos:** tanto en la **granja** como dentro de la **cabaña**, seleccionar cualquier decoración (*flores, pinos, estatuas, barriles*) o un **Cofre** en la barra rápida y hacer **Click Izquierdo** en el lugar deseado.
 * **Cuadros:** los cuadros solo pueden colgarse en las **paredes interiores de la cabaña**.
-* **Cofres:** hacer **Click Derecho** sobre un cofre colocado para depositar o retirar ítems y compartir almacenamiento entre los jugadores.
+* **Cofres:** hacer **Click Derecho** sobre un cofre colocado para depositar o retirar ítems.
 
 <p align="center">
   <img src="gifs/decoracion.gif" width="600" alt="Decoración de la granja">

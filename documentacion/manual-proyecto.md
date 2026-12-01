@@ -55,17 +55,12 @@ Agustina Arellano: Encargada de la lógica del modelo del juego en el servidor: 
 - **Santiago Dal Forno:** Se continuó con las correcciones e integración de las funcionalidades desarrolladas anteriormente, realizando ajustes en la representación visual de los objetos y en el funcionamiento general del cliente.
 - **Dana Deblinger:** Implementación del hilo `Emisor` del cliente y la interfaz `ServicioLobby`. Desarrollo de la minería, el cambio de nivel en la mina, enemigos, trampas y el sistema de salud grave y muerte. Se sumó el chat (público, privado y NPCs), regalos, cheats, los sets del Centro Comunitario, la tienda, el uso de cofres, la cama y el reloj. También se agregó la música y los efectos de sonido (`SDL2_mixer`), se modularizó y ordenó el código del cliente mediante `GestorPaneles` y ampliación de los tests de protocolo.
 - **Mauricio Arellano:** Implementacion base del editor. Se añadio el sistema de personalizacion de personaje, asi como un pequeña interfaz para personalizarlo en las pantallas de crear y unirse a partida. Tambien se hizo un refactor en las pantallas de lobby.
-
-#### Semana 7 (24 de Noviembre al 2 de Diciembre) -> Entrega final
-
-- **Santiago Dal Forno:** Se incorporaron los efectos de sonido correspondientes a la recolección de productos de los animales, como la leche de las vacas y los huevos de las gallinas. También se implementó la música de fondo del lobby. Finalmente, se realizaron correcciones en el manual de usuario y se hizo la documentación del proyecto
-- **Dana Deblinger:** Ampliación de tests del protocolo. Se agregó del indicador de vida grave en el HUD y el cheat para completar el día. Por último, se trabajó en la optimización de rendimiento del juego y en la realización del video promocional.
-- **Mauricio Arellano:** Se incorporo un sistema de mundos para las partidas, cada mundo es una carpeta con mapas en formato toml dentro. Tambien se implementaron las herramientas faltantes del servidor.
 - **Agustina Arellano:** Diseño e implementación del sistema de persistencia de partidas. También se agregó el listado de partidas guardadas en el lobby, los códigos de invitación multijugador y la modularización de `MundoMapa` en gestores.
 
 #### Semana 7 (24 de Noviembre al 1 de Diciembre) -> Entrega final
 
 - **Santiago Dal Forno:** Se incorporaron los efectos de sonido correspondientes a la recolección de productos de los animales, como la leche de las vacas y los huevos de las gallinas. También se implementó la música de fondo del lobby. Finalmente, se realizaron correcciones en el manual de usuario y se hizo la documentación del proyecto
 - **Dana Deblinger:** Ampliación de tests del protocolo. Se agregó del indicador de vida grave en el HUD y el cheat para completar el día. Por último, se trabajó en la optimización de rendimiento del juego y en la realización del video promocional.
+- **Mauricio Arellano:** Se incorporo un sistema de mundos para las partidas, cada mundo es una carpeta con mapas en formato toml dentro. Tambien se implementaron las herramientas faltantes del servidor.
 - **Agustina Arellano:** Incorporación de la vista de mapa general para visualizar la posición de los jugadores, ajustes finales en colisiones y soporte para partidas con el mismo nombre de distintos creadores. Finalmente, se realizó la refactorización y limpieza de constantes del servidor y la redacción del Manual de Usuario y la Documentación Técnica.
 
