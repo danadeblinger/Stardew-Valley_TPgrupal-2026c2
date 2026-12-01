@@ -11,6 +11,7 @@ class GestorArchivoMapa {
 private:
     ParserToml parser;
 
+    // Validaciones de formato
     static void validar_nombre(std::string nombre);
     static void validar_tipo(int tipo);
     static void validar_tamanio(int ancho, int alto);
