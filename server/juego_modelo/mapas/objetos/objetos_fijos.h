@@ -38,6 +38,8 @@ private:
     std::vector<Cama> camas;
     std::vector<CofreMazmorra> cofres_mazmorra;
 
+    void cargar_cama(const DataCama& data);
+
 public:
     explicit ObjetosFijos(ObjetosMundo& objetos);
 
@@ -46,7 +48,8 @@ public:
 
     uint32_t agregar_cama(const Hitbox& zona, const std::string& duenio,
                           const Posicion& punto_aparicion);
-    void cargar_cama(const DataCama& data);
+    void cargar_camas(const std::vector<DataCama>& datos);
+
     std::optional<Posicion> punto_aparicion_cama(const std::string& duenio) const;
     std::vector<DataCama> obtener_datos_camas() const;
 

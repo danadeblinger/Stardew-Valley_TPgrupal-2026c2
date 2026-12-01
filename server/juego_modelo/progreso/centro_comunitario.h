@@ -45,7 +45,6 @@ private:
     const SetComunitario& get_set(IdSet id) const;
     
     RequisitoSet* buscar_requisito(SetComunitario& set, TipoObjeto objeto);
-    bool calidad_sirve(const RequisitoSet& requisito, Calidad calidad) const;
     std::uint32_t donar_desde_inventario(Jugador& jugador, RequisitoSet& requisito, std::uint32_t cantidad);
     void revisar_completo(SetComunitario& set);
 

@@ -12,14 +12,14 @@ AccionAnimada Espada::accion() const { return AccionAnimada::ATACAR; }
 
 bool Regadera::usar(Jugador& jugador, const Hitbox& zona, MundoMapa& mundo,
                     ResultadoAccionCliente& resultado) const {
-    return mundo.regar_en(zona, jugador, resultado);
+    return mundo.trabajar_en(zona, TipoObjeto::REGADERA, jugador, resultado);
 }
 
 AccionAnimada Regadera::accion() const { return AccionAnimada::REGAR; }
 
 bool Pico::usar(Jugador& jugador, const Hitbox& zona, MundoMapa& mundo,
                 ResultadoAccionCliente& resultado) const {
-    return mundo.picar_en(zona, jugador, resultado);
+    return mundo.trabajar_en(zona, TipoObjeto::PICO, jugador, resultado);
 }
 
 AccionAnimada Pico::accion() const { return AccionAnimada::PICAR; }

@@ -68,22 +68,18 @@ void GestorCentroComunitario::agregar_a_set(Jugador& jugador, const std::string&
     }
 
     if (centro_comunitario.esta_completo(*id_set)) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", MSG_SET_YA_COMPLETO});
+        resultado.envio_error_a(jugador.get_id(),MSG_SET_YA_COMPLETO);
         return;
     }
 
     if (*id_set == IdSet::PELEA) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::ERROR, "ERROR", MSG_SET_SE_COMPLETA_PELEANDO});
+        resultado.envio_error_a(jugador.get_id(),MSG_SET_SE_COMPLETA_PELEANDO);
         return;
     }
 
     const uint32_t donado = donar_al_set(jugador, *id_set, item, cantidad);
     if (donado == 0) {
-        resultado.a_jugador(jugador.get_id(),
-                            MensajeChat{TipoChat::ERROR, "ERROR", MSG_SET_NO_SIRVE});
+        resultado.envio_error_a(jugador.get_id(),MSG_SET_NO_SIRVE);
         return;
     }
 
@@ -91,7 +87,7 @@ void GestorCentroComunitario::agregar_a_set(Jugador& jugador, const std::string&
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     resultado.a_todos(MensajeChat{TipoChat::SISTEMA, EMISOR_CENTRO,
                                   jugador.get_nombre() + MSG_SET_DONO + std::to_string(donado) +
-                                          " x " + item});
+                                          SEPARADOR_CANTIDAD_ITEM + item});
 
     if (centro_comunitario.esta_completo(*id_set)) {
         premiar_set_completado(*id_set, jugadores, resultado);

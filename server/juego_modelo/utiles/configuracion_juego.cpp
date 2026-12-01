@@ -9,6 +9,7 @@ ConfiguracionJuego::ConfiguracionJuego(const std::string& ruta) {
     leer_enemigos(config);
     leer_trampas_y_cofres(config);
     leer_cultivos_y_animales(config);
+    leer_minerales(config); 
 }
 
 const toml::table& ConfiguracionJuego::leer_tabla(const toml::table& padre,
@@ -138,6 +139,30 @@ void ConfiguracionJuego::leer_cultivos_y_animales(const toml::table& config) {
     animales.gallina = leer_animal(leer_tabla(tabla_animales, "gallina"));
 }
 
+ConfigMineral ConfiguracionJuego::leer_mineral(const toml::table& tabla, TipoObjeto recurso,
+                                               TipoObjeto tipo_roca) const {
+    ConfigMineral cfg;
+    cfg.recurso = recurso;
+    cfg.tipo_roca = tipo_roca;
+    cfg.golpes_totales = parser.leer_uint8(tabla, "golpes", 0);
+    if (cfg.golpes_totales == 0) {
+        throw std::runtime_error("Configuracion invalida: golpes de mineral debe ser mayor a 0");
+    }
+    return cfg;
+}
+
+void ConfiguracionJuego::leer_minerales(const toml::table& config) {
+    const toml::table& tabla = leer_tabla(config, "minerales");
+    minerales[TipoObjeto::CARBON] =
+            leer_mineral(leer_tabla(tabla, "carbon"), TipoObjeto::CARBON, TipoObjeto::ROCA_CARBON);
+    minerales[TipoObjeto::LAPISLAZULI] =
+            leer_mineral(leer_tabla(tabla, "lapislazuli"), TipoObjeto::LAPISLAZULI, TipoObjeto::ROCA_LAPISLAZULI);
+    minerales[TipoObjeto::PLATA] =
+            leer_mineral(leer_tabla(tabla, "plata"), TipoObjeto::PLATA, TipoObjeto::ROCA_PLATA);
+    minerales[TipoObjeto::ORO] =
+            leer_mineral(leer_tabla(tabla, "oro"), TipoObjeto::ORO, TipoObjeto::ROCA_ORO);
+}
+
 float ConfiguracionJuego::get_minutos_por_dia() const { return minutos_por_dia; }
 
 uint8_t ConfiguracionJuego::get_max_jugadores() const { return max_jugadores; }
@@ -157,4 +182,9 @@ const ConfigAnimales& ConfiguracionJuego::get_animales() const { return animales
 const ConfigCultivo* ConfiguracionJuego::get_cultivo(TipoObjeto semilla) const {
     const auto it = cultivos.find(semilla);
     return it == cultivos.end() ? nullptr : &it->second;
+}
+
+const ConfigMineral* ConfiguracionJuego::get_mineral(TipoObjeto recurso) const {
+    const auto it = minerales.find(recurso);
+    return it == minerales.end() ? nullptr : &it->second;
 }

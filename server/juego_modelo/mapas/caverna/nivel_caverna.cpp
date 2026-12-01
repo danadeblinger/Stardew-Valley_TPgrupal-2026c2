@@ -8,11 +8,11 @@
 #include "server/juego_modelo/mapas/caverna/generador_nivel.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 
-NivelCaverna::NivelCaverna(MundoMapa& mundo, const Mapa& mapa, const ConfiguracionJuego& config,
-                           RNG& rng, ObjetosMundo& objetos, ObjetosFijos& objetos_fijos,
-                           Minerales& minerales, Trampas& trampas, GestorCombate& combate,
-                           GestorItemsSuelo& items_suelo):
-        mundo(mundo),
+NivelCaverna::NivelCaverna(const std::string& nombre_mapa, const Mapa& mapa,
+                           const ConfiguracionJuego& config, RNG& rng, ObjetosMundo& objetos,
+                           ObjetosFijos& objetos_fijos, Minerales& minerales, Trampas& trampas,
+                           GestorCombate& combate, GestorItemsSuelo& items_suelo):
+        nombre_mapa(nombre_mapa),
         mapa(mapa),
         config(config),
         rng(rng),
@@ -75,7 +75,7 @@ void NivelCaverna::reiniciar() {
     combate.reiniciar_caverna();
     cargar();
 }
-
+// sube el nivel de todos los que estan en la caverna y los vuelve a poner en la entrada
 void NivelCaverna::subir(std::unordered_map<uint32_t, Jugador>& jugadores,
                          ResultadoAccionCliente& resultado) {
     combate.subir_nivel();
@@ -83,14 +83,13 @@ void NivelCaverna::subir(std::unordered_map<uint32_t, Jugador>& jugadores,
     cargar();
     std::size_t indice = 0;
 
-    const std::string& nombre_mapa = mundo.get_nombre();
     for (auto& [id, jugador]: jugadores) {
         if (jugador.get_mapa() != nombre_mapa) {
             continue;
         }
         const Posicion llegada = mapa.get_aparicion(indice % mapa.cantidad_de_apariciones());
+
         jugador.mover_a(llegada);
-        mundo.presentar_a(jugador.get_id(), llegada, resultado);
         ++indice;
     }
 
@@ -98,30 +97,32 @@ void NivelCaverna::subir(std::unordered_map<uint32_t, Jugador>& jugadores,
                      MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
                                  MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
 }
-
 bool NivelCaverna::hay_jugadores_en_mapa(
         const std::unordered_map<uint32_t, Jugador>& jugadores) const {
-    const std::string& nombre_mapa = mundo.get_nombre();
-    return std::any_of(jugadores.begin(), jugadores.end(), [&nombre_mapa](const auto& entrada) {
+    return std::any_of(jugadores.begin(), jugadores.end(), [this](const auto& entrada) {
         return entrada.second.get_mapa() == nombre_mapa;
     });
 }
 
-void NivelCaverna::resolver(std::unordered_map<uint32_t, Jugador>& jugadores,
+bool NivelCaverna::resolver(std::unordered_map<uint32_t, Jugador>& jugadores,
                             ResultadoAccionCliente& resultado) {
     if (!mapa.es_caverna()) {
-        return;
+        return false;
     }
 
     const bool hay_jugadores = hay_jugadores_en_mapa(jugadores);
+    bool subio = false;
+
     if (habia_jugadores && !hay_jugadores) {
         reiniciar();
     } else if (subir_nivel_pendiente) {
         subir(jugadores, resultado);
+        subio = true;
     }
 
     habia_jugadores = hay_jugadores;
     subir_nivel_pendiente = false;
+    return subio;
 }
 
 bool NivelCaverna::solicitar_subida() {

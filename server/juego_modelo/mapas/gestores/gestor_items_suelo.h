@@ -39,7 +39,7 @@ public:
     bool hay_en_zona(const Hitbox& zona) const;
     void limpiar();
 
-    void cargar(const DataItemSuelo& data);
+    void cargar_items(const std::vector<DataItemSuelo>& items);
     std::vector<DataItemSuelo> obtener_datos() const;
     void agregar_a_snapshot(std::vector<ObjetoAgregadoMensaje>& salida) const;
 };

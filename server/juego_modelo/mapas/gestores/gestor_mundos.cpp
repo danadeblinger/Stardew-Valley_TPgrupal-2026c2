@@ -1,13 +1,13 @@
 #include "gestor_mundos.h"
 
 GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config,
-    const RegistroObjetos& registro,  const std::vector<DataMapa>& data_mapa):
-    gestor_mapas(gestor_mapas), config(config), registro(registro) {
-        for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
-            mapas_activos.try_emplace(nombre_mapa, mapa, nombre_mapa, config, registro);
-        }
+                           const RegistroObjetos& registro,
+                           const std::vector<DataMapa>& data_mapa) {
+    for (const auto& [nombre_mapa, mapa]: gestor_mapas.get_mapas()) {
+        mapas_activos.try_emplace(nombre_mapa, mapa, nombre_mapa, config, registro);
+    }
 
-        for (const DataMapa& datos: data_mapa) {
+    for (const DataMapa& datos: data_mapa) {
         MundoMapa* mundo = get_mundo(datos.nombre);
         if (mundo != nullptr) {
             mundo->cargar_datos(datos);
