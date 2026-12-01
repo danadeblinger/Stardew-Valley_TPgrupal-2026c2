@@ -45,4 +45,4 @@
 build/
 tags.*
 
-vscode/
+.vscode/
