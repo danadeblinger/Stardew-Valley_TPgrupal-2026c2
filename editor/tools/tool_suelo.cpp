@@ -6,8 +6,13 @@
 #include "common/common_constantes.h"
 
 ToolSuelo::ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes):
+    ToolSuelo(pila_paneles, imagenes, Capa::SUELO)
+{}
+
+ToolSuelo::ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes, Capa capa):
     Tool(pila_paneles),
-    imagenes(imagenes)
+    imagenes(imagenes),
+    capa(capa)
 {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
@@ -80,9 +85,9 @@ void ToolSuelo::accion_principal(int x, int y, Mapa& mapa) {
     if (this->id_tile == ID_SIN_TILE) {
         return;
     }
-    mapa.tiles.at(static_cast<int>(Capa::SUELO)).at(y).at(x) = static_cast<int>(this->id_tile);
+    mapa.tiles.at(static_cast<int>(this->capa)).at(y).at(x) = static_cast<int>(this->id_tile);
 }
 
 void ToolSuelo::accion_secundaria(int x, int y, Mapa& mapa) {
-    mapa.tiles.at(static_cast<int>(Capa::SUELO)).at(y).at(x) = ID_SIN_TILE;
+    mapa.tiles.at(static_cast<int>(this->capa)).at(y).at(x) = ID_SIN_TILE;
 }

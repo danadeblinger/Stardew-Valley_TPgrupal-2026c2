@@ -48,7 +48,7 @@ void Editor::configurar_menus() {
         const QString ruta = QFileDialog::getOpenFileName(
             &this->ventana,
             "Abrir mapa",
-            RUTA_DIRECTORIO_MAPAS,
+            RUTA_DIRECTORIO_MUNDOS,
             "Mapas TOML (*.toml);;Todos los archivos (*)"
         );
 
@@ -73,7 +73,7 @@ void Editor::configurar_menus() {
         const QString carpeta = QFileDialog::getExistingDirectory(
                 &this->ventana,
                 "Guardar mapa en la carpeta",
-                RUTA_DIRECTORIO_MAPAS);
+                RUTA_DIRECTORIO_MUNDOS);
         if (carpeta.isEmpty()) {
             return;
         }

@@ -40,12 +40,19 @@ const InfoTile& CatalogoTiles::get_suelo(uint32_t id) const { return suelos.at(i
 
 const InfoTile& CatalogoTiles::get_decoracion(uint32_t id) const { return decoraciones.at(id); }
 
-std::vector<uint32_t> CatalogoTiles::get_ids_suelos() const {
+std::vector<uint32_t> CatalogoTiles::ids_ordenados(
+        const std::unordered_map<uint32_t, InfoTile>& tiles) {
     std::vector<uint32_t> ids;
-    ids.reserve(suelos.size());
-    for (const auto& par: suelos) {
+    ids.reserve(tiles.size());
+    for (const auto& par: tiles) {
         ids.push_back(par.first);
     }
     std::sort(ids.begin(), ids.end());
     return ids;
+}
+
+std::vector<uint32_t> CatalogoTiles::get_ids_suelos() const { return ids_ordenados(suelos); }
+
+std::vector<uint32_t> CatalogoTiles::get_ids_decoraciones() const {
+    return ids_ordenados(decoraciones);
 }

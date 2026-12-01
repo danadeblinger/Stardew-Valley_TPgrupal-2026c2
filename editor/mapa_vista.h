@@ -11,6 +11,7 @@
 #include "definiciones_de_mapa.h"
 #include "editor/tools/tool.h"
 #include "editor/items_graficos/item_capas_mapa.h"
+#include "editor/items_graficos/item_elementos_mapa.h"
 #include "cache_imagenes.h"
 
 class MapaVista: public QObject {
@@ -26,6 +27,7 @@ private:
 
     CacheImagenes& imagenes;
     ItemCapasMapa* capas = nullptr; 
+    ItemElementosMapa* elementos = nullptr;
 
     std::optional<QPoint> tile_en(const QPoint& pos_viewport) const;
     void aplicar_zoom(double factor);

@@ -14,6 +14,7 @@ private:
     static constexpr int ESCALA_ICONO = 3;
 
     CacheImagenes& imagenes;
+    Capa capa;
     uint32_t id_tile = ID_SIN_TILE;
 
     QListWidget* paleta = nullptr;
@@ -24,6 +25,10 @@ private:
 
     void llenar_paleta();
     void elegir_tile(uint32_t id);
+
+protected:
+    // Para las tools que pintan tiles de suelo en otra capa (ej: suelo detalles)
+    ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes, Capa capa);
 
 public:
     ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes);

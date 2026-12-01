@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include <QPixmap>
 
@@ -31,6 +32,7 @@ public:
     const InfoTile* info_decoracion(uint32_t id) const;
 
     std::vector<uint32_t> ids_suelos() const;
+    std::vector<uint32_t> ids_decoraciones() const;
     const InfoTile* info_suelo(uint32_t id) const; 
 };
 

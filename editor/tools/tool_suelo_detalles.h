@@ -1,16 +1,16 @@
 #ifndef TOOL_SUELO_DETALLES_H
 #define TOOL_SUELO_DETALLES_H
 
-#include "tool.h"
+#include "editor/cache_imagenes.h"
+#include "tool_suelo.h"
 
-class ToolSueloDetalles: public Tool {
+// Pinta tiles de suelo en la capa SUELO_DETALLES (se dibuja encima del suelo).
+// Usa la misma paleta de tiles que ToolSuelo.
+class ToolSueloDetalles: public ToolSuelo {
 public:
-    ToolSueloDetalles(QStackedWidget* pila_paneles);
+    ToolSueloDetalles(QStackedWidget* pila_paneles, CacheImagenes& imagenes);
     ToolSueloDetalles(const ToolSueloDetalles&) = delete;
     ToolSueloDetalles& operator=(const ToolSueloDetalles&) = delete;
-
-    void accion_principal(int x, int y, Mapa& modelo) override;
-    void accion_secundaria(int x, int y, Mapa& modelo) override;
 };
 
 #endif

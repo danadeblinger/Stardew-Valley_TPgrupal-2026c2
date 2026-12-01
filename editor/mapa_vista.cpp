@@ -26,6 +26,9 @@ MapaVista::MapaVista(
 
     this->capas = new ItemCapasMapa(this->imagenes);
     this->escena_mapa->addItem(this->capas);
+
+    this->elementos = new ItemElementosMapa();
+    this->escena_mapa->addItem(this->elementos);
 }
 
 std::optional<QPoint> MapaVista::tile_en(const QPoint& pos_vista) const {
@@ -74,6 +77,7 @@ bool MapaVista::eventFilter(QObject* objeto, QEvent* evento) {
 void MapaVista::setear_nuevo_mapa(Mapa& mapa) {
     this->mapa = &mapa;
     this->capas->setear_mapa(&mapa);
+    this->elementos->setear_mapa(&mapa);
     this->escena_mapa->setSceneRect(0, 0, mapa.ancho * TAMANIO_TILE, mapa.alto * TAMANIO_TILE);
     refresco_completo();
 }
@@ -81,6 +85,7 @@ void MapaVista::setear_nuevo_mapa(Mapa& mapa) {
 void MapaVista::notificar_cambio_tamanio_mapa() {
     if (this->mapa == nullptr) return;
     this->capas->cambiar_tamanio();
+    this->elementos->cambiar_tamanio();
     this->escena_mapa->setSceneRect(0, 0, this->mapa->ancho * TAMANIO_TILE,
                                     this->mapa->alto * TAMANIO_TILE);
     refresco_completo();
@@ -92,10 +97,12 @@ void MapaVista::setear_tool(Tool* tool) {
 
 void MapaVista::refrescar_tile(int x, int y) {
     this->capas->refrescar_tile(x, y);
+    this->elementos->update();  // los elementos pueden ocupar varios tiles
 }
 
 void MapaVista::refresco_completo() {
     this->capas->update();
+    this->elementos->update();
 }
 
 void MapaVista::aplicar_zoom(double factor) {

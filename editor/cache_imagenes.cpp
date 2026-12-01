@@ -59,6 +59,10 @@ std::vector<uint32_t> CacheImagenes::ids_suelos() const {
     return this->catalogo.get_ids_suelos();
 }
 
+std::vector<uint32_t> CacheImagenes::ids_decoraciones() const {
+    return this->catalogo.get_ids_decoraciones();
+}
+
 const InfoTile* CacheImagenes::info_suelo(uint32_t id) const {
     try {
         return &this->catalogo.get_suelo(id);
