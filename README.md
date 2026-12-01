@@ -14,7 +14,7 @@ Video: [https://drive.google.com/file/d/1bCkErN8qFLFrWV_SdVroihJhi4G7PTQN/view?u
 
 * [Documentación técnica](documentacion/documentacion_tecnica.md)
 * [Manual de usuario](documentacion/manual_usuario.md)
-* [Manual de proyecto](documentacion/manual_proyecto.md)
+* [Manual de proyecto](documentacion/manual-proyecto.md)
 
 ## Licencia
 
