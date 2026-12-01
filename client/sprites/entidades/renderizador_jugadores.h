@@ -3,8 +3,10 @@
 
 #include <cstdint>
 #include <map>
+#include <string>
 #include <vector>
 
+#include <SDL2pp/Font.hh>
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_dtos.h"
@@ -14,15 +16,20 @@
 
 class RenderizadorJugadores {
 private:
+    SDL2pp::Renderer& renderizador;
     CatalogoSpritesJugador catalogo;
+    SDL2pp::Font fuente;
 
     std::map<std::uint32_t, JugadorVisual> visuales;
+    std::map<std::uint32_t, SDL2pp::Texture> etiquetas_nombres;
 
     int frames_de(const JugadorVisual& visual);
+    void dibujar_nombre(std::uint32_t id, const SDL2pp::Point& en_pantalla);
 
 public:
     explicit RenderizadorJugadores(SDL2pp::Renderer& renderizador);
 
+    void registrar_nombre(std::uint32_t id, const std::string& nombre);
     void sincronizar(const std::vector<JugadorDTO>& jugadores);
     void reaccionar(std::uint32_t id, AccionAnimada accion, Direccion direccion);
     void avanzar(float segundos);

@@ -95,6 +95,7 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
 
     } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
         paneles.registrar_nombre_jugador(info->id_jugador, info->nombre);
+        escena.registrar_nombre_jugador(info->id_jugador, info->nombre);
     
     } else if (const RegaloRecibidoMensaje* regalo = std::get_if<RegaloRecibidoMensaje>(&mensaje)) {
         paneles.mostrar_regalo(*regalo, audio);

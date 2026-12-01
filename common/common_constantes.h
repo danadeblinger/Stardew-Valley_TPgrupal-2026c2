@@ -276,6 +276,9 @@ constexpr int ORO_INICIAL_MINIMO = 0;
 constexpr int ORO_INICIAL_MAXIMO = 100;
 constexpr const char* TEXTO_VIDA_GRAVE = "HERIDO (50% DANO)";
 constexpr int HUD_ESTADO_TAMANIO_FUENTE = 14;
+constexpr int NOMBRE_JUGADOR_TAMANIO_FUENTE = 14;
+constexpr int NOMBRE_JUGADOR_OFFSET_Y = 34;
+constexpr int NOMBRE_JUGADOR_BORDE = 1;
 
 //Chat
 constexpr const char* MSG_JUGADOR_NO_ENCONTRADO = "No se encontró al jugador";

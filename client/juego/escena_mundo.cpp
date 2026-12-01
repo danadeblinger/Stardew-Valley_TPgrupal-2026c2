@@ -178,6 +178,10 @@ void EscenaMundo::ordenar_y_dibujar_entidades(const SDL2pp::Point& offset) {
     }
 }
 
+void EscenaMundo::registrar_nombre_jugador(std::uint32_t id, const std::string& nombre) {
+    jugadores_visuales.registrar_nombre(id, nombre);
+}
+
 void EscenaMundo::dibujar_jugadores_y_animales(const SDL2pp::Point& offset) {
     entidades_a_dibujar.clear();
     agregar_jugadores_a_dibujar();

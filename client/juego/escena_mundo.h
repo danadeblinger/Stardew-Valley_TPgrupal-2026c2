@@ -5,6 +5,7 @@
 #include <map>
 #include <optional>
 #include <vector>
+#include <string>
 #include <SDL2pp/SDL2pp.hh>
 #include "client/audio/gestor_audio.h"
 #include "client/juego/camara.h"
@@ -80,6 +81,8 @@ public:
     void agregar_objeto(const ObjetoAgregadoMensaje& mensaje);
     void actualizar_objeto(const ObjetoActualizadoMensaje& mensaje, GestorAudio& audio);
     void eliminar_objeto(std::uint32_t id);
+
+    void registrar_nombre_jugador(std::uint32_t id, const std::string& nombre);
 
     void avanzar(float segundos, GestorAudio& audio);
     void dibujar();
