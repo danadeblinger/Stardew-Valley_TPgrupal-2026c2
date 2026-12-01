@@ -58,7 +58,25 @@ Calidad Cultivo::calidad_segun_tirada(int puntos, int tirada) const {
     }
 }
 
-void Cultivo::cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado) {
+const char* Cultivo::nombre_calidad(Calidad calidad) const {
+    switch (calidad) {
+        case Calidad::BASE:
+            return NOMBRE_CALIDAD_BASE;
+        case Calidad::BUENO:
+            return NOMBRE_CALIDAD_BUENO;
+        case Calidad::EXCELENTE:
+            return NOMBRE_CALIDAD_EXCELENTE;
+        case Calidad::INCREIBLE:
+            return NOMBRE_CALIDAD_INCREIBLE;
+        case Calidad::PERFECTA:
+            return NOMBRE_CALIDAD_PERFECTA;
+        default:
+            return NOMBRE_CALIDAD_BASE;
+    }
+}
+
+void Cultivo::cosechar(uint32_t id, Jugador& jugador, const RegistroObjetos& registro,
+                       ResultadoAccionCliente& resultado) {
     if (cosechado || !esta_listo()) {
         resultado.envio_error_a(jugador.get_id(), MSG_CULTIVO_NO_LISTO);
         return;
@@ -73,6 +91,11 @@ void Cultivo::cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& re
     jugador.guardar_objeto(tipo_fruto, calidad, 1);
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
+    resultado.a_jugador(jugador.get_id(),
+                        MensajeChat{TipoChat::SISTEMA, EMISOR_GRANJA,
+                                    std::string(MSG_COSECHA_PREFIJO) +
+                                            registro[tipo_fruto].nombre + MSG_CALIDAD_PREFIJO +
+                                            nombre_calidad(calidad) + "."});
 
     if (es_recosechable) {
         dias_crecimiento = dias_totales - dias_recosecha_extra;
@@ -87,7 +110,6 @@ void Cultivo::cosechar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& re
         cosechado = true;
     }
 }
-
 
 bool Cultivo::necesita_riego() const { return !esta_listo() && riegos_actuales < riegos_por_dia; }
 
@@ -174,6 +196,7 @@ void Cultivo::cuidar(uint32_t id, const  Jugador& jugador, ResultadoAccionClient
 }
 
 bool Cultivo::debe_ser_eliminado() const { return cosechado; }
+
 
 void Cultivo::cargar_data(const DataCultivo& data) {
     dias_crecimiento = data.dias_actuales;

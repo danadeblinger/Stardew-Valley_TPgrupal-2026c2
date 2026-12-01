@@ -5,14 +5,14 @@
 #include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
 GestorGranja::GestorGranja(Mapa& mapa, const std::string& nombre_mapa, ObjetosMundo& objetos,
-                           const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
-                           const ConfiguracionJuego& config):
+             const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+             const ConfiguracionJuego& config, const RegistroObjetos& registro):
         mapa(mapa),
         nombre_mapa(nombre_mapa),
         objetos(objetos),
         colisiones(colisiones),
         config(config),
-        cultivos(nombre_mapa, objetos),
+        cultivos(nombre_mapa, objetos, registro),
         animales(objetos, colisiones, items_suelo, config) {}
 
 bool GestorGranja::cavar_en(const Hitbox& zona, const Jugador& jugador,

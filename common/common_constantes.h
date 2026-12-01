@@ -786,6 +786,15 @@ constexpr const char* MSG_YA_PLANTADO = "Ya hay algo plantado en este lugar.";
 constexpr const char* MSG_CULTIVO_NO_LISTO = "Este cultivo todavia no esta listo para cosechar.";
 constexpr const char* MSG_CULTIVO_YA_LISTO = "Este cultivo ya esta listo para cosechar.";
 constexpr const char* MSG_CULTIVO_YA_REGADO = "Este cultivo ya tiene todos los riegos de hoy.";
+constexpr const char* EMISOR_GRANJA = "Granja";
+constexpr const char* MSG_COSECHA_PREFIJO = "Cosechaste una ";
+constexpr const char* MSG_CALIDAD_PREFIJO = " de calidad ";
+constexpr const char* NOMBRE_CALIDAD_BASE = "base";
+constexpr const char* NOMBRE_CALIDAD_BUENO = "buena";
+constexpr const char* NOMBRE_CALIDAD_EXCELENTE = "excelente";
+constexpr const char* NOMBRE_CALIDAD_INCREIBLE = "increíble";
+constexpr const char* NOMBRE_CALIDAD_PERFECTA = "perfecta";
+
 
 
 //Comercio

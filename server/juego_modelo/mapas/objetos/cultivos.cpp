@@ -2,8 +2,8 @@
 
 #include "common/common_dtos.h"
 
-Cultivos::Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos):
-        nombre_mapa(nombre_mapa), objetos(objetos), siguiente_id(INICIO_ID_CULTIVO) {}
+Cultivos::Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos, const RegistroObjetos& registro):
+        nombre_mapa(nombre_mapa), objetos(objetos), siguiente_id(INICIO_ID_CULTIVO), registro(registro) {}
 
 
 void Cultivos::actualizar_objeto_mundo(uint32_t id, const Cultivo& cultivo) {
@@ -51,7 +51,7 @@ void Cultivos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente
     if (it == cultivos.end()) {
         return;
     }
-    it->second.cosechar(id, jugador, resultado);
+    it->second.cosechar(id, jugador,registro, resultado);
     actualizar_objeto_mundo(id, it->second);
     eliminar_si_cosechado(id, resultado);
 }

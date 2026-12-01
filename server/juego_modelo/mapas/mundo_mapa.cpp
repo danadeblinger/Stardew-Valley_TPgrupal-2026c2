@@ -19,7 +19,7 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
         colisiones(this->mapa, objetos, decoraciones, items_suelo),
         combate(this->mapa, nombre, colisiones, items_suelo, config, rng),
         minerales(nombre, objetos, items_suelo, combate, config, rng),
-        granja(this->mapa, nombre, objetos, colisiones, items_suelo, config),
+        granja(this->mapa, nombre, objetos, colisiones, items_suelo, config, registro),
         caverna(nombre, this->mapa, config, rng, objetos, objetos_fijos, minerales, trampas,
                 combate, items_suelo) {
     caverna.inicializar();
