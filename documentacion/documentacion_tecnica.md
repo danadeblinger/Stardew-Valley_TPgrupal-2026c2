@@ -4,10 +4,10 @@
 
 Este documento describe la arquitectura, el diseño y los protocolos de comunicación del proyecto, con el objetivo de facilitar su comprensión, mantenimiento y extensión por parte de otros desarrolladores.
 
-El proyecto consiste en un juego multijugador desarrollado en C++ bajo una arquitectura **Cliente - Servidor**. Los jugadores se conectan mediante sockets a un servidor que controla las partidas (tanto individiuales como multijugador) a través de un protocolo propio:
+El proyecto consiste en un juego multijugador desarrollado en C++ bajo una arquitectura **Cliente - Servidor**. Los jugadores se conectan mediante sockets a un servidor que controla las partidas (tanto individuales como multijugador) a través de un protocolo propio:
 
-* **Servidor:** Concentra  la lógica de negocio, controla el avance del tiempo, la simulacion de todas las entidades, el manejo de salas/partidas simultaneas y la persistencia en disco.
-* **Cliente:** Se encarga de la interfaz gráfica (lobby y juego), la captura de acciones del usuario para enviarlas al servidor y la representación visual del estado enviado por el servidor. 
+* **Servidor:** Concentra la lógica de negocio, controla el avance del tiempo, la simulación de todas las entidades, el manejo de salas/partidas simultáneas y la persistencia en disco.
+* **Cliente:** Se encarga de la interfaz gráfica (lobby y juego), la captura de acciones del usuario para enviarlas al servidor y la representación visual del estado enviado por el servidor.
 
 A lo largo de este documento se detallan:
 
@@ -65,32 +65,37 @@ El diagrama a continuación muestra el recorrido de una acción desde que es rec
 
 El estado de la partida se organiza alrededor de `Juego` y `MundoMapa`, separando los pedidos a realizar de la partida de lo que ocurre físicamente dentro de los mapas:
 
-* **`Juego`:** `Juego` recibe los comandos que saca el `GameLoop` de la cola y coordina el avance de la partida. Para no concentrar toda la logica en una sola clase, delega las distintas áreas del juego en gestores::
+* **`Juego`:** `Juego` recibe los comandos que saca el `GameLoop` de la cola y coordina el avance de la partida. Para no concentrar toda la lógica en una sola clase, delega las distintas áreas del juego en gestores:
   * **`GestorTiempo`:** Lleva el reloj interno de la partida, el cambio de días y los eventos relacionados al paso del tiempo.
   * **`GestorComercio`:** Resuelve las peticiones de compra y venta, validando precios, dinero disponible e inventario.
-  * **`GestorRegalos`:** Maneja la entrega de ítems entre jugadores
+  * **`GestorRegalos`:** Maneja la entrega de ítems entre jugadores.
   * **`GestorCheats`:** Procesa los comandos especiales ingresados por chat (como sumar dinero, obtener ítems o avanzar el tiempo).
+  * **`GestorCentroComunitario`:** Administra el progreso de los sets comunitarios y las recompensas asociadas.
 
 * **`Mapa` y `MundoMapa`:** Cada zona del juego (granja, pueblo, caverna, interiores) tiene un `Mapa` que define su estructura: un vector de `Tile`, los puntos de aparición, los portales entre sectores y los *spawns* iniciales en los niveles de la caverna. Sobre esa base, `MundoMapa` administra lo que ocurre dinámicamente coordinando con sus gestores internos:
-  * **`ObjetosMundo`:** Es el registro central de todo lo que se coloca o aparece en el mapa durante la partida (cultivos, minerales, trampas, ítems tirados en el suelo). Permite consultar qué objetos hay alrededor de una posición, verificar si una celda está bloqueada.
+  * **`ObjetosMundo`:** Es el registro central de todo lo que se coloca o aparece en el mapa durante la partida (cultivos, minerales, trampas, ítems tirados en el suelo). Permite consultar qué objetos hay alrededor de una posición y verificar si una celda está bloqueada.
   * **`ObjetosFijos`:** Administra las estructuras y muebles estáticos del mapa (como camas, cofres de mazmorra o los sets del centro comunitario). A diferencia de los elementos de `ObjetosMundo`, estos no se consumen ni desaparecen al interactuar, pero sí ocupan espacio físico. Por eso `ObjetosFijos` guarda sus áreas de colisión dentro de `ObjetosMundo` para que todas las verificaciones de paso se resuelvan en un mismo lugar.
   * **`Npcs`:** Gestiona los personajes no jugables que habitan cada mapa, controlando su ubicación, sus diálogos o entregas y las interacciones que los jugadores pueden iniciar al acercarse a ellos.
   * **Persistencia del escenario:** Para guardar y retomar partidas, `MundoMapa` junta en `DataMapa` todo el progreso del escenario (tiles modificados, cultivos, animales, cofres, camas, ítems y decoraciones) y, a partir de esos datos, vuelve a armar el mapa al reanudar una partida.
 
-
 * **Colisiones e interacciones:** Tanto el movimiento como el uso de herramientas trabajan con una hitbox. Antes de mover a un jugador, `MundoMapa` verifica si pisó un `Portal` para cambiar de escenario o subir de nivel en la caverna, y valida el desplazamiento mediante **`ColisionesMapa`**.
 
-#### Diagrama de Clases: Modelo del Juego 
+* **Uso de objetos e interacciones:** El cliente envía siempre `USAR_OBJETO` con un Click Izquierdo. En el servidor, `Juego::usar_objeto` decide:
+  * Si el tile es un objetivo de interacción (y el ítem en mano no lo afecta específicamente), llama a `mundo->interactuar_con(...)` (NPCs, camas, cofres, cosecha, animales, etc.).
+  * Si no, aplica el objeto del inventario (herramienta, semilla, decoración, etc.).
+  El opcode `INTERACTUAR` existe en el protocolo pero el cliente actual no lo genera desde el mouse; la lógica de decisión está centralizada en el servidor.
+
+#### Diagrama de Clases: Modelo del Juego
 
 ![Modelo del juego y MundoMapa](img/modelo_juego.png)
 
 ## 3. Diseño Interno del Cliente
 
-El cliente funciona como una interfaz gráfica que alterna entre distintas vistas (Pantalla) y delega la comunicación por red en los hilos Emisor y Receptor
+El cliente funciona como una interfaz gráfica que alterna entre distintas vistas (`Pantalla`) y delega la comunicación por red en los hilos Emisor y Receptor.
 
 ### 3.1. Gestión de Pantallas y Comunicación con el Lobby (`ServicioLobby`)
 
-Para combinar menús tradicionales en el lobby (Qt) con renderizado en tiempo real durante la partida (SDL2pp), **`Cliente`** actúa como coordinador  de las vistas y de la red:
+Para combinar menús tradicionales en el lobby (Qt) con renderizado en tiempo real durante la partida (SDL2pp), **`Cliente`** actúa como coordinador de las vistas y de la red:
 
 * **Interfaz `ServicioLobby`:** `Cliente` hereda e implementa `ServicioLobby`. Las pantallas del lobby (`PantallaQT`) reciben una referencia a esta interfaz, permitiéndoles crear, listar, unirse o retomar partidas de forma limpia.
 * **Flujo entre Pantallas (`Pantalla`):** `Cliente` administra la vista activa mediante `pantallaActual` (`std::unique_ptr<Pantalla>`) y alterna entre ellas con `cambiar_pantalla()`:
@@ -112,11 +117,24 @@ Para combinar menús tradicionales en el lobby (Qt) con renderizado en tiempo re
 La comunicación entre el cliente y el servidor utiliza un **protocolo binario propio**, implementado en `ProtocoloCliente` y `ProtocoloServidor`.
 
 #### Estructura de los Paquetes
-* **Números enteros y decimales:** Los valores de más de un byte (`uint16_t`, `uint32_t`) se convierten a orden de red (Big-Endian) usando las funciones estándar htons/htonl al enviar y ntohs/ntohl al recibir,
+* **Números enteros y decimales:** Los valores de más de un byte (`uint16_t`, `uint32_t`) se convierten a orden de red (Big-Endian) usando las funciones estándar `htons`/`htonl` al enviar y `ntohs`/`ntohl` al recibir.
 * **Textos (*Strings*):** Primero se envían 2 bytes indicando el largo del texto y luego los caracteres correspondientes.
 * **Código de operación (*Opcode*):** Cada paquete empieza con **1 byte** que indica qué tipo de mensaje es y cómo debe leerse el resto de los datos:
-  * **Cliente → Servidor (`OpcodeCS`):** Pedidos de lobby (`CREAR_PARTIDA`, `UNIRSE_PARTIDA`, `RETOMAR_PARTIDA`, `LISTAR_PARTIDAS`), movimiento (`MOVER`, `DETENER_MOVIMIENTO`), defensa (`DEFENDER`, `DETENER_DEFENSA`), interacción (`INTERACTUAR`, `USAR_OBJETO`), gestión de cofres (`DEPOSITAR_COFRE`, `RETIRAR_COFRE`), comercio (`COMPRAR_NPC`, `VENDER_NPC`, `CONSULTAR_CATALOGO`), centro comunitario, chat, regalos, sueño y comandos de cheats (`CHEAT`).
-  * **Servidor → Cliente (`OpcodeSC`):** Respuestas de lobby (`PARTIDA_CREADA`, `UNION_EXITOSA`, `LISTA_PARTIDAS`, `ERROR_LOBBY`), carga inicial de mapa (`CAMBIO_MAPA`, `JUGADOR_CREADO`), eventos especificos (`OBJETO_AGREGADO`, `OBJETO_ACTUALIZADO`, `OBJETO_ELIMINADO`, `TERRENO_ACTUALIZADO`, `ACCION_REALIZADA`, `INVENTARIO_ACTUALIZADO`, `CHAT`, `NOTIFICACION`, `FIN_DIA`) y el estado periódico por *tick* (`SNAPSHOT`).
+
+  * **Cliente → Servidor (`OpcodeCS`):**
+    * Lobby: `CREAR_PARTIDA`, `UNIRSE`, `LISTAR`, `RETOMAR_PARTIDA`, `LISTAR_MUNDOS`
+    * Movimiento: `INICIAR_MOVIMIENTO`, `DETENER_MOVIMIENTO`
+    * Acciones de juego: `USAR_OBJETO`, `INTERACTUAR`, `INICIAR_DEFENSA`, `DETENER_DEFENSA`, `DORMIR`, `CONFIRMAR_FIN_DIA`
+    * Cofres: `DEPOSITAR_EN_COFRE`, `RETIRAR_DE_COFRE`
+    * Chat y regalos: `CHAT_PUBLICO`, `CHAT_PRIVADO`, `OFRECER_REGALO`, `RESPONDER_REGALO`
+    * Comercio y centro: `CONSULTAR_CATALOGO`, `COMPRAR`, `VENDER`, `AGREGAR_AL_SET`, `CONSULTAR_SET`
+    * Otros: `PEDIR_CODIGO_MULTIPLAYER`, `CHEAT`
+
+  * **Servidor → Cliente (`OpcodeSC`):**
+    * Lobby: `RESPUESTA_LOBBY`, `JUGADOR_CREADO`, `LISTA_PARTIDAS`, `LISTA_MUNDOS`, `CODIGO_MULTIPLAYER`
+    * Estado del mundo: `MAPA_DATA`, `SNAPSHOT`, `CAMBIO_MAPA`, `INFO_JUGADOR`
+    * Inventario y objetos: `INVENTARIO_ACTUALIZACION`, `INVENTARIO_COFRE`, `OBJETO_AGREGADO`, `OBJETO_ACTUALIZADO`, `OBJETO_ELIMINADO`, `TERRENO_ACTUALIZADO`
+    * Eventos: `ACCION_REALIZADA`, `SANGRE`, `FIN_DIA`, `OFRECER_DORMIR`, `MENSAJE_CHAT`, `REGALO_RECIBIDO`, `RESULTADO_REGALO`, `NOTIFICACION`, `CATALOGO_NPC`, `JUEGO_COMPLETADO`
 
 #### Diagrama de Secuencia: Conexión, Lobby e Inicio de Partida
 
@@ -126,25 +144,24 @@ La comunicación entre el cliente y el servidor utiliza un **protocolo binario p
 
 Toda la configuración, definición de mapas y guardado de partidas del proyecto utiliza archivos de texto en formato **`.toml`**:
 
-#### 1. Configuración y Catálogo del Juego 
-Para permitir ajustar el balanceo del juego, el servidor carga sus parámetros desde archivos de configuración al iniciar: 
+#### 1. Configuración y Catálogo del Juego
+Para permitir ajustar el balanceo del juego, el servidor carga sus parámetros desde archivos de configuración al iniciar:
 
 * **Parámetros Generales (`ConfiguracionJuego`):** Define la duración de cada jornada en el juego, los atributos iniciales del personaje (vida máxima, energía, velocidad de desplazamiento y alcance de interacción), las estadísticas de combate de cada tipo de enemigo (vida, daño, velocidad, rango de visión y cooldown), el comportamiento de las trampas de mazmorra (tiempos de activación e inactividad), los tiempos de crecimiento y riego de cada cultivo, la producción de los animales de granja y la resistencia de cada tipo de mineral.
 
 * **Catálogo de Objetos (`RegistroObjetos`):** Define cada `TipoObjeto` disponible en el juego mediante su id numérico, nombre, categoría (`HERRAMIENTA`, `SEMILLA`, `PRODUCTO_GRANJA`, `MINERAL`, `DECORATIVO`, `ANIMAL`), precio base de compra/venta y si puede ser regalado a otros jugadores.
 
-#### 2. Definición de  Mapas 
-Cada mapa del mundo (granja, pueblo, interior de la cabaña, centro comunitario y caverna) se describe en un archivo `.toml` independiente dentro del directorio de mapas. Al arrancar, `GestorMapas` recorre dicho directorio y utiliza `LectorMapa` junto con `CatalogoTiles` para construir las instancias de `Mapa` en memoria.
+#### 2. Definición de Mapas
+Cada mapa del mundo (granja, pueblo, interior de la cabaña, centro comunitario y caverna) se describe en un archivo `.toml` independiente dentro del directorio de mapas. Al arrancar, `GestorMapas` / `CatalogoMundos` recorre dicho directorio y utiliza `LectorMapa` junto con `CatalogoTiles` para construir las instancias de `Mapa` en memoria.
 
 Cada archivo de mapa se organiza en las siguientes secciones:
 
 * **Metadatos y Dimensiones:** Nombre único del mapa, ancho y alto expresados en cantidad de *tiles*.
-* **Capas del Mapa y Colisiones:** Cuatro arreglos de enteros (`suelo`, `suelo_detalles`, `decoracion` y `techos`) que definen las capas visuales de cada celda, sumadas a una lista de hitboxes de colisión (`colisiones_decoracion`). A partir de `CatalogoTiles`, el servidor determina que tiles bloquean el paso, cuáles pueden cavarse con la pala y en cuáles se puede sembrar.
-* **Portales de Transición:** Lista de zonas rectangulares  que conectan mapas entre sí. Cada portal especifica su área de activación, el nombre del mapa destino y las coordenadas exactas   de aparición del jugador al cruzarlo 
+* **Capas del Mapa y Colisiones:** Cuatro arreglos de enteros (`suelo`, `suelo_detalles`, `decoracion` y `techos`) que definen las capas visuales de cada celda, sumadas a una lista de hitboxes de colisión (`colisiones_decoracion`). A partir de `CatalogoTiles`, el servidor determina qué tiles bloquean el paso, cuáles pueden cavarse con la pala y en cuáles se puede sembrar.
+* **Portales de Transición:** Lista de zonas rectangulares que conectan mapas entre sí. Cada portal especifica su área de activación, el nombre del mapa destino y las coordenadas exactas de aparición del jugador al cruzarlo.
 * **Puntos de Aparición (*Spawns*):** Ubicaciones iniciales de los elementos del mapa: puntos de entrada de jugadores, posiciones de NPCs comerciantes, camas disponibles en la cabaña, muebles de los sets del Centro Comunitario, enemigos, trampas, cofres y minerales.
 
-
-#### 3. Persistencia de Partidas Guardadas 
+#### 3. Persistencia de Partidas Guardadas
 Las partidas guardadas son archivos dinámicos administrados por `GestorPersistencia`. Para evitar leer y parsear todas las partidas completas cada vez que un usuario abre el menú de carga de partida o ingresa un código de invitación, la persistencia se separa en **dos archivos `.toml`**:
 
 * **Archivo Índice (`indice.toml`):**
@@ -157,5 +174,5 @@ Las partidas guardadas son archivos dinámicos administrados por `GestorPersiste
   * **Progreso del Centro Comunitario:** Se registra el avance acumulado en cada uno de los sets comunitarios para conservar los objetivos ya completados.
   * **Estado de los mapas persistentes:** Solo se persisten los mapas donde el jugador modifica el entorno (`GRANJA` e `INTERIOR_CABANA`), registrando únicamente aquello que cambió respecto al mapa original:
     * *Terreno modificado:* Los tiles que fueron preparados para plantar con sus coordenadas.
-    * *Cultivos y animales:* Las plantas activas en la granja (especie, días de crecimiento y estado de riego) y los animales criados (especie, posicióN y estado de producción).
+    * *Cultivos y animales:* Las plantas activas en la granja (especie, días de crecimiento y estado de riego) y los animales criados (especie, posición y estado de producción).
     * *Mobiliario e ítems:* Los cofres colocados junto con los objetos guardados en su interior, las camas asignadas a cada jugador con su punto de aparición al despertar, las decoraciones ubicadas y los ítems que quedaron tirados en el suelo sin recoger.
