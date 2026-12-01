@@ -81,7 +81,10 @@ En la granja se pueden criar vacas y gallinas para obtener productos diarios:
 1. **Comprar o vender animales:** hablar con **Marnie** (ver sección [Comerciantes (NPCs)](#comerciantes-npcs) más abajo) para adquirir **Vacas** o **Gallinas**, que se incorporan directamente al corral de la granja hasta alcanzar la capacidad máxima permitida, o vender animales ya existentes a cambio de oro.
 2. **Cuidar y recolectar:** acercarse a cada animal y hacer **Click Derecho** sobre él para cuidarlo y recolectar **Leche** (en el caso de las vacas) o **Huevos** (en el caso de las gallinas). Los productos pasan al inventario y luego pueden venderse o entregarse en el [Centro Comunitario](#centro-comunitario-y-progreso).
 
-**gif en granja con animales**
+<p align="center">
+  <img src="gifs/vaca.gif" width="400" alt="Recolección de leche">
+  <img src="gifs/gallina.gif" width="400" alt="Recolección de huevos">
+</p>
 
 ---
 
@@ -94,7 +97,10 @@ La caverna permite explorar distintos niveles para extraer minerales y enfrentar
 * **Avance de niveles:** al encontrar y pisar la escalera se asciende al siguiente nivel de la caverna, con enemigos más fuertes y mejores recompensas. Si todos los jugadores salen de la caverna, el progreso de niveles se reinicia.
 * **Cofres de mazmorra:** hacer **Click Derecho** sobre los cofres distribuidos en los niveles para obtener botín adicional.
 
-**gif en caverna**
+<p align="center">
+  <img src="gifs/picar.gif" width="500" alt="Minería en la caverna">
+  <img src="gifs/enemigo.gif" width="500" alt="Combate contra enemigos">
+</p>
 
 ---
 
@@ -118,7 +124,9 @@ Para interactuar con un comerciante, acercarse a él y hacer **Click Derecho** s
 * `/comprar <nombre_item> <cantidad>` — Compra la cantidad indicada.
 * `/vender <nombre_item> <cantidad>` — Vende ítems del inventario al comerciante.
 
-**gif de comercio**
+<p align="center">
+  <img src="gifs/comprar.gif" width="600" alt="Comercio con NPCs">
+</p>
 
 ---
 
@@ -133,7 +141,9 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
   3. Ejecutar `/agregar <nombre_item> <cantidad>` para donar desde el inventario (o `/agregar Monedas <cantidad>` en el set de Dinero).
 * **Recompensas:** al completar cada set, **todos los jugadores** reciben premios o mejoras permanentes (semillas, oro, animales, aumento de vida y energía máxima, o descuentos y venta doble en el mercado al día siguiente). **El juego terminará cuando se completen todos los sets del centro comunitario.**
 
-**gif en centro comunitario**
+<p align="center">
+  <img src="gifs/centro.gif" width="600" alt="Centro Comunitario">
+</p>
 
 ---
 
@@ -143,7 +153,9 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
 * **Cuadros:** los cuadros solo pueden colgarse en las **paredes interiores de la cabaña**.
 * **Cofres:** hacer **Click Derecho** sobre un cofre colocado para depositar o retirar ítems y compartir almacenamiento entre los jugadores.
 
-**gif en decoracion**
+<p align="center">
+  <img src="gifs/decoracion.gif" width="600" alt="Decoración de la granja">
+</p>
 
 ---
 
@@ -153,7 +165,9 @@ En el **Centro Comunitario** hay distintas salas con muebles dedicados a complet
 * **Chat privado:** escribir `@<nombre_jugador> <mensaje>` para enviar un mensaje privado a un jugador específico.
 * **Ofrecer regalos:** acercarse a otro jugador, seleccionar en la barra rápida el ítem que se desea regalar (las herramientas no pueden regalarse) y hacer **Click Izquierdo** sobre el otro jugador. El destinatario recibirá una notificación para aceptar o rechazar el regalo.
 
-**gif de chat y regalos**
+<p align="center">
+  <img src="gifs/chat.gif" width="600" alt="Chat multijugador">
+</p>
 
 ---
 

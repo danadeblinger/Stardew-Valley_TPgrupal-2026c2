@@ -428,6 +428,7 @@ void GestorPersistencia::guardar_partida(uint32_t id_partida, const DataPartida&
     parser.guardar_int64(tabla_principal, "id", id_partida);
     parser.guardar_string(tabla_principal, "nombre", datos.nombre);
     parser.guardar_string(tabla_principal, "duenio", datos.duenio);
+    parser.guardar_string(tabla_principal, "mundo", datos.mundo);
     parser.guardar_int64(tabla_principal, "dia_actual", datos.dia_actual);
     parser.guardar_int64(tabla_principal, "max_jugadores", datos.max_jugadores);
     if (datos.codigo.has_value()) {
@@ -464,6 +465,7 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida(uint32_t id_partid
     datos.id = parser.leer_uint32(config, "id", id_partida);
     datos.nombre = parser.leer_string(config, "nombre", "");
     datos.duenio = parser.leer_string(config, "duenio", "");
+    datos.mundo = parser.leer_string(config, "mundo", "");
     datos.dia_actual = parser.leer_uint32(config, "dia_actual", 1);
     datos.max_jugadores = parser.leer_uint8(config, "max_jugadores", 4);
 

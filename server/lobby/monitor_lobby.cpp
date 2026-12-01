@@ -1,9 +1,9 @@
 #include "monitor_lobby.h"
 
 
-MonitorLobby::MonitorLobby(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
+MonitorLobby::MonitorLobby(const CatalogoMundos& catalogo_mundos, const RegistroObjetos& registro_objetos,
                            const ConfiguracionJuego& configuracion):
-        gestor_mapas(gestor_mapas),
+        catalogo_mundos(catalogo_mundos),
         registro_objetos(registro_objetos),
         configuracion(configuracion),
         persistencia(RUTA_DIRECTORIO_PARTIDAS_PERSISTENCIA) {}
@@ -50,8 +50,11 @@ void MonitorLobby::limpiar_partidas_vacias() {
 }
 
 
-std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores, const std::string& nombre_mundo, const ColaActualizacionPtr& cola) {
     if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
+        return std::nullopt;
+    }
+    if (!catalogo_mundos.existe(nombre_mundo)) {
         return std::nullopt;
     }
 
@@ -71,7 +74,7 @@ std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& no
     }
 
     const std::uint32_t nuevo_id = reservar_id_partida();
-    const auto resultado = partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores, gestor_mapas,  registro_objetos, configuracion, std::nullopt, persistencia);
+    const auto resultado = partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores, catalogo_mundos.get(nombre_mundo),  registro_objetos, configuracion, std::nullopt, persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }
@@ -119,6 +122,8 @@ std::optional<ResultadoUnion> MonitorLobby::unirse_por_codigo(uint32_t codigo,
     return retomar_partida(*id_partida, nombre_personaje, cola);
 }
 
+std::vector<std::string> MonitorLobby::listar_mundos() const { return catalogo_mundos.nombres(); }
+
 std::vector<InfoPartida> MonitorLobby::listar(const std::string& nombre_personaje) const {
     std::lock_guard<std::mutex> lock(mtx);
     // Combinamos lo guardado en memoria con lo guardado en disco
@@ -150,6 +155,13 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
         return std::nullopt;
     }
 
+    // Las partidas guardadas antes de poder elegir mundo no lo tienen anotado
+    const std::string nombre_mundo =
+            partida_guardada->mundo.empty() ? NOMBRE_MUNDO_POR_DEFECTO : partida_guardada->mundo;
+    if (!catalogo_mundos.existe(nombre_mundo)) {
+        return std::nullopt;  // el mundo de la partida ya no esta (o dejo de ser valido)
+    }
+
     const std::string nombre_partida = partida_guardada->nombre;
     const std::string duenio = partida_guardada->duenio;
     const std::uint8_t cant_max_jugadores = partida_guardada->max_jugadores;
@@ -159,7 +171,7 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
         codigo_a_partida[*codigo_guardado] = id_partida;
     }
 
-    const auto resultado = partidas.try_emplace(id_partida, id_partida, nombre_partida, duenio, cant_max_jugadores, gestor_mapas, registro_objetos, configuracion, std::move(partida_guardada), persistencia);
+    const auto resultado = partidas.try_emplace(id_partida, id_partida, nombre_partida, duenio, cant_max_jugadores, catalogo_mundos.get(nombre_mundo), registro_objetos, configuracion, std::move(partida_guardada), persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }

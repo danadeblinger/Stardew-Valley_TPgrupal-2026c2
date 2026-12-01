@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "common/common_mensajes.h"
 #include "common/common_constantes.h"
@@ -14,7 +15,11 @@ public:
         const std::string& nombre_partida,
         const std::string& nombre_personaje,
         EstiloPelo estilo_pelo,
-        std::uint8_t max_jugadores) = 0;
+        std::uint8_t max_jugadores,
+        const std::string& nombre_mundo) = 0;
+
+    // Nombres de los mundos con los que se puede crear una partida
+    virtual std::vector<std::string> listar_mundos() = 0;
     
     virtual RespuestaLobby unirse(
         std::uint32_t codigo,

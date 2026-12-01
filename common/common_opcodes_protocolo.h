@@ -10,7 +10,8 @@ enum class OpcodeCS : std::uint8_t {
 
     // Pantalla principal: CrearPartida / UnirsePartida / CargarPartidas.
  
-    // Se envía: CREAR_PARTIDA | string nombre_partida | string nombre_personaje |apariencia 
+    // Se envía: CREAR_PARTIDA | string nombre_partida | string nombre_personaje | apariencia |
+    //           uint8 max_jugadores | string nombre_mundo
     // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO
     CREAR_PARTIDA = 0x01,
 
@@ -27,6 +28,11 @@ enum class OpcodeCS : std::uint8_t {
     // Se envía: RETOMAR_PARTIDA | string nombre_partida |string nombre_personaje
     // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO 
     RETOMAR_PARTIDA = 0x04,
+
+    // "Crear partida": pide los nombres de los mundos disponibles para elegir uno.
+    // Se envía: LISTAR_MUNDOS |
+    // Devuelve: RESPUESTA_LOBBY con uint16 cantidad | string nombre_mundo (x cantidad)
+    LISTAR_MUNDOS = 0x05,
 
 
     // Se envía: INICIAR_MOVIMIENTO | uint8_t direccion

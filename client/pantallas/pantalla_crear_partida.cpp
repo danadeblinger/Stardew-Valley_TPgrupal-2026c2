@@ -4,6 +4,7 @@
 #include <string>
 
 #include "QLabelConRatio.h"
+#include <QComboBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QVBoxLayout>
@@ -23,6 +24,13 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
     QLineEdit* campo_nombre = this->apartado_nombre_e_imagen_personje(layout_principal, 3);
     this->apartado_personalizacion_de_personaje(layout_principal, 3);
     QLineEdit* campo_granja = this->apartado_personalizacion_de_granja(layout_principal, 3);
+    //======================================================================
+    QHBoxLayout* apartado_mundo = new QHBoxLayout;
+    layout_principal->addLayout(apartado_mundo, 1);
+    apartado_mundo->addWidget(new QLabel("Mundo:"));
+    this->selector_mundo = new QComboBox;
+    apartado_mundo->addWidget(this->selector_mundo, 1);
+    this->cargar_mundos();
     //======================================================================
     QHBoxLayout* cuarto_apartado = new QHBoxLayout;
     layout_principal->addLayout(cuarto_apartado, 1);
@@ -49,11 +57,13 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
                 campo_nombre->text().trimmed().toStdString();
             const std::string nombre_partida =
                 campo_granja->text().trimmed().toStdString();
-            if (nombre_personaje.empty() || nombre_partida.empty()) return;
+            const std::string nombre_mundo =
+                this->selector_mundo->currentText().toStdString();
+            if (nombre_personaje.empty() || nombre_partida.empty() || nombre_mundo.empty()) return;
 
             try {
                 const RespuestaLobby respuesta = this->lobby.crear_partida(
-                    nombre_partida, nombre_personaje, this->estilo_elegido, MAX_JUGADORES);
+                    nombre_partida, nombre_personaje, this->estilo_elegido, MAX_JUGADORES, nombre_mundo);
                 if (!respuesta.exito) {
                     QMessageBox::warning(&(this->ventana), "Error",
                         QString::fromUtf8(MSG_ERROR_CREAR_PARTIDA));
@@ -67,6 +77,16 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
     });
     //======================================================================
     this->ventana.show();
+}
+
+void PantallaCrearPartida::cargar_mundos() {
+    try {
+        for (const std::string& mundo: this->lobby.listar_mundos()) {
+            this->selector_mundo->addItem(QString::fromStdString(mundo));
+        }
+    } catch (const std::exception& e) {
+        QMessageBox::critical(&(this->ventana), "Error", e.what());
+    }
 }
 
 TipoPantalla PantallaCrearPartida::pedido_cambio_pantalla() const { return this->siguiente; }

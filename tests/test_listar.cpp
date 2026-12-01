@@ -38,8 +38,11 @@ TEST_F(ClienteYServidor, respuesta_listar) {
 }
 
 TEST_F(SktYServidor, respuesta_listar) {
-    servidor.enviar_respuesta_lobby(
-            {OpcodeCS::LISTAR, true, 0, {InfoPartida{1, "mina", "agus", 1, 4, false}}});
+    RespuestaLobby respuesta;
+    respuesta.tipo = OpcodeCS::LISTAR;
+    respuesta.exito = true;
+    respuesta.partidas = {InfoPartida{1, "mina", "agus", 1, 4, false}};
+    servidor.enviar_respuesta_lobby(respuesta);
     servidor.apagar();
     const Bytes esperado = {
             OP_RESPUESTA_LOBBY,

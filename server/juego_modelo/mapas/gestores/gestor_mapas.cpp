@@ -10,6 +10,12 @@
 
 
 GestorMapas::GestorMapas(const std::string& directorio) {
+    // "mundos/valle/" tiene filename vacio; nos quedamos con "valle"
+    std::filesystem::path ruta(directorio);
+    if (!ruta.has_filename()) {
+        ruta = ruta.parent_path();
+    }
+    nombre_mundo = ruta.filename().string();
     cargar_mapas(directorio);
 }
 
@@ -27,5 +33,7 @@ void GestorMapas::cargar_mapas(const std::string& directorio) {
     }
 
 }
+
+const std::string& GestorMapas::get_nombre_mundo() const { return nombre_mundo; }
 
 const std::unordered_map<std::string, Mapa>& GestorMapas::get_mapas() const { return mapas; }

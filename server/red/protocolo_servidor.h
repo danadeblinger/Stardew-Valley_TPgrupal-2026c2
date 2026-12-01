@@ -15,6 +15,8 @@ private:
     PedidoLobby recibir_pedido_unirse();
     PedidoLobby recibir_pedido_listar();
     PedidoLobby recibir_pedido_retomar();
+    PedidoLobby recibir_pedido_listar_mundos();
+    void enviar_mundos(const std::vector<std::string>& mundos);
 
     // Metodos auxiliares de envio
     void enviar_partidas(const std::vector<InfoPartida>& partidas);

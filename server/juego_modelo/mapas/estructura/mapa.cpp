@@ -48,6 +48,8 @@ const std::vector<SpawnSetComunitario>& Mapa::get_spawns_sets() const { return s
 
 const std::vector<SpawnCama>& Mapa::get_spawns_camas() const { return spawns_camas; }
 
+const std::vector<Portal>& Mapa::get_portales() const { return portales; }
+
 bool Mapa::es_granja() const { return tipo == TipoMapa::GRANJA; }
 
 uint16_t Mapa::get_ancho_tiles() const { return ancho_tiles; }

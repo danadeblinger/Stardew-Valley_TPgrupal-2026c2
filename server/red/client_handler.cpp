@@ -45,7 +45,7 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
         case OpcodeCS::CREAR_PARTIDA:{ 
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.estilo_pelo, pedido.max_jugadores, cola_actualizacion));
+            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.estilo_pelo, pedido.max_jugadores, pedido.nombre_mundo, cola_actualizacion));
             es_creador = ingreso.has_value();
             return ingreso;
         }
@@ -55,6 +55,9 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
                                                   pedido.estilo_pelo, cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado(pedido.nombre_personaje);
+            return std::nullopt;
+        case OpcodeCS::LISTAR_MUNDOS:
+            responder_listado_mundos();
             return std::nullopt;
         case OpcodeCS::RETOMAR_PARTIDA: {
             auto ingreso = responder_ingreso(pedido.tipo, lobby.retomar_partida(pedido.id, pedido.nombre_personaje,cola_actualizacion));
@@ -93,6 +96,13 @@ void ClientHandler::responder_listado(const std::string& nombre_personaje) {
     protocolo.enviar_respuesta_lobby(respuesta);
 }
 
+void ClientHandler::responder_listado_mundos() {
+    RespuestaLobby respuesta;
+    respuesta.tipo = OpcodeCS::LISTAR_MUNDOS;
+    respuesta.exito = true;
+    respuesta.mundos = lobby.listar_mundos();
+    protocolo.enviar_respuesta_lobby(respuesta);
+}
 
 void ClientHandler::jugar(Sala& sala, std::uint32_t id_jugador) {
     Emisor emisor(protocolo, *cola_actualizacion);

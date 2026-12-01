@@ -11,6 +11,7 @@
 class ProtocoloCliente: public Protocolo {
 private:
     std::vector<InfoPartida> recibir_lista_partidas();
+    std::vector<std::string> recibir_lista_mundos();
     std::vector<JugadorDTO> recibir_jugadores();
     std::vector<EnemigoDTO> recibir_enemigos();
     std::vector<ProyectilDTO> recibir_proyectiles();
