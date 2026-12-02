@@ -573,12 +573,12 @@ constexpr const char* MSG_SUBIDA_NIVEL = "Subieron al siguiente nivel ";
 constexpr const char* EMISOR_CAVERNA = "Caverna";
 
 // Generacion de niveles (cantidades por nivel)
-constexpr int ESQUELETOS_MIN = 1;
-constexpr int ESQUELETOS_MAX = 3;
+constexpr int ESQUELETOS_MIN = 2;
+constexpr int ESQUELETOS_MAX = 4;
 constexpr int GRUPOS_ORCOS_MIN = 1;
-constexpr int GRUPOS_ORCOS_MAX = 2;
-constexpr int PAREJAS_VAMPIROS_MIN = 0;
-constexpr int PAREJAS_VAMPIROS_MAX = 1;
+constexpr int GRUPOS_ORCOS_MAX = 3;
+constexpr int PAREJAS_VAMPIROS_MIN = 1;
+constexpr int PAREJAS_VAMPIROS_MAX = 2;
 constexpr std::size_t CANTIDAD_PAREJA_VAMPIROS = 2;
 constexpr int CALAVERAS_POR_NIVEL = 1;
 constexpr int PROBABILIDAD_CALAVERA_VERDE = 50;

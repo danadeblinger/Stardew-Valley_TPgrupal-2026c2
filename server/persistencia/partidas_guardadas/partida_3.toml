@@ -1,0 +1,201 @@
+dia_actual = 2
+duenio = 'dana'
+id = 3
+max_jugadores = 4
+mundo = 'default_valley'
+nombre = 'mi granjaaaa'
+
+[[jugadores]]
+capacidad_maxima = 9
+energia = 500
+estilo_pelo = 1
+mapa = 'interior_cabana'
+nombre = 'dana'
+oro = 9908
+vida = 2000
+x = 266.0
+y = 312.0
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 1
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 2
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 3
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 1
+    objeto = 4
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 3
+    objeto = 7
+
+[[mapas]]
+animales = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'interior_cabana'
+tiles_modificados = []
+
+    [[mapas.camas]]
+    alto = 64.0
+    ancho = 32.0
+    despertar_x = 266.0
+    despertar_y = 312.0
+    duenio = 'dana'
+    x = 288.0
+    y = 256.0
+
+[[mapas]]
+camas = []
+cofres = []
+cultivos = []
+decoraciones = []
+items_suelo = []
+nombre = 'granja'
+tiles_modificados = []
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 361.599609375
+    y = 588.7978515625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 333.19955444335938
+    y = 613.1993408203125
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 1
+    producto_listo = false
+    tipo = 48
+    x = 377.99838256835938
+    y = 483.99362182617188
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 207.33393859863281
+    y = 626.666748046875
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 166.66690063476562
+    y = 626.00006103515625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 144.0
+    y = 589.332275390625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 150.66665649414062
+    y = 662.6678466796875
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 191.33357238769531
+    y = 483.33038330078125
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 48.000007629394531
+    y = 624.0
+
+[[sets_comunitarios]]
+id = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 1
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 3
+
+    [[sets_comunitarios.progresos]]
+    valor = 2
+
+    [[sets_comunitarios.progresos]]
+    valor = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0
+
+[[sets_comunitarios]]
+id = 4
+
+    [[sets_comunitarios.progresos]]
+    valor = 0

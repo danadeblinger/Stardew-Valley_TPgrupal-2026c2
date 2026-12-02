@@ -58,7 +58,7 @@ toml::array GestorPersistencia::guardar_inventario(const InventarioDTO& inventar
         }
         toml::table tabla;
         parser.guardar_int64(tabla, "objeto", static_cast<std::int64_t>(casillero.objeto));
-        parser.guardar_in t64(tabla, "cantidad", casillero.cantidad);
+        parser.guardar_int64(tabla, "cantidad", casillero.cantidad);
         parser.guardar_int64(tabla, "calidad", static_cast<std::int64_t>(casillero.calidad));
         // cppcheck-suppress useStlAlgorithm
         items.push_back(std::move(tabla));
@@ -369,7 +369,7 @@ std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(
     std::vector<DataSetComunitario> sets;
     for (const toml::table* set_tabla: parser.leer_tablas(tabla, "sets_comunitarios")) {
         DataSetComunitario set;
-        set.id = static_cast<IdSet>(p arser.leer_uint8(*set_tabla, "id", 0));
+        set.id = static_cast<IdSet>(parser.leer_uint8(*set_tabla, "id", 0));
         for (const toml::table* prog_tabla: parser.leer_tablas(*set_tabla, "progresos")) {
             // cppcheck-suppress useStlAlgorithm
             set.progresos.push_back(parser.leer_uint32(*prog_tabla, "valor", 0));
@@ -431,7 +431,7 @@ void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
     const uint32_t proximo_id = std::max(parser.leer_uint32(raiz, "proximo_id", 1), datos.id + 1);
 
     toml::array nuevas_partidas;
-    for (const toml::table* entry: pars er.leer_tablas(raiz, "partidas")) {
+    for (const toml::table* entry: parser.leer_tablas(raiz, "partidas")) {
         if (parser.leer_uint32(*entry, "id", 0) != datos.id) {
             // cppcheck-suppress useStlAlgorithm
             nuevas_partidas.push_back(*entry);
