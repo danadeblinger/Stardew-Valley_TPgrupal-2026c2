@@ -53,7 +53,7 @@ TEST_F(SktYServidor, respuesta_listar) {
             0x00,
             0x00,
             0x00,
-            0x01,  // id = 1 
+            0x01,  // id = 1
             0x00,
             0x04,
             'm',

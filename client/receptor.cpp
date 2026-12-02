@@ -1,11 +1,11 @@
 #include "receptor.h"
 
 #include <exception>
-#include <optional>
 #include <iostream>
+#include <optional>
 
 Receptor::Receptor(ProtocoloCliente& protocolo, Queue<MensajeServidor>& cola):
-    protocolo(protocolo), cola(cola) {}
+        protocolo(protocolo), cola(cola) {}
 
 void Receptor::run() {
     try {

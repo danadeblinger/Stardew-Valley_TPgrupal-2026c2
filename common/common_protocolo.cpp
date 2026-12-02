@@ -9,8 +9,8 @@
 #include <arpa/inet.h>
 #include <sys/socket.h>
 
-#include "common_liberror.h"
 #include "common_constantes.h"
+#include "common_liberror.h"
 
 Protocolo::Protocolo(Socket&& socket): socket(std::move(socket)) {}
 
@@ -108,7 +108,7 @@ void Protocolo::enviar_uint32(std::uint32_t valor) {
 
 void Protocolo::enviar_coordenada(float valor) {
     const std::int32_t entero =
-        static_cast<std::int32_t>(std::lround(valor * FACTOR_COORDENADA_RED));
+            static_cast<std::int32_t>(std::lround(valor * FACTOR_COORDENADA_RED));
     enviar_uint32(static_cast<std::uint32_t>(entero));
 }
 

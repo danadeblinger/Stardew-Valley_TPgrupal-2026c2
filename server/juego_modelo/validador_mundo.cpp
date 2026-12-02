@@ -125,8 +125,8 @@ void ValidadorMundo::validar_apariciones() {
         for (std::size_t i = 0; i < mapa.cantidad_de_apariciones(); ++i) {
             const Posicion aparicion = mapa.get_aparicion(i);
             if (!posicion_dentro(mapa, aparicion)) {
-                errores.push_back("el mapa '" + nombre + "' tiene una aparicion fuera del mapa en " +
-                                  en_tiles(aparicion));
+                errores.push_back("el mapa '" + nombre +
+                                  "' tiene una aparicion fuera del mapa en " + en_tiles(aparicion));
             }
         }
     }
@@ -149,12 +149,13 @@ void ValidadorMundo::validar_camas() {
 // Los comerciantes y los sets pueden estar en cualquier mapa del mundo, pero tienen que estar
 void ValidadorMundo::validar_npcs() {
     for (const NpcRequerido& requerido: NPCS_REQUERIDOS) {
-        const bool esta = std::any_of(mapas.begin(), mapas.end(), [&requerido](const auto& entrada) {
-            const auto& npcs = entrada.second.get_spawns_npcs();
-            return std::any_of(npcs.begin(), npcs.end(), [&requerido](const SpawnNpc& npc) {
-                return npc.tipo == requerido.tipo;
-            });
-        });
+        const bool esta =
+                std::any_of(mapas.begin(), mapas.end(), [&requerido](const auto& entrada) {
+                    const auto& npcs = entrada.second.get_spawns_npcs();
+                    return std::any_of(npcs.begin(), npcs.end(), [&requerido](const SpawnNpc& npc) {
+                        return npc.tipo == requerido.tipo;
+                    });
+                });
         if (!esta) {
             errores.push_back(std::string("falta el comerciante '") + requerido.nombre + "'");
         }
@@ -164,12 +165,14 @@ void ValidadorMundo::validar_npcs() {
 // El juego termina al completar todos los sets: si falta uno, no se puede ganar
 void ValidadorMundo::validar_sets() {
     for (const SetRequerido& requerido: SETS_REQUERIDOS) {
-        const bool esta = std::any_of(mapas.begin(), mapas.end(), [&requerido](const auto& entrada) {
-            const auto& sets = entrada.second.get_spawns_sets();
-            return std::any_of(sets.begin(), sets.end(), [&requerido](const SpawnSetComunitario& set) {
-                return set.id_set == requerido.id;
-            });
-        });
+        const bool esta =
+                std::any_of(mapas.begin(), mapas.end(), [&requerido](const auto& entrada) {
+                    const auto& sets = entrada.second.get_spawns_sets();
+                    return std::any_of(sets.begin(), sets.end(),
+                                       [&requerido](const SpawnSetComunitario& set) {
+                                           return set.id_set == requerido.id;
+                                       });
+                });
         if (!esta) {
             errores.push_back(std::string("falta el set comunitario '") + requerido.nombre + "'");
         }

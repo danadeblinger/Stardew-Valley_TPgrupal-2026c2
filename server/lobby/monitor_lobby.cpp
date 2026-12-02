@@ -1,7 +1,8 @@
 #include "monitor_lobby.h"
 
 
-MonitorLobby::MonitorLobby(const CatalogoMundos& catalogo_mundos, const RegistroObjetos& registro_objetos,
+MonitorLobby::MonitorLobby(const CatalogoMundos& catalogo_mundos,
+                           const RegistroObjetos& registro_objetos,
                            const ConfiguracionJuego& configuracion):
         catalogo_mundos(catalogo_mundos),
         registro_objetos(registro_objetos),
@@ -14,10 +15,11 @@ MonitorLobby::~MonitorLobby() {
     }
 }
 
-std::optional<ResultadoUnion> MonitorLobby::unir_a(
-    Sala& sala, const std::string& nombre_personaje,
-    EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola) {
-    const std::optional<std::uint32_t> id = sala.agregar_jugador(nombre_personaje, cola, estilo_pelo);
+std::optional<ResultadoUnion> MonitorLobby::unir_a(Sala& sala, const std::string& nombre_personaje,
+                                                   EstiloPelo estilo_pelo,
+                                                   const ColaActualizacionPtr& cola) {
+    const std::optional<std::uint32_t> id =
+            sala.agregar_jugador(nombre_personaje, cola, estilo_pelo);
     if (!id) {
         return std::nullopt;
     }
@@ -49,37 +51,46 @@ void MonitorLobby::limpiar_partidas_vacias() {
     }
 }
 
-std::optional<ResultadoUnion> MonitorLobby::crear_partida( const std::string& nombre, const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores, const std::string& nombre_mundo, const ColaActualizacionPtr& cola) {
+std::optional<ResultadoUnion> MonitorLobby::crear_partida(const std::string& nombre,
+                                                          const std::string& nombre_personaje,
+                                                          EstiloPelo estilo_pelo,
+                                                          std::uint8_t max_jugadores,
+                                                          const std::string& nombre_mundo,
+                                                          const ColaActualizacionPtr& cola) {
     if (max_jugadores == 0 || max_jugadores > configuracion.get_max_jugadores()) {
         return std::nullopt;
     }
     if (!catalogo_mundos.existe(nombre_mundo)) {
         return std::nullopt;
     }
- 
+
     // El lock se mantiene hasta el final asi ningun otro hilo puede ver la
     // partida vacia y borrarla (limpiar_partidas_vacias) antes de agregar al jugador.
     std::lock_guard<std::mutex> lock(mtx);
     limpiar_partidas_vacias();
-    //Vemos si el jugador ya tiene una partida con este nombre
+    // Vemos si el jugador ya tiene una partida con este nombre
     if (persistencia.existe_partida_de(nombre_personaje, nombre)) {
         return std::nullopt;
     }
- 
-    // Si la partida recien se creó y aun no se guardó, revisamos las partidas activas en memoria para evitar que el mismo dueño cree dos partidas con el mismo nombre
+
+    // Si la partida recien se creó y aun no se guardó, revisamos las partidas activas en memoria
+    // para evitar que el mismo dueño cree dos partidas con el mismo nombre
     for (const auto& [id_activa, partida_activa]: partidas) {
         const InfoPartida info = partida_activa.obtener_info();
         if (info.duenio == nombre_personaje && info.nombre == nombre) {
             return std::nullopt;
         }
     }
- 
+
     const std::uint32_t nuevo_id = reservar_id_partida();
-    const auto resultado = partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores, catalogo_mundos.get(nombre_mundo),  registro_objetos, configuracion, std::nullopt, persistencia);
+    const auto resultado =
+            partidas.try_emplace(nuevo_id, nuevo_id, nombre, nombre_personaje, max_jugadores,
+                                 catalogo_mundos.get(nombre_mundo), registro_objetos, configuracion,
+                                 std::nullopt, persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }
- 
+
     Partida& partida = resultado.first->second;
     const std::optional<ResultadoUnion> unido =
             unir_a(partida.obtener_sala(), nombre_personaje, estilo_pelo, cola);
@@ -136,30 +147,32 @@ std::vector<InfoPartida> MonitorLobby::listar(const std::string& nombre_personaj
     return lista;
 }
 
-std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida, const std::string& nombre_personaje, const ColaActualizacionPtr& cola) {
-    //el lock se mantiene hasta haber agregado al jugador.
+std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
+                                                            const std::string& nombre_personaje,
+                                                            const ColaActualizacionPtr& cola) {
+    // el lock se mantiene hasta haber agregado al jugador.
     std::lock_guard<std::mutex> lock(mtx);
     limpiar_partidas_vacias();
- 
+
     // Si ya esta levantada en memoria, nos unimos directo a la sala
     const auto it = partidas.find(id_partida);
     if (it != partidas.end()) {
         return unir_a(it->second.obtener_sala(), nombre_personaje, EstiloPelo::LONG, cola);
     }
- 
+
     // Si no esta en memoria, la cargamos
     std::optional<DataPartida> partida_guardada = persistencia.cargar_partida(id_partida);
     if (!partida_guardada.has_value()) {
         return std::nullopt;
     }
- 
+
     // Las partidas guardadas antes de poder elegir mundo no lo tienen anotado
     const std::string nombre_mundo =
             partida_guardada->mundo.empty() ? NOMBRE_MUNDO_POR_DEFECTO : partida_guardada->mundo;
     if (!catalogo_mundos.existe(nombre_mundo)) {
         return std::nullopt;  // el mundo de la partida ya no esta (o dejo de ser valido)
     }
- 
+
     const std::string nombre_partida = partida_guardada->nombre;
     const std::string duenio = partida_guardada->duenio;
     const std::uint8_t cant_max_jugadores = partida_guardada->max_jugadores;
@@ -168,28 +181,31 @@ std::optional<ResultadoUnion> MonitorLobby::retomar_partida(uint32_t id_partida,
         partida_a_codigo[id_partida] = *codigo_guardado;
         codigo_a_partida[*codigo_guardado] = id_partida;
     }
- 
-    const auto resultado = partidas.try_emplace(id_partida, id_partida, nombre_partida, duenio, cant_max_jugadores, catalogo_mundos.get(nombre_mundo), registro_objetos, configuracion, std::move(partida_guardada), persistencia);
+
+    const auto resultado =
+            partidas.try_emplace(id_partida, id_partida, nombre_partida, duenio, cant_max_jugadores,
+                                 catalogo_mundos.get(nombre_mundo), registro_objetos, configuracion,
+                                 std::move(partida_guardada), persistencia);
     if (!resultado.second) {
         return std::nullopt;
     }
- 
+
     Partida& partida = resultado.first->second;
     if (codigo_guardado.has_value() && *codigo_guardado != 0) {
         partida.obtener_sala().establecer_codigo(*codigo_guardado);
     }
- 
+
     const std::optional<ResultadoUnion> unido =
             unir_a(partida.obtener_sala(), nombre_personaje, EstiloPelo::LONG, cola);
     partida.iniciar();
     return unido;
 }
- 
+
 
 std::optional<uint32_t> MonitorLobby::obtener_codigo(uint32_t id_partida) {
     std::unique_lock<std::mutex> lock(mtx);
 
-    //No se encontró la partida
+    // No se encontró la partida
     const auto it_partida = partidas.find(id_partida);
     if (it_partida == partidas.end()) {
         return std::nullopt;
@@ -200,7 +216,8 @@ std::optional<uint32_t> MonitorLobby::obtener_codigo(uint32_t id_partida) {
         return it->second;
     }
     const ConfigCodigos& codigos = configuracion.get_codigos_info();
-    uint32_t codigo =static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
+    uint32_t codigo =
+            static_cast<uint32_t>(rng.obtener_entre(codigos.codigo_min, codigos.codigo_max));
 
     // Buscamos hasta encontrar uno diferente
     while (codigo_a_partida.find(codigo) != codigo_a_partida.end()) {

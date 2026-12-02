@@ -1,12 +1,16 @@
 #include "objetos_fijos.h"
 
+#include <string>
+
 #include "common/common_dtos.h"
 #include "server/juego_modelo/entidades/jugador.h"
-
 #include "server/juego_modelo/mapas/objetos/objetos_fijos.h"
 
 ObjetosFijos::ObjetosFijos(ObjetosMundo& objetos):
-        objetos(objetos), id_mueble_set(INICIO_ID_MUEBLE_SET), id_cama(INICIO_ID_CAMA), id_cofre_mazmorra(INICIO_ID_COFRE) {}
+        objetos(objetos),
+        id_mueble_set(INICIO_ID_MUEBLE_SET),
+        id_cama(INICIO_ID_CAMA),
+        id_cofre_mazmorra(INICIO_ID_COFRE) {}
 
 void ObjetosFijos::agregar_mueble_set(IdSet id_set, const Hitbox& zona) {
     const uint32_t id = id_mueble_set++;
@@ -57,9 +61,8 @@ std::vector<DataCama> ObjetosFijos::obtener_datos_camas() const {
         const ObjetoMundo* obj = objetos.buscar(cama.id);
         if (obj != nullptr) {
             const Posicion pos = obj->hitbox.get_posicion();
-            datos.push_back(DataCama{cama.duenio, pos.get_x(), pos.get_y(),
-                                     obj->hitbox.get_ancho(), obj->hitbox.get_alto(),
-                                     cama.punto_aparicion.get_x(),
+            datos.push_back(DataCama{cama.duenio, pos.get_x(), pos.get_y(), obj->hitbox.get_ancho(),
+                                     obj->hitbox.get_alto(), cama.punto_aparicion.get_x(),
                                      cama.punto_aparicion.get_y()});
         }
     }
@@ -76,7 +79,9 @@ void ObjetosFijos::agregar_cofre_mazmorra(const SpawnCofre& spawn, uint32_t oro)
 }
 
 void ObjetosFijos::cargar_camas(const std::vector<DataCama>& datos) {
-    for (const DataCama& data: datos) { cargar_cama(data); }
+    for (const DataCama& data: datos) {
+        cargar_cama(data);
+    }
 }
 
 void ObjetosFijos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente& resultado) {
@@ -100,8 +105,7 @@ void ObjetosFijos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCli
     for (CofreMazmorra& cofre: cofres_mazmorra) {
         if (cofre.id == id) {
             if (cofre.abierto) {
-                resultado.envio_error_a(
-                        jugador.get_id(),MSG_COFRE_CAVERNA_VACIO);
+                resultado.envio_error_a(jugador.get_id(), MSG_COFRE_CAVERNA_VACIO);
                 return;
             }
             cofre.abierto = true;
@@ -111,11 +115,11 @@ void ObjetosFijos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCli
                 obj->estado = EstadoObjeto::ETAPA_1;
             }
             resultado.a_mapa(jugador.get_mapa(),
-                            ObjetoActualizadoMensaje{id, EstadoObjeto::ETAPA_1});
-            resultado.a_jugador(
-                    jugador.get_id(),
-                    MensajeChat{TipoChat::SISTEMA, EMISOR_COFRE,
-                                MSG_COFRE_CAVERNA_ENCONTRASTE  + std::to_string(cofre.oro) + SUFIJO_MONEDAS_ORO});
+                             ObjetoActualizadoMensaje{id, EstadoObjeto::ETAPA_1});
+            resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::SISTEMA, EMISOR_COFRE,
+                                                              MSG_COFRE_CAVERNA_ENCONTRASTE +
+                                                                      std::to_string(cofre.oro) +
+                                                                      SUFIJO_MONEDAS_ORO});
             return;
         }
     }

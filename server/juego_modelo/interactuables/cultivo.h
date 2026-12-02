@@ -7,8 +7,8 @@
 #include "server/juego_modelo/entidades/hitbox.h"
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
-#include "server/persistencia/datos_persistencia.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
+#include "server/persistencia/datos_persistencia.h"
 
 
 class Cultivo {
@@ -48,8 +48,9 @@ public:
     bool debe_ser_eliminado() const;
     EstadoObjeto get_estado() const;
 
-    bool regar(uint32_t id, const  Jugador& jugador, ResultadoAccionCliente& resultado);
-    void cosechar(uint32_t id, Jugador& jugador, const RegistroObjetos& registro,ResultadoAccionCliente& resultado);
+    bool regar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado);
+    void cosechar(uint32_t id, Jugador& jugador, const RegistroObjetos& registro,
+                  ResultadoAccionCliente& resultado);
 
     void cuidar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado);
     void al_terminar_dia();

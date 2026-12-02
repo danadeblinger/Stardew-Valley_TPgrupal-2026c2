@@ -3,12 +3,14 @@
 
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "common/common_constantes.h"
 #include "server/juego_modelo/entidades/hitbox.h"
 #include "server/juego_modelo/mapas/estructura/spawns.h"
 #include "server/persistencia/datos_persistencia.h"
+
 #include "objetos_mundo.h"
 
 struct MuebleSet {

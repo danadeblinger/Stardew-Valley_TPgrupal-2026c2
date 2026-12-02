@@ -27,8 +27,8 @@ void Animal::caminar(uint32_t id, Hitbox& hitbox, float dt, const ColisionesMapa
                                              Direccion::IZQUIERDA, Direccion::DERECHA};
             direccion = direcciones[rng.obtener_entre(0, 3)];
         }
-        tiempo_hasta_cambiar = rng.obtener_entre(TIEMPO_MIN_HASTA_CAMBIAR_ACCION,
-                                                 TIEMPO_MAX_HASTA_CAMBIAR_ACCION);
+        tiempo_hasta_cambiar =
+                rng.obtener_entre(TIEMPO_MIN_HASTA_CAMBIAR_ACCION, TIEMPO_MAX_HASTA_CAMBIAR_ACCION);
     }
 
     if (esta_moviendo) {

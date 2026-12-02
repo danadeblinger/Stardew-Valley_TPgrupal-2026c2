@@ -2,6 +2,7 @@
 #define TOOL_SUELO_DETALLES_H
 
 #include "editor/cache_imagenes.h"
+
 #include "tool_suelo.h"
 
 // Pinta tiles de suelo en la capa SUELO_DETALLES (se dibuja encima del suelo).

@@ -8,12 +8,13 @@
 #include <stdexcept>
 #include <thread>
 #include <utility>
+#include <vector>
 
+#include "client/pantallas/pantalla_cargar_partida.h"
+#include "client/pantallas/pantalla_crear_partida.h"
 #include "client/pantallas/pantalla_juego.h"
 #include "client/pantallas/pantalla_titulo.h"
-#include "client/pantallas/pantalla_crear_partida.h"
 #include "client/pantallas/pantalla_unirse_a_partida.h"
-#include "client/pantallas/pantalla_cargar_partida.h"
 #include "common/common_constantes.h"
 
 Cliente::Cliente(int argc, char* argv[], const char* hostname, const char* puerto):
@@ -58,8 +59,8 @@ void Cliente::ejecutar() {
 void Cliente::bucle_principal() {
     cambiar_pantalla(TipoPantalla::TITULO);
 
-    const Duracion delta =
-            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(1.0 / FRAMES_POR_SEGUNDO));
+    const Duracion delta = std::chrono::duration_cast<Duracion>(
+            std::chrono::duration<double>(1.0 / FRAMES_POR_SEGUNDO));
 
     while (en_ejecucion) {
         const RelojSistema::time_point t_inicio = RelojSistema::now();
@@ -69,7 +70,8 @@ void Cliente::bucle_principal() {
             break;
         }
 
-        // Le pasa los mensajes a la pantalla y recopila las acciones del jugador, "prepara" para renderizar
+        // Le pasa los mensajes a la pantalla y recopila las acciones del jugador, "prepara" para
+        // renderizar
         const std::vector<AccionCliente> acciones = pantallaActual->actualizar(std::move(mensajes));
 
         for (const AccionCliente& accion: acciones) {
@@ -78,7 +80,7 @@ void Cliente::bucle_principal() {
 
         // Eventos de las ventanas y controles Qt
         QCoreApplication::processEvents();
-        
+
         const TipoPantalla pedido = pantallaActual->pedido_cambio_pantalla();
         if (pedido == TipoPantalla::SALIR) {
             break;
@@ -103,9 +105,9 @@ RespuestaLobby Cliente::pedir_al_lobby(const PedidoLobby& pedido) {
     return protocolo.recibir_respuesta_lobby();
 }
 RespuestaLobby Cliente::crear_partida(const std::string& nombre_partida,
-    const std::string& nombre_personaje, EstiloPelo estilo_pelo, std::uint8_t max_jugadores,
-    const std::string& nombre_mundo) {
-    
+                                      const std::string& nombre_personaje, EstiloPelo estilo_pelo,
+                                      std::uint8_t max_jugadores, const std::string& nombre_mundo) {
+
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::CREAR_PARTIDA;
     pedido.nombre_partida = nombre_partida;
@@ -122,7 +124,8 @@ std::vector<std::string> Cliente::listar_mundos() {
     return pedir_al_lobby(pedido).mundos;
 }
 
-RespuestaLobby Cliente::unirse(std::uint32_t codigo, const std::string& nombre_personaje, EstiloPelo estilo_pelo) {
+RespuestaLobby Cliente::unirse(std::uint32_t codigo, const std::string& nombre_personaje,
+                               EstiloPelo estilo_pelo) {
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::UNIRSE;
     pedido.codigo = codigo;
@@ -138,11 +141,9 @@ RespuestaLobby Cliente::listar_partidas(const std::string& nombre_personaje) {
     return pedir_al_lobby(pedido);
 }
 
-RespuestaLobby Cliente::retomar_partida(
-    const uint32_t id_partida,
-    const std::string& nombre_partida,
-    const std::string& nombre_personaje)
-{
+RespuestaLobby Cliente::retomar_partida(const uint32_t id_partida,
+                                        const std::string& nombre_partida,
+                                        const std::string& nombre_personaje) {
     PedidoLobby pedido;
     pedido.tipo = OpcodeCS::RETOMAR_PARTIDA;
     pedido.id = id_partida;
@@ -165,7 +166,8 @@ void Cliente::comenzar_partida(const RespuestaLobby& respuesta) {
         throw std::runtime_error("No se recibio ningun mensaje del servidor");
     }
 
-    const JugadorCreadoMensaje* jugador_creado = std::get_if<JugadorCreadoMensaje>(&mensaje.value());
+    const JugadorCreadoMensaje* jugador_creado =
+            std::get_if<JugadorCreadoMensaje>(&mensaje.value());
     if (jugador_creado == nullptr) {
         throw std::runtime_error("El primer mensaje no es JUGADOR_CREADO");
     }
@@ -227,7 +229,7 @@ void Cliente::enviar_accion(const AccionCliente& accion) { acciones_a_enviar->pu
 void Cliente::cerrar_conexion() {
     en_ejecucion = false;
     acciones_a_enviar->close();  // despierta al emisor si esta esperando en pop
-    protocolo.apagar(); // despierta al emisor/receptor si estan bloqueados en el socket
+    protocolo.apagar();          // despierta al emisor/receptor si estan bloqueados en el socket
     if (emisor) {
         emisor->join();
         emisor.reset();

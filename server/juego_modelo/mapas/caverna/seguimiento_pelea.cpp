@@ -54,8 +54,8 @@ void SeguimientoPelea::registrar_esqueleto(uint32_t nivel_actual) {
     if (nivel_actual == ultima_sala_esqueleto) {
         return;
     }
-    const bool es_consecutiva =
-            ultima_sala_esqueleto != SIN_SALA_ESQUELETO && nivel_actual == ultima_sala_esqueleto + 1;
+    const bool es_consecutiva = ultima_sala_esqueleto != SIN_SALA_ESQUELETO &&
+                                nivel_actual == ultima_sala_esqueleto + 1;
     racha_esqueletos = es_consecutiva ? racha_esqueletos + 1 : 1;
     ultima_sala_esqueleto = nivel_actual;
     avances_pendientes.push_back(AvancePelea{INDICE_REQ_PELEA_ESQUELETOS, racha_esqueletos});
@@ -66,8 +66,7 @@ void SeguimientoPelea::registrar_vampiro(const Enemigo& vampiro) {
     if (!id_pareja) {
         return;
     }
-    std::set<uint32_t>& caidos =
-            vampiros_caidos_por_pareja[std::min(vampiro.get_id(), *id_pareja)];
+    std::set<uint32_t>& caidos = vampiros_caidos_por_pareja[std::min(vampiro.get_id(), *id_pareja)];
     caidos.insert(vampiro.get_id());
     avances_pendientes.push_back(
             AvancePelea{INDICE_REQ_PELEA_VAMPIROS, static_cast<uint32_t>(caidos.size())});

@@ -7,7 +7,8 @@
 
 #include "common/common_constantes.h"
 
-GestorAudio::GestorAudio(): volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efectos(VOLUMEN_INICIAL_EFECTOS) {
+GestorAudio::GestorAudio():
+        volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efectos(VOLUMEN_INICIAL_EFECTOS) {
     abrir_mixer();
 
     if (!mixer) {
@@ -40,20 +41,19 @@ GestorAudio::GestorAudio(): volumen_musica(VOLUMEN_INICIAL_MUSICA), volumen_efec
     cargar_efecto(EfectoSonido::GALLINA, RUTA_SFX_GALLINA);
     cargar_efecto(EfectoSonido::VACA, RUTA_SFX_VACA);
 
-    musica_de_mapa = {
-        {NOMBRE_MAPA_GRANJA, Musica::GRANJA},
-        {NOMBRE_MAPA_INTERIOR_CABANA, Musica::GRANJA},
-        {NOMBRE_MAPA_PUEBLO, Musica::PUEBLO},
-        {NOMBRE_MAPA_CENTRO_COMUNITARIO, Musica::PUEBLO},
-        {NOMBRE_MAPA_CAVERNA, Musica::CAVERNA}
-    };
+    musica_de_mapa = {{NOMBRE_MAPA_GRANJA, Musica::GRANJA},
+                      {NOMBRE_MAPA_INTERIOR_CABANA, Musica::GRANJA},
+                      {NOMBRE_MAPA_PUEBLO, Musica::PUEBLO},
+                      {NOMBRE_MAPA_CENTRO_COMUNITARIO, Musica::PUEBLO},
+                      {NOMBRE_MAPA_CAVERNA, Musica::CAVERNA}};
 
     aplicar_volumenes();
 }
 
 void GestorAudio::abrir_mixer() {
     try {
-        mixer.emplace(MIX_DEFAULT_FREQUENCY, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, AUDIO_TAMANIO_BUFFER);
+        mixer.emplace(MIX_DEFAULT_FREQUENCY, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS,
+                      AUDIO_TAMANIO_BUFFER);
         mixer->AllocateChannels(AUDIO_CANALES_MEZCLA);
     } catch (const std::exception& error) {
         std::cerr << MSG_AUDIO_NO_DISPONIBLE << error.what() << '\n';
@@ -87,29 +87,29 @@ void GestorAudio::aplicar_volumenes() {
 }
 
 std::optional<EfectoSonido> GestorAudio::efecto_de_accion(
-    AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) const {
+        AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) const {
     switch (accion) {
         case AccionAnimada::ATACAR:
             if (enemigo) {
                 return EfectoSonido::RECIBIR_GOLPE_ENEMIGO;
             }
             return EfectoSonido::ATACAR;
-        
+
         case AccionAnimada::DISPARAR:
             return EfectoSonido::RECIBIR_GOLPE_CALAVERA;
-        
+
         case AccionAnimada::PICAR:
             return EfectoSonido::PICAR;
-        
+
         case AccionAnimada::REGAR:
             return EfectoSonido::REGAR;
-        
+
         case AccionAnimada::CAVAR:
             return EfectoSonido::CAVAR;
-        
+
         case AccionAnimada::RECIBIR_GOLPE:
             return EfectoSonido::RECIBIR_GOLPE_ENEMIGO;
-        
+
         case AccionAnimada::MORIR:
             if (!enemigo) {
                 return EfectoSonido::MORIR;
@@ -118,10 +118,10 @@ std::optional<EfectoSonido> GestorAudio::efecto_de_accion(
                 return EfectoSonido::MUERTE_ESQUELETO;
             }
             return std::nullopt;
-        
+
         case AccionAnimada::REVIVIR:
             return std::nullopt;
-        
+
         default:
             throw std::invalid_argument("Accion desconocida");
     }
@@ -135,13 +135,12 @@ void GestorAudio::reproducir(EfectoSonido efecto) {
     const auto it = efectos.find(efecto);
 
     if (it == efectos.end()) {
-        return; // el archivo no se pudo cargar
+        return;  // el archivo no se pudo cargar
     }
- 
+
     try {
         mixer->PlayChannel(CANAL_CUALQUIERA, it->second, SIN_REPETICIONES);
-    } catch (const std::exception&) {
-    }
+    } catch (const std::exception&) {}
 }
 
 // Suena en loop y guardamos el canal para poder frenarlo cuando el jugador da el ok
@@ -149,7 +148,7 @@ void GestorAudio::iniciar_fin_dia() {
     if (!mixer || canal_fin_dia != SIN_CANAL) {
         return;
     }
-    
+
     const auto it = efectos.find(EfectoSonido::FIN_DIA);
     if (it == efectos.end()) {
         return;
@@ -157,11 +156,11 @@ void GestorAudio::iniciar_fin_dia() {
 
     try {
         canal_fin_dia = mixer->PlayChannel(CANAL_CUALQUIERA, it->second, REPETIR_INFINITAMENTE);
-    } catch (const std::exception&) {
-    }
+    } catch (const std::exception&) {}
 }
 
-void GestorAudio::reproducir_accion(AccionAnimada accion, const std::optional<TipoEnemigo>& enemigo) {
+void GestorAudio::reproducir_accion(AccionAnimada accion,
+                                    const std::optional<TipoEnemigo>& enemigo) {
     if (const std::optional<EfectoSonido> efecto = efecto_de_accion(accion, enemigo)) {
         reproducir(*efecto);
     }
@@ -171,20 +170,20 @@ std::optional<EfectoSonido> GestorAudio::efecto_de_chat(TipoChat tipo) const {
     switch (tipo) {
         case TipoChat::COMPRA:
             return EfectoSonido::COMPRAR;
-    
+
         case TipoChat::VENTA:
             return EfectoSonido::VENDER;
-    
+
         case TipoChat::SET_COMPLETADO:
             return EfectoSonido::COMPLETAR_UN_SET;
-    
+
         case TipoChat::PUBLICO:
         case TipoChat::PRIVADO:
         case TipoChat::NPC:
         case TipoChat::ERROR:
         case TipoChat::SISTEMA:
             return std::nullopt;
-    
+
         default:
             throw std::invalid_argument("Tipo de chat desconocido");
     }

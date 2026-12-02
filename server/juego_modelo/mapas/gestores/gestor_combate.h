@@ -25,7 +25,6 @@ class GestorItemsSuelo;
 
 class GestorCombate {
 private:
-   
     const Mapa& mapa;
     const std::string& nombre_mapa;
     const ColisionesMapa& colisiones;

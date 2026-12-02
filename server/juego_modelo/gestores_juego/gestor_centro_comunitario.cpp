@@ -25,10 +25,9 @@ std::optional<IdSet> GestorCentroComunitario::buscar_set_de(Jugador& jugador,
                                                             ResultadoAccionCliente& resultado) {
     const ObjetoMundo* mueble = gestor_mundos.objeto_al_alcance(jugador);
     const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
-    const std::optional<IdSet> id_set =
-            (mueble != nullptr && mundo != nullptr)
-                    ? mundo->get_objetos_fijos().obtener_set(mueble->id)
-                    : std::nullopt;
+    const std::optional<IdSet> id_set = (mueble != nullptr && mundo != nullptr) ?
+                                                mundo->get_objetos_fijos().obtener_set(mueble->id) :
+                                                std::nullopt;
 
     if (!id_set) {
         jugador.dejar_de_hablar();
@@ -42,17 +41,16 @@ std::optional<IdSet> GestorCentroComunitario::buscar_set_de(Jugador& jugador,
 void GestorCentroComunitario::consultar_set(Jugador& jugador, ResultadoAccionCliente& resultado) {
     const std::optional<IdSet> id_set = buscar_set_de(jugador, resultado);
     if (id_set) {
-        resultado.a_jugador(
-                jugador.get_id(),
-                MensajeChat{TipoChat::SISTEMA, EMISOR_CENTRO, centro_comunitario.describir(*id_set)});
+        resultado.a_jugador(jugador.get_id(), MensajeChat{TipoChat::SISTEMA, EMISOR_CENTRO,
+                                                          centro_comunitario.describir(*id_set)});
     }
 }
 
 uint32_t GestorCentroComunitario::donar_al_set(Jugador& jugador, IdSet id_set,
                                                const std::string& item, uint32_t cantidad) {
     if (id_set == IdSet::DINERO) {
-        return (item == NOMBRE_ITEM_MONEDAS) ? centro_comunitario.donar_monedas(jugador, cantidad)
-                                             : 0;
+        return (item == NOMBRE_ITEM_MONEDAS) ? centro_comunitario.donar_monedas(jugador, cantidad) :
+                                               0;
     }
     const std::optional<TipoObjeto> objeto = registro_objetos.buscar_por_nombre(item);
     return objeto ? centro_comunitario.donar_objeto(jugador, id_set, *objeto, cantidad) : 0;
@@ -68,18 +66,18 @@ void GestorCentroComunitario::agregar_a_set(Jugador& jugador, const std::string&
     }
 
     if (centro_comunitario.esta_completo(*id_set)) {
-        resultado.envio_error_a(jugador.get_id(),MSG_SET_YA_COMPLETO);
+        resultado.envio_error_a(jugador.get_id(), MSG_SET_YA_COMPLETO);
         return;
     }
 
     if (*id_set == IdSet::PELEA) {
-        resultado.envio_error_a(jugador.get_id(),MSG_SET_SE_COMPLETA_PELEANDO);
+        resultado.envio_error_a(jugador.get_id(), MSG_SET_SE_COMPLETA_PELEANDO);
         return;
     }
 
     const uint32_t donado = donar_al_set(jugador, *id_set, item, cantidad);
     if (donado == 0) {
-        resultado.envio_error_a(jugador.get_id(),MSG_SET_NO_SIRVE);
+        resultado.envio_error_a(jugador.get_id(), MSG_SET_NO_SIRVE);
         return;
     }
 
@@ -165,8 +163,7 @@ void GestorCentroComunitario::premiar_semillas(Jugador& jugador) {
                                    TipoObjeto::SEMILLA_PAPA, TipoObjeto::SEMILLA_CALABAZA};
     for (const TipoObjeto semilla: semillas) {
         if (!jugador.guardar_objeto(semilla, Calidad::BASE, PREMIO_SEMILLAS_POR_TIPO)) {
-            jugador.agregar_oro(registro_objetos[semilla].precio_compra *
-                                PREMIO_SEMILLAS_POR_TIPO);
+            jugador.agregar_oro(registro_objetos[semilla].precio_compra * PREMIO_SEMILLAS_POR_TIPO);
         }
     }
 }

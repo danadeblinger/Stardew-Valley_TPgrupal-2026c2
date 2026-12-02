@@ -10,7 +10,7 @@
 class ContadorCantidades {
 private:
     SDL2pp::Renderer& renderizador;
-    std::vector<SDL2pp::Texture> numeros; // el indice es la cant
+    std::vector<SDL2pp::Texture> numeros;  // el indice es la cant
 
 public:
     explicit ContadorCantidades(SDL2pp::Renderer& renderizador);

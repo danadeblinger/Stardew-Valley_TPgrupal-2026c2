@@ -9,7 +9,7 @@
 enum class OpcodeCS : std::uint8_t {
 
     // Pantalla principal: CrearPartida / UnirsePartida / CargarPartidas.
- 
+
     // Se envía: CREAR_PARTIDA | string nombre_partida | string nombre_personaje | apariencia |
     //           uint8 max_jugadores | string nombre_mundo
     // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO
@@ -17,7 +17,7 @@ enum class OpcodeCS : std::uint8_t {
 
     // "Unirse a partida": entra con el código del creador. Crea un jugador NUEVO.
     // Se envía: UNIRSE | string codigo | string nombre_personaje | apariencia
-    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO 
+    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO
     UNIRSE = 0x02,
 
     // "Cargar partidas": pide las partidas guardadas.
@@ -26,7 +26,7 @@ enum class OpcodeCS : std::uint8_t {
     LISTAR = 0x03,
 
     // Se envía: RETOMAR_PARTIDA | string nombre_partida |string nombre_personaje
-    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO 
+    // Devuelve: RESPUESTA_LOBBY y, si exito: JUGADOR_CREADO
     RETOMAR_PARTIDA = 0x04,
 
     // "Crear partida": pide los nombres de los mundos disponibles para elegir uno.
@@ -115,7 +115,7 @@ enum class OpcodeCS : std::uint8_t {
     // Se envía: COMPRAR | string item | uint8_t cantidad
     // Devuelve: INVENTARIO_ACTUALIZACION + MENSAJE_CHAT tipo NPC con el resultado
     COMPRAR = 0x61,
-    
+
     // Se envía: VENDER | string item | uint8_t cantidad
     // Devuelve: igual que COMPRAR
     VENDER = 0x62,
@@ -124,7 +124,7 @@ enum class OpcodeCS : std::uint8_t {
     // Se envía: AGREGAR_AL_SET | string item | uint16_t cantidad
     // Devuelve: MENSAJE_CHAT con el resultado, INVENTARIO_ACTUALIZACION si dono algo
     AGREGAR_AL_SET = 0x63,
-    
+
     // Se envía: CONSULTAR_SET |
     // Devuelve: MENSAJE_CHAT con el progreso del set
     CONSULTAR_SET = 0x64,
@@ -170,8 +170,8 @@ enum class OpcodeSC : std::uint8_t {
     CODIGO_MULTIPLAYER = 0x06,
 
     // Nombre y apariencia de un jugador.
-    // Cuándo: alguien entra a la partida 
-    // Se envía: INFO_JUGADOR | uint32_t id_jugador | string nombre | 
+    // Cuándo: alguien entra a la partida
+    // Se envía: INFO_JUGADOR | uint32_t id_jugador | string nombre |
     INFO_JUGADOR = 0x07,
 
 
@@ -230,7 +230,7 @@ enum class OpcodeSC : std::uint8_t {
     // Cae sangre en la zona (jugador muerto o gravemente herido).
     // Se envía: SANGRE | uint16_t x | uint16_t y
     SANGRE = 0x20,
-   
+
     // Cuándo: a las 2 am, o cuando todos están inconscientes.
     // Aparece la pantalla de "Ok".
     // Se envía: FIN_DIA |  motivo (reloj 2am / todos inconscientes)
@@ -243,7 +243,8 @@ enum class OpcodeSC : std::uint8_t {
 
     // Línea de chat: público, privado, respuesta de NPC o aviso del ERROR
     // (inventario lleno, oro insuficiente, herramienta incorrecta...).
-    // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR/SISTEMA) | string emisor |string
+    // Se envía: MENSAJE_CHAT | uint8_t tipo (PUBLICO/PRIVADO/NPC/ERROR/SISTEMA) | string emisor
+    // |string
     // texto
     MENSAJE_CHAT = 0x30,
 
@@ -266,7 +267,7 @@ enum class OpcodeSC : std::uint8_t {
     // uint16_t precio ]
     CATALOGO_NPC = 0x41,
 
-    // Se envía: JUEGO_COMPLETADO |                   
+    // Se envía: JUEGO_COMPLETADO |
     JUEGO_COMPLETADO = 0x50
 
 

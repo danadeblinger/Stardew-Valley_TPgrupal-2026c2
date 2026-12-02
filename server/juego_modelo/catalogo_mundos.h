@@ -42,8 +42,8 @@ public:
 
     // Devuelve los problemas que tiene un conjunto de mapas para ser un mundo jugable.
     // Si esta vacio, el mundo es valido (ver ValidadorMundo para el detalle).
-    static std::vector<std::string> validar_mundo(const std::unordered_map<std::string, Mapa>& mapas,
-                                                  uint8_t camas_minimas);
+    static std::vector<std::string> validar_mundo(
+            const std::unordered_map<std::string, Mapa>& mapas, uint8_t camas_minimas);
 };
 
 #endif

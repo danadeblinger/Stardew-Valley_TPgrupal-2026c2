@@ -38,8 +38,7 @@ private:
 
     std::unordered_map<uint32_t, InfoTile> cargar_tiles(const std::string& ruta,
                                                         const std::string& clave);
-    static std::vector<uint32_t> ids_ordenados(
-            const std::unordered_map<uint32_t, InfoTile>& tiles);
+    static std::vector<uint32_t> ids_ordenados(const std::unordered_map<uint32_t, InfoTile>& tiles);
 
 public:
     CatalogoTiles();

@@ -9,11 +9,11 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
-#include "common/common_constantes.h"
-#include "common/common_mensajes.h"
 #include "client/sprites/base/animacion.h"
 #include "client/sprites/base/hoja_minerales.h"
 #include "client/sprites/base/iconos_objetos.h"
+#include "common/common_constantes.h"
+#include "common/common_mensajes.h"
 
 // Dibuja los objetos fijos
 class RenderizadorObjetos {
@@ -27,7 +27,7 @@ private:
         Direccion orientacion;
 
         ObjetoVisual(TipoObjeto tipo, float x, float y, EstadoObjeto estado, Direccion orientacion):
-            tipo(tipo), x(x), y(y), estado(estado), animacion(), orientacion(orientacion) {
+                tipo(tipo), x(x), y(y), estado(estado), animacion(), orientacion(orientacion) {
             animacion.avanzar(SEGUNDOS_ANIMACION_TERMINADA);
         }
     };
@@ -46,7 +46,7 @@ private:
     std::map<TipoObjeto, SDL2pp::Texture> npcs;
 
     std::vector<SDL2pp::Texture> cargar_frames(const std::string& prefijo);
-    
+
     bool es_decoracion(TipoObjeto tipo) const;
     void cargar_npcs();
     bool es_objeto_fijo(TipoObjeto tipo) const;
@@ -55,10 +55,10 @@ private:
     bool es_roca(TipoObjeto tipo) const;
 
     SDL2pp::Texture& elegir_textura(const ObjetoVisual& objeto);
-    
+
     int obtener_fila_cultivo(TipoObjeto tipo) const;
     int obtener_cantidad_etapas(TipoObjeto tipo) const;
-    
+
     void dibujar_cultivo(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_npc(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_roca(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
@@ -66,7 +66,7 @@ private:
     void dibujar_cama(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
 
     bool esta_en_pantalla(const ObjetoVisual& objeto, const SDL2pp::Point& camara,
-        const SDL2pp::Point& ventana) const;
+                          const SDL2pp::Point& ventana) const;
     void dibujar_objeto(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_decoracion(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
     void dibujar_objeto_animado(const ObjetoVisual& objeto, const SDL2pp::Point& camara);
@@ -76,8 +76,9 @@ private:
     SDL_RendererFlip espejado_de(Direccion orientacion) const;
 
 public:
-    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales, IconosObjetos& iconos);
- 
+    RenderizadorObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales,
+                        IconosObjetos& iconos);
+
     RenderizadorObjetos(const RenderizadorObjetos&) = delete;
     RenderizadorObjetos& operator=(const RenderizadorObjetos&) = delete;
 

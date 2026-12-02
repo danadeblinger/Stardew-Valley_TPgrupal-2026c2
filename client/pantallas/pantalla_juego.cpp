@@ -6,21 +6,21 @@
 #include <variant>
 
 PantallaJuego::PantallaJuego(GestorAudio& gestor_audio):
-    ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ANCHO_VENTANA,
-        ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
-    renderizador(ventana, -1, SDL_RENDERER_ACCELERATED),
-    hoja_minerales(renderizador),
-    iconos(renderizador, hoja_minerales),
-    contador_cantidades(renderizador),
-    audio(gestor_audio),
-    escena(renderizador, hoja_minerales, iconos),
-    paneles(renderizador, iconos, contador_cantidades, audio),
-    hud(renderizador, iconos, contador_cantidades),
-    panel_chat(renderizador),
-    slot_seleccionado(CASILLERO_INICIAL_ESPADA),
-    dia_actual(0),
-    hora_actual(0),
-    minuto_actual(0) {}
+        ventana(NOMBRE_VENTANA, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ANCHO_VENTANA,
+                ALTO_VENTANA, SDL_WINDOW_RESIZABLE),
+        renderizador(ventana, -1, SDL_RENDERER_ACCELERATED),
+        hoja_minerales(renderizador),
+        iconos(renderizador, hoja_minerales),
+        contador_cantidades(renderizador),
+        audio(gestor_audio),
+        escena(renderizador, hoja_minerales, iconos),
+        paneles(renderizador, iconos, contador_cantidades, audio),
+        hud(renderizador, iconos, contador_cantidades),
+        panel_chat(renderizador),
+        slot_seleccionado(CASILLERO_INICIAL_ESPADA),
+        dia_actual(0),
+        hora_actual(0),
+        minuto_actual(0) {}
 
 TipoPantalla PantallaJuego::pedido_cambio_pantalla() const { return siguiente; }
 
@@ -31,7 +31,7 @@ void PantallaJuego::detener_jugador_local() {
 
 int PantallaJuego::contar_objetos(const InventarioDTO& inventario, TipoObjeto tipo) const {
     int cantidad_total = 0;
-    for (const CasilleroDTO& casillero : inventario.casilleros) {
+    for (const CasilleroDTO& casillero: inventario.casilleros) {
         if (!casillero.esta_vacio && casillero.objeto == tipo) {
             cantidad_total += casillero.cantidad;
         }
@@ -58,7 +58,7 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         escena.establecer_mapa(creado->mapa, audio);
         paneles.set_id_jugador_local(creado->id_jugador);
         inventario_local = creado->inventario;
-    
+
     } else if (const JuegoSnapshot* snapshot = std::get_if<JuegoSnapshot>(&mensaje)) {
         escena.sincronizar_snapshot(*snapshot);
         paneles.actualizar_ubicaciones(snapshot->jugadores);
@@ -66,44 +66,52 @@ void PantallaJuego::procesar_mensaje(const MensajeServidor& mensaje) {
         dia_actual = snapshot->dia_actual;
         hora_actual = snapshot->hora_actual;
         minuto_actual = snapshot->minuto_actual;
-    
-    } else if (const AccionRealizadaMensaje* accion = std::get_if<AccionRealizadaMensaje>(&mensaje)) {
+
+    } else if (const AccionRealizadaMensaje* accion =
+                       std::get_if<AccionRealizadaMensaje>(&mensaje)) {
         escena.registrar_accion(*accion, audio);
-    
-    } else if (const InventarioActualizadoMensaje* inventario = std::get_if<InventarioActualizadoMensaje>(&mensaje)) {
+
+    } else if (const InventarioActualizadoMensaje* inventario =
+                       std::get_if<InventarioActualizadoMensaje>(&mensaje)) {
         reproducir_sonido_recoleccion(inventario->inventario);
         inventario_local = inventario->inventario;
-    
-    } else if (const ObjetoAgregadoMensaje* agregado = std::get_if<ObjetoAgregadoMensaje>(&mensaje)) {
+
+    } else if (const ObjetoAgregadoMensaje* agregado =
+                       std::get_if<ObjetoAgregadoMensaje>(&mensaje)) {
         escena.agregar_objeto(*agregado);
-    
-    } else if (const ObjetoActualizadoMensaje* actualizado = std::get_if<ObjetoActualizadoMensaje>(&mensaje)) {
+
+    } else if (const ObjetoActualizadoMensaje* actualizado =
+                       std::get_if<ObjetoActualizadoMensaje>(&mensaje)) {
         escena.actualizar_objeto(*actualizado, audio);
-    
-    } else if (const ObjetoEliminadoMensaje* eliminado = std::get_if<ObjetoEliminadoMensaje>(&mensaje)) {
+
+    } else if (const ObjetoEliminadoMensaje* eliminado =
+                       std::get_if<ObjetoEliminadoMensaje>(&mensaje)) {
         escena.eliminar_objeto(eliminado->id_objeto);
-    
+
     } else if (const FinDiaMensaje* fin = std::get_if<FinDiaMensaje>(&mensaje)) {
         teclas.reiniciar();
         paneles.mostrar_fin_de_dia(fin->motivo, audio);
-    
+
     } else if (const MensajeChat* chat = std::get_if<MensajeChat>(&mensaje)) {
         mostrar_chat(*chat);
-    
-    } else if (const NotificacionMensaje* notificacion = std::get_if<NotificacionMensaje>(&mensaje)) {
+
+    } else if (const NotificacionMensaje* notificacion =
+                       std::get_if<NotificacionMensaje>(&mensaje)) {
         procesar_notificacion(*notificacion);
 
     } else if (const InfoJugadorMensaje* info = std::get_if<InfoJugadorMensaje>(&mensaje)) {
         paneles.registrar_nombre_jugador(info->id_jugador, info->nombre);
         escena.registrar_nombre_jugador(info->id_jugador, info->nombre);
-    
+
     } else if (const RegaloRecibidoMensaje* regalo = std::get_if<RegaloRecibidoMensaje>(&mensaje)) {
         paneles.mostrar_regalo(*regalo, audio);
-    
-    } else if (const ResultadoRegaloMensaje* resultado = std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
+
+    } else if (const ResultadoRegaloMensaje* resultado =
+                       std::get_if<ResultadoRegaloMensaje>(&mensaje)) {
         paneles.mostrar_resultado_regalo(*resultado, panel_chat, audio);
-    
-    } else if (const CodigoMultiplayerMensaje* codigo = std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
+
+    } else if (const CodigoMultiplayerMensaje* codigo =
+                       std::get_if<CodigoMultiplayerMensaje>(&mensaje)) {
         mostrar_codigo_multiplayer(*codigo);
 
     } else if (const CofreAbiertoMensaje* cofre = std::get_if<CofreAbiertoMensaje>(&mensaje)) {
@@ -152,7 +160,8 @@ void PantallaJuego::procesar_eventos() {
             continue;
         }
 
-        const ResultadoEventosPaneles posterior = paneles.procesar_evento_posterior_chat(evento, inventario_local, audio);
+        const ResultadoEventosPaneles posterior =
+                paneles.procesar_evento_posterior_chat(evento, inventario_local, audio);
         if (posterior.consumido) {
             if (posterior.accion) {
                 if (std::holds_alternative<DetenerMovimientoMensaje>(*posterior.accion)) {
@@ -186,7 +195,8 @@ void PantallaJuego::procesar_eventos() {
 bool PantallaJuego::procesar_evento_de_chat(const SDL_Event& evento) {
     const bool tenia_el_foco = panel_chat.esta_escribiendo();
 
-    if (const std::optional<AccionCliente> accion = panel_chat.procesar_evento(evento, !paneles.esta_en_fin_de_dia())) {
+    if (const std::optional<AccionCliente> accion =
+                panel_chat.procesar_evento(evento, !paneles.esta_en_fin_de_dia())) {
         acciones_pendientes.push_back(*accion);
     }
 
@@ -195,7 +205,7 @@ bool PantallaJuego::procesar_evento_de_chat(const SDL_Event& evento) {
     if (!tenia_el_foco && tiene_el_foco) {
         detener_jugador_local();
         audio.reproducir(EfectoSonido::ABRIR_DIALOGO_TEXTO);
-    
+
     } else if (tenia_el_foco && !tiene_el_foco) {
         audio.reproducir(EfectoSonido::CERRAR_DIALOGO_TEXTO);
     }
@@ -232,7 +242,7 @@ void PantallaJuego::mostrar_chat(const MensajeChat& chat) {
 
 void PantallaJuego::mostrar_codigo_multiplayer(const CodigoMultiplayerMensaje& mensaje) {
     mostrar_chat(MensajeChat{TipoChat::SISTEMA, EMISOR_MULTIPLAYER,
-        MSG_CODIGO_MULTIPLAYER + std::to_string(mensaje.codigo)});
+                             MSG_CODIGO_MULTIPLAYER + std::to_string(mensaje.codigo)});
 }
 
 void PantallaJuego::seleccionar_slot(int slot) {
@@ -269,7 +279,7 @@ void PantallaJuego::dibujar() {
     escena.dibujar();
 
     hud.dibujar(escena.get_jugadores(), escena.get_id_jugador_local(), inventario_local,
-        slot_seleccionado, dia_actual, hora_actual, minuto_actual, paneles);
+                slot_seleccionado, dia_actual, hora_actual, minuto_actual, paneles);
 
     panel_chat.dibujar();
     paneles.dibujar_modales();

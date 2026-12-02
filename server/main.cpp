@@ -5,7 +5,7 @@
 
 #include "servidor.h"
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* const argv[]) {
     if (argc != ARGC_SERVIDOR) {
         std::cerr << "Uso: " << argv[0] << " <puerto>\n";
         return 1;

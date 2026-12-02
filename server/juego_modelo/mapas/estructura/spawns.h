@@ -13,7 +13,7 @@ struct SpawnEnemigo {
     TipoEnemigo tipo;
     TipoLlama llama;
     Posicion posicion;
-    std::optional<Posicion> posicion_pareja; // donde nace el vampiro
+    std::optional<Posicion> posicion_pareja;  // donde nace el vampiro
     uint32_t grupo = SIN_GRUPO;
 };
 
@@ -28,8 +28,8 @@ struct SpawnCofre {
 };
 
 struct SpawnNpc {
- TipoObjeto tipo;
- Posicion posicion;
+    TipoObjeto tipo;
+    Posicion posicion;
 };
 
 struct SpawnMineral {

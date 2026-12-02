@@ -1,24 +1,22 @@
 #include "pantalla_qt.h"
 
+#include <QButtonGroup>
+#include <QFile>
+#include <QIODevice>
+#include <QLabel>
+#include <QLayout>
+#include <QLineEdit>
+#include <QPalette>
+#include <QPixmap>
+#include <QSize>
+#include <QString>
+#include <QWidget>
 #include <stdexcept>
 #include <utility>
 
-#include <QFile>
-#include <QLayout>
-#include <QIODevice>
-#include <QButtonGroup>
-#include <QSize>
-#include <QLabel>
-#include <QPalette>
-#include <QLineEdit>
-#include <QPixmap>
-#include <QString>
-#include <QWidget>
 #include <client/pantallas/QLabelConRatio.h>
 
-PantallaQT::PantallaQT():
-    imagen_fondo_original(QString(RutasLobby::RUTA_FONDO))
-{
+PantallaQT::PantallaQT(): imagen_fondo_original(QString(RutasLobby::RUTA_FONDO)) {
     this->ventana.setWindowTitle(this->NOMBRE_VENTANA);
     this->ventana.resize(this->ANCHO_VENTANA, this->ALTO_VENTANA);
     this->aplicar_fondo();
@@ -30,7 +28,7 @@ PantallaQT::PantallaQT():
 QVBoxLayout* PantallaQT::crear_contenedor_principal() {
     QHBoxLayout* layout_ventana = new QHBoxLayout(&(this->ventana));
     layout_ventana->setContentsMargins(30, 30, 30, 30);
-    
+
     layout_ventana->addStretch(1);
     QLabel* contenedor_principal = new QLabel();
     layout_ventana->addWidget(contenedor_principal, 3);
@@ -71,7 +69,7 @@ QLineEdit* PantallaQT::apartado_nombre_e_imagen_personje(QVBoxLayout* layout_pri
 }
 
 void PantallaQT::apartado_personalizacion_de_personaje(QVBoxLayout* layout_principal, int peso) {
-    //layout_principal->addStretch(peso);
+    // layout_principal->addStretch(peso);
     QVBoxLayout* segundo_apartado = new QVBoxLayout;
     layout_principal->addLayout(segundo_apartado, peso);
 
@@ -90,11 +88,8 @@ void PantallaQT::apartado_personalizacion_de_personaje(QVBoxLayout* layout_princ
         grupo->addButton(boton);
         fila_botones->addWidget(boton);
 
-        QObject::connect(
-            boton, &QPushButton::clicked, &(this->ventana),
-            [this, i]() {
-                this->estilo_elegido = static_cast<EstiloPelo>(i);
-        });
+        QObject::connect(boton, &QPushButton::clicked, &(this->ventana),
+                         [this, i]() { this->estilo_elegido = static_cast<EstiloPelo>(i); });
     }
 
     segundo_apartado->addStretch();
@@ -131,12 +126,10 @@ void PantallaQT::aplicar_fondo() {
         return;
     this->tamanio_ventana = tamanio;
 
-    QPixmap fondo = this->imagen_fondo_original.scaled(
-        tamanio, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-    fondo = fondo.copy(
-        (fondo.width() - tamanio.width()) / 2,
-        (fondo.height() - tamanio.height()) / 2,
-        tamanio.width(), tamanio.height());
+    QPixmap fondo = this->imagen_fondo_original.scaled(tamanio, Qt::KeepAspectRatioByExpanding,
+                                                       Qt::SmoothTransformation);
+    fondo = fondo.copy((fondo.width() - tamanio.width()) / 2,
+                       (fondo.height() - tamanio.height()) / 2, tamanio.width(), tamanio.height());
 
     QPalette paleta;
     paleta.setBrush(QPalette::Window, fondo);
@@ -148,7 +141,6 @@ void PantallaQT::aplicar_estilo() {
     const QString ruta = RutasLobby::RUTA_ESTILO;
     QFile archivo(ruta);
     if (!archivo.open(QIODevice::ReadOnly | QIODevice::Text))
-        throw std::runtime_error(
-            "No se pudo abrir el estilo: " + ruta.toStdString());
+        throw std::runtime_error("No se pudo abrir el estilo: " + ruta.toStdString());
     this->ventana.setStyleSheet(QString::fromUtf8(archivo.readAll()));
 }

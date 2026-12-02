@@ -6,8 +6,8 @@
 
 #include "common/common_mensajes.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
-#include "server/persistencia/gestor_persistencia.h"
 #include "server/lobby/sala.h"
+#include "server/persistencia/gestor_persistencia.h"
 
 #include "game_loop.h"
 
@@ -18,10 +18,10 @@ private:
 
 public:
     Partida(std::uint32_t id, const std::string& nombre, const std::string& duenio,
-        std::uint8_t max_jugadores, const GestorMapas& gestor_mapas,
-        const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion,
-        std::optional<DataPartida> data_guardada_partida,
-        const GestorPersistencia& gestor_persistencia);
+            std::uint8_t max_jugadores, const GestorMapas& gestor_mapas,
+            const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion,
+            std::optional<DataPartida> data_guardada_partida,
+            const GestorPersistencia& gestor_persistencia);
 
     Partida(const Partida&) = delete;
     Partida& operator=(const Partida&) = delete;

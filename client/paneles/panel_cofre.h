@@ -3,8 +3,10 @@
 
 #include <cstdint>
 #include <optional>
+
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
+
 #include "client/hud/contador_cantidades.h"
 #include "client/sprites/base/iconos_objetos.h"
 #include "common/common_dtos.h"
@@ -29,8 +31,9 @@ private:
     std::optional<int> slot_inventario_en(int x, int y) const;
 
 public:
-    PanelCofre(SDL2pp::Renderer& renderizador, IconosObjetos& iconos, ContadorCantidades& contador_cantidades);
-    
+    PanelCofre(SDL2pp::Renderer& renderizador, IconosObjetos& iconos,
+               ContadorCantidades& contador_cantidades);
+
     PanelCofre(const PanelCofre&) = delete;
     PanelCofre& operator=(const PanelCofre&) = delete;
 
@@ -38,8 +41,9 @@ public:
     void mostrar(const CofreDTO& cofre);
     void ocultar();
 
-    std::optional<AccionCliente> procesar_evento(const SDL_Event& evento, const InventarioDTO& inventario_jugador);
-    
+    std::optional<AccionCliente> procesar_evento(const SDL_Event& evento,
+                                                 const InventarioDTO& inventario_jugador);
+
     void dibujar();
 };
 

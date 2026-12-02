@@ -8,7 +8,8 @@
 
 int main(int argc, char* argv[]) {
     if (argc != EDITOR_ARGC) {
-        std::cerr << "el editor no recibe parametros" << "\n";
+        std::cerr << "el editor no recibe parametros"
+                  << "\n";
         return 1;
     }
     try {

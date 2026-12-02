@@ -1,6 +1,7 @@
 #include "protocolo_servidor.h"
 
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <variant>
 
@@ -19,7 +20,7 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     pedido.nombre_personaje = recibir_string();
     const std::uint8_t pelo = recibir_uint8();
     pedido.estilo_pelo =
-        (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+            (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     pedido.max_jugadores = recibir_uint8();
     pedido.nombre_mundo = recibir_string();
     return pedido;
@@ -32,7 +33,7 @@ PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     pedido.nombre_personaje = recibir_string();
     const std::uint8_t pelo = recibir_uint8();
     pedido.estilo_pelo =
-        (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+            (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     return pedido;
 }
 
@@ -256,7 +257,8 @@ void ProtocoloServidor::enviar_respuesta_lobby(const RespuestaLobby& respuesta) 
     enviar_uint8(static_cast<std::uint8_t>(respuesta.tipo));
     enviar_uint8(respuesta.exito ? RESPUESTA_EXITO : RESPUESTA_ERROR);
 
-    if (respuesta.tipo == OpcodeCS::CREAR_PARTIDA || respuesta.tipo == OpcodeCS::UNIRSE || respuesta.tipo == OpcodeCS::RETOMAR_PARTIDA) {
+    if (respuesta.tipo == OpcodeCS::CREAR_PARTIDA || respuesta.tipo == OpcodeCS::UNIRSE ||
+        respuesta.tipo == OpcodeCS::RETOMAR_PARTIDA) {
         if (respuesta.exito) {
             enviar_uint32(respuesta.id_jugador);
         }
@@ -377,9 +379,9 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_suelo: mapa.suelo) {
         enviar_uint32(id_suelo);
     }
-    
+
     enviar_uint32(static_cast<std::uint32_t>(mapa.suelo_detalles.size()));
-    for (const std::uint32_t id_decoracion : mapa.suelo_detalles) {
+    for (const std::uint32_t id_decoracion: mapa.suelo_detalles) {
         enviar_uint32(id_decoracion);
     }
     // Enviamos la capa de decoracion
@@ -393,8 +395,6 @@ void ProtocoloServidor::enviar_mapa(const MapaDatosDTO& mapa) {
     for (const std::uint32_t id_techo: mapa.techo) {
         enviar_uint32(id_techo);
     }
-
-    
 }
 
 void ProtocoloServidor::enviar(const JugadorCreadoMensaje& mensaje) {
@@ -505,5 +505,5 @@ void ProtocoloServidor::enviar(const JuegoCompletadoMensaje& /*mensaje*/) {
 }
 
 void ProtocoloServidor::enviar(const OfrecerDormirMensaje& /*mensaje*/) {
- enviar_opcode_sc(OpcodeSC::OFRECER_DORMIR);
+    enviar_opcode_sc(OpcodeSC::OFRECER_DORMIR);
 }

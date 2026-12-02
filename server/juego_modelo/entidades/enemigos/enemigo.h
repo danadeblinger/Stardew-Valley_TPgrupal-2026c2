@@ -7,9 +7,9 @@
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "common/posicion.h"
+#include "server/juego_modelo/entidades/personaje.h"
 #include "server/juego_modelo/utiles/RNG.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
-#include "server/juego_modelo/entidades/personaje.h"
 
 struct DisparoLlama {
     float velocidad;
@@ -57,7 +57,7 @@ public:
     // Los enemigos que viven en pareja devuelven el id de la otra
     virtual std::optional<uint32_t> get_id_pareja() const;
 
-     // Los orcos devuelven el grupo al que pertenecen
+    // Los orcos devuelven el grupo al que pertenecen
     virtual std::optional<uint32_t> get_id_grupo() const;
 
     // Cantidad de oro que suelta si debe_droppear_oro() dio true

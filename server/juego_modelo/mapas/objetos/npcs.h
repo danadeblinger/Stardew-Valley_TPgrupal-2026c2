@@ -6,8 +6,8 @@
 #include <vector>
 
 #include "server/juego_modelo/interactuables/npc.h"
-#include "server/juego_modelo/mapas/objetos/objetos_mundo.h"
 #include "server/juego_modelo/mapas/estructura/spawns.h"
+#include "server/juego_modelo/mapas/objetos/objetos_mundo.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
 
 class Npcs: public Clickeable {

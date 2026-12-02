@@ -10,7 +10,7 @@ struct NivelGenerado {
     std::vector<SpawnEnemigo> enemigos;
     std::vector<SpawnTrampa> trampas;
     std::vector<SpawnCofre> cofres;
- std::vector<SpawnMineral> minerales;
+    std::vector<SpawnMineral> minerales;
 };
 
 #endif

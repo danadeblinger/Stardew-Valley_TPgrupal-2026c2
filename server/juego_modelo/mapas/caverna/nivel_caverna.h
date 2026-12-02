@@ -23,7 +23,7 @@
 
 class NivelCaverna {
 private:
-    const std::string& nombre_mapa;     
+    const std::string& nombre_mapa;
     const Mapa& mapa;
     const ConfiguracionJuego& config;
     RNG& rng;
@@ -46,13 +46,13 @@ private:
     void subir(std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
 
 public:
-    NivelCaverna(const std::string& nombre_mapa, const Mapa& mapa,const ConfiguracionJuego& config, RNG& rng, 
-                ObjetosMundo& objetos, ObjetosFijos& objetos_fijos, Minerales& minerales, Trampas& trampas,
-                GestorCombate& combate, GestorItemsSuelo& items_suelo);
+    NivelCaverna(const std::string& nombre_mapa, const Mapa& mapa, const ConfiguracionJuego& config,
+                 RNG& rng, ObjetosMundo& objetos, ObjetosFijos& objetos_fijos, Minerales& minerales,
+                 Trampas& trampas, GestorCombate& combate, GestorItemsSuelo& items_suelo);
 
     void instanciar(const NivelGenerado& nivel);
     void inicializar();
-    
+
     // Devuelve true si en este tick se subio de nivel, para que quien la llamo sepa
     // que tiene que presentarle el mapa nuevo a los jugadores que fueron reubicados
     bool resolver(std::unordered_map<uint32_t, Jugador>& jugadores,

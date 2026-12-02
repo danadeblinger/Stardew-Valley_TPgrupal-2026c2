@@ -4,17 +4,19 @@
 #include <cstdint>
 #include <map>
 #include <optional>
-#include <vector>
 #include <string>
+#include <vector>
+
 #include <SDL2pp/SDL2pp.hh>
+
 #include "client/audio/gestor_audio.h"
 #include "client/juego/camara.h"
 #include "client/sprites/base/hoja_minerales.h"
 #include "client/sprites/base/iconos_objetos.h"
 #include "client/sprites/entidades/renderizador_animales.h"
 #include "client/sprites/entidades/renderizador_enemigos.h"
-#include "client/sprites/mundo/renderizador_items.h"
 #include "client/sprites/entidades/renderizador_jugadores.h"
+#include "client/sprites/mundo/renderizador_items.h"
 #include "client/sprites/mundo/renderizador_mapa.h"
 #include "client/sprites/mundo/renderizador_objetos.h"
 #include "client/sprites/mundo/renderizador_proyectiles.h"
@@ -58,12 +60,13 @@ private:
     bool comparar_entidades(const EntidadADibujar& a, const EntidadADibujar& b);
     void ordenar_y_dibujar_entidades(const SDL2pp::Point& offset);
     void dibujar_jugadores_y_animales(const SDL2pp::Point& offset);
-    
+
     std::optional<TipoEnemigo> tipo_de_enemigo(std::uint32_t id) const;
 
 public:
-    EscenaMundo(SDL2pp::Renderer& renderizador, HojaMinerales& hoja_minerales, IconosObjetos& iconos);
-    
+    EscenaMundo(SDL2pp::Renderer& renderizador, HojaMinerales& hoja_minerales,
+                IconosObjetos& iconos);
+
     EscenaMundo(const EscenaMundo&) = delete;
     EscenaMundo& operator=(const EscenaMundo&) = delete;
 

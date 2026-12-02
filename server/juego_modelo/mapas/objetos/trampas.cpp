@@ -45,13 +45,14 @@ void Trampas::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>
         }
 
         for (auto& [id_jugador, jugador]: jugadores) {
-            const bool en_zona =
-                    jugador.get_mapa() == nombre_mapa && !jugador.esta_inconsciente() &&
-                    obj->hitbox.contiene(jugador.get_hitbox().get_centro());
+            const bool en_zona = jugador.get_mapa() == nombre_mapa &&
+                                 !jugador.esta_inconsciente() &&
+                                 obj->hitbox.contiene(jugador.get_hitbox().get_centro());
             if (en_zona && trampa.registrar_golpe(id_jugador)) {
                 jugador.recibir_danio(danio);
-                resultado.envio_accion_en_mapa_a(id_jugador,nombre_mapa, AccionAnimada::RECIBIR_GOLPE,
-                                         jugador.get_direccion());
+                resultado.envio_accion_en_mapa_a(id_jugador, nombre_mapa,
+                                                 AccionAnimada::RECIBIR_GOLPE,
+                                                 jugador.get_direccion());
             }
         }
     }

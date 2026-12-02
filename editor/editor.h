@@ -1,23 +1,22 @@
 #ifndef EDITOR_H
 #define EDITOR_H
 
+#include <QApplication>
+#include <QDockWidget>
+#include <QGraphicsScene>
+#include <QGraphicsView>
+#include <QMainWindow>
+#include <QMenuBar>
+#include <QStackedWidget>
+#include <QToolBar>
 #include <memory>
 #include <optional>
 
-#include <QApplication>
-#include <QMainWindow>
-#include <QMenuBar>
-#include <QToolBar>
-#include <QGraphicsScene>
-#include <QGraphicsView>
-#include <QDockWidget>
-#include <QStackedWidget>
-
-#include "definiciones_de_mapa.h"
-#include "mapa_vista.h"
-#include "gestor_archivo_mapa.h"
-#include "selector.h"
 #include "cache_imagenes.h"
+#include "definiciones_de_mapa.h"
+#include "gestor_archivo_mapa.h"
+#include "mapa_vista.h"
+#include "selector.h"
 
 class Editor {
 private:
@@ -37,7 +36,7 @@ private:
     std::unique_ptr<MapaVista> mapa_vista;
     std::unique_ptr<Selector> selector;
 
-    void configurar_selector(); 
+    void configurar_selector();
 
     void configurar_menus();
     void configurar_barra_herramientas();

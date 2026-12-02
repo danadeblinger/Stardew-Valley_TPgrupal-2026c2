@@ -7,30 +7,29 @@
 #include "common/common_constantes.h"
 
 RenderizadorMapa::RenderizadorMapa(SDL2pp::Renderer& renderizador):
-        renderizador(renderizador), catalogo(), texturas(), mapa(), animadas(), tiempo(0) { 
-            cargar_decoraciones_animadas();}
+        renderizador(renderizador), catalogo(), texturas(), mapa(), animadas(), tiempo(0) {
+    cargar_decoraciones_animadas();
+}
 
 // Para animar otra decoración agregar una linea con el id y el prefijo de sus frames
 void RenderizadorMapa::cargar_decoraciones_animadas() {
     const std::pair<std::uint32_t, const char*> prefijos[] = {
-        {ID_DECO_BANDERA, PREFIJO_ANIM_BANDERA},
-        {ID_DECO_ANTORCHA_LATERAL, PREFIJO_ANIM_ANTORCHA_LATERAL},
-        {ID_DECO_ANTORCHA_A, PREFIJO_ANIM_ANTORCHA},
-        {ID_DECO_ANTORCHA_B, PREFIJO_ANIM_ANTORCHA},
+            {ID_DECO_BANDERA, PREFIJO_ANIM_BANDERA},
+            {ID_DECO_ANTORCHA_LATERAL, PREFIJO_ANIM_ANTORCHA_LATERAL},
+            {ID_DECO_ANTORCHA_A, PREFIJO_ANIM_ANTORCHA},
+            {ID_DECO_ANTORCHA_B, PREFIJO_ANIM_ANTORCHA},
     };
 
     for (const auto& [id, prefijo]: prefijos) {
         std::vector<SDL2pp::Texture>& frames = animadas[id];
         for (int i = 1; i <= FRAMES_POR_ANIMACION; ++i) {
-            frames.emplace_back(renderizador, std::string(RUTA_ITEMS) + prefijo +
-                                                      std::to_string(i) + ".png");
+            frames.emplace_back(renderizador,
+                                std::string(RUTA_ITEMS) + prefijo + std::to_string(i) + ".png");
         }
     }
 }
 
-void RenderizadorMapa::avanzar(float segundos) { 
-    tiempo += segundos; 
-}
+void RenderizadorMapa::avanzar(float segundos) { tiempo += segundos; }
 
 // "cache" de texturas, busca la ruta de la img en el mapa
 SDL2pp::Texture& RenderizadorMapa::obtener_textura(const std::string& ruta) {
@@ -54,7 +53,8 @@ SDL2pp::Texture& RenderizadorMapa::textura_de(const DecoracionVisual& decoracion
     return (*decoracion.animada)[frame];
 }
 
-std::vector<SDL2pp::Texture*> RenderizadorMapa::resolver_suelos( const std::vector<std::uint32_t>& capa) {
+std::vector<SDL2pp::Texture*> RenderizadorMapa::resolver_suelos(
+        const std::vector<std::uint32_t>& capa) {
     std::vector<SDL2pp::Texture*> resueltas;
     resueltas.reserve(capa.size());
     for (const std::uint32_t id: capa) {
@@ -68,7 +68,8 @@ std::vector<SDL2pp::Texture*> RenderizadorMapa::resolver_suelos( const std::vect
 }
 
 // Un objde deco puede medir varios tiles o tenes desplazamientos
-std::vector<RenderizadorMapa::DecoracionVisual> RenderizadorMapa::resolver_decoraciones(const std::vector<std::uint32_t>& capa) {
+std::vector<RenderizadorMapa::DecoracionVisual> RenderizadorMapa::resolver_decoraciones(
+        const std::vector<std::uint32_t>& capa) {
     std::vector<DecoracionVisual> resueltas;
     for (std::size_t i = 0; i < capa.size(); ++i) {
         if (capa[i] == ID_SIN_TILE) {
@@ -78,12 +79,12 @@ std::vector<RenderizadorMapa::DecoracionVisual> RenderizadorMapa::resolver_decor
         const InfoTile& info = catalogo.get_decoracion(capa[i]);
         const int columna = static_cast<int>(i % mapa.ancho_tiles) + info.offset_x;
         const int fila = static_cast<int>(i / mapa.ancho_tiles) + info.offset_y;
-        
+
         const SDL2pp::Rect destino(columna * LADO_TILE, fila * LADO_TILE,
-            info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
-        
+                                   info.ancho_tile * LADO_TILE, info.alto_tile * LADO_TILE);
+
         const auto animada = animadas.find(capa[i]);
-        
+
         if (animada == animadas.end()) {
             resueltas.push_back(DecoracionVisual{&obtener_textura(info.imagen), nullptr, destino});
         } else {
@@ -107,7 +108,8 @@ void RenderizadorMapa::establecer_mapa(const MapaDatosDTO& nuevo) {
     techos = resolver_decoraciones(mapa.techo);
 }
 
-void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna, int fila, const SDL2pp::Point& camara) {
+void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna,
+                                          int fila, const SDL2pp::Point& camara) {
     // calculo del indice para encontrar latextura almacenada en esa pos del vector
     SDL2pp::Texture* imagen = capa[static_cast<std::size_t>(fila) * mapa.ancho_tiles + columna];
     if (imagen == nullptr) {
@@ -122,7 +124,7 @@ void RenderizadorMapa::dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& c
 // Solo se recorren los tiles que entran en la ventana (offset de la camara)
 void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     const SDL2pp::Point ventana = renderizador.GetOutputSize();
-    
+
     // calculo que filas y col son visibles con la cámara
     const int columna_inicial = std::max(0, camara.x / LADO_TILE);
     const int fila_inicial = std::max(0, camara.y / LADO_TILE);
@@ -133,8 +135,9 @@ void RenderizadorMapa::dibujar_suelo(const SDL2pp::Point& camara) {
     // dibujo solo los tiles que entran en la ventana visible
     for (int fila = fila_inicial; fila < fila_final; ++fila) {
         for (int columna = columna_inicial; columna < columna_final; ++columna) {
-            dibujar_tile_suelo(texturas_suelo, columna, fila, camara); // base del terreno
-            dibujar_tile_suelo(texturas_detalles, columna, fila, camara); // superpuesta (pasto, tierra, agua)
+            dibujar_tile_suelo(texturas_suelo, columna, fila, camara);  // base del terreno
+            dibujar_tile_suelo(texturas_detalles, columna, fila,
+                               camara);  // superpuesta (pasto, tierra, agua)
         }
     }
 }
@@ -146,7 +149,8 @@ void RenderizadorMapa::dibujar_capa_decoracion(const std::vector<DecoracionVisua
     const SDL2pp::Rect pantalla(0, 0, ventana.x, ventana.y);
     for (const DecoracionVisual& decoracion: capa) {
         const SDL2pp::Rect destino(decoracion.destino_en_mundo.x - camara.x,
-            decoracion.destino_en_mundo.y - camara.y, decoracion.destino_en_mundo.w, decoracion.destino_en_mundo.h);
+                                   decoracion.destino_en_mundo.y - camara.y,
+                                   decoracion.destino_en_mundo.w, decoracion.destino_en_mundo.h);
         if (destino.Intersects(pantalla)) {
             renderizador.Copy(textura_de(decoracion), SDL2pp::NullOpt, destino);
         }

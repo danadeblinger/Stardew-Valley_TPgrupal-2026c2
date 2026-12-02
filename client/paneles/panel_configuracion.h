@@ -16,9 +16,7 @@ enum class OrdenConfiguracion : std::uint8_t {
     SALIR
 };
 
-enum class Deslizador : std::uint8_t { 
-    NINGUNO, SONIDO, MUSICA
-};
+enum class Deslizador : std::uint8_t { NINGUNO, SONIDO, MUSICA };
 
 struct ResultadoConfiguracion {
     bool consumido = false;
@@ -30,14 +28,14 @@ private:
     static constexpr int TAMANIO_FUENTE = 14;
     static constexpr std::uint8_t ALPHA_FONDO = 120;
 
-    //Tamanios de los assets
+    // Tamanios de los assets
     static constexpr int ANCHO_MENU = 260;
     static constexpr int ALTO_MENU = 300;
     static constexpr int ANCHO_CELDA = 126;
     static constexpr int ALTO_CELDA = 71;
     static constexpr int ANCHO_DESLIZADOR = 18;
 
-    //Posiciones en el menu
+    // Posiciones en el menu
     static constexpr int X_IZQUIERDA = 2;
     static constexpr int X_DERECHA = 132;
     static constexpr int X_CENTRO = (ANCHO_MENU - ANCHO_CELDA) / 2;
@@ -45,7 +43,7 @@ private:
     static constexpr int Y_FILA_2 = 114;
     static constexpr int Y_FILA_3 = 200;
 
-    //Icono que abre el menu
+    // Icono que abre el menu
     static constexpr int LADO_ICONO = 16;
     static constexpr int MARGEN_ICONO = 6;
 
@@ -101,7 +99,7 @@ public:
 
     ResultadoConfiguracion procesar_evento(const SDL_Event& evento);
 
-    //Dibuja siempre el icono, y el menu solo si esta abierto
+    // Dibuja siempre el icono, y el menu solo si esta abierto
     void dibujar();
 };
 

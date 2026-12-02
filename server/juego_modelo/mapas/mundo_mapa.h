@@ -61,8 +61,7 @@ private:
 
     std::vector<CambioPortalPendiente> cambios_mapa_pendientes;
 
-    void actualizar_jugadores(float delta_time,
-                              std::unordered_map<uint32_t, Jugador>& jugadores);
+    void actualizar_jugadores(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores);
     bool jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
                               const std::unordered_map<uint32_t, Jugador>& jugadores) const;
     void registrar_portal(const Portal& portal, const Jugador& jugador);

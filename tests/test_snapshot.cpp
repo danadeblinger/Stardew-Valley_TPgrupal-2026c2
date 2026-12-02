@@ -122,9 +122,10 @@ TEST_F(ClienteYServidor, snapshots_seguidos) {
 TEST_F(SktYServidor, snapshot_vacio) {
     servidor.enviar_mensaje(JuegoSnapshot{});
     servidor.apagar();
-    // SNAPSHOT | dia (4) | hora | minuto | jugadores (2) | enemigos (2) | proyectiles (2) | animales (2)
-    const Bytes esperado = {OP_SNAPSHOT, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    // SNAPSHOT | dia (4) | hora | minuto | jugadores (2) | enemigos (2) | proyectiles (2) |
+    // animales (2)
+    const Bytes esperado = {OP_SNAPSHOT, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                            0x00,        0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
@@ -149,28 +150,27 @@ TEST_F(SktYServidor, snapshot_con_jugador) {
     servidor.apagar();
 
     const Bytes esperado = {
-        OP_SNAPSHOT,
-        0x00, 0x00, 0x00, 0x00, // dia
-        0x00, // hora
-        0x00, // minuto
-        0x00, 0x01, // cant de jugadores
-        0x00, 0x00, 0x00, 0x03, // id
-        0x00, 0x00, 0x00, 0x96, // x
-        0x00, 0x00, 0x00, 0xC8, // y
-        0x00, 0x06, 'g', 'r', 'a', 'n', 'j', 'a', // mapa ("granja")
-        BYTE_ABAJO, // direccion
-        BYTE_VERDADERO, // se esta moviendo
-        0x00, 0x64, // vida (100)
-        0x00, 0xC8, // energia (200)
-        0x00, 0x00, 0x01, 0x02, // oro (258)
-        0x01, 0x2C, // vida max (300)
-        0x01, 0x0E, // energia max (270)
-        BYTE_FALSO, // inconsciente
-        BYTE_FALSO, // grave
-        0x00, // estilo_pelo
-        0x00, 0x00, // cant de enemigos
-        0x00, 0x00, // cant de proyectiles
-        0x00, 0x00  // cant de animales
+            OP_SNAPSHOT,    0x00, 0x00, 0x00, 0x00,                 // dia
+            0x00,                                                   // hora
+            0x00,                                                   // minuto
+            0x00,           0x01,                                   // cant de jugadores
+            0x00,           0x00, 0x00, 0x03,                       // id
+            0x00,           0x00, 0x00, 0x96,                       // x
+            0x00,           0x00, 0x00, 0xC8,                       // y
+            0x00,           0x06, 'g',  'r',  'a',  'n', 'j', 'a',  // mapa ("granja")
+            BYTE_ABAJO,                                             // direccion
+            BYTE_VERDADERO,                                         // se esta moviendo
+            0x00,           0x64,                                   // vida (100)
+            0x00,           0xC8,                                   // energia (200)
+            0x00,           0x00, 0x01, 0x02,                       // oro (258)
+            0x01,           0x2C,                                   // vida max (300)
+            0x01,           0x0E,                                   // energia max (270)
+            BYTE_FALSO,                                             // inconsciente
+            BYTE_FALSO,                                             // grave
+            0x00,                                                   // estilo_pelo
+            0x00,           0x00,                                   // cant de enemigos
+            0x00,           0x00,                                   // cant de proyectiles
+            0x00,           0x00                                    // cant de animales
     };
 
     EXPECT_EQ(skt.leer_todo(), esperado);

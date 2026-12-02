@@ -31,15 +31,18 @@ public:
 
     bool es_regalable(TipoObjeto objeto) const;
 
-    void ofrecer(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad, std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
+    void ofrecer(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero, uint8_t cantidad,
+                 std::unordered_map<uint32_t, Jugador>& jugadores,
+                 ResultadoAccionCliente& resultado);
 
-    void responder(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado, std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado);
+    void responder(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado,
+                   std::unordered_map<uint32_t, Jugador>& jugadores,
+                   ResultadoAccionCliente& resultado);
 
     void al_desconectar_jugador(uint32_t id_jugador);
 
     GestorRegalos(const GestorRegalos&) = delete;
     GestorRegalos& operator=(const GestorRegalos&) = delete;
-
 };
 
 #endif

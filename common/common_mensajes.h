@@ -15,7 +15,7 @@
 // ---- Lobby ----
 struct PedidoLobby {
     OpcodeCS tipo = OpcodeCS::LISTAR;
-    uint32_t id =0;
+    uint32_t id = 0;
     std::string nombre_partida;
     std::string nombre_personaje;
     EstiloPelo estilo_pelo = EstiloPelo::LONG;
@@ -113,12 +113,12 @@ struct DormirMensaje {};
 
 using AccionCliente =
         std::variant<IniciarMovimientoMensaje, DetenerMovimientoMensaje, ChatPublicoMensaje,
-            ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
-            InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
-            UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
-            ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
-            VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje, 
-            AgregarASetMensaje, ConsultarSetMensaje, DormirMensaje>;
+                     ChatPrivadoMensaje, OfrecerRegaloMensaje, ResponderRegaloMensaje,
+                     InteractuarMensaje, DepositarEnCofreMensaje, RetirarDeCofreMensaje,
+                     UsarObjetoMensaje, IniciarDefensaMensaje, DetenerDefensaMensaje,
+                     ConfirmarFinDiaMensaje, ConsultarCatalogoMensaje, ComprarMensaje,
+                     VenderMensaje, GenerarCodigoMultiplayerMensaje, CheatMensaje,
+                     AgregarASetMensaje, ConsultarSetMensaje, DormirMensaje>;
 
 
 //============================================
@@ -154,7 +154,16 @@ struct JuegoSnapshot {
     std::vector<AnimalDTO> animales;
 };
 
-enum class TipoChat : uint8_t { PUBLICO, PRIVADO, NPC, ERROR, SISTEMA, COMPRA, VENTA, SET_COMPLETADO };
+enum class TipoChat : uint8_t {
+    PUBLICO,
+    PRIVADO,
+    NPC,
+    ERROR,
+    SISTEMA,
+    COMPRA,
+    VENTA,
+    SET_COMPLETADO
+};
 
 struct MensajeChat {
     TipoChat tipo = TipoChat::ERROR;
@@ -233,11 +242,11 @@ struct FinDiaMensaje {
 
 struct CambioMapaMensaje {
     MapaDatosDTO mapa;
-    float x; 
+    float x;
     float y;
 };
 
-struct CodigoMultiplayerMensaje{
+struct CodigoMultiplayerMensaje {
     uint32_t codigo;
 };
 
@@ -250,7 +259,7 @@ using MensajeServidor =
                      InfoJugadorMensaje, RegaloRecibidoMensaje, ResultadoRegaloMensaje,
                      CofreAbiertoMensaje, ObjetoAgregadoMensaje, ObjetoActualizadoMensaje,
                      ObjetoEliminadoMensaje, NotificacionMensaje, TerrenoActualizadoMensaje,
-                     AccionRealizadaMensaje, FinDiaMensaje, CambioMapaMensaje, 
+                     AccionRealizadaMensaje, FinDiaMensaje, CambioMapaMensaje,
                      CodigoMultiplayerMensaje, JuegoCompletadoMensaje, OfrecerDormirMensaje>;
 
 #endif

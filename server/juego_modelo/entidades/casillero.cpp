@@ -1,5 +1,3 @@
 #include "casillero.h"
 
-bool Casillero::esta_vacio() const { 
-    return cantidad == 0; 
-}
+bool Casillero::esta_vacio() const { return cantidad == 0; }

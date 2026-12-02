@@ -1,19 +1,21 @@
 #include "escena_mundo.h"
+
 #include <algorithm>
 
 
-EscenaMundo::EscenaMundo(SDL2pp::Renderer& renderizador, HojaMinerales& hoja_minerales, IconosObjetos& iconos):
-    renderizador(renderizador),
-    renderizador_mapa(renderizador),
-    jugadores_visuales(renderizador),
-    enemigos(renderizador),
-    animales(renderizador),
-    items(renderizador, hoja_minerales),
-    objetos(renderizador, hoja_minerales, iconos),
-    sangre(renderizador),
-    llamas(renderizador),
-    id_jugador_local(0),
-    segundos_hasta_paso(0) {}
+EscenaMundo::EscenaMundo(SDL2pp::Renderer& renderizador, HojaMinerales& hoja_minerales,
+                         IconosObjetos& iconos):
+        renderizador(renderizador),
+        renderizador_mapa(renderizador),
+        jugadores_visuales(renderizador),
+        enemigos(renderizador),
+        animales(renderizador),
+        items(renderizador, hoja_minerales),
+        objetos(renderizador, hoja_minerales, iconos),
+        sangre(renderizador),
+        llamas(renderizador),
+        id_jugador_local(0),
+        segundos_hasta_paso(0) {}
 
 void EscenaMundo::set_id_jugador_local(std::uint32_t id) { id_jugador_local = id; }
 
@@ -23,7 +25,8 @@ const std::vector<JugadorDTO>& EscenaMundo::get_jugadores() const { return jugad
 
 SDL2pp::Point EscenaMundo::get_camara() const {
     return camara.calcular_offset(renderizador.GetOutputSize(),
-        renderizador_mapa.tamanio_en_pixeles(), jugadores, id_jugador_local);
+                                  renderizador_mapa.tamanio_en_pixeles(), jugadores,
+                                  id_jugador_local);
 }
 
 void EscenaMundo::establecer_mapa(const MapaDatosDTO& nuevo, GestorAudio& audio) {
@@ -44,23 +47,22 @@ void EscenaMundo::cambiar_mapa(const CambioMapaMensaje& cambio, GestorAudio& aud
 }
 
 void EscenaMundo::sincronizar_snapshot(const JuegoSnapshot& snapshot) {
-    const auto local = std::find_if(
-        snapshot.jugadores.begin(), snapshot.jugadores.end(),
-        [this](const JugadorDTO& j) { return j.id == id_jugador_local; });
-    if (local != snapshot.jugadores.end() && !mapa_actual.empty() &&
-        local->mapa != mapa_actual) {
+    const auto local =
+            std::find_if(snapshot.jugadores.begin(), snapshot.jugadores.end(),
+                         [this](const JugadorDTO& j) { return j.id == id_jugador_local; });
+    if (local != snapshot.jugadores.end() && !mapa_actual.empty() && local->mapa != mapa_actual) {
         return;
     }
 
     jugadores.clear();
-    for (const JugadorDTO& dto : snapshot.jugadores) {
+    for (const JugadorDTO& dto: snapshot.jugadores) {
         if (dto.mapa == mapa_actual) {
             jugadores.push_back(dto);
         }
     }
     jugadores_visuales.sincronizar(jugadores);
 
-    for (const EnemigoDTO& enemigo : snapshot.enemigos) {
+    for (const EnemigoDTO& enemigo: snapshot.enemigos) {
         tipos_enemigos[enemigo.id] = enemigo.tipo;
     }
     enemigos.sincronizar(snapshot.enemigos);
@@ -101,10 +103,9 @@ void EscenaMundo::eliminar_objeto(std::uint32_t id) {
 }
 
 bool EscenaMundo::jugador_local_se_mueve() const {
-    const auto it = std::find_if(jugadores.begin(), jugadores.end(),
-        [this](const JugadorDTO& jugador) {
-            return jugador.id == id_jugador_local;
-        });
+    const auto it = std::find_if(
+            jugadores.begin(), jugadores.end(),
+            [this](const JugadorDTO& jugador) { return jugador.id == id_jugador_local; });
     return it != jugadores.end() && it->esta_moviendose && !it->esta_inconsciente;
 }
 
@@ -137,7 +138,7 @@ void EscenaMundo::avanzar(float segundos, GestorAudio& audio) {
 
 
 void EscenaMundo::agregar_jugadores_a_dibujar() {
-    for (const JugadorDTO& jugador : jugadores) {
+    for (const JugadorDTO& jugador: jugadores) {
         EntidadADibujar entidad;
         entidad.y = jugador.y + ALTO_HITBOX_JUGADOR;
         entidad.es_animal = false;
@@ -147,7 +148,7 @@ void EscenaMundo::agregar_jugadores_a_dibujar() {
 }
 
 void EscenaMundo::agregar_animales_a_dibujar() {
-    for (const AnimalDTO& animal : animales_actuales) {
+    for (const AnimalDTO& animal: animales_actuales) {
         EntidadADibujar entidad;
         entidad.y = animal.y + TAMANIO_TILE;
         entidad.es_animal = true;
@@ -164,12 +165,12 @@ bool EscenaMundo::comparar_entidades(const EntidadADibujar& a, const EntidadADib
 }
 
 void EscenaMundo::ordenar_y_dibujar_entidades(const SDL2pp::Point& offset) {
-    std::sort(entidades_a_dibujar.begin(), entidades_a_dibujar.end(), [this](const EntidadADibujar& a, const EntidadADibujar& b) {
-            return comparar_entidades(a, b);
-        }
-    );
+    std::sort(entidades_a_dibujar.begin(), entidades_a_dibujar.end(),
+              [this](const EntidadADibujar& a, const EntidadADibujar& b) {
+                  return comparar_entidades(a, b);
+              });
 
-    for (const EntidadADibujar& entidad : entidades_a_dibujar) {
+    for (const EntidadADibujar& entidad: entidades_a_dibujar) {
         if (entidad.es_animal) {
             animales.dibujar_uno(entidad.id, offset);
         } else {

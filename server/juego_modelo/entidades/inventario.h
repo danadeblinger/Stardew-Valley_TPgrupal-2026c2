@@ -25,7 +25,8 @@ public:
 
     bool hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
 
-    std::vector<Casillero> retirar_objetos(TipoObjeto objeto, uint8_t cantidad, Calidad calidad_minima = Calidad::BASE);
+    std::vector<Casillero> retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
+                                           Calidad calidad_minima = Calidad::BASE);
 
     uint32_t contar(TipoObjeto objeto) const;
 

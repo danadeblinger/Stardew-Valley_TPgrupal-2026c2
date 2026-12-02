@@ -2,6 +2,7 @@
 #define PROTOCOLO_CLIENTE_H
 
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "common/common_dtos.h"
@@ -51,47 +52,47 @@ private:
     FinDiaMensaje recibir_fin_dia_mensaje();
 
     CodigoMultiplayerMensaje recibir_codigo_multiplayer();
- 
+
     void enviar(const IniciarMovimientoMensaje& mensaje);
 
     void enviar(const DetenerMovimientoMensaje& mensaje);
-    
+
     void enviar(const UsarObjetoMensaje& mensaje);
-    
+
     void enviar(const IniciarDefensaMensaje& mensaje);
-    
+
     void enviar(const DetenerDefensaMensaje& mensaje);
-    
+
     void enviar(const ConfirmarFinDiaMensaje& mensaje);
-    
+
     void enviar(const InteractuarMensaje& mensaje);
-    
+
     void enviar(const ChatPublicoMensaje& mensaje);
-    
+
     void enviar(const ChatPrivadoMensaje& mensaje);
-    
+
     void enviar(const ConsultarCatalogoMensaje& mensaje);
-    
+
     void enviar(const ComprarMensaje& mensaje);
-    
+
     void enviar(const VenderMensaje& mensaje);
-    
+
     void enviar(const OfrecerRegaloMensaje& mensaje);
 
     void enviar(const ResponderRegaloMensaje& mensaje);
-    
+
     void enviar(const GenerarCodigoMultiplayerMensaje& mensaje);
-    
+
     void enviar(const CheatMensaje& mensaje);
-    
+
     void enviar(const AgregarASetMensaje& mensaje);
-    
+
     void enviar(const ConsultarSetMensaje& mensaje);
-    
+
     void enviar(const DormirMensaje& mensaje);
-    
+
     void enviar(const DepositarEnCofreMensaje& mensaje);
-    
+
     void enviar(const RetirarDeCofreMensaje& mensaje);
 
 public:

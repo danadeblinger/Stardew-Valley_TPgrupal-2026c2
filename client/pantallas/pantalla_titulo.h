@@ -1,32 +1,33 @@
 #ifndef PANTALLA_TITULO_H
 #define PANTALLA_TITULO_H
 
-#include <queue>
-#include <vector>
 #include <QPixmap>
 #include <QPushButton>
 #include <QSize>
 #include <QString>
 #include <QWidget>
+#include <queue>
+#include <vector>
 
 #include "client/pantalla.h"
-#include "pantalla_qt.h"
 #include "client/servicio_lobby.h"
 
+#include "pantalla_qt.h"
+
 namespace RutasTitulo {
-    static constexpr const char* RUTA_BASE = "client/Assets/PantallaLobby/";
+static constexpr const char* RUTA_BASE = "client/Assets/PantallaLobby/";
 
-    static constexpr const char* RUTA_LOGO = "Logo.png";
+static constexpr const char* RUTA_LOGO = "Logo.png";
 
-    static constexpr const char* RUTA_BTN_NUEVA = "btn_nueva_partida";
-    static constexpr const char* RUTA_BTN_CARGAR = "btn_cargar_partida";
-    static constexpr const char* RUTA_BTN_UNIRSE = "btn_unirse_codigo";
-    static constexpr const char* RUTA_BTN_SALIR = "btn_salir";
+static constexpr const char* RUTA_BTN_NUEVA = "btn_nueva_partida";
+static constexpr const char* RUTA_BTN_CARGAR = "btn_cargar_partida";
+static constexpr const char* RUTA_BTN_UNIRSE = "btn_unirse_codigo";
+static constexpr const char* RUTA_BTN_SALIR = "btn_salir";
 
-    static constexpr const char* BTN_NORMAL = ".png";
-    static constexpr const char* BTN_HOVER = "_hover.png";
-    static constexpr const char* BTN_PRESS = "_press.png";
-}
+static constexpr const char* BTN_NORMAL = ".png";
+static constexpr const char* BTN_HOVER = "_hover.png";
+static constexpr const char* BTN_PRESS = "_press.png";
+}  // namespace RutasTitulo
 
 enum class EstadoBoton { NORMAL, HOVER, PRESS };
 
@@ -63,7 +64,7 @@ private:
     void actualizar_botones();
 
 public:
-    PantallaTitulo(ServicioLobby& lobby);
+    explicit PantallaTitulo(ServicioLobby& lobby);
 
     TipoPantalla pedido_cambio_pantalla() const override;
     std::vector<AccionCliente> actualizar(std::queue<MensajeServidor> mensajes) override;

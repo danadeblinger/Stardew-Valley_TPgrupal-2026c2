@@ -10,4 +10,3 @@ struct AvancePelea {
     std::uint32_t valor;
 };
 #endif
-

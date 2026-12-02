@@ -1,23 +1,18 @@
 #include "tool_decoracion_ambiente.h"
 
-#include <algorithm>
-
 #include <QGroupBox>
 #include <QVBoxLayout>
+#include <algorithm>
 
 #include "common/common_constantes.h"
 
 ToolDecoracionAmbiente::ToolDecoracionAmbiente(QStackedWidget* pila_paneles,
                                                CacheImagenes& imagenes):
-    ToolDecoracionAmbiente(pila_paneles, imagenes, Capa::DECORACION_AMBIENTE)
-{}
+        ToolDecoracionAmbiente(pila_paneles, imagenes, Capa::DECORACION_AMBIENTE) {}
 
 ToolDecoracionAmbiente::ToolDecoracionAmbiente(QStackedWidget* pila_paneles,
                                                CacheImagenes& imagenes, Capa capa):
-    Tool(pila_paneles),
-    imagenes(imagenes),
-    capa(capa)
-{
+        Tool(pila_paneles), imagenes(imagenes), capa(capa) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
     QVBoxLayout* layout = new QVBoxLayout(panel);
@@ -48,14 +43,12 @@ ToolDecoracionAmbiente::ToolDecoracionAmbiente(QStackedWidget* pila_paneles,
     this->conexion_paleta = QObject::connect(
             this->paleta, &QListWidget::currentItemChanged,
             [this](QListWidgetItem* actual, QListWidgetItem*) {
-                elegir_decoracion(actual == nullptr ? ID_SIN_TILE
-                                                    : actual->data(Qt::UserRole).toUInt());
+                elegir_decoracion(actual == nullptr ? ID_SIN_TILE :
+                                                      actual->data(Qt::UserRole).toUInt());
             });
 }
 
-ToolDecoracionAmbiente::~ToolDecoracionAmbiente() {
-    QObject::disconnect(this->conexion_paleta);
-}
+ToolDecoracionAmbiente::~ToolDecoracionAmbiente() { QObject::disconnect(this->conexion_paleta); }
 
 void ToolDecoracionAmbiente::llenar_paleta() {
     this->paleta->setIconSize(QSize(LADO_ICONO, LADO_ICONO));
@@ -66,8 +59,8 @@ void ToolDecoracionAmbiente::llenar_paleta() {
             continue;
         }
         // Se entra en el cuadrado del icono sin deformar la decoracion
-        const QPixmap reducida = imagen->scaled(LADO_ICONO, LADO_ICONO, Qt::KeepAspectRatio,
-                                                Qt::FastTransformation);
+        const QPixmap reducida =
+                imagen->scaled(LADO_ICONO, LADO_ICONO, Qt::KeepAspectRatio, Qt::FastTransformation);
 
         QListWidgetItem* item = new QListWidgetItem(QIcon(reducida), QString(), this->paleta);
         item->setData(Qt::UserRole, id);
@@ -94,8 +87,8 @@ void ToolDecoracionAmbiente::elegir_decoracion(uint32_t id) {
     }
     this->etiqueta_id->setText("Id: " + QString::number(info->id));
     this->etiqueta_nombre->setText("Nombre: " + QString::fromStdString(info->nombre));
-    this->etiqueta_tamanio->setText("Tamaño (tiles): " + QString::number(info->ancho_tile) +
-                                    " x " + QString::number(info->alto_tile));
+    this->etiqueta_tamanio->setText("Tamaño (tiles): " + QString::number(info->ancho_tile) + " x " +
+                                    QString::number(info->alto_tile));
     this->etiqueta_colisiona->setText(QString("Colisiona: ") + (info->colisiona ? "sí" : "no"));
 }
 
@@ -135,8 +128,7 @@ void ToolDecoracionAmbiente::accion_principal(int x, int y, Mapa& mapa) {
     if (this->id_decoracion == ID_SIN_TILE) {
         return;
     }
-    mapa.tiles.at(static_cast<int>(this->capa)).at(y).at(x) =
-            static_cast<int>(this->id_decoracion);
+    mapa.tiles.at(static_cast<int>(this->capa)).at(y).at(x) = static_cast<int>(this->id_decoracion);
 }
 
 void ToolDecoracionAmbiente::accion_secundaria(int x, int y, Mapa& mapa) {

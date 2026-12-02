@@ -5,8 +5,8 @@
 #include <QResizeEvent>
 #include <QSize>
 
-class QLabelConRatio : public QLabel {
-    //Q_OBJECT
+class QLabelConRatio: public QLabel {
+    // Q_OBJECT
 private:
     QSize ratio;
 
@@ -18,12 +18,13 @@ private:
 
     void ajustar_ancho() {
         const int ancho = this->height() * this->ratio.width() / this->ratio.height();
-        if (ancho != this->width()) this->setFixedWidth(ancho);
+        if (ancho != this->width())
+            this->setFixedWidth(ancho);
     }
 
 public:
     explicit QLabelConRatio(const QSize& ratio = QSize(1, 1), QWidget* parent = nullptr):
-        QLabel(parent), ratio(validar(ratio)) {}
+            QLabel(parent), ratio(validar(ratio)) {}
 
     void establecer_ratio(const QSize& nuevo_ratio) {
         this->ratio = validar(nuevo_ratio);

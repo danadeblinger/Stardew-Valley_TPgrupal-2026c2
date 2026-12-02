@@ -39,10 +39,11 @@ private:
     GestorCheats gestor_cheats;
 
     Jugador& cargar_jugador(uint32_t id_jugador, const DataJugador& guardado);
-    Jugador& crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
+    Jugador& crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje,
+                                 EstiloPelo estilo_pelo);
 
     Jugador* buscar_jugador(uint32_t id);
-    
+
     std::optional<uint32_t> buscar_id_por_nombre(const std::string& nombre) const;
 
     bool hay_jugador_cerca(const Posicion& punto, const std::string& nombre_mundo) const;
@@ -68,8 +69,8 @@ public:
     explicit Juego(const GestorMapas& gestor_mapas, const RegistroObjetos& registro_objetos,
                    const ConfiguracionJuego& config, std::optional<DataPartida> data);
 
-    ResultadoAccionCliente crear_jugador(
-        uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
+    ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje,
+                                         EstiloPelo estilo_pelo);
 
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);

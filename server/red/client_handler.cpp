@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <stdexcept>
+#include <string>
 #include <utility>
 
 #include "common/common_constantes.h"
@@ -44,15 +45,18 @@ std::optional<ResultadoUnion> ClientHandler::atender_lobby() {
 
 std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& pedido) {
     switch (pedido.tipo) {
-        case OpcodeCS::CREAR_PARTIDA:{ 
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje, pedido.estilo_pelo, pedido.max_jugadores, pedido.nombre_mundo, cola_actualizacion));
+        case OpcodeCS::CREAR_PARTIDA: {
+            auto ingreso = responder_ingreso(
+                    pedido.tipo, lobby.crear_partida(pedido.nombre_partida, pedido.nombre_personaje,
+                                                     pedido.estilo_pelo, pedido.max_jugadores,
+                                                     pedido.nombre_mundo, cola_actualizacion));
             es_creador = ingreso.has_value();
             return ingreso;
         }
         case OpcodeCS::UNIRSE:
-            return responder_ingreso(pedido.tipo,
-                                     lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
-                                                  pedido.estilo_pelo, cola_actualizacion));
+            return responder_ingreso(
+                    pedido.tipo, lobby.unirse_por_codigo(pedido.codigo, pedido.nombre_personaje,
+                                                         pedido.estilo_pelo, cola_actualizacion));
         case OpcodeCS::LISTAR:
             responder_listado(pedido.nombre_personaje);
             return std::nullopt;
@@ -60,8 +64,11 @@ std::optional<ResultadoUnion> ClientHandler::atender_pedido(const PedidoLobby& p
             responder_listado_mundos();
             return std::nullopt;
         case OpcodeCS::RETOMAR_PARTIDA: {
-            auto ingreso = responder_ingreso(pedido.tipo, lobby.retomar_partida(pedido.id, pedido.nombre_personaje,cola_actualizacion));
-            es_creador = ingreso.has_value() && (ingreso->sala.obtener_info().duenio == pedido.nombre_personaje);
+            auto ingreso = responder_ingreso(
+                    pedido.tipo,
+                    lobby.retomar_partida(pedido.id, pedido.nombre_personaje, cola_actualizacion));
+            es_creador = ingreso.has_value() &&
+                         (ingreso->sala.obtener_info().duenio == pedido.nombre_personaje);
             return ingreso;
         }
         default:
@@ -124,7 +131,7 @@ void ClientHandler::recibir_acciones(Sala& sala, std::uint32_t id_jugador) {
         }
         if (std::holds_alternative<GenerarCodigoMultiplayerMensaje>(*accion)) {
             enviar_codigo(sala);
-            continue; 
+            continue;
         }
         if (std::holds_alternative<CheatMensaje>(*accion) && !es_creador) {
             rechazar_cheat();
@@ -145,7 +152,8 @@ void ClientHandler::terminar_partida(Sala& sala, std::uint32_t id_jugador, Emiso
 
 void ClientHandler::enviar_codigo(const Sala& sala) {
     if (!es_creador) {
-        cola_actualizacion->try_push(MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CODIGO_SOLO_ADMIN});
+        cola_actualizacion->try_push(
+                MensajeChat{TipoChat::ERROR, EMISOR_ERROR, MSG_CODIGO_SOLO_ADMIN});
         return;
     }
     const auto codigo = lobby.obtener_codigo(sala.obtener_info().id);

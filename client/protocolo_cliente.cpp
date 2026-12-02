@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -324,7 +325,7 @@ JuegoSnapshot ProtocoloCliente::recibir_snapshot() {
     JuegoSnapshot snapshot;
     snapshot.dia_actual = recibir_uint32();
     snapshot.hora_actual = recibir_uint8();
-    snapshot.minuto_actual = recibir_uint8();   
+    snapshot.minuto_actual = recibir_uint8();
     snapshot.jugadores = recibir_jugadores();
     snapshot.enemigos = recibir_enemigos();
     snapshot.proyectiles = recibir_proyectiles();
@@ -504,19 +505,17 @@ FinDiaMensaje ProtocoloCliente::recibir_fin_dia_mensaje() {
 }
 
 
-CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa(){
+CambioMapaMensaje ProtocoloCliente::recibir_cambio_mapa() {
     CambioMapaMensaje mensaje;
     mensaje.mapa = recibir_mapa();
     mensaje.x = recibir_coordenada();
     mensaje.y = recibir_coordenada();
     return mensaje;
-} 
+}
 
 
-
-CodigoMultiplayerMensaje ProtocoloCliente::recibir_codigo_multiplayer(){
+CodigoMultiplayerMensaje ProtocoloCliente::recibir_codigo_multiplayer() {
     CodigoMultiplayerMensaje mensaje;
     mensaje.codigo = recibir_uint32();
     return mensaje;
-} 
-
+}

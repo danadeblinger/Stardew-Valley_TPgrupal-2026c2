@@ -32,7 +32,6 @@ Npc* GestorComercio::buscar_npc_de(Jugador& jugador, ResultadoAccionCliente& res
 }
 
 
-
 void GestorComercio::consultar_catalogo(Jugador& jugador, ResultadoAccionCliente& resultado) {
     Npc* npc = buscar_npc_de(jugador, resultado);
     if (npc != nullptr) {
@@ -58,8 +57,8 @@ void GestorComercio::comprar_animales_a_marnie(Jugador& jugador, TipoObjeto anim
                             mercado.porcentaje_compra / DIVISOR_PORCENTAJE;
     if (!jugador.gastar_oro(precio)) {
         resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE,
-                                std::string(MSG_ORO_INSUFICIENTE_PREFIJO) +
-                                        std::to_string(precio) + MSG_MONEDAS_SUFIJO);
+                                std::string(MSG_ORO_INSUFICIENTE_PREFIJO) + std::to_string(precio) +
+                                        MSG_MONEDAS_SUFIJO);
         return;
     }
     if (!mundo->agregar_animal(animal, cantidad)) {
@@ -67,11 +66,11 @@ void GestorComercio::comprar_animales_a_marnie(Jugador& jugador, TipoObjeto anim
         resultado.envio_error_a(jugador.get_id(), EMISOR_MARNIE, MSG_SIN_ESPACIO_GRANJA);
         return;
     }
-    resultado.a_jugador(jugador.get_id(),
-                        MensajeChat{TipoChat::NPC, EMISOR_MARNIE,
-                                    std::string(MSG_COMPRA_PREFIJO) +
-                                            std::to_string(cantidad) + MSG_ANIMALES_POR +
-                                            std::to_string(precio) + MSG_MONEDAS_SUFIJO});
+    resultado.a_jugador(
+            jugador.get_id(),
+            MensajeChat{TipoChat::NPC, EMISOR_MARNIE,
+                        std::string(MSG_COMPRA_PREFIJO) + std::to_string(cantidad) +
+                                MSG_ANIMALES_POR + std::to_string(precio) + MSG_MONEDAS_SUFIJO});
 }
 
 
@@ -102,9 +101,8 @@ void GestorComercio::comprar_a_npc(Jugador& jugador, const std::string& item, ui
 }
 
 
-void GestorComercio::vender_animales_a_marnie(Jugador& jugador, const Npc& npc,
-                                              TipoObjeto animal, uint8_t cantidad,
-                                              ResultadoAccionCliente& resultado) {
+void GestorComercio::vender_animales_a_marnie(Jugador& jugador, const Npc& npc, TipoObjeto animal,
+                                              uint8_t cantidad, ResultadoAccionCliente& resultado) {
     if (npc.get_tipo() != TipoObjeto::NPC_MARNIE) {
         resultado.envio_error_a(jugador.get_id(), MSG_SOLO_MARNIE_COMPRA_ANIMALES);
         return;
@@ -124,8 +122,11 @@ void GestorComercio::vender_animales_a_marnie(Jugador& jugador, const Npc& npc,
         return;
     }
     jugador.agregar_oro(precio);
-    resultado.a_jugador(jugador.get_id(),MensajeChat{TipoChat::NPC, EMISOR_MARNIE,std::string(MSG_VENTA_PREFIJO) + 
-        std::to_string(cantidad) + MSG_ANIMALES_POR +std::to_string(precio) + MSG_MONEDAS_SUFIJO});
+    resultado.a_jugador(
+            jugador.get_id(),
+            MensajeChat{TipoChat::NPC, EMISOR_MARNIE,
+                        std::string(MSG_VENTA_PREFIJO) + std::to_string(cantidad) +
+                                MSG_ANIMALES_POR + std::to_string(precio) + MSG_MONEDAS_SUFIJO});
 }
 
 void GestorComercio::vender_a_npc(Jugador& jugador, const std::string& item, uint8_t cantidad,

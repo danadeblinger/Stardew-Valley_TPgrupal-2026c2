@@ -1,10 +1,11 @@
 #ifndef GESTOR_ARCHIVO_MAPA_H
 #define GESTOR_ARCHIVO_MAPA_H
 
-#include <string>
 #include <span>
+#include <string>
 
 #include "common/parser_toml.h"
+
 #include "definiciones_de_mapa.h"
 
 class GestorArchivoMapa {
@@ -16,8 +17,7 @@ private:
     static void validar_tipo(int tipo);
     static void validar_tamanio(int ancho, int alto);
 
-    static void validar_en_lista(const std::string& valor,
-                                 std::span<const char* const> permitidos,
+    static void validar_en_lista(const std::string& valor, std::span<const char* const> permitidos,
                                  const std::string& que);
     static void validar_en_mapa(int x, int y, const Mapa& mapa, const std::string& que);
     static void validar_elementos(const Mapa& mapa);

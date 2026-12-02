@@ -29,14 +29,8 @@ void RenderizadorAnimales::sincronizar(const std::vector<AnimalDTO>& nuevos) {
             tiempo = it->second.tiempo_animacion;
         }
 
-        actualizados.emplace(dto.id, AnimalVisual{
-            dto.tipo,
-            dto.x,
-            dto.y,
-            dto.dir,
-            dto.esta_moviendose,
-            tiempo
-        });
+        actualizados.emplace(
+                dto.id, AnimalVisual{dto.tipo, dto.x, dto.y, dto.dir, dto.esta_moviendose, tiempo});
     }
 
     animales = std::move(actualizados);
@@ -75,13 +69,14 @@ void RenderizadorAnimales::dibujar_vaca(const AnimalVisual& animal, int frame, i
             break;
     }
 
-     const SDL2pp::Rect origen(frame * LADO_SPRITE_VACA, fila * LADO_SPRITE_VACA, LADO_SPRITE_VACA, LADO_SPRITE_VACA);
-    const SDL2pp::Rect destino(x - OFFSET_VISUAL_VACA_X * ESCALA_MUNDO, y - OFFSET_VISUAL_VACA_Y * ESCALA_MUNDO,LADO_SPRITE_VACA * ESCALA_MUNDO, LADO_SPRITE_VACA * ESCALA_MUNDO);
+    const SDL2pp::Rect origen(frame * LADO_SPRITE_VACA, fila * LADO_SPRITE_VACA, LADO_SPRITE_VACA,
+                              LADO_SPRITE_VACA);
+    const SDL2pp::Rect destino(x - OFFSET_VISUAL_VACA_X * ESCALA_MUNDO,
+                               y - OFFSET_VISUAL_VACA_Y * ESCALA_MUNDO,
+                               LADO_SPRITE_VACA * ESCALA_MUNDO, LADO_SPRITE_VACA * ESCALA_MUNDO);
 
-    renderizador.Copy(
-        vaca, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
-        espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
-    );
+    renderizador.Copy(vaca, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
+                      espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
 }
 
 void RenderizadorAnimales::dibujar_gallina(const AnimalVisual& animal, int frame, int x, int y) {
@@ -107,19 +102,17 @@ void RenderizadorAnimales::dibujar_gallina(const AnimalVisual& animal, int frame
             break;
     }
 
-     const SDL2pp::Rect origen(frame * LADO_SPRITE_GALLINA, fila * LADO_SPRITE_GALLINA,
+    const SDL2pp::Rect origen(frame * LADO_SPRITE_GALLINA, fila * LADO_SPRITE_GALLINA,
                               LADO_SPRITE_GALLINA, LADO_SPRITE_GALLINA);
     const SDL2pp::Rect destino(x, y, LADO_SPRITE_GALLINA * ESCALA_MUNDO,
                                LADO_SPRITE_GALLINA * ESCALA_MUNDO);
 
 
-    renderizador.Copy( gallina, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
-        espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE
-    );
+    renderizador.Copy(gallina, origen, destino, ANGULO_SIN_GIRO, SDL2pp::NullOpt,
+                      espejar ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
 }
 
-void RenderizadorAnimales::dibujar_uno(
-    std::uint32_t id, const SDL2pp::Point& camara) {
+void RenderizadorAnimales::dibujar_uno(std::uint32_t id, const SDL2pp::Point& camara) {
     auto it = animales.find(id);
     if (it == animales.end()) {
         return;

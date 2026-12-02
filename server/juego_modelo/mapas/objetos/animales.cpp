@@ -13,8 +13,8 @@ Animales::Animales(ObjetosMundo& objetos, const ColisionesMapa& colisiones,
 
 uint32_t Animales::agregar(TipoObjeto especie, const Hitbox& hitbox) {
     const uint32_t id = siguiente_id++;
-    const ConfigAnimal& cfg = (especie == TipoObjeto::VACA) ? config.get_animales().vaca
-                                                            : config.get_animales().gallina;
+    const ConfigAnimal& cfg = (especie == TipoObjeto::VACA) ? config.get_animales().vaca :
+                                                              config.get_animales().gallina;
     animales.try_emplace(id, especie, cfg);
 
     ObjetoMundo obj{id, especie, hitbox, true};

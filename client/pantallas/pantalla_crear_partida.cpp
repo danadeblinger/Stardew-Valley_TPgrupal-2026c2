@@ -1,24 +1,21 @@
 #include "pantalla_crear_partida.h"
 
+#include <QComboBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QPixmap>
+#include <QSize>
+#include <QVBoxLayout>
 #include <exception>
 #include <string>
 
-#include "QLabelConRatio.h"
-#include <QComboBox>
-#include <QLabel>
-#include <QLineEdit>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPixmap>
-#include <QSize>
-#include <QMessageBox>
-
 #include "client/servicio_lobby.h"
 
-PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
-    PantallaQT(),
-    lobby(_lobby)
-{
+#include "QLabelConRatio.h"
+
+PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby): PantallaQT(), lobby(_lobby) {
     QVBoxLayout* layout_principal = this->crear_contenedor_principal();
 
     QLineEdit* campo_nombre = this->apartado_nombre_e_imagen_personje(layout_principal, 3);
@@ -41,40 +38,36 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby):
     this->boton_crear = new QPushButton("Crear partida");
     cuarto_apartado->addWidget(this->boton_crear, 0, Qt::AlignBottom);
 
-    QObject::connect(
-        this->boton_volver, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            this->siguiente = TipoPantalla::TITULO;
-    });
+    QObject::connect(this->boton_volver, &QPushButton::clicked, &(this->ventana),
+                     [this]() { this->siguiente = TipoPantalla::TITULO; });
 
-    //provisional
+    // provisional
     constexpr std::uint8_t MAX_JUGADORES = 4;
 
     QObject::connect(
-        this->boton_crear, &QPushButton::clicked, &(this->ventana),
-        [this, campo_nombre, campo_granja]() {
-            const std::string nombre_personaje =
-                campo_nombre->text().trimmed().toStdString();
-            const std::string nombre_partida =
-                campo_granja->text().trimmed().toStdString();
-            const std::string nombre_mundo =
-                this->selector_mundo->currentText().toStdString();
-            if (nombre_personaje.empty() || nombre_partida.empty() || nombre_mundo.empty()) return;
-
-            try {
-                const RespuestaLobby respuesta = this->lobby.crear_partida(
-                    nombre_partida, nombre_personaje, this->estilo_elegido, MAX_JUGADORES, nombre_mundo);
-                if (!respuesta.exito) {
-                    QMessageBox::warning(&(this->ventana), "Error",
-                        QString::fromUtf8(MSG_ERROR_CREAR_PARTIDA));
+            this->boton_crear, &QPushButton::clicked, &(this->ventana),
+            [this, campo_nombre, campo_granja]() {
+                const std::string nombre_personaje = campo_nombre->text().trimmed().toStdString();
+                const std::string nombre_partida = campo_granja->text().trimmed().toStdString();
+                const std::string nombre_mundo = this->selector_mundo->currentText().toStdString();
+                if (nombre_personaje.empty() || nombre_partida.empty() || nombre_mundo.empty())
                     return;
+
+                try {
+                    const RespuestaLobby respuesta = this->lobby.crear_partida(
+                            nombre_partida, nombre_personaje, this->estilo_elegido, MAX_JUGADORES,
+                            nombre_mundo);
+                    if (!respuesta.exito) {
+                        QMessageBox::warning(&(this->ventana), "Error",
+                                             QString::fromUtf8(MSG_ERROR_CREAR_PARTIDA));
+                        return;
+                    }
+                    this->lobby.comenzar_partida(respuesta);
+                    this->siguiente = TipoPantalla::JUEGO;
+                } catch (const std::exception& e) {
+                    QMessageBox::critical(&(this->ventana), "Error", e.what());
                 }
-                this->lobby.comenzar_partida(respuesta);
-                this->siguiente = TipoPantalla::JUEGO;
-            } catch (const std::exception& e) {
-                QMessageBox::critical(&(this->ventana), "Error", e.what());
-            }
-    });
+            });
     //======================================================================
     this->ventana.show();
 }
@@ -91,9 +84,7 @@ void PantallaCrearPartida::cargar_mundos() {
 
 TipoPantalla PantallaCrearPartida::pedido_cambio_pantalla() const { return this->siguiente; }
 
-std::vector<AccionCliente> PantallaCrearPartida::actualizar(
-    std::queue<MensajeServidor>)
-{
+std::vector<AccionCliente> PantallaCrearPartida::actualizar(std::queue<MensajeServidor>) {
     if (this->siguiente == TipoPantalla::NINGUNA) {
         if (!this->ventana.isVisible()) {
             this->siguiente = TipoPantalla::SALIR;

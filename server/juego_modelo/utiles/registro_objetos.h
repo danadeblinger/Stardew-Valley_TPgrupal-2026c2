@@ -8,9 +8,9 @@
 #include <unordered_map>
 #include <vector>
 
-#include "server/juego_modelo/herramientas/herramientas.h"  
 #include "common/common_constantes.h"
 #include "common/parser_toml.h"
+#include "server/juego_modelo/herramientas/herramientas.h"
 
 
 class Herramienta;
@@ -27,7 +27,6 @@ struct InfoObjeto {
     // Tamaño en pixeles, informacion para los colocables
     uint16_t ancho_px = TAMANIO_TILE;
     uint16_t alto_px = TAMANIO_TILE;
-
 };
 
 class RegistroObjetos {

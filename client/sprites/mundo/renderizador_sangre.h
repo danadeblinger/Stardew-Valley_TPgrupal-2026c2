@@ -17,7 +17,7 @@ private:
 
 public:
     explicit RenderizadorSangre(SDL2pp::Renderer& renderizador);
-    
+
     RenderizadorSangre(const RenderizadorSangre&) = delete;
     RenderizadorSangre& operator=(const RenderizadorSangre&) = delete;
 

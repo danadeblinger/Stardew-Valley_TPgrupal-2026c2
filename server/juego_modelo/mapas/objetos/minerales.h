@@ -8,8 +8,8 @@
 #include "server/juego_modelo/interactuables/mineral.h"
 #include "server/juego_modelo/mapas/estructura/spawns.h"
 #include "server/juego_modelo/mapas/objetos/objetos_mundo.h"
-#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/juego_modelo/utiles/RNG.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 
 class GestorCombate;
 class GestorItemsSuelo;
@@ -29,8 +29,8 @@ private:
                         ResultadoAccionCliente& resultado);
 
 public:
-    Minerales(const std::string& nombre_mapa, ObjetosMundo& objetos,
-              GestorItemsSuelo& items_suelo, GestorCombate& combate, const ConfiguracionJuego& config, RNG& rng);
+    Minerales(const std::string& nombre_mapa, ObjetosMundo& objetos, GestorItemsSuelo& items_suelo,
+              GestorCombate& combate, const ConfiguracionJuego& config, RNG& rng);
 
     void agregar(const SpawnMineral& spawn);
     void limpiar();

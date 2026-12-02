@@ -1,14 +1,14 @@
 #ifndef TOOL_DECORACION_AMBIENTE_H
 #define TOOL_DECORACION_AMBIENTE_H
 
-#include <cstdint>
-#include <optional>
-
 #include <QLabel>
 #include <QListWidget>
 #include <QPoint>
+#include <cstdint>
+#include <optional>
 
 #include "editor/cache_imagenes.h"
+
 #include "tool.h"
 
 // Coloca decoraciones en la capa DECORACION_AMBIENTE.

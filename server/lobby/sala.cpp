@@ -7,7 +7,8 @@
 #include "common/common_constantes.h"
 #include "server/partida/comandos/comandos_juego.h"
 
-Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& duenio,std::uint8_t max_jugadores):
+Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& duenio,
+           std::uint8_t max_jugadores):
         id(id),
         duenio(duenio),
         nombre(nombre),
@@ -16,10 +17,9 @@ Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& dueni
         cola_comandos(MAX_ACCIONES_PENDIENTES) {}
 
 
-std::optional<std::uint32_t> Sala::agregar_jugador(
-    const std::string& nombre_personaje,
-    const ColaActualizacionPtr& cola,
-    EstiloPelo estilo_pelo) {
+std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje,
+                                                   const ColaActualizacionPtr& cola,
+                                                   EstiloPelo estilo_pelo) {
     std::uint32_t id_jugador = 0;
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -30,7 +30,8 @@ std::optional<std::uint32_t> Sala::agregar_jugador(
         colas_jugadores.emplace(id_jugador, cola);
     }
     // lo dejo fuera del lock porque push puede bloquear si la cola esta llena
-    cola_comandos.push(std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje, estilo_pelo));
+    cola_comandos.push(
+            std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje, estilo_pelo));
     return id_jugador;
 }
 void Sala::quitar_jugador(std::uint32_t id_jugador) {
@@ -50,16 +51,19 @@ void Sala::quitar_jugador(std::uint32_t id_jugador) {
 }
 
 ComandoPtr Sala::crear_comando(const AccionDeJugador& accion) const {
-    return std::visit([this, id = accion.id_jugador](const auto& mensaje) -> ComandoPtr {
-        return crear_comando_para(id, mensaje);
-    }, accion.accion);
+    return std::visit(
+            [this, id = accion.id_jugador](const auto& mensaje) -> ComandoPtr {
+                return crear_comando_para(id, mensaje);
+            },
+            accion.accion);
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const IniciarMovimientoMensaje& mensaje) const {
     return std::make_shared<ComandoIniciarMovimiento>(id, mensaje.direccion);
 }
 
-ComandoPtr Sala::crear_comando_para(uint32_t id, const DetenerMovimientoMensaje& /*mensaje*/) const {
+ComandoPtr Sala::crear_comando_para(uint32_t id,
+                                    const DetenerMovimientoMensaje& /*mensaje*/) const {
     return std::make_shared<ComandoDetenerMovimiento>(id);
 }
 
@@ -72,7 +76,8 @@ ComandoPtr Sala::crear_comando_para(uint32_t id, const ChatPrivadoMensaje& mensa
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const OfrecerRegaloMensaje& mensaje) const {
-    return std::make_shared<ComandoOfrecerRegalo>(id, mensaje.id_objetivo, mensaje.casillero, mensaje.cantidad);
+    return std::make_shared<ComandoOfrecerRegalo>(id, mensaje.id_objetivo, mensaje.casillero,
+                                                  mensaje.cantidad);
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const ResponderRegaloMensaje& mensaje) const {
@@ -84,15 +89,18 @@ ComandoPtr Sala::crear_comando_para(uint32_t id, const InteractuarMensaje& mensa
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const DepositarEnCofreMensaje& mensaje) const {
-    return std::make_shared<ComandoDepositarEnCofre>(id, mensaje.id_cofre, mensaje.casillero, mensaje.cantidad);
+    return std::make_shared<ComandoDepositarEnCofre>(id, mensaje.id_cofre, mensaje.casillero,
+                                                     mensaje.cantidad);
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const RetirarDeCofreMensaje& mensaje) const {
-    return std::make_shared<ComandoRetirarDeCofre>(id, mensaje.id_cofre, mensaje.casillero, mensaje.cantidad);
+    return std::make_shared<ComandoRetirarDeCofre>(id, mensaje.id_cofre, mensaje.casillero,
+                                                   mensaje.cantidad);
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const UsarObjetoMensaje& mensaje) const {
-    return std::make_shared<ComandoUsarObjeto>(id, mensaje.casillero, mensaje.x_tile, mensaje.y_tile);
+    return std::make_shared<ComandoUsarObjeto>(id, mensaje.casillero, mensaje.x_tile,
+                                               mensaje.y_tile);
 }
 
 ComandoPtr Sala::crear_comando_para(uint32_t id, const IniciarDefensaMensaje& mensaje) const {
@@ -107,7 +115,8 @@ ComandoPtr Sala::crear_comando_para(uint32_t id, const ConfirmarFinDiaMensaje& /
     return std::make_shared<ComandoConfirmarFinDia>(id);
 }
 
-ComandoPtr Sala::crear_comando_para(uint32_t id, const ConsultarCatalogoMensaje& /*mensaje*/) const {
+ComandoPtr Sala::crear_comando_para(uint32_t id,
+                                    const ConsultarCatalogoMensaje& /*mensaje*/) const {
     return std::make_shared<ComandoConsultarCatalogo>(id);
 }
 
@@ -119,7 +128,8 @@ ComandoPtr Sala::crear_comando_para(uint32_t id, const VenderMensaje& mensaje) c
     return std::make_shared<ComandoVender>(id, mensaje.item, mensaje.cantidad);
 }
 
-ComandoPtr Sala::crear_comando_para(uint32_t /*id*/, const GenerarCodigoMultiplayerMensaje& /*mensaje*/) const {
+ComandoPtr Sala::crear_comando_para(uint32_t /*id*/,
+                                    const GenerarCodigoMultiplayerMensaje& /*mensaje*/) const {
     return nullptr;
 }
 
@@ -168,7 +178,6 @@ void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
     for (const std::uint32_t id_jugador: ids) {
         enviar_confiable(id_jugador, mensaje);
     }
-
 }
 
 // Mensaje que no se puede perder
@@ -208,5 +217,10 @@ std::optional<std::uint32_t> Sala::obtener_codigo() const {
 InfoPartida Sala::obtener_info() const {
     std::lock_guard<std::mutex> lock(mtx);
     bool es_multiplayer = (codigo.has_value());
-    return InfoPartida{id, nombre, duenio, static_cast<std::uint8_t>(colas_jugadores.size()),  max_jugadores, es_multiplayer};
+    return InfoPartida{id,
+                       nombre,
+                       duenio,
+                       static_cast<std::uint8_t>(colas_jugadores.size()),
+                       max_jugadores,
+                       es_multiplayer};
 }

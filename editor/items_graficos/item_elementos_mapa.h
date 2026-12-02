@@ -16,8 +16,7 @@ private:
     int alto = 0;
 
     static void dibujar_marcador(QPainter* pintor, int x, int y, int ancho_tiles, int alto_tiles,
-                                 const QColor& relleno, const QColor& borde,
-                                 const QString& texto);
+                                 const QColor& relleno, const QColor& borde, const QString& texto);
 
 public:
     ItemElementosMapa();

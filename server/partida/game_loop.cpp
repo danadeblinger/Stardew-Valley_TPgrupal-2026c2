@@ -2,11 +2,17 @@
 
 #include <algorithm>
 #include <thread>
+#include <vector>
 
 #include "common/common_constantes.h"
 
-GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa, const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion, std::optional<DataPartida> data, const GestorPersistencia& persistencia):
-        sala(sala), juego(gestor_mapa, registro_objetos, configuracion, data),persistencia(persistencia), proxima_iteracion(0) {}
+GameLoop::GameLoop(Sala& sala, const GestorMapas& gestor_mapa,
+                   const RegistroObjetos& registro_objetos, const ConfiguracionJuego& configuracion,
+                   std::optional<DataPartida> data, const GestorPersistencia& persistencia):
+        sala(sala),
+        juego(gestor_mapa, registro_objetos, configuracion, data),
+        persistencia(persistencia),
+        proxima_iteracion(0) {}
 
 void GameLoop::run() {
     try {
@@ -21,10 +27,8 @@ void GameLoop::run() {
 // El juego intenta ejecutar sus actualizaciones a un ritmo constante
 void GameLoop::bucle() {
     const Duracion ritmo =
-        std::chrono::duration_cast<Duracion>(
-            std::chrono::duration<double>(SEGUNDOS_POR_TICK)
-        );
-    
+            std::chrono::duration_cast<Duracion>(std::chrono::duration<double>(SEGUNDOS_POR_TICK));
+
     // toma un marca de tiempo antes de arrancar
     RelojSistema::time_point t1 = RelojSistema::now();
     std::uint64_t iteracion = 0;
@@ -66,9 +70,7 @@ void GameLoop::procesar_comandos() {
 
 void GameLoop::avanzar_juego(std::uint64_t iteracion) {
     const std::uint64_t actualizaciones_pendientes =
-        std::min(iteracion - proxima_iteracion + 1, 
-            MAX_ACTUALIZACIONES_POR_TICK
-        );
+            std::min(iteracion - proxima_iteracion + 1, MAX_ACTUALIZACIONES_POR_TICK);
     for (std::uint64_t i = 0; i < actualizaciones_pendientes; ++i) {
         despachar(juego.actualizar(SEGUNDOS_POR_TICK));
     }

@@ -13,17 +13,21 @@ bool GestorRegalos::es_regalable(TipoObjeto objeto) const {
 }
 
 bool GestorRegalos::estan_cerca(const Jugador& un_jugador, const Jugador& otro_jugador) const {
-    return un_jugador.get_mapa() == otro_jugador.get_mapa() && un_jugador.get_hitbox().distancia_a(otro_jugador.get_hitbox()) <= DISTANCIA_MAXIMA_REGALO;
+    return un_jugador.get_mapa() == otro_jugador.get_mapa() &&
+           un_jugador.get_hitbox().distancia_a(otro_jugador.get_hitbox()) <=
+                   DISTANCIA_MAXIMA_REGALO;
 }
 
-void GestorRegalos::ofrecer(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero,uint8_t cantidad,std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
+void GestorRegalos::ofrecer(uint32_t id_emisor, uint32_t id_destinatario, uint8_t casillero,
+                            uint8_t cantidad, std::unordered_map<uint32_t, Jugador>& jugadores,
+                            ResultadoAccionCliente& resultado) {
     if (id_emisor == id_destinatario || jugadores.find(id_emisor) == jugadores.end() ||
         jugadores.find(id_destinatario) == jugadores.end()) {
         resultado.envio_error_a(id_emisor, MSG_REGALO_NO_SE_ENCONTRO_JUGADOR);
         return;
     }
     if (regalos_pendientes.count(id_destinatario) > 0) {
-        resultado.envio_error_a(id_emisor, MSG_REGALO_JUGADOR_CON_REGALO_PENDIENTE );
+        resultado.envio_error_a(id_emisor, MSG_REGALO_JUGADOR_CON_REGALO_PENDIENTE);
         return;
     }
 
@@ -48,19 +52,22 @@ void GestorRegalos::ofrecer(uint32_t id_emisor, uint32_t id_destinatario, uint8_
             RegaloPendiente{id_emisor, casillero, origen->objeto, origen->calidad, cantidad};
 
     const InfoObjeto& info = registro_objetos[origen->objeto];
-    resultado.a_jugador(id_destinatario,
-                        RegaloRecibidoMensaje{id_emisor, origen->objeto, origen->calidad, cantidad});
+    resultado.a_jugador(id_destinatario, RegaloRecibidoMensaje{id_emisor, origen->objeto,
+                                                               origen->calidad, cantidad});
     resultado.envio_mensaje_a(id_destinatario, TipoChat::SISTEMA, EMISOR_REGALO,
-                        emisor.get_nombre() + MSG_REGALO_OFERTA + std::to_string(cantidad) +
-                                " x " + info.nombre + MSG_REGALO_RESPONDER);
+                              emisor.get_nombre() + MSG_REGALO_OFERTA + std::to_string(cantidad) +
+                                      " x " + info.nombre + MSG_REGALO_RESPONDER);
     resultado.envio_mensaje_a(id_emisor, TipoChat::SISTEMA, EMISOR_REGALO,
-                        MSG_REGALO_ESPERANDO + destinatario.get_nombre() + ".");
+                              MSG_REGALO_ESPERANDO + destinatario.get_nombre() + ".");
 }
 
-// Antes de mover se verifica que el emisor todavia tenga el objeto  y que el destinatario tenga lugar
-bool GestorRegalos::transferir(const RegaloPendiente& regalo, Jugador& emisor, Jugador& destinatario, ResultadoAccionCliente& resultado) {
+// Antes de mover se verifica que el emisor todavia tenga el objeto  y que el destinatario tenga
+// lugar
+bool GestorRegalos::transferir(const RegaloPendiente& regalo, Jugador& emisor,
+                               Jugador& destinatario, ResultadoAccionCliente& resultado) {
     const std::optional<Casillero> actual = emisor.get_objeto_usado(regalo.casillero);
-    if (!actual || actual->objeto != regalo.objeto || actual->calidad != regalo.calidad ||actual->cantidad < regalo.cantidad) {
+    if (!actual || actual->objeto != regalo.objeto || actual->calidad != regalo.calidad ||
+        actual->cantidad < regalo.cantidad) {
         resultado.envio_error_a(emisor.get_id(), MSG_REGALO_NO_DISPONIBLE_EN_INV);
         resultado.envio_error_a(destinatario.get_id(), MSG_REGALO_NO_DISPONIBLE);
         return false;
@@ -74,10 +81,13 @@ bool GestorRegalos::transferir(const RegaloPendiente& regalo, Jugador& emisor, J
     destinatario.guardar_objeto(regalo.objeto, regalo.calidad, regalo.cantidad);
 
     resultado.a_jugador(emisor.get_id(), InventarioActualizadoMensaje{emisor.get_inventario_dto()});
-    resultado.a_jugador(destinatario.get_id(),InventarioActualizadoMensaje{destinatario.get_inventario_dto()});
+    resultado.a_jugador(destinatario.get_id(),
+                        InventarioActualizadoMensaje{destinatario.get_inventario_dto()});
     return true;
 }
-void GestorRegalos::responder(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado,std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
+void GestorRegalos::responder(uint32_t id_destinatario, uint32_t id_emisor, bool es_aceptado,
+                              std::unordered_map<uint32_t, Jugador>& jugadores,
+                              ResultadoAccionCliente& resultado) {
     auto it = regalos_pendientes.find(id_destinatario);
     if (it == regalos_pendientes.end() || it->second.id_emisor != id_emisor) {
         resultado.envio_error_a(id_destinatario, MSG_REGALO_JUGADOR_SIN_SOLICITUD);
@@ -95,8 +105,9 @@ void GestorRegalos::responder(uint32_t id_destinatario, uint32_t id_emisor, bool
 }
 
 
-// El objeto que se quiere regalar no sale del inventario hasta que se acepta, asi que si se desconecta un jugador alcanza con eliminar
-// regalos pendientes de quien se va (como destinatario o como emisor)
+// El objeto que se quiere regalar no sale del inventario hasta que se acepta, asi que si se
+// desconecta un jugador alcanza con eliminar regalos pendientes de quien se va (como destinatario o
+// como emisor)
 void GestorRegalos::al_desconectar_jugador(uint32_t id_jugador) {
     regalos_pendientes.erase(id_jugador);
 

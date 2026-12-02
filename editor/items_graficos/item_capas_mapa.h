@@ -15,8 +15,8 @@ private:
 
     CacheImagenes& imagenes;
     const Mapa* mapa = nullptr;
-    int ancho;
-    int alto;
+    int ancho = 0;
+    int alto = 0;
 
     void dibujar_suelos(QPainter* pintor, const QRect& tiles_visibles);
     void dibujar_decoraciones(QPainter* pintor, Capa capa, const QRect& tiles_visibles);
@@ -27,8 +27,8 @@ public:
     ItemCapasMapa& operator=(const ItemCapasMapa&) = delete;
 
     void setear_mapa(const Mapa* nuevo_mapa);
-    //cuando el mapa cambia de tamanio el item no lo hace con el por cosas de qt
-    //se le avisa, usa el tamaño que figure en el mapa
+    // cuando el mapa cambia de tamanio el item no lo hace con el por cosas de qt
+    // se le avisa, usa el tamaño que figure en el mapa
     void cambiar_tamanio();
     void refrescar_tile(int x, int y);
 

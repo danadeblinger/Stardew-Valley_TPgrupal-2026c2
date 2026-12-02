@@ -2,6 +2,7 @@
 #define TOOL_TECHO_H
 
 #include "editor/cache_imagenes.h"
+
 #include "tool_decoracion_ambiente.h"
 
 // Igual que ToolDecoracionAmbiente pero sobre la capa TECHO (se dibuja encima de todo).

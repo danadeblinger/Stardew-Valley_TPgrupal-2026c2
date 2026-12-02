@@ -1,8 +1,8 @@
 #ifndef RANDOM_GENERATOR_H
 #define RANDOM_GENERATOR_H
 
-#include <random>
 #include <algorithm>
+#include <random>
 #include <vector>
 
 #include "common/common_constantes.h"

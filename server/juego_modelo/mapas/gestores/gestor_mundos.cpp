@@ -1,5 +1,7 @@
 #include "gestor_mundos.h"
 
+#include <vector>
+
 GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJuego& config,
                            const RegistroObjetos& registro,
                            const std::vector<DataMapa>& data_mapa) {
@@ -17,23 +19,25 @@ GestorMundos::GestorMundos(const GestorMapas& gestor_mapas, const ConfiguracionJ
 
 
 void GestorMundos::actualizar(float delta_time, std::unordered_map<uint32_t, Jugador>& jugadores,
-        ResultadoAccionCliente& resultado) {
+                              ResultadoAccionCliente& resultado) {
     for (auto& [nombre, mapa]: mapas_activos) {
 
         mapa.actualizar(delta_time, jugadores, resultado);
-        
+
         for (const CambioPortalPendiente& cambio: mapa.get_cambios_mapa()) {
             aplicar_cambio_de_mapa(cambio, jugadores, resultado);
         }
     }
 }
 
-void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio, std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
+void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio,
+                                          std::unordered_map<uint32_t, Jugador>& jugadores,
+                                          ResultadoAccionCliente& resultado) {
     const auto it = jugadores.find(cambio.id_jugador);
     if (it == jugadores.end()) {
         return;
     }
-    
+
     Jugador& jugador = it->second;
     const MundoMapa* mundo_destino = get_mundo(cambio.mapa_destino);
     if (mundo_destino == nullptr) {
@@ -41,8 +45,10 @@ void GestorMundos::aplicar_cambio_de_mapa(const CambioPortalPendiente& cambio, s
     }
 
     jugador.cambiar_mapa(cambio.mapa_destino, cambio.llegada);
-    resultado.a_jugador(cambio.id_jugador,CambioMapaMensaje{mundo_destino->get_mapa().get_dto(), cambio.llegada.get_x(), cambio.llegada.get_y()});
-    
+    resultado.a_jugador(cambio.id_jugador,
+                        CambioMapaMensaje{mundo_destino->get_mapa().get_dto(),
+                                          cambio.llegada.get_x(), cambio.llegada.get_y()});
+
     mundo_destino->presentar_a(cambio.id_jugador, cambio.llegada, resultado);
 }
 
@@ -72,12 +78,11 @@ const MundoMapa* GestorMundos::get_mundo(const std::string& nombre_mapa) const {
 std::vector<std::string> GestorMundos::nombres_mapas() const {
     std::vector<std::string> nombres;
     nombres.reserve(mapas_activos.size());
-    for (const auto& [nombre, _] : mapas_activos) {
+    for (const auto& [nombre, _]: mapas_activos) {
         nombres.push_back(nombre);
     }
     return nombres;
 }
-
 
 
 std::vector<DataMapa> GestorMundos::obtener_datos_mapas() const {
@@ -90,7 +95,8 @@ std::vector<DataMapa> GestorMundos::obtener_datos_mapas() const {
     return datos;
 }
 
-Posicion GestorMundos::asignar_cama_a_jugador(const std::string& nombre_duenio,  ResultadoAccionCliente& resultado) {
+Posicion GestorMundos::asignar_cama_a_jugador(const std::string& nombre_duenio,
+                                              ResultadoAccionCliente& resultado) {
     MundoMapa* mundo = get_mundo(NOMBRE_MAPA_DESPERTAR);
     if (mundo == nullptr) {
         throw std::runtime_error("No existe el mapa de la cabaña");
@@ -116,4 +122,3 @@ std::vector<AvancePelea> GestorMundos::recoger_avances_pelea() {
     }
     return todos;
 }
-

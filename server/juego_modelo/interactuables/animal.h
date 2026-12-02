@@ -43,8 +43,8 @@ public:
 
     TipoObjeto get_especie() const;
     void interactuar(Jugador& jugador, ResultadoAccionCliente& resultado);
-    void actualizar(uint32_t id, Hitbox& hitbox, float delta_time,
-                    const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+    void actualizar(uint32_t id, Hitbox& hitbox, float delta_time, const ColisionesMapa& colisiones,
+                    GestorItemsSuelo& items_suelo,
                     const std::unordered_map<uint32_t, Jugador>& jugadores,
                     ResultadoAccionCliente& resultado);
     void al_terminar_dia();

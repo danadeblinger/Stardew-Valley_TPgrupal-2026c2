@@ -1,14 +1,14 @@
 #ifndef PANTALLA_H
 #define PANTALLA_H
 
-#include <queue>
 #include <cstdint>
+#include <queue>
 #include <string>
 #include <vector>
 
+#include "common/common_constantes.h"
 #include "common/common_dtos.h"
 #include "common/common_mensajes.h"
-#include "common/common_constantes.h"
 
 enum class TipoPantalla : std::uint8_t {
     NINGUNA = 0x00,
@@ -25,6 +25,7 @@ protected:
     static constexpr const char* NOMBRE_VENTANA = "Stardew Valley";
     static constexpr const int ANCHO_VENTANA = 800;
     static constexpr const int ALTO_VENTANA = 600;
+
 public:
     Pantalla() = default;
     Pantalla(const Pantalla&) = delete;

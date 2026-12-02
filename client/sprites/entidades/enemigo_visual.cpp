@@ -74,8 +74,7 @@ void EnemigoVisual::reaccionar(AccionAnimada accion) {
 
 void EnemigoVisual::avanzar(float segundos, int frames_del_estado) {
     animacion.avanzar(segundos);
-    if (es_de_un_solo_disparo() &&
-        animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION)) {
+    if (es_de_un_solo_disparo() && animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION)) {
         cambiar_estado(estado_base());
     }
 }
@@ -86,7 +85,7 @@ int EnemigoVisual::frame(int frames_del_estado) const {
 
 bool EnemigoVisual::termino_de_morir(int frames_del_estado) const {
     return estado == EstadoVisual::MURIENDO &&
-        animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION);
+           animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION);
 }
 
 bool EnemigoVisual::esta_en_servidor() const { return en_servidor; }
@@ -117,14 +116,12 @@ SDL2pp::Point EnemigoVisual::get_centro_pantalla() const {
         default:
             throw std::invalid_argument("Tipo de enemigo desconocido");
     }
-    return SDL2pp::Point(
-        static_cast<int>((x + ancho / 2) * ESCALA_MUNDO),
-        static_cast<int>((y + alto / 2) * ESCALA_MUNDO)
-    );
+    return SDL2pp::Point(static_cast<int>((x + ancho / 2) * ESCALA_MUNDO),
+                         static_cast<int>((y + alto / 2) * ESCALA_MUNDO));
 }
 
-// CUando esta solo quieto y caminando se repiten, 
-// se quedan en el ultimo frame cuando es atacar, herido y morir 
+// CUando esta solo quieto y caminando se repiten,
+// se quedan en el ultimo frame cuando es atacar, herido y morir
 bool EnemigoVisual::se_repite() const {
     return estado == EstadoVisual::QUIETO || estado == EstadoVisual::CAMINANDO;
 }

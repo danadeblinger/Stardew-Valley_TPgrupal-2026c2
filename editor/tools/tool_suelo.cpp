@@ -6,14 +6,10 @@
 #include "common/common_constantes.h"
 
 ToolSuelo::ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes):
-    ToolSuelo(pila_paneles, imagenes, Capa::SUELO)
-{}
+        ToolSuelo(pila_paneles, imagenes, Capa::SUELO) {}
 
 ToolSuelo::ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes, Capa capa):
-    Tool(pila_paneles),
-    imagenes(imagenes),
-    capa(capa)
-{
+        Tool(pila_paneles), imagenes(imagenes), capa(capa) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
     QVBoxLayout* layout = new QVBoxLayout(panel);
@@ -37,19 +33,16 @@ ToolSuelo::ToolSuelo(QStackedWidget* pila_paneles, CacheImagenes& imagenes, Capa
     layout_info->addWidget(this->etiqueta_id);
     layout_info->addWidget(this->etiqueta_colisiona);
     layout_info->addWidget(this->etiqueta_plantable);
-    
+
     elegir_tile(ID_SIN_TILE);
     this->conexion_paleta = QObject::connect(
             this->paleta, &QListWidget::currentItemChanged,
             [this](QListWidgetItem* actual, QListWidgetItem*) {
-                elegir_tile(actual == nullptr ? ID_SIN_TILE
-                                              : actual->data(Qt::UserRole).toUInt());
+                elegir_tile(actual == nullptr ? ID_SIN_TILE : actual->data(Qt::UserRole).toUInt());
             });
 }
 
-ToolSuelo::~ToolSuelo() {
-    QObject::disconnect(this->conexion_paleta);
-}
+ToolSuelo::~ToolSuelo() { QObject::disconnect(this->conexion_paleta); }
 
 void ToolSuelo::llenar_paleta() {
     const int lado = TAMANIO_TILE * ESCALA_ICONO;

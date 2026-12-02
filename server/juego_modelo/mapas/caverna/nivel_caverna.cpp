@@ -35,9 +35,8 @@ void NivelCaverna::instanciar(const NivelGenerado& nivel) {
     }
     const ConfigCofres& cfg_cofres = config.get_cofres();
     for (const SpawnCofre& spawn: nivel.cofres) {
-        const uint32_t oro = static_cast<uint32_t>(
-                rng.obtener_entre(static_cast<int>(cfg_cofres.oro_minimo),
-                                  static_cast<int>(cfg_cofres.oro_maximo)));
+        const uint32_t oro = static_cast<uint32_t>(rng.obtener_entre(
+                static_cast<int>(cfg_cofres.oro_minimo), static_cast<int>(cfg_cofres.oro_maximo)));
         objetos_fijos.agregar_cofre_mazmorra(spawn, oro);
     }
     for (const SpawnMineral& spawn: nivel.minerales) {
@@ -93,9 +92,8 @@ void NivelCaverna::subir(std::unordered_map<uint32_t, Jugador>& jugadores,
         ++indice;
     }
 
-    resultado.a_mapa(nombre_mapa,
-                     MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
-                                 MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
+    resultado.a_mapa(nombre_mapa, MensajeChat{TipoChat::SISTEMA, EMISOR_CAVERNA,
+                                              MSG_SUBIDA_NIVEL + std::to_string(nivel_actual)});
 }
 bool NivelCaverna::hay_jugadores_en_mapa(
         const std::unordered_map<uint32_t, Jugador>& jugadores) const {

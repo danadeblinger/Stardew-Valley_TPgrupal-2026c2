@@ -9,7 +9,7 @@ ConfiguracionJuego::ConfiguracionJuego(const std::string& ruta) {
     leer_enemigos(config);
     leer_trampas_y_cofres(config);
     leer_cultivos_y_animales(config);
-    leer_minerales(config); 
+    leer_minerales(config);
 }
 
 const toml::table& ConfiguracionJuego::leer_tabla(const toml::table& padre,
@@ -89,7 +89,7 @@ void ConfiguracionJuego::leer_jugador(const toml::table& config) {
     jugador.energia_inicial = parser.leer_uint16(tabla, "energia_inicial", 0);
     jugador.danio_espada = parser.leer_uint16(tabla, "danio_espada", 0);
     jugador.velocidad = parser.leer_float(tabla, "velocidad", 0.0F);
-    
+
     if (jugador.vida_inicial == 0 || jugador.energia_inicial == 0) {
         throw std::runtime_error("Configuracion invalida: vida y energia iniciales deben ser > 0");
     }
@@ -156,7 +156,8 @@ void ConfiguracionJuego::leer_minerales(const toml::table& config) {
     minerales[TipoObjeto::CARBON] =
             leer_mineral(leer_tabla(tabla, "carbon"), TipoObjeto::CARBON, TipoObjeto::ROCA_CARBON);
     minerales[TipoObjeto::LAPISLAZULI] =
-            leer_mineral(leer_tabla(tabla, "lapislazuli"), TipoObjeto::LAPISLAZULI, TipoObjeto::ROCA_LAPISLAZULI);
+            leer_mineral(leer_tabla(tabla, "lapislazuli"), TipoObjeto::LAPISLAZULI,
+                         TipoObjeto::ROCA_LAPISLAZULI);
     minerales[TipoObjeto::PLATA] =
             leer_mineral(leer_tabla(tabla, "plata"), TipoObjeto::PLATA, TipoObjeto::ROCA_PLATA);
     minerales[TipoObjeto::ORO] =

@@ -10,7 +10,8 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
            std::vector<SpawnEnemigo> spawns_enemigos, std::vector<Portal> portales,
            std::vector<SpawnTrampa> spawns_trampas, std::vector<SpawnCofre> spawns_cofres,
            std::vector<SpawnNpc> spawns_npcs, std::vector<SpawnMineral> spawns_minerales,
-           std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas,  std::vector<Hitbox> colisiones_decoracion):
+           std::vector<SpawnSetComunitario> spawns_sets, std::vector<SpawnCama> spawns_camas,
+           std::vector<Hitbox> colisiones_decoracion):
         nombre(std::move(nombre)),
         tipo(tipo),
         ancho_tiles(ancho_tiles),
@@ -27,9 +28,9 @@ Mapa::Mapa(std::string nombre, TipoMapa tipo, uint16_t ancho_tiles, uint16_t alt
         spawns_camas(std::move(spawns_camas)),
         colisiones_decoracion(std::move(colisiones_decoracion)) {
     if (this->tiles.size() != static_cast<std::size_t>(ancho_tiles) * alto_tiles) {
-        throw std::invalid_argument("Mapa '" + this->nombre + "': la cantidad de tiles no coincide con ancho x alto");
+        throw std::invalid_argument("Mapa '" + this->nombre +
+                                    "': la cantidad de tiles no coincide con ancho x alto");
     }
-    
 }
 
 const std::string& Mapa::get_nombre() const { return nombre; }
@@ -116,17 +117,15 @@ bool Mapa::tiles_son_transitables(const Hitbox& hitbox) const {
 
 bool Mapa::puede_ocupar(const Hitbox& hitbox) const {
     return esta_dentro_de_los_limites(hitbox) && tiles_son_transitables(hitbox) &&
-           std::none_of(colisiones_decoracion.begin(), colisiones_decoracion.end(),
-                        [&hitbox](const Hitbox& obstaculo) {
-                            return hitbox.colisiona_con(obstaculo);
-                        });
+           std::none_of(
+                   colisiones_decoracion.begin(), colisiones_decoracion.end(),
+                   [&hitbox](const Hitbox& obstaculo) { return hitbox.colisiona_con(obstaculo); });
 }
 
 const Portal* Mapa::portal_en(const Hitbox& hitbox) const {
-    const auto it = std::find_if(portales.begin(), portales.end(),
-                                 [&hitbox](const Portal& portal) {
-                                     return hitbox.colisiona_con(portal.zona);
-                                 });
+    const auto it = std::find_if(portales.begin(), portales.end(), [&hitbox](const Portal& portal) {
+        return hitbox.colisiona_con(portal.zona);
+    });
     return it == portales.end() ? nullptr : &(*it);
 }
 
@@ -160,11 +159,9 @@ bool Mapa::permite_decorar() const { return es_granja() || es_interior_cabana();
 
 std::optional<Hitbox> Mapa::get_zona_escalera() const {
     const auto it = std::find_if(portales.begin(), portales.end(),
-    [](const Portal& portal) { 
-        return portal.es_escalera; 
-    });
+                                 [](const Portal& portal) { return portal.es_escalera; });
     if (it == portales.end()) {
-    return std::nullopt;
+        return std::nullopt;
     }
     return it->zona;
 }
@@ -178,7 +175,7 @@ std::vector<DataTileModificado> Mapa::obtener_tiles_modificados() const {
     std::vector<DataTileModificado> resultado;
     resultado.reserve(tiles_modificados.size());
 
-    for (const auto& [x, y] : tiles_modificados) {
+    for (const auto& [x, y]: tiles_modificados) {
         const Tile& tile = get_tile(x, y);
         resultado.push_back(DataTileModificado{x, y, tile.id_suelo_detalles, tile.plantable});
     }

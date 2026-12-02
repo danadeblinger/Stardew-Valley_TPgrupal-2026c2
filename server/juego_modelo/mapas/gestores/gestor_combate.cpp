@@ -156,8 +156,8 @@ void GestorCombate::actualizar_enemigos(float delta_time, uint32_t nivel_actual,
         enemigo->actualizar(delta_time);
 
         if (esperaba_revivir && !enemigo->esta_esperando_revivir()) {
-            resultado.envio_accion_en_mapa_a(id,nombre_mapa, AccionAnimada::REVIVIR,
-                                     enemigo->get_direccion());
+            resultado.envio_accion_en_mapa_a(id, nombre_mapa, AccionAnimada::REVIVIR,
+                                             enemigo->get_direccion());
         }
 
         if (enemigo->debe_entregar_recompensa()) {
@@ -189,7 +189,7 @@ void GestorCombate::actualizar_enemigos(float delta_time, uint32_t nivel_actual,
             const std::optional<DisparoLlama> disparo = enemigo->debe_disparar();
             if (disparo) {
                 resultado.envio_accion_en_mapa_a(id, nombre_mapa, AccionAnimada::DISPARAR,
-                                         enemigo->get_direccion());
+                                                 enemigo->get_direccion());
                 disparar(*enemigo, *objetivo, disparo->velocidad, disparo->danio, disparo->tipo);
             } else {
                 atacar_jugador(*enemigo, *objetivo, resultado);
@@ -220,9 +220,9 @@ void GestorCombate::actualizar_proyectiles(float delta_time,
                 if (proyectil.hitbox.colisiona_con(jugador.get_hitbox())) {
                     jugador.recibir_danio(proyectil.danio);
                     seguimiento.registrar_danio_recibido();
-                    resultado.envio_accion_en_mapa_a(jugador.get_id(),nombre_mapa,
-                                             AccionAnimada::RECIBIR_GOLPE,
-                                             jugador.get_direccion());
+                    resultado.envio_accion_en_mapa_a(jugador.get_id(), nombre_mapa,
+                                                     AccionAnimada::RECIBIR_GOLPE,
+                                                     jugador.get_direccion());
                     eliminar = true;
                     break;
                 }
@@ -237,8 +237,8 @@ void GestorCombate::actualizar_proyectiles(float delta_time,
     }
 }
 
-Jugador* GestorCombate::elegir_objetivo(
-        const Enemigo& enemigo, std::unordered_map<uint32_t, Jugador>& jugadores) const {
+Jugador* GestorCombate::elegir_objetivo(const Enemigo& enemigo,
+                                        std::unordered_map<uint32_t, Jugador>& jugadores) const {
     Jugador* elegido = nullptr;
     float menor_distancia = DISTANCIA_INICIAL_OBJETIVO;
 
@@ -264,10 +264,10 @@ void GestorCombate::atacar_jugador(Enemigo& enemigo, Jugador& objetivo,
         return;
     }
     seguimiento.registrar_danio_recibido();
-    resultado.envio_accion_en_mapa_a(enemigo.get_id(),nombre_mapa,  AccionAnimada::ATACAR,
-                             enemigo.get_direccion());
-    resultado.envio_accion_en_mapa_a( objetivo.get_id(),nombre_mapa,  AccionAnimada::RECIBIR_GOLPE,
-                             objetivo.get_direccion());
+    resultado.envio_accion_en_mapa_a(enemigo.get_id(), nombre_mapa, AccionAnimada::ATACAR,
+                                     enemigo.get_direccion());
+    resultado.envio_accion_en_mapa_a(objetivo.get_id(), nombre_mapa, AccionAnimada::RECIBIR_GOLPE,
+                                     objetivo.get_direccion());
 }
 
 void GestorCombate::notificar_sangre(const std::unordered_map<uint32_t, Jugador>& jugadores) {
@@ -309,7 +309,7 @@ bool GestorCombate::atacar_en(const Hitbox& zona, const Jugador& jugador,
         enemigo->recibir_danio(jugador.get_danio());
         const bool cayo = enemigo->esta_caido();
         const AccionAnimada accion = cayo ? AccionAnimada::MORIR : AccionAnimada::RECIBIR_GOLPE;
-        resultado.envio_accion_en_mapa_a(id,nombre_mapa,  accion, enemigo->get_direccion());
+        resultado.envio_accion_en_mapa_a(id, nombre_mapa, accion, enemigo->get_direccion());
         if (cayo) {
             avisar_muerte_a_pareja(*enemigo);
         }
@@ -347,13 +347,12 @@ bool GestorCombate::intentar_agregar_orco(const Posicion& posicion, uint32_t id_
 }
 
 bool GestorCombate::hay_enemigo_de_tipo(TipoEnemigo tipo) const {
-    return std::any_of(enemigos.begin(), enemigos.end(), [tipo](const auto& entrada) {
-        return entrada.second->get_tipo() == tipo;
-    });
+    return std::any_of(enemigos.begin(), enemigos.end(),
+                       [tipo](const auto& entrada) { return entrada.second->get_tipo() == tipo; });
 }
 
 bool GestorCombate::colisiona_con_enemigos(const Hitbox& hitbox,
-                                          const Enemigo* enemigo_a_comparar) const {
+                                           const Enemigo* enemigo_a_comparar) const {
     for (const auto& [id, enemigo]: enemigos) {
         if (enemigo.get() == enemigo_a_comparar || !enemigo->esta_vivo() ||
             enemigo->esta_esperando_revivir()) {

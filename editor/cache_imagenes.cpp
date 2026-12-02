@@ -5,11 +5,7 @@
 
 #include "common/common_constantes.h"
 
-CacheImagenes::CacheImagenes():
-    catalogo(),
-    pixmaps(),
-    faltante(TAMANIO_TILE, TAMANIO_TILE)
-{
+CacheImagenes::CacheImagenes(): catalogo(), pixmaps(), faltante(TAMANIO_TILE, TAMANIO_TILE) {
     this->faltante.fill(Qt::magenta);
 }
 
@@ -55,9 +51,7 @@ const InfoTile* CacheImagenes::info_decoracion(uint32_t id) const {
     }
 }
 
-std::vector<uint32_t> CacheImagenes::ids_suelos() const {
-    return this->catalogo.get_ids_suelos();
-}
+std::vector<uint32_t> CacheImagenes::ids_suelos() const { return this->catalogo.get_ids_suelos(); }
 
 std::vector<uint32_t> CacheImagenes::ids_decoraciones() const {
     return this->catalogo.get_ids_decoraciones();

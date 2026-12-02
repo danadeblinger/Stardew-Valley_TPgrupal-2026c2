@@ -6,8 +6,8 @@
 #include "common/common_constantes.h"
 
 RenderizadorProyectiles::RenderizadorProyectiles(SDL2pp::Renderer& renderizador):
-    renderizador(renderizador),
-    llama(renderizador, std::string(RUTA_ENEMIGOS) + ARCHIVO_LLAMA) {}
+        renderizador(renderizador),
+        llama(renderizador, std::string(RUTA_ENEMIGOS) + ARCHIVO_LLAMA) {}
 
 void RenderizadorProyectiles::aplicar_color(TipoLlama tipo) {
     switch (tipo) {
@@ -32,8 +32,8 @@ void RenderizadorProyectiles::dibujar(const SDL2pp::Point& camara) {
     for (const ProyectilDTO& proyectil: proyectiles) {
         aplicar_color(proyectil.tipo);
         const SDL2pp::Rect destino(static_cast<int>(proyectil.x * ESCALA_MUNDO) - camara.x,
-            static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
-            LADO_PROYECTIL_PANTALLA, LADO_PROYECTIL_PANTALLA);
+                                   static_cast<int>(proyectil.y * ESCALA_MUNDO) - camara.y,
+                                   LADO_PROYECTIL_PANTALLA, LADO_PROYECTIL_PANTALLA);
         renderizador.Copy(llama, SDL2pp::NullOpt, destino);
     }
 }

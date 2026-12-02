@@ -33,9 +33,8 @@ MundoMapa::MundoMapa(const Mapa& mapa, const std::string& nombre_mundo_mapa,
     }
 }
 
-bool MundoMapa::jugador_puede_ocupar(
-        const Hitbox& hitbox, const Jugador& jugador,
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
+bool MundoMapa::jugador_puede_ocupar(const Hitbox& hitbox, const Jugador& jugador,
+                                     const std::unordered_map<uint32_t, Jugador>& jugadores) const {
     return colisiones.esta_libre_de_obstaculos(hitbox) &&
            !combate.colisiona_con_enemigos(hitbox, nullptr) &&
            !colisiones.colisiona_con_jugadores(hitbox, &jugador, jugadores);
@@ -141,9 +140,10 @@ bool MundoMapa::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semil
     return granja.plantar_en(jugador, casillero, semilla, tile_x, tile_y, resultado);
 }
 
-bool MundoMapa::colocar_decoracion(
-        Jugador& jugador, uint8_t casillero, TipoObjeto tipo, uint16_t tile_x, uint16_t tile_y,
-        const std::unordered_map<uint32_t, Jugador>& jugadores, ResultadoAccionCliente& resultado) {
+bool MundoMapa::colocar_decoracion(Jugador& jugador, uint8_t casillero, TipoObjeto tipo,
+                                   uint16_t tile_x, uint16_t tile_y,
+                                   const std::unordered_map<uint32_t, Jugador>& jugadores,
+                                   ResultadoAccionCliente& resultado) {
     return decoraciones.colocar(jugador, casillero, tipo, tile_x, tile_y, jugadores, colisiones,
                                 resultado);
 }
@@ -244,9 +244,8 @@ Posicion MundoMapa::asignar_cama_a(const std::string& duenio, ResultadoAccionCli
         const uint32_t id_cama = objetos_fijos.agregar_cama(spawn.zona, duenio, aparicion);
         const Posicion pos_cama = spawn.zona.get_posicion();
 
-        resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id_cama, TipoObjeto::CAMA,
-                                                       pos_cama.get_x(), pos_cama.get_y(),
-                                                       EstadoObjeto::ETAPA_0});
+        resultado.a_mapa(nombre, ObjetoAgregadoMensaje{id_cama, TipoObjeto::CAMA, pos_cama.get_x(),
+                                                       pos_cama.get_y(), EstadoObjeto::ETAPA_0});
         return aparicion;
     }
     return mapa.get_aparicion(0);
@@ -258,17 +257,13 @@ std::vector<CambioPortalPendiente> MundoMapa::get_cambios_mapa() {
     return t_pendientes;
 }
 
-std::vector<EnemigoDTO> MundoMapa::get_enemigos_dto() const {
-    return combate.get_enemigos_dto();
-}
+std::vector<EnemigoDTO> MundoMapa::get_enemigos_dto() const { return combate.get_enemigos_dto(); }
 
 std::vector<ProyectilDTO> MundoMapa::get_proyectiles_dto() const {
     return combate.get_proyectiles_dto();
 }
 
-std::vector<AnimalDTO> MundoMapa::get_animales_dto() const {
-    return granja.get_animales_dto();
-}
+std::vector<AnimalDTO> MundoMapa::get_animales_dto() const { return granja.get_animales_dto(); }
 
 std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
     std::vector<ObjetoAgregadoMensaje> lista;
@@ -280,15 +275,13 @@ std::vector<ObjetoAgregadoMensaje> MundoMapa::get_objetos_agregados() const {
 
 bool MundoMapa::es_interaccion(uint16_t x_tile, uint16_t y_tile, TipoObjeto en_mano) {
     const ObjetoMundo* obj = objeto_en_tile(x_tile, y_tile);
-    return obj != nullptr && (obj->trabajable == nullptr ||
-                              !obj->trabajable->responde_a(obj->id, en_mano));
+    return obj != nullptr &&
+           (obj->trabajable == nullptr || !obj->trabajable->responde_a(obj->id, en_mano));
 }
 
 const ObjetosFijos& MundoMapa::get_objetos_fijos() const { return objetos_fijos; }
 
-std::vector<AvancePelea> MundoMapa::get_avances_pelea() {
-    return combate.get_avances_pelea();
-}
+std::vector<AvancePelea> MundoMapa::get_avances_pelea() { return combate.get_avances_pelea(); }
 
 Cofres& MundoMapa::get_cofres() { return cofres; }
 

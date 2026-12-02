@@ -6,6 +6,7 @@
 #include "client/sprites/base/animacion.h"
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
+
 #include "catalogo_sprites_jugador.h"
 
 // Estado de presentación de un jugador

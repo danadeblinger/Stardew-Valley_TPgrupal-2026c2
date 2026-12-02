@@ -23,7 +23,8 @@ TEST_F(ClienteYSkt, unirse) {
     cliente.enviar_pedido(enviado);
     cliente.apagar();
     // UNIRSE | codigo (4 bytes) | largo (2 bytes) + "dana"
-    const Bytes esperado = {OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x04, 'd', 'a', 'n', 'a', 0x02};
+    const Bytes esperado = {OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00,
+                            0x04,      'd',  'a',  'n',  'a',  0x02};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 

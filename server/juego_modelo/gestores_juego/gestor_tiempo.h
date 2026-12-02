@@ -1,10 +1,11 @@
 #ifndef GESTOR_TIEMPO_H
 #define GESTOR_TIEMPO_H
 
+#include <algorithm>
 #include <cstdint>
 #include <unordered_map>
 #include <unordered_set>
-#include <algorithm>
+
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/utiles/reloj.h"
@@ -31,7 +32,7 @@ public:
     // Devuelve true si el día sigue activo y corresponde actualizar el mundo
     bool actualizar(float delta_time);
     void verificar_fin_dia(const std::unordered_map<uint32_t, Jugador>& jugadores,
-                                    ResultadoAccionCliente& resultado);
+                           ResultadoAccionCliente& resultado);
 
     void dormir(Jugador& jugador, bool en_interior_cabana, ResultadoAccionCliente& resultado);
     bool confirmar_fin_dia(uint32_t id_jugador,

@@ -1,5 +1,6 @@
-#include <gtest/gtest.h>
 #include <variant>
+
+#include <gtest/gtest.h>
 
 #include "tests/fixtures.h"
 

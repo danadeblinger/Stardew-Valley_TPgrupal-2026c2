@@ -4,8 +4,8 @@
 #include <string>
 
 #include "common/catalogo_tiles.h"
-#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/juego_modelo/catalogo_mundos.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
 #include "server/lobby/monitor_lobby.h"
 #include "server/red/aceptador.h"

@@ -1,29 +1,30 @@
 #ifndef CLIENTE_H
 #define CLIENTE_H
 
-#include <queue>
+#include <QApplication>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <queue>
 #include <string>
 #include <thread>
+#include <vector>
 
 #include <SDL2/SDL.h>
 #include <SDL2pp/SDL2pp.hh>
 #include <SDL2pp/SDLTTF.hh>
-#include <QApplication>
 
+#include "client/audio/gestor_audio.h"
 #include "common/common_queue.h"
-#include "servicio_lobby.h"
 
 #include "emisor.h"
 #include "pantalla.h"
 #include "protocolo_cliente.h"
 #include "receptor.h"
-#include "client/audio/gestor_audio.h"
+#include "servicio_lobby.h"
 
-class Cliente: public ServicioLobby  {
+class Cliente: public ServicioLobby {
 private:
     using RelojSistema = std::chrono::steady_clock;
     using Duracion = RelojSistema::duration;
@@ -46,7 +47,7 @@ private:
     std::unique_ptr<Queue<AccionCliente>> acciones_a_enviar;
 
     std::unique_ptr<Receptor> receptor;
-    std::unique_ptr<Emisor> emisor; 
+    std::unique_ptr<Emisor> emisor;
 
     std::atomic<bool> en_ejecucion;
     std::uint32_t id_jugador;
@@ -68,27 +69,21 @@ public:
 
     void ejecutar();
 
-    RespuestaLobby crear_partida(
-        const std::string& nombre_partida,
-        const std::string& nombre_personaje,
-        EstiloPelo estilo_pelo,
-        std::uint8_t max_jugadores,
-        const std::string& nombre_mundo) override;
+    RespuestaLobby crear_partida(const std::string& nombre_partida,
+                                 const std::string& nombre_personaje, EstiloPelo estilo_pelo,
+                                 std::uint8_t max_jugadores,
+                                 const std::string& nombre_mundo) override;
 
     std::vector<std::string> listar_mundos() override;
- 
-    RespuestaLobby unirse(
-        std::uint32_t codigo,
-        const std::string& nombre_personaje,
-        EstiloPelo estilo_pelo) override;
+
+    RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje,
+                          EstiloPelo estilo_pelo) override;
 
     RespuestaLobby listar_partidas(const std::string& nombre_personaje) override;
 
-    RespuestaLobby retomar_partida(
-        const uint32_t id_partida,
-        const std::string& nombre_partida,
-        const std::string& nombre_personaje) override;
- 
+    RespuestaLobby retomar_partida(const uint32_t id_partida, const std::string& nombre_partida,
+                                   const std::string& nombre_personaje) override;
+
     void comenzar_partida(const RespuestaLobby& respuesta) override;
 
     void enviar_pedido(const PedidoLobby& pedido);

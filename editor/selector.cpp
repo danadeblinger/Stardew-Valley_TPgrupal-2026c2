@@ -1,22 +1,23 @@
 #include "selector.h"
 
+#include <utility>
+
+#include "editor/tools/tool_decoracion_ambiente.h"
+#include "editor/tools/tool_elementos.h"
 #include "editor/tools/tool_suelo.h"
 #include "editor/tools/tool_suelo_detalles.h"
-#include "editor/tools/tool_decoracion_ambiente.h"
 #include "editor/tools/tool_techo.h"
-#include "editor/tools/tool_elementos.h"
 
-Selector::Selector(
-    QToolBar* barra_herramientas, QStackedWidget* pila_paneles,
-    MapaVista& mapa_vista, CacheImagenes& imagenes):
-    barra_herramientas(barra_herramientas),
-    pila_paneles(pila_paneles),
-    mapa_vista(mapa_vista),
-    grupo_herramientas(new QActionGroup(barra_herramientas)),
-    imagenes(imagenes)
-{
+Selector::Selector(QToolBar* barra_herramientas, QStackedWidget* pila_paneles,
+                   MapaVista& mapa_vista, CacheImagenes& imagenes):
+        barra_herramientas(barra_herramientas),
+        pila_paneles(pila_paneles),
+        mapa_vista(mapa_vista),
+        grupo_herramientas(new QActionGroup(barra_herramientas)),
+        imagenes(imagenes) {
     agregar_tool("Suelo", std::make_unique<ToolSuelo>(this->pila_paneles, this->imagenes));
-    agregar_tool("Suelo Detalles", std::make_unique<ToolSueloDetalles>(this->pila_paneles, this->imagenes));
+    agregar_tool("Suelo Detalles",
+                 std::make_unique<ToolSueloDetalles>(this->pila_paneles, this->imagenes));
     agregar_tool("Decoración ambiente",
                  std::make_unique<ToolDecoracionAmbiente>(this->pila_paneles, this->imagenes));
     agregar_tool("Techo", std::make_unique<ToolTecho>(this->pila_paneles, this->imagenes));

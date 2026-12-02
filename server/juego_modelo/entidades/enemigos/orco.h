@@ -5,9 +5,10 @@
 class Orco: public Enemigo {
 private:
     uint32_t id_grupo;
+
 public:
     Orco(uint32_t id, Posicion pos, const ConfigEnemigo& config, uint32_t id_grupo);
-    
+
     std::optional<uint32_t> get_id_grupo() const override;
     void recibir_danio(uint16_t cantidad) override;
     void actualizar(float delta_time) override;

@@ -7,9 +7,9 @@
 
 #include <SDL2pp/SDL2pp.hh>
 
+#include "client/sprites/base/hoja_minerales.h"
 #include "common/common_constantes.h"
 #include "common/common_mensajes.h"
-#include "client/sprites/base/hoja_minerales.h"
 
 // Dibuja los items que quedan en el suelo (monedas, minerales, huevos)
 class RenderizadorItems {
@@ -25,7 +25,7 @@ private:
     std::vector<SDL2pp::Texture> frames_moneda;
     SDL2pp::Texture huevo;
     std::map<std::uint32_t, ItemVisual> items;
-    
+
     float tiempo;
 
     bool es_item_de_suelo(TipoObjeto tipo) const;

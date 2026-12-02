@@ -23,8 +23,8 @@ private:
     std::vector<CategoriaObjeto> categorias_comprables;
 
     std::string armar_mensaje_catalogo(const Mercado& mercado) const;
-    void decir(const Jugador& jugador, const std::string& texto,
-               ResultadoAccionCliente& resultado, TipoChat tipo = TipoChat::NPC) const;
+    void decir(const Jugador& jugador, const std::string& texto, ResultadoAccionCliente& resultado,
+               TipoChat tipo = TipoChat::NPC) const;
     uint32_t precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const;
     uint32_t retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad,
                               const Mercado& mercado) const;
@@ -49,8 +49,8 @@ public:
                             ResultadoAccionCliente& resultado);
     void comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
                  const Mercado& mercado, ResultadoAccionCliente& resultado);
-    void vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
-                const Mercado& mercado, ResultadoAccionCliente& resultado);
+    void vender(Jugador& jugador, const std::string& item, uint8_t cantidad, const Mercado& mercado,
+                ResultadoAccionCliente& resultado);
 
     TipoObjeto get_tipo() const;
 };

@@ -7,7 +7,7 @@
 
 #include "common/common_dtos.h"
 
-// Dibuja las llamas que lanzan las calaveras. 
+// Dibuja las llamas que lanzan las calaveras.
 // Tenemos la img de la azul y para la verde es la misma textura con modulacion de color
 class RenderizadorProyectiles {
 private:

@@ -33,8 +33,8 @@ void Npc::al_terminar_dia() {
     }
 }
 
-void Npc::decir(const Jugador& jugador, const std::string& texto,
-                ResultadoAccionCliente& resultado, TipoChat tipo) const {
+void Npc::decir(const Jugador& jugador, const std::string& texto, ResultadoAccionCliente& resultado,
+                TipoChat tipo) const {
     resultado.a_jugador(jugador.get_id(), MensajeChat{tipo, nombre, texto});
 }
 
@@ -94,12 +94,10 @@ void Npc::comprar(Jugador& jugador, const std::string& item, uint8_t cantidad,
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
 
     decir(jugador,
-          std::string(MSG_COMPRA_PREFIJO) + std::to_string(cantidad) +
-                  SEPARADOR_CANTIDAD_ITEM + info.nombre + MSG_PREFIJO_POR +
-                  std::to_string(precio_total) + MSG_MONEDAS_SUFIJO,
+          std::string(MSG_COMPRA_PREFIJO) + std::to_string(cantidad) + SEPARADOR_CANTIDAD_ITEM +
+                  info.nombre + MSG_PREFIJO_POR + std::to_string(precio_total) + MSG_MONEDAS_SUFIJO,
           resultado, TipoChat::COMPRA);
 }
-
 
 
 void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
@@ -135,17 +133,15 @@ void Npc::vender(Jugador& jugador, const std::string& item, uint8_t cantidad,
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     decir(jugador,
-          std::string(MSG_VENTA_PREFIJO) + std::to_string(cantidad) +
-                  SEPARADOR_CANTIDAD_ITEM + info.nombre + MSG_PREFIJO_POR +
-                  std::to_string(ganancia) + MSG_MONEDAS_SUFIJO,
+          std::string(MSG_VENTA_PREFIJO) + std::to_string(cantidad) + SEPARADOR_CANTIDAD_ITEM +
+                  info.nombre + MSG_PREFIJO_POR + std::to_string(ganancia) + MSG_MONEDAS_SUFIJO,
           resultado, TipoChat::VENTA);
 }
 
 uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado& mercado) const {
-    const float precio = registro[objeto].precio_venta *
-                         registro.get_multiplicador_calidad(calidad) *
-                         static_cast<float>(mercado.porcentaje_venta) /
-                         static_cast<float>(DIVISOR_PORCENTAJE);
+    const float precio =
+            registro[objeto].precio_venta * registro.get_multiplicador_calidad(calidad) *
+            static_cast<float>(mercado.porcentaje_venta) / static_cast<float>(DIVISOR_PORCENTAJE);
     return static_cast<uint32_t>(std::lround(precio));
 }
 
@@ -154,7 +150,7 @@ uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cant
     const std::vector<Casillero> retirados = jugador.retirar_objetos(objeto, cantidad);
 
     uint32_t ganancia = 0;
-    for (const Casillero& retirado : retirados) {
+    for (const Casillero& retirado: retirados) {
         ganancia += precio_de_venta(objeto, retirado.calidad, mercado) * retirado.cantidad;
     }
 

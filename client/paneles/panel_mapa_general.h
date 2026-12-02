@@ -53,10 +53,11 @@ private:
     SDL2pp::Rect rect_boton_volver(const SDL2pp::Rect& panel) const;
     SDL2pp::Rect rect_boton_cerrar(const SDL2pp::Rect& panel) const;
 
-    void dibujar_boton(const SDL2pp::Rect& rect, SDL2pp::Texture& texto, const SDL2pp::Color& color_fondo);
+    void dibujar_boton(const SDL2pp::Rect& rect, SDL2pp::Texture& texto,
+                       const SDL2pp::Color& color_fondo);
     void dibujar_cabeza_jugador(const SDL2pp::Point& centro, bool es_local);
-    void dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect,  const SDL2pp::Point& tam_img, std::uint32_t id_jugador_local);
-
+    void dibujar_jugadores_en_zona(ZonaExterior zona, const SDL2pp::Rect& rect,
+                                   const SDL2pp::Point& tam_img, std::uint32_t id_jugador_local);
 
 
 public:

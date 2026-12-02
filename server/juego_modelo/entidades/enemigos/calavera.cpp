@@ -2,8 +2,8 @@
 
 Calavera::Calavera(uint32_t id, Posicion pos, TipoLlama tipo_llama, const ConfigCalavera& config):
         Enemigo(id, TipoEnemigo::CALAVERA, config.vida, DANIO_CONTACTO_CALAVERA, pos,
-            ANCHO_HITBOX_CALAVERA, ALTO_HITBOX_CALAVERA, VELOCIDAD_CALAVERA, config.rango_vision,
-            RANGO_ACCION_CALAVERA, config.cooldown),
+                ANCHO_HITBOX_CALAVERA, ALTO_HITBOX_CALAVERA, VELOCIDAD_CALAVERA,
+                config.rango_vision, RANGO_ACCION_CALAVERA, config.cooldown),
         temporizador_disparo(0),
         tipo_llama(tipo_llama),
         danio_llama(config.danio_llama),

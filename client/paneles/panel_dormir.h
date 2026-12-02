@@ -18,19 +18,19 @@ private:
     SDL2pp::Texture icono_rechazar;
 
     bool visible;
-    
+
     SDL2pp::Rect rect_panel() const;
     SDL2pp::Rect rect_aceptar() const;
     SDL2pp::Rect rect_rechazar() const;
-    
+
     std::optional<AccionCliente> aceptar();
 
 public:
     explicit PanelDormir(SDL2pp::Renderer& renderizador);
-    
+
     PanelDormir(const PanelDormir&) = delete;
     PanelDormir& operator=(const PanelDormir&) = delete;
-    
+
     void mostrar();
     void ocultar();
     bool esta_visible() const;

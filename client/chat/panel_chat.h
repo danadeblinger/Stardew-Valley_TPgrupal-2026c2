@@ -54,7 +54,7 @@ public:
     void agregar_mensaje(const MensajeChat& mensaje);
 
     std::optional<AccionCliente> procesar_evento(const SDL_Event& evento, bool puede_abrirse);
-    
+
     void avanzar(float segundos);
     void dibujar();
 };

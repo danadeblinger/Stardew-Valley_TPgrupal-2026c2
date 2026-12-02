@@ -4,6 +4,7 @@
 #include <SDL2pp/SDL2pp.hh>
 
 #include "common/common_constantes.h"
+
 #include "hoja_minerales.h"
 
 // Dibuja el icono de un objeto del inventario
@@ -37,7 +38,7 @@ private:
 
 public:
     IconosObjetos(SDL2pp::Renderer& renderizador, HojaMinerales& minerales);
-    
+
     IconosObjetos(const IconosObjetos&) = delete;
     IconosObjetos& operator=(const IconosObjetos&) = delete;
 

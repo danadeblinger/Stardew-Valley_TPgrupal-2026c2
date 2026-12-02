@@ -1,6 +1,7 @@
 #include "cultivo.h"
 
 #include <algorithm>
+#include <string>
 
 #include "server/juego_modelo/utiles/RNG.h"
 
@@ -29,10 +30,10 @@ Calidad Cultivo::calcular_calidad_final() {
             static_cast<int>(tiempo_sin_regar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
     const int penalizacion_cosecha =
             static_cast<int>(tiempo_listo_sin_cosechar / SEGUNDOS_POR_PENALIZACION_SIN_RIEGO);
-    const int puntos = std::max(CALIDAD_PUNTOS_MINIMOS,
-                                CALIDAD_PUNTOS_INICIALES - penalizacion_riego -
-                                        penalizacion_cosecha - dias_retraso_riego -
-                                        dias_listo_sin_cosechar);
+    const int puntos =
+            std::max(CALIDAD_PUNTOS_MINIMOS, CALIDAD_PUNTOS_INICIALES - penalizacion_riego -
+                                                     penalizacion_cosecha - dias_retraso_riego -
+                                                     dias_listo_sin_cosechar);
     RNG rng;
     return calidad_segun_tirada(puntos, rng.obtener_entre(0, TIRADA_MAXIMA));
 }
@@ -93,9 +94,8 @@ void Cultivo::cosechar(uint32_t id, Jugador& jugador, const RegistroObjetos& reg
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
     resultado.a_jugador(jugador.get_id(),
                         MensajeChat{TipoChat::SISTEMA, EMISOR_GRANJA,
-                                    std::string(MSG_COSECHA_PREFIJO) +
-                                            registro[tipo_fruto].nombre + MSG_CALIDAD_PREFIJO +
-                                            nombre_calidad(calidad) + "."});
+                                    std::string(MSG_COSECHA_PREFIJO) + registro[tipo_fruto].nombre +
+                                            MSG_CALIDAD_PREFIJO + nombre_calidad(calidad) + "."});
 
     if (es_recosechable) {
         dias_crecimiento = dias_totales - dias_recosecha_extra;
@@ -191,7 +191,7 @@ EstadoObjeto Cultivo::get_estado() const {
     return static_cast<EstadoObjeto>(etapa);
 }
 
-void Cultivo::cuidar(uint32_t id, const  Jugador& jugador, ResultadoAccionCliente& resultado) {
+void Cultivo::cuidar(uint32_t id, const Jugador& jugador, ResultadoAccionCliente& resultado) {
     while (necesita_riego() && regar(id, jugador, resultado)) {}
 }
 

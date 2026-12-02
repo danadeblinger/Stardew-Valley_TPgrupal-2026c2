@@ -10,21 +10,20 @@
 #include <QSize>
 #include <QVBoxLayout>
 #include <stdexcept>
+#include <utility>
 
 PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
-    PantallaQT(),
-    lobby(_lobby),
-    imagen_logo(cargar_imagen(
-        QString(RutasTitulo::RUTA_BASE) + RutasTitulo::RUTA_LOGO)),
-    boton_nueva(this->crear_boton(
-        RutasTitulo::RUTA_BTN_NUEVA, QSize(this->ancho_boton, this->alto_boton))),
-    boton_cargar(this->crear_boton(
-        RutasTitulo::RUTA_BTN_CARGAR, QSize(this->ancho_boton, this->alto_boton))),
-    boton_unirse(this->crear_boton(
-        RutasTitulo::RUTA_BTN_UNIRSE, QSize(this->ancho_boton, this->alto_boton))),
-    boton_salir(this->crear_boton(
-        RutasTitulo::RUTA_BTN_SALIR, QSize(this->ancho_boton, this->alto_boton)))
-{
+        PantallaQT(),
+        lobby(_lobby),
+        imagen_logo(cargar_imagen(QString(RutasTitulo::RUTA_BASE) + RutasTitulo::RUTA_LOGO)),
+        boton_nueva(this->crear_boton(RutasTitulo::RUTA_BTN_NUEVA,
+                                      QSize(this->ancho_boton, this->alto_boton))),
+        boton_cargar(this->crear_boton(RutasTitulo::RUTA_BTN_CARGAR,
+                                       QSize(this->ancho_boton, this->alto_boton))),
+        boton_unirse(this->crear_boton(RutasTitulo::RUTA_BTN_UNIRSE,
+                                       QSize(this->ancho_boton, this->alto_boton))),
+        boton_salir(this->crear_boton(RutasTitulo::RUTA_BTN_SALIR,
+                                      QSize(this->ancho_boton, this->alto_boton))) {
     QLabel* logo = new QLabel(&(this->ventana));
     logo->setPixmap(this->imagen_logo);
     logo->setFixedSize(this->imagen_logo.size());
@@ -44,24 +43,18 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
     layout_principal->addStretch(1);
     layout_principal->addLayout(grilla);
 
-    QObject::connect(this->boton_nueva.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            //this->siguiente = TipoPantalla::NUEVA_PARTIDA;
-            this->siguiente = TipoPantalla::CREAR_PARTIDA;
+    QObject::connect(this->boton_nueva.widget, &QPushButton::clicked, &(this->ventana), [this]() {
+        // this->siguiente = TipoPantalla::NUEVA_PARTIDA;
+        this->siguiente = TipoPantalla::CREAR_PARTIDA;
     });
-    QObject::connect(this->boton_unirse.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            //this->siguiente = TipoPantalla::UNIRSE_PARTIDA;
-            this->siguiente = TipoPantalla::UNIRSE_A_PARTIDA;
+    QObject::connect(this->boton_unirse.widget, &QPushButton::clicked, &(this->ventana), [this]() {
+        // this->siguiente = TipoPantalla::UNIRSE_PARTIDA;
+        this->siguiente = TipoPantalla::UNIRSE_A_PARTIDA;
     });
     QObject::connect(this->boton_cargar.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            this->siguiente = TipoPantalla::CARGAR_PARTIDA;
-    });
+                     [this]() { this->siguiente = TipoPantalla::CARGAR_PARTIDA; });
     QObject::connect(this->boton_salir.widget, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            this->siguiente = TipoPantalla::SALIR;
-    });
+                     [this]() { this->siguiente = TipoPantalla::SALIR; });
 
     this->ventana.show();
 }
@@ -69,9 +62,9 @@ PantallaTitulo::PantallaTitulo(ServicioLobby& _lobby):
 Boton PantallaTitulo::crear_boton(const QString& nombre, const QSize tamanio) {
     const QString ruta_base = QString(RutasTitulo::RUTA_BASE) + nombre;
     SpritesBoton sprites{
-        this->cargar_imagen(ruta_base + RutasTitulo::BTN_NORMAL),
-        this->cargar_imagen(ruta_base + RutasTitulo::BTN_HOVER),
-        this->cargar_imagen(ruta_base + RutasTitulo::BTN_PRESS),
+            this->cargar_imagen(ruta_base + RutasTitulo::BTN_NORMAL),
+            this->cargar_imagen(ruta_base + RutasTitulo::BTN_HOVER),
+            this->cargar_imagen(ruta_base + RutasTitulo::BTN_PRESS),
     };
 
     QPushButton* widget = new QPushButton(&(this->ventana));
@@ -80,7 +73,7 @@ Boton PantallaTitulo::crear_boton(const QString& nombre, const QSize tamanio) {
     widget->setIconSize(tamanio);
     widget->setCursor(Qt::PointingHandCursor);
 
-    //configuracion para una buena visual
+    // configuracion para una buena visual
     widget->setFlat(true);
     widget->setStyleSheet("QPushButton { background: transparent; border: none; padding: 0; }");
 

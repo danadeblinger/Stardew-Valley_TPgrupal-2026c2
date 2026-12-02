@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <stdexcept>
 #include <utility>
+#include <vector>
 
 void GestorArchivoMapa::validar_nombre(std::string nombre) {
     if (nombre.empty()) {
@@ -22,9 +23,8 @@ void GestorArchivoMapa::validar_tipo(int tipo) {
     }
 }
 void GestorArchivoMapa::validar_tamanio(int ancho, int alto) {
-    if (
-        !(TAMANIO_MINIMO_MAPA <= ancho && ancho <= TAMANIO_MAXIMO_MAPA &&
-        TAMANIO_MINIMO_MAPA <= alto && alto <= TAMANIO_MAXIMO_MAPA))
+    if (!(TAMANIO_MINIMO_MAPA <= ancho && ancho <= TAMANIO_MAXIMO_MAPA &&
+          TAMANIO_MINIMO_MAPA <= alto && alto <= TAMANIO_MAXIMO_MAPA))
         throw std::runtime_error("Tamaño de mapa fuera de los limites");
 }
 
@@ -32,7 +32,9 @@ void GestorArchivoMapa::validar_en_lista(const std::string& valor,
                                          std::span<const char* const> permitidos,
                                          const std::string& que) {
     for (const char* permitido: permitidos) {
-        if (valor == permitido) { return; }
+        if (valor == permitido) {
+            return;
+        }
     }
     throw std::runtime_error(que + " invalido: '" + valor + "'");
 }
@@ -74,12 +76,20 @@ void GestorArchivoMapa::validar_elementos(const Mapa& mapa) {
         validar_en_mapa(s.x, s.y, mapa, "Set comunitario");
     }
     for (const Portal& p: mapa.portales) {
-        if (p.destino.empty()) { throw std::runtime_error("Un portal no tiene mapa destino"); }
+        if (p.destino.empty()) {
+            throw std::runtime_error("Un portal no tiene mapa destino");
+        }
         validar_en_mapa(p.x, p.y, mapa, "Portal");
     }
-    for (const Aparicion& a: mapa.apariciones) { validar_en_mapa(a.x, a.y, mapa, "Aparicion"); }
-    for (const CofreOro& c: mapa.cofres_oro) { validar_en_mapa(c.x, c.y, mapa, "Cofre"); }
-    for (const Cama& c: mapa.camas) { validar_en_mapa(c.x, c.y, mapa, "Cama"); }
+    for (const Aparicion& a: mapa.apariciones) {
+        validar_en_mapa(a.x, a.y, mapa, "Aparicion");
+    }
+    for (const CofreOro& c: mapa.cofres_oro) {
+        validar_en_mapa(c.x, c.y, mapa, "Cofre");
+    }
+    for (const Cama& c: mapa.camas) {
+        validar_en_mapa(c.x, c.y, mapa, "Cama");
+    }
 }
 
 Mapa GestorArchivoMapa::cargar_desde(const std::string& ruta_archivo) const {
@@ -115,9 +125,13 @@ void GestorArchivoMapa::leer_capas(Mapa& mapa, const toml::table& raiz) const {
         matriz& capa = mapa.tiles[c];
         capa.assign(alto, std::vector<int>(ancho, 0));
 
-        if (tabla_capas == nullptr) { continue; }
+        if (tabla_capas == nullptr) {
+            continue;
+        }
         const toml::array* filas = (*tabla_capas)[NOMBRES_CAPA[c]].as_array();
-        if (filas == nullptr) { continue; }
+        if (filas == nullptr) {
+            continue;
+        }
 
         if (static_cast<int>(filas->size()) != alto) {
             throw std::runtime_error(std::string("Capa ") + NOMBRES_CAPA[c] +
@@ -167,7 +181,7 @@ void GestorArchivoMapa::leer_elementos(Mapa& mapa, const toml::table& raiz) cons
     for (const toml::table* t: parser.leer_tablas(raiz, "trampa")) {
         mapa.trampas.push_back(Trampa{parser.leer_string(*t, "tipo", "pinches"),
                                       parser.leer_int16(*t, "x", 0),
-                                        parser.leer_int16(*t, "y", 0)});
+                                      parser.leer_int16(*t, "y", 0)});
     }
     for (const toml::table* t: parser.leer_tablas(raiz, "cofre_oro")) {
         mapa.cofres_oro.push_back(
@@ -207,8 +221,7 @@ toml::table GestorArchivoMapa::armar_tabla(const Mapa& mapa) const {
 
     toml::table tabla_capas;
     for (int c = 0; c < CANTIDAD_CAPAS; ++c) {
-        parser.guardar_array(tabla_capas, NOMBRES_CAPA[c],
-                             armar_capa(mapa, static_cast<Capa>(c)));
+        parser.guardar_array(tabla_capas, NOMBRES_CAPA[c], armar_capa(mapa, static_cast<Capa>(c)));
     }
     parser.guardar_tabla(raiz, "capas", std::move(tabla_capas));
 
@@ -220,8 +233,7 @@ toml::array GestorArchivoMapa::armar_capa(const Mapa& mapa, Capa capa) const {
     for (int y = 0; y < mapa.alto; ++y) {
         toml::array fila;
         for (int x = 0; x < mapa.ancho; ++x) {
-            fila.push_back(static_cast<int64_t>(
-                mapa.tiles.at(static_cast<int>(capa)).at(y).at(x)));
+            fila.push_back(static_cast<int64_t>(mapa.tiles.at(static_cast<int>(capa)).at(y).at(x)));
         }
         filas.push_back(std::move(fila));
     }
@@ -249,7 +261,9 @@ void GestorArchivoMapa::guardar_elementos(const Mapa& mapa, toml::table& raiz) c
             parser.guardar_string(t, "destino", p.destino);
             parser.guardar_int64(t, "destino_x", p.destino_x);
             parser.guardar_int64(t, "destino_y", p.destino_y);
-            if (p.escalera) { parser.guardar_bool(t, "escalera", true); }
+            if (p.escalera) {
+                parser.guardar_bool(t, "escalera", true);
+            }
             lista.push_back(std::move(t));
         }
         parser.guardar_array(raiz, "portal", std::move(lista));
@@ -343,12 +357,12 @@ void GestorArchivoMapa::guardar_elementos(const Mapa& mapa, toml::table& raiz) c
 std::optional<Mapa> GestorArchivoMapa::cargar(const std::string& ruta_archivo) const {
     try {
         return cargar_desde(ruta_archivo);
-    } catch ( ... ) {
+    } catch (...) {
         return std::nullopt;
     }
     return std::nullopt;
 }
- 
+
 std::string GestorArchivoMapa::guardar(Mapa& mapa, const std::string& carpeta) const {
     if (mapa.ancho <= 0 || mapa.alto <= 0 || mapa.nombre.empty()) {
         throw std::runtime_error("No hay un mapa para guardar");

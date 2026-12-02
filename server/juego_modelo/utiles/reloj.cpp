@@ -45,6 +45,4 @@ uint8_t Reloj::get_minuto() const {
     return static_cast<uint8_t>((minutos / PASO_MINUTOS_RELOJ) * PASO_MINUTOS_RELOJ);
 }
 
-void Reloj::establecer_dia(uint32_t nuevo_dia) {
-    dia = nuevo_dia;
-}
+void Reloj::establecer_dia(uint32_t nuevo_dia) { dia = nuevo_dia; }

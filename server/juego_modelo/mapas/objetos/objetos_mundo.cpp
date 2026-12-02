@@ -49,7 +49,7 @@ void ObjetosMundo::agregar_a_snapshot(std::vector<ObjetoAgregadoMensaje>& salida
             continue;
         }
         const Posicion& pos = obj.hitbox.get_posicion();
-        salida.push_back(ObjetoAgregadoMensaje{id, obj.tipo, pos.get_x(), pos.get_y(),
-                                               obj.estado, obj.orientacion});
+        salida.push_back(ObjetoAgregadoMensaje{id, obj.tipo, pos.get_x(), pos.get_y(), obj.estado,
+                                               obj.orientacion});
     }
 }

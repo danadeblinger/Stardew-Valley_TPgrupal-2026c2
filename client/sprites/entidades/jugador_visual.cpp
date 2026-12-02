@@ -1,16 +1,16 @@
 #include "jugador_visual.h"
 
 JugadorVisual::JugadorVisual(const JugadorDTO& dto):
-    x(dto.x),
-    y(dto.y),
-    mirando_izquierda(false),
-    moviendose(false),
-    inconsciente(false),
-    en_servidor(true),
-    estado(EstadoJugador::QUIETO),
-    estilo(EstiloPelo::LONG),
-    animacion() {
-        sincronizar(dto);
+        x(dto.x),
+        y(dto.y),
+        mirando_izquierda(false),
+        moviendose(false),
+        inconsciente(false),
+        en_servidor(true),
+        estado(EstadoJugador::QUIETO),
+        estilo(EstiloPelo::LONG),
+        animacion() {
+    sincronizar(dto);
 }
 
 EstadoJugador JugadorVisual::estado_base() const {
@@ -22,7 +22,7 @@ EstadoJugador JugadorVisual::estado_base() const {
 
 bool JugadorVisual::es_de_un_solo_disparo() const {
     return estado != EstadoJugador::QUIETO && estado != EstadoJugador::CAMINANDO &&
-        estado != EstadoJugador::MURIENDO;
+           estado != EstadoJugador::MURIENDO;
 }
 
 // idle y caminar se repiten
@@ -116,9 +116,8 @@ bool JugadorVisual::esta_mirando_izquierda() const { return mirando_izquierda; }
 
 SDL2pp::Point JugadorVisual::get_centro_pantalla() const {
     return SDL2pp::Point(static_cast<int>((x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO),
-                         static_cast<int>((y + MITAD_ALTO_HITBOX_JUGADOR - OFFSET_VISUAL_PIES_Y) * ESCALA_MUNDO));
+                         static_cast<int>((y + MITAD_ALTO_HITBOX_JUGADOR - OFFSET_VISUAL_PIES_Y) *
+                                          ESCALA_MUNDO));
 }
 
-float JugadorVisual::get_y_pies() const {
-    return y + ALTO_HITBOX_JUGADOR;
-}
+float JugadorVisual::get_y_pies() const { return y + ALTO_HITBOX_JUGADOR; }

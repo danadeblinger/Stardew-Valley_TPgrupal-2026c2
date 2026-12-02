@@ -25,9 +25,7 @@ void Barra::quitar(uint32_t cantidad) {
 
 void Barra::llenar() { actual = maximo; }
 
-void Barra::llenar_parcial(uint32_t divisor) {
-    actual = static_cast<uint16_t>(maximo / divisor);
-}
+void Barra::llenar_parcial(uint32_t divisor) { actual = static_cast<uint16_t>(maximo / divisor); }
 
 void Barra::aumentar_maximo(uint32_t porcentaje, uint32_t divisor) {
     const uint32_t extra = static_cast<uint32_t>(maximo) * porcentaje / divisor;

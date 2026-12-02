@@ -76,7 +76,6 @@ bool Inventario::hay_lugar_para(TipoObjeto objeto, Calidad calidad, uint8_t cant
 const Casillero& Inventario::operator[](uint8_t indice) const { return casilleros[indice]; }
 
 
-
 std::vector<Casillero> Inventario::retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
                                                    Calidad calidad_minima) {
     std::vector<Casillero> retirados;
@@ -137,7 +136,7 @@ void Inventario::cargar_desde(const InventarioDTO& dto) {
     for (uint8_t i = 0; i < dto.casilleros.size(); ++i) {
         const CasilleroDTO& c = dto.casilleros[i];
         if (!c.esta_vacio && c.objeto != TipoObjeto::NINGUNO && c.cantidad > 0) {
-            casilleros[i] = Casillero{c.objeto, c.calidad,c.cantidad};
+            casilleros[i] = Casillero{c.objeto, c.calidad, c.cantidad};
         }
     }
 }

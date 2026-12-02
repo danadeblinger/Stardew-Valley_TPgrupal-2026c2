@@ -8,12 +8,13 @@ CatalogoTiles::CatalogoTiles() {
                                 "decoracion_ambiente");
 }
 
-std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,  const std::string& clave) {
+std::unordered_map<uint32_t, InfoTile> CatalogoTiles::cargar_tiles(const std::string& ruta,
+                                                                   const std::string& clave) {
     std::unordered_map<uint32_t, InfoTile> resultado;
 
     toml::table config = parser.parsear_archivo(ruta);
     if (const toml::array* lista = config[clave].as_array()) {
-        for (const auto& nodo : *lista) {
+        for (const auto& nodo: *lista) {
             const auto* tabla = nodo.as_table();
             InfoTile info_tile;
             info_tile.id = parser.leer_uint32(*tabla, "id", 0);

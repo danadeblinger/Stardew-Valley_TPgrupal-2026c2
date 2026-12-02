@@ -2,8 +2,12 @@
 
 #include "common/common_dtos.h"
 
-Cultivos::Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos, const RegistroObjetos& registro):
-        nombre_mapa(nombre_mapa), objetos(objetos), siguiente_id(INICIO_ID_CULTIVO), registro(registro) {}
+Cultivos::Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos,
+                   const RegistroObjetos& registro):
+        nombre_mapa(nombre_mapa),
+        objetos(objetos),
+        siguiente_id(INICIO_ID_CULTIVO),
+        registro(registro) {}
 
 
 void Cultivos::actualizar_objeto_mundo(uint32_t id, const Cultivo& cultivo) {
@@ -51,13 +55,13 @@ void Cultivos::interactuar(uint32_t id, Jugador& jugador, ResultadoAccionCliente
     if (it == cultivos.end()) {
         return;
     }
-    it->second.cosechar(id, jugador,registro, resultado);
+    it->second.cosechar(id, jugador, registro, resultado);
     actualizar_objeto_mundo(id, it->second);
     eliminar_si_cosechado(id, resultado);
 }
 
 bool Cultivos::trabajar(uint32_t id, TipoObjeto herramienta, Jugador& jugador,
-                                   ResultadoAccionCliente& resultado) {
+                        ResultadoAccionCliente& resultado) {
     if (herramienta != TipoObjeto::REGADERA) {
         return false;
     }
@@ -71,8 +75,7 @@ bool Cultivos::trabajar(uint32_t id, TipoObjeto herramienta, Jugador& jugador,
 }
 bool Cultivos::responde_a(uint32_t id, TipoObjeto herramienta) const {
     const auto it = cultivos.find(id);
-    return herramienta == TipoObjeto::REGADERA && it != cultivos.end() &&
-           !it->second.esta_listo();
+    return herramienta == TipoObjeto::REGADERA && it != cultivos.end() && !it->second.esta_listo();
 }
 void Cultivos::actualizar(float dt, ResultadoAccionCliente& resultado) {
     for (auto& [id, cultivo]: cultivos) {

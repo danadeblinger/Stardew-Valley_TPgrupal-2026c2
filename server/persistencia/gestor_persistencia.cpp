@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <utility>
+#include <vector>
 
 #include "common/common_constantes.h"
 
@@ -12,9 +13,7 @@ std::filesystem::path GestorPersistencia::ruta_de(uint32_t id_partida) const {
     return directorio / ("partida_" + std::to_string(id_partida) + ".toml");
 }
 
-std::filesystem::path GestorPersistencia::ruta_indice() const {
-    return directorio / "indice.toml";
-}
+std::filesystem::path GestorPersistencia::ruta_indice() const { return directorio / "indice.toml"; }
 
 bool GestorPersistencia::existe_partida(uint32_t id_partida) const {
     return std::filesystem::exists(ruta_de(id_partida));
@@ -24,7 +23,8 @@ uint32_t GestorPersistencia::obtener_nuevo_id_partida() const {
     std::lock_guard<std::mutex> lock(mtx_indice);
     const std::filesystem::path ruta = ruta_indice();
 
-    toml::table tabla = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string())  : toml::table{};
+    toml::table tabla =
+            std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string()) : toml::table{};
     const uint32_t id_asignado = parser.leer_uint32(tabla, "proximo_id", 1);
     parser.guardar_int64(tabla, "proximo_id", id_asignado + 1);
     parser.guardar_archivo(ruta.string(), tabla);
@@ -107,12 +107,10 @@ DataJugador GestorPersistencia::leer_jugador(const toml::table& tabla) const {
     jugador.oro = parser.leer_uint32(tabla, "oro", 0);
     jugador.vida = parser.leer_uint16(tabla, "vida", 0);
     jugador.energia = parser.leer_uint16(tabla, "energia", 0);
-    const std::uint16_t pelo = parser.leer_uint16(
-        tabla, "estilo_pelo", static_cast<std::uint16_t>(EstiloPelo::LONG));
+    const std::uint16_t pelo =
+            parser.leer_uint16(tabla, "estilo_pelo", static_cast<std::uint16_t>(EstiloPelo::LONG));
     jugador.estilo_pelo =
-        (pelo < CANTIDAD_ESTILOS_PELO) ?
-        static_cast<EstiloPelo>(pelo) :
-        EstiloPelo::LONG;
+            (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
     jugador.inventario = leer_inventario(tabla);
     return jugador;
 }
@@ -386,12 +384,13 @@ DataDecoracion GestorPersistencia::leer_decoracion(const toml::table& tabla) con
 }
 
 
-//Guarda la metadata de la partida en indice.toml 
+// Guarda la metadata de la partida en indice.toml
 void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
     std::lock_guard<std::mutex> lock(mtx_indice);
     const std::filesystem::path ruta = ruta_indice();
 
-    toml::table raiz = std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string()) : toml::table{};
+    toml::table raiz =
+            std::filesystem::exists(ruta) ? parser.parsear_archivo(ruta.string()) : toml::table{};
     const uint32_t proximo_id = std::max(parser.leer_uint32(raiz, "proximo_id", 1), datos.id + 1);
 
     toml::array nuevas_partidas;
@@ -486,7 +485,8 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida(uint32_t id_partid
     return datos;
 }
 
-std::vector<InfoPartida> GestorPersistencia::listar_partidas_de( const std::string& nombre_personaje) const {
+std::vector<InfoPartida> GestorPersistencia::listar_partidas_de(
+        const std::string& nombre_personaje) const {
     std::lock_guard<std::mutex> lock(mtx_indice);
     std::vector<InfoPartida> resultado;
     const std::filesystem::path ruta = ruta_indice();
@@ -516,7 +516,7 @@ std::vector<InfoPartida> GestorPersistencia::listar_partidas_de( const std::stri
         if (!participa_en_partida) {
             continue;
         }
-      
+
         const uint32_t id = parser.leer_uint32(*entradas, "id", 0);
         const std::string nombre = parser.leer_string(*entradas, "nombre", "");
         const uint8_t max_jugadores = parser.leer_uint8(*entradas, "max_jugadores", 1);

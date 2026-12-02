@@ -1,21 +1,16 @@
 #include "mapa_vista.h"
 
+#include <QMouseEvent>
+#include <QPainter>
 #include <algorithm>
 #include <cmath>
 
-#include <QMouseEvent>
-#include <QPainter>
-
 #include "common/common_constantes.h"
 
-MapaVista::MapaVista(
-    QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa, CacheImagenes& imagenes):
-    QObject(nullptr),
-    escena_mapa(escena_mapa),
-    vista_mapa(vista_mapa),
-    imagenes(imagenes)
-{
-    //para no arruinar el pixel art
+MapaVista::MapaVista(QGraphicsScene* escena_mapa, QGraphicsView* vista_mapa,
+                     CacheImagenes& imagenes):
+        QObject(nullptr), escena_mapa(escena_mapa), vista_mapa(vista_mapa), imagenes(imagenes) {
+    // para no arruinar el pixel art
     this->vista_mapa->setRenderHint(QPainter::Antialiasing, false);
     this->vista_mapa->setRenderHint(QPainter::SmoothPixmapTransform, false);
 
@@ -47,8 +42,8 @@ std::optional<QPoint> MapaVista::tile_en(const QPoint& pos_vista) const {
 }
 
 bool MapaVista::eventFilter(QObject* objeto, QEvent* evento) {
-    const bool es_clic = objeto == this->vista_mapa->viewport() &&
-                         evento->type() == QEvent::MouseButtonPress;
+    const bool es_clic =
+            objeto == this->vista_mapa->viewport() && evento->type() == QEvent::MouseButtonPress;
     if (!es_clic) {
         return QObject::eventFilter(objeto, evento);
     }
@@ -83,7 +78,8 @@ void MapaVista::setear_nuevo_mapa(Mapa& mapa) {
 }
 
 void MapaVista::notificar_cambio_tamanio_mapa() {
-    if (this->mapa == nullptr) return;
+    if (this->mapa == nullptr)
+        return;
     this->capas->cambiar_tamanio();
     this->elementos->cambiar_tamanio();
     this->escena_mapa->setSceneRect(0, 0, this->mapa->ancho * TAMANIO_TILE,
@@ -91,9 +87,7 @@ void MapaVista::notificar_cambio_tamanio_mapa() {
     refresco_completo();
 }
 
-void MapaVista::setear_tool(Tool* tool) {
-    this->tool_actual = tool;
-}
+void MapaVista::setear_tool(Tool* tool) { this->tool_actual = tool; }
 
 void MapaVista::refrescar_tile(int x, int y) {
     this->capas->refrescar_tile(x, y);
@@ -113,14 +107,8 @@ void MapaVista::aplicar_zoom(double factor) {
     this->vista_mapa->scale(factor_ajustado, factor_ajustado);
 }
 
-void MapaVista::acercar() {
-    aplicar_zoom(FACTOR_ZOOM);
-}
+void MapaVista::acercar() { aplicar_zoom(FACTOR_ZOOM); }
 
-void MapaVista::alejar() {
-    aplicar_zoom(1.0 / FACTOR_ZOOM);
-}
+void MapaVista::alejar() { aplicar_zoom(1.0 / FACTOR_ZOOM); }
 
-void MapaVista::resetear_zoom() {
-    this->vista_mapa->resetTransform();
-}
+void MapaVista::resetear_zoom() { this->vista_mapa->resetTransform(); }

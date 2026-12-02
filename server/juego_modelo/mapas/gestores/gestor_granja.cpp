@@ -5,8 +5,8 @@
 #include "server/juego_modelo/mapas/gestores/gestor_items_suelo.h"
 
 GestorGranja::GestorGranja(Mapa& mapa, const std::string& nombre_mapa, ObjetosMundo& objetos,
-             const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
-             const ConfiguracionJuego& config, const RegistroObjetos& registro):
+                           const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+                           const ConfiguracionJuego& config, const RegistroObjetos& registro):
         mapa(mapa),
         nombre_mapa(nombre_mapa),
         objetos(objetos),
@@ -65,8 +65,7 @@ bool GestorGranja::crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitb
 }
 
 bool GestorGranja::plantar_en(Jugador& jugador, uint8_t casillero, TipoObjeto semilla,
-                              uint16_t tile_x, uint16_t tile_y,
-                              ResultadoAccionCliente& resultado) {
+                              uint16_t tile_x, uint16_t tile_y, ResultadoAccionCliente& resultado) {
     if (!mapa.es_granja()) {
         resultado.envio_error_a(jugador.get_id(), MSG_SOLO_PLANTAR_EN_GRANJA);
         return false;
@@ -101,8 +100,7 @@ bool GestorGranja::puede_agregar_animales(TipoObjeto especie, uint8_t cantidad) 
         return animales.contar(especie) + cantidad <= config.get_animales().vaca.max_por_granja;
     }
     if (especie == TipoObjeto::GALLINA) {
-        return animales.contar(especie) + cantidad <=
-               config.get_animales().gallina.max_por_granja;
+        return animales.contar(especie) + cantidad <= config.get_animales().gallina.max_por_granja;
     }
     return false;
 }

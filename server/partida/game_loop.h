@@ -7,8 +7,8 @@
 #include <string>
 
 #include "common/common_thread.h"
-#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/juego_modelo/juego.h"
+#include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/lobby/sala.h"
 #include "server/persistencia/gestor_persistencia.h"
 
@@ -41,7 +41,8 @@ private:
 
 public:
     GameLoop(Sala& sala, const GestorMapas& gestor_map, const RegistroObjetos& registro_objetos,
-             const ConfiguracionJuego& configuracion, std::optional <DataPartida> datos_partida, const GestorPersistencia& persistencia);
+             const ConfiguracionJuego& configuracion, std::optional<DataPartida> datos_partida,
+             const GestorPersistencia& persistencia);
 };
 
 #endif

@@ -27,14 +27,14 @@ private:
     SDL2pp::Rect rect_aceptar() const;
     SDL2pp::Rect rect_rechazar() const;
     std::optional<AccionCliente> responder(bool aceptado);
-    
+
     void dibujar_centrado(SDL2pp::Texture& textura, int centro_x, int y);
     void dibujar_objeto(const SDL2pp::Rect& panel);
     void dibujar_botones();
 
 public:
     PanelRegalo(SDL2pp::Renderer& renderizador, IconosObjetos& iconos);
-    
+
     PanelRegalo(const PanelRegalo&) = delete;
     PanelRegalo& operator=(const PanelRegalo&) = delete;
 

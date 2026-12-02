@@ -4,9 +4,7 @@
 
 GestorCheats::GestorCheats(GestorMundos& gestor_mundos, GestorCentroComunitario& gestor_centro,
                            GestorTiempo& gestor_tiempo):
-        gestor_mundos(gestor_mundos),
-        gestor_centro(gestor_centro),
-        gestor_tiempo(gestor_tiempo) {}
+        gestor_mundos(gestor_mundos), gestor_centro(gestor_centro), gestor_tiempo(gestor_tiempo) {}
 
 void GestorCheats::responder(const Jugador& jugador, TipoChat tipo, const std::string& texto,
                              ResultadoAccionCliente& resultado) const {

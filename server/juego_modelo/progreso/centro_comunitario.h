@@ -7,15 +7,15 @@
 #include <vector>
 
 #include "common/common_constantes.h"
-#include "server/persistencia/datos_persistencia.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
+#include "server/persistencia/datos_persistencia.h"
 
 class Jugador;
 
 struct RequisitoSet {
     std::string nombre;
-    TipoObjeto objeto; 
-    bool exige_calidad_alta; 
+    TipoObjeto objeto;
+    bool exige_calidad_alta;
     std::uint32_t requerido;
     std::uint32_t progreso;
 };
@@ -33,8 +33,9 @@ private:
     const RegistroObjetos& registro;
     std::vector<SetComunitario> sets;
 
-    RequisitoSet crear_requisito(TipoObjeto objeto, bool exige_calidad_alta, std::uint32_t requerido) const;
-    
+    RequisitoSet crear_requisito(TipoObjeto objeto, bool exige_calidad_alta,
+                                 std::uint32_t requerido) const;
+
     SetComunitario armar_set_cultivos() const;
     SetComunitario armar_set_metales() const;
     SetComunitario armar_set_animales() const;
@@ -43,19 +44,21 @@ private:
 
     SetComunitario& get_set(IdSet id);
     const SetComunitario& get_set(IdSet id) const;
-    
+
     RequisitoSet* buscar_requisito(SetComunitario& set, TipoObjeto objeto);
-    std::uint32_t donar_desde_inventario(Jugador& jugador, RequisitoSet& requisito, std::uint32_t cantidad);
+    std::uint32_t donar_desde_inventario(Jugador& jugador, RequisitoSet& requisito,
+                                         std::uint32_t cantidad);
     void revisar_completo(SetComunitario& set);
 
 public:
     explicit CentroComunitario(const RegistroObjetos& registro);
-   
+
     CentroComunitario(const CentroComunitario&) = delete;
     CentroComunitario& operator=(const CentroComunitario&) = delete;
 
     // Los dos devuelven cuantas unidades se donaron realmente (0 si no sirvio)
-    std::uint32_t donar_objeto(Jugador& jugador, IdSet id, TipoObjeto objeto, std::uint32_t cantidad);
+    std::uint32_t donar_objeto(Jugador& jugador, IdSet id, TipoObjeto objeto,
+                               std::uint32_t cantidad);
     std::uint32_t donar_monedas(Jugador& jugador, std::uint32_t cantidad);
 
     // Devuelve true si con este valor el set se completo recien
@@ -70,7 +73,6 @@ public:
 
     std::vector<DataSetComunitario> obtener_datos() const;
     void cargar_datos(const std::vector<DataSetComunitario>& datos);
-    
 };
 
 #endif

@@ -1,17 +1,15 @@
 #include "colisiones_mapa.h"
 
+#include <string>
+
 #include "common/common_constantes.h"
 
 ColisionesMapa::ColisionesMapa(const Mapa& mapa, const ObjetosMundo& objetos,
                                const GestorDecoraciones& decoraciones,
                                const GestorItemsSuelo& items_suelo):
-        mapa(mapa),
-        objetos(objetos),
-        decoraciones(decoraciones),
-        items_suelo(items_suelo){}
+        mapa(mapa), objetos(objetos), decoraciones(decoraciones), items_suelo(items_suelo) {}
 
-bool ColisionesMapa::esta_libre_de_obstaculos(const Hitbox& hitbox,
-                                              uint32_t id_objeto) const {
+bool ColisionesMapa::esta_libre_de_obstaculos(const Hitbox& hitbox, uint32_t id_objeto) const {
     return mapa.puede_ocupar(hitbox) && !objetos.bloquea_en(hitbox, id_objeto) &&
            !decoraciones.bloquea_en(hitbox);
 }

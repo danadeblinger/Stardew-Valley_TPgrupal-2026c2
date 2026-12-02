@@ -1,10 +1,14 @@
 #include "renderizador_items.h"
-#include "common/common_constantes.h"
 
 #include <string>
 
+#include "common/common_constantes.h"
+
 RenderizadorItems::RenderizadorItems(SDL2pp::Renderer& renderizador, HojaMinerales& minerales):
-        renderizador(renderizador), minerales(minerales), huevo(renderizador,RUTA_HUEVOS), tiempo(0) {
+        renderizador(renderizador),
+        minerales(minerales),
+        huevo(renderizador, RUTA_HUEVOS),
+        tiempo(0) {
     for (int i = 1; i <= FRAMES_MONEDA; ++i) {
         frames_moneda.emplace_back(
                 renderizador, std::string(RUTA_ITEMS) + "coin/coin_" + std::to_string(i) + ".png");
@@ -38,8 +42,8 @@ void RenderizadorItems::dibujar(const SDL2pp::Point& camara) {
             renderizador.Copy(frames_moneda[frame], SDL2pp::NullOpt, destino);
         } else if (minerales.tiene_sprite(item.tipo)) {
             minerales.dibujar(item.tipo, SDL2pp::Rect(x + margen_mineral, y + margen_mineral,
-                LADO_MINERAL_SUELO_PANTALLA,
-                LADO_MINERAL_SUELO_PANTALLA));
+                                                      LADO_MINERAL_SUELO_PANTALLA,
+                                                      LADO_MINERAL_SUELO_PANTALLA));
         } else if (item.tipo == TipoObjeto::HUEVO) {
             renderizador.Copy(huevo, SDL2pp::NullOpt, destino);
         }

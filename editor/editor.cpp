@@ -1,22 +1,20 @@
 #include "editor.h"
 
-#include <vector>
-
-#include <QLabel>
-#include <QFile>
-#include <QTextStream>
 #include <QDialog>
-#include <QFormLayout>
-#include <QSpinBox>
 #include <QDialogButtonBox>
+#include <QFile>
 #include <QFileDialog>
+#include <QFormLayout>
+#include <QLabel>
 #include <QMessageBox>
+#include <QSpinBox>
+#include <QTextStream>
+#include <utility>
+#include <vector>
 
 #include "common/common_constantes.h"
 
-Editor::Editor(int argc, char* argv[]):
-    qtApp(argc, argv)
-{
+Editor::Editor(int argc, char* argv[]): qtApp(argc, argv) {
     this->ventana.setWindowTitle("Editor de Niveles");
     this->ventana.resize(1024, 768);
 
@@ -31,9 +29,7 @@ Editor::Editor(int argc, char* argv[]):
     this->ventana.show();
 }
 
-void Editor::ejecutar() {
-    qtApp.exec();
-}
+void Editor::ejecutar() { qtApp.exec(); }
 
 void Editor::configurar_menus() {
 
@@ -45,12 +41,9 @@ void Editor::configurar_menus() {
     QAction* accion_guardar = menu_archivo->addAction("Guardar");
 
     QObject::connect(accion_abrir, &QAction::triggered, [this]() {
-        const QString ruta = QFileDialog::getOpenFileName(
-            &this->ventana,
-            "Abrir mapa",
-            RUTA_DIRECTORIO_MUNDOS,
-            "Mapas TOML (*.toml);;Todos los archivos (*)"
-        );
+        const QString ruta =
+                QFileDialog::getOpenFileName(&this->ventana, "Abrir mapa", RUTA_DIRECTORIO_MUNDOS,
+                                             "Mapas TOML (*.toml);;Todos los archivos (*)");
 
         if (ruta.isEmpty()) {
             return;
@@ -59,7 +52,7 @@ void Editor::configurar_menus() {
         std::optional<Mapa> mapa = this->gestor_archivo_mapa.cargar(ruta.toStdString());
         if (!mapa.has_value()) {
             QMessageBox::warning(&this->ventana, "No se pudo abrir",
-                                "El archivo no es un mapa válido:\n" + ruta);
+                                 "El archivo no es un mapa válido:\n" + ruta);
             return;
         }
         this->mapa_actual = std::move(mapa.value());
@@ -71,9 +64,7 @@ void Editor::configurar_menus() {
             return;
         }
         const QString carpeta = QFileDialog::getExistingDirectory(
-                &this->ventana,
-                "Guardar mapa en la carpeta",
-                RUTA_DIRECTORIO_MUNDOS);
+                &this->ventana, "Guardar mapa en la carpeta", RUTA_DIRECTORIO_MUNDOS);
         if (carpeta.isEmpty()) {
             return;
         }
@@ -81,7 +72,7 @@ void Editor::configurar_menus() {
             this->gestor_archivo_mapa.guardar(this->mapa_actual.value(), carpeta.toStdString());
         } catch (const std::exception& error) {
             QMessageBox::warning(&this->ventana, "No se pudo guardar",
-                                QString::fromUtf8(error.what()));
+                                 QString::fromUtf8(error.what()));
         }
     });
 
@@ -129,22 +120,19 @@ void Editor::configurar_menus() {
     QAction* accion_alejar = menu_vista->addAction("Alejar");
     accion_acercar->setShortcut(QKeySequence::ZoomIn);
     accion_alejar->setShortcut(QKeySequence::ZoomOut);
-    QObject::connect(accion_acercar, &QAction::triggered, [this]() {
-        this->mapa_vista->acercar();
-    });
-    QObject::connect(accion_alejar, &QAction::triggered, [this]() {
-        this->mapa_vista->alejar();
-    });
+    QObject::connect(accion_acercar, &QAction::triggered,
+                     [this]() { this->mapa_vista->acercar(); });
+    QObject::connect(accion_alejar, &QAction::triggered, [this]() { this->mapa_vista->alejar(); });
 }
 
 void Editor::cambiar_tamanio_mapa(int nuevo_ancho, int nuevo_alto) {
-     if (!this->mapa_actual.has_value() || nuevo_ancho <= 0 || nuevo_alto <= 0) {
+    if (!this->mapa_actual.has_value() || nuevo_ancho <= 0 || nuevo_alto <= 0) {
         return;
     }
 
     Mapa& mapa = this->mapa_actual.value();
 
-    for (auto& capa : mapa.tiles) {
+    for (auto& capa: mapa.tiles) {
         capa.resize(nuevo_alto, std::vector<int>(nuevo_ancho, ID_SIN_TILE));
         for (int fila = 0; fila < nuevo_alto; ++fila) {
             capa[fila].resize(nuevo_ancho, ID_SIN_TILE);
@@ -172,8 +160,8 @@ void Editor::quitar_elementos_fuera_del_mapa() {
     std::erase_if(mapa.camas, fuera);
     std::erase_if(mapa.sets_comunitarios, fuera);
     std::erase_if(mapa.enemigos, [&](const Enemigo& e) {
-        return fuera(e) || (e.pareja.has_value() && (e.pareja->first >= mapa.ancho ||
-                                                     e.pareja->second >= mapa.alto));
+        return fuera(e) || (e.pareja.has_value() &&
+                            (e.pareja->first >= mapa.ancho || e.pareja->second >= mapa.alto));
     });
 }
 
@@ -191,8 +179,7 @@ void Editor::configurar_vista_central() {
     this->vista->setScene(this->escena);
     this->escena->setBackgroundBrush(QColor(45, 45, 45));
 
-    this->mapa_vista = std::make_unique<MapaVista>(
-        this->escena, this->vista, this->cache_imagenes);
+    this->mapa_vista = std::make_unique<MapaVista>(this->escena, this->vista, this->cache_imagenes);
 }
 
 void Editor::configurar_panel_derecho() {
@@ -211,16 +198,14 @@ void Editor::configurar_panel_derecho() {
 }
 
 void Editor::configurar_selector() {
-    this->selector = std::make_unique<Selector>(
-        this->barra_herramientas, this->pila_paneles,
-        *this->mapa_vista, this->cache_imagenes);
+    this->selector = std::make_unique<Selector>(this->barra_herramientas, this->pila_paneles,
+                                                *this->mapa_vista, this->cache_imagenes);
 }
 
 void Editor::cargar_hoja_de_estilos() {
     const QString ruta = RUTA_ESTILO_EDITOR;
     QFile archivo(ruta);
     if (!archivo.open(QIODevice::ReadOnly | QIODevice::Text))
-        throw std::runtime_error(
-            "No se pudo abrir el estilo: " + ruta.toStdString());
+        throw std::runtime_error("No se pudo abrir el estilo: " + ruta.toStdString());
     this->ventana.setStyleSheet(QString::fromUtf8(archivo.readAll()));
 }

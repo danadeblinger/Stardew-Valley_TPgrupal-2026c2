@@ -19,7 +19,7 @@ void Npcs::agregar(const SpawnNpc& spawn) {
                         spawn.posicion.get_y() + TAMANIO_TILE - NPC_ALTO_HITBOX);
     const Hitbox hitbox(pies, NPC_ANCHO_HITBOX, NPC_ALTO_HITBOX);
 
-        switch (spawn.tipo) {
+    switch (spawn.tipo) {
         case TipoObjeto::NPC_MARNIE:
             npcs.try_emplace(id, spawn.tipo, registro, NOMBRE_NPC_MARNIE, SALUDO_NPC_MARNIE,
                              ids_de(CategoriaObjeto::ANIMAL),

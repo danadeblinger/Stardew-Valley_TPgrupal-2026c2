@@ -49,5 +49,5 @@ void Hitbox::actualizar_posicion(const Posicion& nueva_posicion) { posicion = nu
 
 bool Hitbox::contiene(const Posicion& punto) const {
     return punto.get_x() >= posicion.get_x() && punto.get_x() < posicion.get_x() + ancho &&
-        punto.get_y() >= posicion.get_y() && punto.get_y() < posicion.get_y() + alto;
+           punto.get_y() >= posicion.get_y() && punto.get_y() < posicion.get_y() + alto;
 }

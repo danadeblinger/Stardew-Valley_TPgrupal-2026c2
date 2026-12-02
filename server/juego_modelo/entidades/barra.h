@@ -24,10 +24,10 @@ public:
     // Suma cantidad, pero nunca pasa del maximo
     void agregar(uint32_t cantidad);
 
-    // Resta cantidad, pero nunca baja de 0 
+    // Resta cantidad, pero nunca baja de 0
     void quitar(uint32_t cantidad);
 
-    // actual = maximo 
+    // actual = maximo
     void llenar();
 
     // actual = maximo / divisor.

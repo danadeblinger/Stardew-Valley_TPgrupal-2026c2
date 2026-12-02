@@ -6,8 +6,7 @@
 #include "common/common_dtos.h"
 #include "server/juego_modelo/mapas/mundo_mapa.h"
 
-GestorTiempo::GestorTiempo(uint16_t minutos_por_dia):
-        reloj(minutos_por_dia) {}
+GestorTiempo::GestorTiempo(uint16_t minutos_por_dia): reloj(minutos_por_dia) {}
 
 void GestorTiempo::establecer_dia(uint32_t dia) { reloj.establecer_dia(dia); }
 
@@ -32,13 +31,11 @@ bool GestorTiempo::todos_terminaron_el_dia(
 bool GestorTiempo::todos_inconscientes(
         const std::unordered_map<uint32_t, Jugador>& jugadores) const {
     return !jugadores.empty() &&
-           std::all_of(jugadores.begin(), jugadores.end(), [](const auto& entrada) {
-               return entrada.second.esta_inconsciente();
-           });
+           std::all_of(jugadores.begin(), jugadores.end(),
+                       [](const auto& entrada) { return entrada.second.esta_inconsciente(); });
 }
 
-bool GestorTiempo::todos_confirmaron(
-        const std::unordered_map<uint32_t, Jugador>& jugadores) const {
+bool GestorTiempo::todos_confirmaron(const std::unordered_map<uint32_t, Jugador>& jugadores) const {
     return !jugadores.empty() && confirmaron_fin_dia.size() == jugadores.size();
 }
 
@@ -60,8 +57,8 @@ void GestorTiempo::verificar_fin_dia(const std::unordered_map<uint32_t, Jugador>
 
     const char* motivo = MSG_FIN_DIA_TIEMPO;
     if (!termino_por_tiempo) {
-        motivo = todos_inconscientes(jugadores) ? MSG_FIN_DIA_INCONSCIENTES
-                                                : MSG_FIN_DIA_TODOS_DESCANSAN;
+        motivo = todos_inconscientes(jugadores) ? MSG_FIN_DIA_INCONSCIENTES :
+                                                  MSG_FIN_DIA_TODOS_DESCANSAN;
     }
 
     resultado.a_todos(FinDiaMensaje{motivo});
@@ -109,4 +106,3 @@ void GestorTiempo::dormir(Jugador& jugador, bool en_interior_cabana,
     resultado.a_jugador(jugador.get_id(),
                         MensajeChat{TipoChat::SISTEMA, EMISOR_CABANA, MSG_DORMIR_ACOSTADO});
 }
-

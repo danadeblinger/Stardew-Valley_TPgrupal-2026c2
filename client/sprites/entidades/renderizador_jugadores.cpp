@@ -38,8 +38,8 @@ void RenderizadorJugadores::dibujar_nombre(std::uint32_t id, const SDL2pp::Point
     SDL2pp::Texture& textura = it->second;
     const int ancho = textura.GetWidth();
     const int alto = textura.GetHeight();
-    const SDL2pp::Rect destino(en_pantalla.x - ancho / 2,
-                               en_pantalla.y - NOMBRE_JUGADOR_OFFSET_Y, ancho, alto);
+    const SDL2pp::Rect destino(en_pantalla.x - ancho / 2, en_pantalla.y - NOMBRE_JUGADOR_OFFSET_Y,
+                               ancho, alto);
     renderizador.Copy(textura, SDL2pp::NullOpt, destino);
 }
 

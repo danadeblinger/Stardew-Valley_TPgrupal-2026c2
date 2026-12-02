@@ -3,14 +3,16 @@
 
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "common/common_dtos.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
 #include "server/persistencia/datos_persistencia.h"
+
 #include "barra.h"
 #include "inventario.h"
 #include "personaje.h"
-#include "server/juego_modelo/resultado_accion_cliente.h"
 
 class Herramienta;
 class MundoMapa;
@@ -31,8 +33,9 @@ private:
     void detener_si_inconsciente();
 
 public:
-    Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
-        const ConfigJugador& config, EstiloPelo estilo_pelo);
+    Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion,
+            const std::string& nombre, uint32_t oro_inicial, const ConfigJugador& config,
+            EstiloPelo estilo_pelo);
 
     const std::string& get_nombre() const;
     EstiloPelo get_estilo_pelo() const;
@@ -55,7 +58,7 @@ public:
     void quitar_energia(uint32_t cantidad);
     std::optional<Casillero> retirar_objeto(uint8_t casillero, uint8_t cantidad);
     std::vector<Casillero> retirar_objetos(TipoObjeto objeto, uint8_t cantidad,
-                                       Calidad calidad_minima = Calidad::BASE);
+                                           Calidad calidad_minima = Calidad::BASE);
     bool tiene_lugar_para_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad) const;
     uint32_t contar_objeto(TipoObjeto objeto) const;
     bool guardar_objeto(TipoObjeto objeto, Calidad calidad, uint8_t cantidad);
@@ -82,7 +85,7 @@ public:
     void hablar_con(uint32_t id_npc);
     void dejar_de_hablar();
     std::optional<uint32_t> get_npc_actual() const;
-    
+
     void establecer_posicion_cama(const Posicion& posicion);
     const Posicion& get_posicion_cama() const;
     void cargar_datos(const DataJugador& datos);

@@ -8,42 +8,38 @@
 #include "common/common_constantes.h"
 
 ParserChat::ParserChat():
-    acciones_cheat{
-        {CMD_CHEAT_AGREGAR, AccionCheat::AGREGAR},
-        {CMD_CHEAT_QUITAR, AccionCheat::QUITAR},
-        {CMD_CHEAT_COMPLETAR, AccionCheat::COMPLETAR},
-        {CMD_CHEAT_CUIDAR, AccionCheat::CUIDAR}},
-    
-    recursos_cheat{
-        {CHEAT_ORO, ObjetivoCheat::ORO},
-        {CHEAT_VIDA, ObjetivoCheat::VIDA},
-        {CHEAT_ENERGIA, ObjetivoCheat::ENERGIA},
-        {CHEAT_ENERGIA_CON_TILDE, ObjetivoCheat::ENERGIA}},
-    
-    objetivos_cheat{
-        {AccionCheat::AGREGAR, recursos_cheat},
-        {AccionCheat::QUITAR, recursos_cheat},
-        {AccionCheat::COMPLETAR,
-            {{CHEAT_PELEA, ObjetivoCheat::SET_PELEA},
-            {CHEAT_MINERALES, ObjetivoCheat::SET_MINERALES},
-            {CHEAT_CULTIVOS, ObjetivoCheat::SET_CULTIVOS},
-            {CHEAT_ANIMALES, ObjetivoCheat::SET_ANIMALES},
-            {CHEAT_DINERO, ObjetivoCheat::SET_DINERO},
-            {CHEAT_TODOS, ObjetivoCheat::TODOS_LOS_SETS},
-            {CHEAT_NIVEL, ObjetivoCheat::NIVEL_MAZMORRA},
-            {CHEAT_DIA, ObjetivoCheat::DIA}}},
-        {AccionCheat::CUIDAR,
-            {{CHEAT_CULTIVOS, ObjetivoCheat::GRANJA_CULTIVOS},
-            {CHEAT_ANIMALES, ObjetivoCheat::GRANJA_ANIMALES}}}} {}
+        acciones_cheat{{CMD_CHEAT_AGREGAR, AccionCheat::AGREGAR},
+                       {CMD_CHEAT_QUITAR, AccionCheat::QUITAR},
+                       {CMD_CHEAT_COMPLETAR, AccionCheat::COMPLETAR},
+                       {CMD_CHEAT_CUIDAR, AccionCheat::CUIDAR}},
+
+        recursos_cheat{{CHEAT_ORO, ObjetivoCheat::ORO},
+                       {CHEAT_VIDA, ObjetivoCheat::VIDA},
+                       {CHEAT_ENERGIA, ObjetivoCheat::ENERGIA},
+                       {CHEAT_ENERGIA_CON_TILDE, ObjetivoCheat::ENERGIA}},
+
+        objetivos_cheat{{AccionCheat::AGREGAR, recursos_cheat},
+                        {AccionCheat::QUITAR, recursos_cheat},
+                        {AccionCheat::COMPLETAR,
+                         {{CHEAT_PELEA, ObjetivoCheat::SET_PELEA},
+                          {CHEAT_MINERALES, ObjetivoCheat::SET_MINERALES},
+                          {CHEAT_CULTIVOS, ObjetivoCheat::SET_CULTIVOS},
+                          {CHEAT_ANIMALES, ObjetivoCheat::SET_ANIMALES},
+                          {CHEAT_DINERO, ObjetivoCheat::SET_DINERO},
+                          {CHEAT_TODOS, ObjetivoCheat::TODOS_LOS_SETS},
+                          {CHEAT_NIVEL, ObjetivoCheat::NIVEL_MAZMORRA},
+                          {CHEAT_DIA, ObjetivoCheat::DIA}}},
+                        {AccionCheat::CUIDAR,
+                         {{CHEAT_CULTIVOS, ObjetivoCheat::GRANJA_CULTIVOS},
+                          {CHEAT_ANIMALES, ObjetivoCheat::GRANJA_ANIMALES}}}} {}
 
 bool ParserChat::necesita_cantidad(AccionCheat accion) const {
     return accion == AccionCheat::AGREGAR || accion == AccionCheat::QUITAR;
 }
 
 bool ParserChat::es_numero(const std::string& texto) const {
-    return !texto.empty() && std::all_of(texto.begin(), texto.end(), [](unsigned char c) {
-        return std::isdigit(c) != 0;
-    });
+    return !texto.empty() && std::all_of(texto.begin(), texto.end(),
+                                         [](unsigned char c) { return std::isdigit(c) != 0; });
 }
 
 std::uint32_t ParserChat::leer_cantidad(std::istringstream& palabras) const {
@@ -73,11 +69,12 @@ std::uint32_t ParserChat::leer_cantidad(std::istringstream& palabras) const {
     return valor;
 }
 
-ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::istringstream& palabras) const {
+ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre,
+                                              std::istringstream& palabras) const {
     ResultadoParseoChat resultado;
 
     const auto accion = acciones_cheat.find(nombre);
-    if (accion == acciones_cheat.end()) { // si no existe
+    if (accion == acciones_cheat.end()) {  // si no existe
         resultado.error = MSG_CHEAT_DESCONOCIDO;
         return resultado;
     }
@@ -112,9 +109,9 @@ ResultadoParseoChat ParserChat::parsear_cheat(const std::string& nombre, std::is
 ResultadoParseoChat ParserChat::parsear(const std::string& linea) const {
     std::istringstream palabras(linea);
     std::string primera;
-    
+
     if (!(palabras >> primera)) {
-        return ResultadoParseoChat{}; 
+        return ResultadoParseoChat{};
     }
 
     if (primera.front() == PREFIJO_COMANDO_CHAT) {
@@ -133,11 +130,11 @@ ResultadoParseoChat ParserChat::parsear(const std::string& linea) const {
 }
 
 ResultadoParseoChat ParserChat::parsear_privado(const std::string& destinatario,
-    std::istringstream& palabras) const {
-    
+                                                std::istringstream& palabras) const {
+
     ResultadoParseoChat resultado;
     std::string texto;
-    std::getline(palabras >> std::ws, texto); // Lee omitiendo espacios en blanco iniciales
+    std::getline(palabras >> std::ws, texto);  // Lee omitiendo espacios en blanco iniciales
 
     if (destinatario.empty() || texto.empty()) {
         resultado.error = MSG_USO_CHAT_PRIVADO;
@@ -149,17 +146,17 @@ ResultadoParseoChat ParserChat::parsear_privado(const std::string& destinatario,
 }
 
 ResultadoParseoChat ParserChat::parsear_publico(const std::string& primera_palabra,
-    std::istringstream& palabras) const {
+                                                std::istringstream& palabras) const {
 
     std::string resto;
-    std::getline(palabras, resto); // conserva los espacios 
+    std::getline(palabras, resto);  // conserva los espacios
     ResultadoParseoChat resultado;
     resultado.accion = ChatPublicoMensaje{primera_palabra + resto};
     return resultado;
 }
 
 ResultadoParseoChat ParserChat::parsear_comando(const std::string& nombre,
-    std::istringstream& palabras) const {
+                                                std::istringstream& palabras) const {
 
     if (nombre == CMD_COMPRAR || nombre == CMD_VENDER) {
         return parsear_compra_o_venta(nombre == CMD_COMPRAR, palabras);
@@ -198,7 +195,7 @@ ResultadoParseoChat ParserChat::parsear_agregar_set(std::istringstream& palabras
 }
 
 ResultadoParseoChat ParserChat::parsear_compra_o_venta(bool es_compra,
-    std::istringstream& palabras) const {
+                                                       std::istringstream& palabras) const {
 
     ResultadoParseoChat resultado;
     const auto datos = leer_item_y_cantidad(palabras);
@@ -217,7 +214,8 @@ ResultadoParseoChat ParserChat::parsear_compra_o_venta(bool es_compra,
     return resultado;
 }
 
-std::optional<std::pair<std::string, std::uint8_t>> ParserChat::leer_item_y_cantidad(std::istringstream& palabras) const {
+std::optional<std::pair<std::string, std::uint8_t>> ParserChat::leer_item_y_cantidad(
+        std::istringstream& palabras) const {
     std::string texto;
     std::getline(palabras >> std::ws, texto);
     if (texto.empty()) {
@@ -234,8 +232,7 @@ std::optional<std::pair<std::string, std::uint8_t>> ParserChat::leer_item_y_cant
             item = texto.substr(0, posicion);
         }
     }
-    if (item.empty() || cantidad == 0 ||
-        cantidad > std::numeric_limits<std::uint8_t>::max()) {
+    if (item.empty() || cantidad == 0 || cantidad > std::numeric_limits<std::uint8_t>::max()) {
         return std::nullopt;
     }
     return std::make_pair(item, static_cast<std::uint8_t>(cantidad));

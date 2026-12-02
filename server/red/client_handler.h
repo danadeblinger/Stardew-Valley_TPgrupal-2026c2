@@ -2,7 +2,10 @@
 #define CLIENT_HANDLER_H
 
 #include <cstdint>
+#include <iostream>
 #include <optional>
+#include <string>
+#include <variant>
 
 #include "common/common_mensajes.h"
 #include "common/common_socket.h"
@@ -11,19 +14,17 @@
 #include "server/lobby/monitor_lobby.h"
 #include "server/lobby/resultado_union.h"
 #include "server/lobby/sala.h"
-#include <iostream>
+
 #include "emisor.h"
 #include "protocolo_servidor.h"
-
-#include <variant>
 
 class ClientHandler: public Thread {
 private:
     ProtocoloServidor protocolo;
     MonitorLobby& lobby;
     ColaActualizacionPtr cola_actualizacion;
-    bool es_creador = false; //Si es creador de una partida
-   
+    bool es_creador = false;  // Si es creador de una partida
+
     void run() override;
 
     std::optional<ResultadoUnion> atender_lobby();
@@ -38,6 +39,7 @@ private:
     void terminar_partida(Sala& sala, std::uint32_t id_jugador, Emisor& emisor);
     void rechazar_cheat();
     void enviar_codigo(const Sala& sala);
+
 public:
     ClientHandler(Socket&& socket, MonitorLobby& lobby);
     void matar();

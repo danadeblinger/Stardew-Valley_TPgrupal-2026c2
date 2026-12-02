@@ -14,8 +14,8 @@
 #include "server/juego_modelo/mapas/objetos/cultivos.h"
 #include "server/juego_modelo/resultado_accion_cliente.h"
 #include "server/juego_modelo/utiles/configuracion_juego.h"
-#include "server/persistencia/datos_persistencia.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
+#include "server/persistencia/datos_persistencia.h"
 
 class Jugador;
 class ColisionesMapa;
@@ -30,7 +30,7 @@ private:
     const ConfiguracionJuego& config;
     Cultivos cultivos;
     Animales animales;
-    
+
     Hitbox hitbox_de_animal(TipoObjeto especie, const Posicion& pos) const;
     bool crear_cultivo(Jugador& jugador, uint8_t casillero, const Hitbox& zona,
                        const ConfigCultivo& datos, ResultadoAccionCliente& resultado);

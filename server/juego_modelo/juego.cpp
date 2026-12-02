@@ -47,13 +47,13 @@ void Juego::notificar_ingreso_jugador(const Jugador& nuevo,
 
 Jugador& Juego::cargar_jugador(uint32_t id_jugador, const DataJugador& guardado) {
     const bool mapa_valido = gestor_mundos.get_mundo(guardado.mapa) != nullptr;
-    const std::string nombre_mapa =
-            mapa_valido ? guardado.mapa : std::string(NOMBRE_MAPA_INICIAL);
-    const Posicion posicion = mapa_valido ? Posicion(guardado.x, guardado.y)
-                                          : elegir_spawn(*gestor_mundos.get_mundo(nombre_mapa));
+    const std::string nombre_mapa = mapa_valido ? guardado.mapa : std::string(NOMBRE_MAPA_INICIAL);
+    const Posicion posicion = mapa_valido ? Posicion(guardado.x, guardado.y) :
+                                            elegir_spawn(*gestor_mundos.get_mundo(nombre_mapa));
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, posicion,
-                                           guardado.nombre, guardado.oro, config.get_jugador(), guardado.estilo_pelo);
+    auto insercion =
+            jugadores.try_emplace(id_jugador, id_jugador, nombre_mapa, posicion, guardado.nombre,
+                                  guardado.oro, config.get_jugador(), guardado.estilo_pelo);
     Jugador& jugador = insercion.first->second;
     if (gestor_centro.esta_completo(IdSet::PELEA)) {
         jugador.mejorar_vida_y_energia();
@@ -69,9 +69,9 @@ Jugador& Juego::crear_jugador_nuevo(uint32_t id_jugador, const std::string& nomb
     const uint32_t oro_inicial =
             static_cast<uint32_t>(rng.obtener_entre(ORO_INICIAL_MINIMO, ORO_INICIAL_MAXIMO));
 
-    auto insercion = jugadores.try_emplace(id_jugador, id_jugador, mundo->get_nombre(),
-                                           elegir_spawn(*mundo), nombre_personaje, oro_inicial,
-                                           config.get_jugador(), estilo_pelo);
+    auto insercion =
+            jugadores.try_emplace(id_jugador, id_jugador, mundo->get_nombre(), elegir_spawn(*mundo),
+                                  nombre_personaje, oro_inicial, config.get_jugador(), estilo_pelo);
     Jugador& jugador = insercion.first->second;
     if (gestor_centro.esta_completo(IdSet::PELEA)) {
         jugador.mejorar_vida_y_energia();
@@ -142,8 +142,10 @@ Posicion Juego::elegir_spawn(const MundoMapa& mundo) const {
 }
 
 // Devuelve el id de otro jugador (del mismo mapa) que pisa el tile clickeado
-std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile, uint16_t y_tile) const {
-    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE, TAMANIO_TILE);
+std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uint16_t x_tile,
+                                                      uint16_t y_tile) const {
+    const Hitbox zona(Posicion(x_tile * TAMANIO_TILE, y_tile * TAMANIO_TILE), TAMANIO_TILE,
+                      TAMANIO_TILE);
     for (const auto& [id, jugador]: jugadores) {
         if (id != emisor.get_id() && jugador.get_mapa() == emisor.get_mapa() &&
             jugador.get_hitbox().colisiona_con(zona)) {
@@ -169,8 +171,8 @@ void Juego::guardar_jugadores_en_partida(DataPartida& data) const {
     }
 }
 
-bool Juego::intentar_regalar_a_jugador(const Jugador& jugador, uint8_t casillero, TipoObjeto en_mano,
-                                       uint16_t x_tile, uint16_t y_tile,
+bool Juego::intentar_regalar_a_jugador(const Jugador& jugador, uint8_t casillero,
+                                       TipoObjeto en_mano, uint16_t x_tile, uint16_t y_tile,
                                        ResultadoAccionCliente& resultado) {
     if (!gestor_regalos.es_regalable(en_mano)) {
         return false;
@@ -215,9 +217,7 @@ std::vector<uint32_t> Juego::ids_en_mapa(const std::string& nombre_mapa) const {
     return ids;
 }
 
-std::vector<std::string> Juego::nombres_mapas() const {
-    return gestor_mundos.nombres_mapas();
-}
+std::vector<std::string> Juego::nombres_mapas() const { return gestor_mundos.nombres_mapas(); }
 
 Jugador* Juego::buscar_jugador(uint32_t id) {
     const auto it = jugadores.find(id);
@@ -233,10 +233,10 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
         guardado = partida_guardada->buscar_jugador(nombre_personaje);
     }
 
-    Jugador& jugador = (guardado != nullptr)
-                               ? cargar_jugador(id_jugador, *guardado)
-                               : crear_jugador_nuevo(id_jugador, nombre_personaje, estilo_pelo);
-  
+    Jugador& jugador = (guardado != nullptr) ?
+                               cargar_jugador(id_jugador, *guardado) :
+                               crear_jugador_nuevo(id_jugador, nombre_personaje, estilo_pelo);
+
     const MundoMapa* mundo = gestor_mundos.get_mundo(jugador.get_mapa());
 
     ResultadoAccionCliente resultado;
@@ -252,9 +252,7 @@ ResultadoAccionCliente Juego::crear_jugador(uint32_t id_jugador,
     }
 
     if (gestor_tiempo.esta_detenido()) {
-        resultado.a_jugador(
-                id_jugador,
-                FinDiaMensaje{MSG_FIN_DIA_TIEMPO});
+        resultado.a_jugador(id_jugador, FinDiaMensaje{MSG_FIN_DIA_TIEMPO});
     }
     return resultado;
 }
@@ -331,13 +329,12 @@ ResultadoAccionCliente Juego::chat_privado(uint32_t id_emisor, const std::string
     }
     const std::optional<uint32_t> id_destino = buscar_id_por_nombre(destinatario);
     if (!id_destino) {
-        resultado.envio_error_a(id_emisor, MSG_JUGADOR_NO_ENCONTRADO + destinatario);;
+        resultado.envio_error_a(id_emisor, MSG_JUGADOR_NO_ENCONTRADO + destinatario);
         return resultado;
     }
 
-    const MensajeChat privado{
-            TipoChat::PRIVADO, emisor->get_nombre(),
-            std::string(1, PREFIJO_CHAT_PRIVADO) + destinatario + " " + texto};
+    const MensajeChat privado{TipoChat::PRIVADO, emisor->get_nombre(),
+                              std::string(1, PREFIJO_CHAT_PRIVADO) + destinatario + " " + texto};
     resultado.a_jugador(id_emisor, privado);
 
     if (*id_destino != id_emisor) {
@@ -379,9 +376,8 @@ ResultadoAccionCliente Juego::interactuar(uint32_t id_jugador, uint16_t x_tile, 
 }
 
 
-
-ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero,
-                                          uint16_t x_tile, uint16_t y_tile) {
+ResultadoAccionCliente Juego::usar_objeto(uint32_t id_jugador, uint8_t casillero, uint16_t x_tile,
+                                          uint16_t y_tile) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
     if (jugador == nullptr) {
@@ -503,7 +499,8 @@ ResultadoAccionCliente Juego::consultar_catalogo(uint32_t id_jugador) {
     return resultado;
 }
 
-ResultadoAccionCliente Juego::comprar_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
+ResultadoAccionCliente Juego::comprar_a_npc(uint32_t id_jugador, const std::string& item,
+                                            uint8_t cantidad) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
     if (jugador != nullptr) {
@@ -512,7 +509,8 @@ ResultadoAccionCliente Juego::comprar_a_npc(uint32_t id_jugador, const std::stri
     return resultado;
 }
 
-ResultadoAccionCliente Juego::vender_a_npc(uint32_t id_jugador, const std::string& item, uint8_t cantidad) {
+ResultadoAccionCliente Juego::vender_a_npc(uint32_t id_jugador, const std::string& item,
+                                           uint8_t cantidad) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
     if (jugador != nullptr) {
@@ -540,7 +538,8 @@ ResultadoAccionCliente Juego::consultar_set(uint32_t id_jugador) {
     return resultado;
 }
 
-ResultadoAccionCliente Juego::agregar_a_set(uint32_t id_jugador, const std::string& item, uint16_t cantidad) {
+ResultadoAccionCliente Juego::agregar_a_set(uint32_t id_jugador, const std::string& item,
+                                            uint16_t cantidad) {
     ResultadoAccionCliente resultado;
     Jugador* jugador = buscar_jugador(id_jugador);
     if (jugador != nullptr) {
@@ -559,6 +558,6 @@ DataPartida Juego::obtener_datos() {
     data.mapas = gestor_mundos.obtener_datos_mapas();
     data.sets_comunitarios = gestor_centro.obtener_datos();
     guardar_jugadores_en_partida(data);
-    partida_guardada = data;  
+    partida_guardada = data;
     return data;
 }

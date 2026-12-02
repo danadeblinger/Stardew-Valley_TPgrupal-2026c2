@@ -2,6 +2,7 @@
 #define PROTOCOLO_SERVIDOR_H
 
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "common/common_dtos.h"

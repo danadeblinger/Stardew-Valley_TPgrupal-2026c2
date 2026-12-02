@@ -1,16 +1,12 @@
 #include "item_capas_mapa.h"
 
-#include <algorithm>
-
 #include <QPainter>
 #include <QStyleOptionGraphicsItem>
+#include <algorithm>
 
 #include "common/common_constantes.h"
 
-ItemCapasMapa::ItemCapasMapa(CacheImagenes& imagenes):
-    QGraphicsItem(),
-    imagenes(imagenes)
-{
+ItemCapasMapa::ItemCapasMapa(CacheImagenes& imagenes): QGraphicsItem(), imagenes(imagenes) {
     this->setFlag(QGraphicsItem::ItemUsesExtendedStyleOption);
 }
 
@@ -20,7 +16,8 @@ void ItemCapasMapa::setear_mapa(const Mapa* nuevo_mapa) {
 }
 
 void ItemCapasMapa::cambiar_tamanio() {
-    if (this->mapa == nullptr) return;
+    if (this->mapa == nullptr)
+        return;
     this->prepareGeometryChange();
     this->ancho = this->mapa->ancho;
     this->alto = this->mapa->alto;
@@ -36,8 +33,8 @@ QRectF ItemCapasMapa::boundingRect() const {
 void ItemCapasMapa::refrescar_tile(int x, int y) {
     const int lado = 2 * MARGEN_DECORACION + 1;
     this->update(QRectF((x - MARGEN_DECORACION) * TAMANIO_TILE,
-                        (y - MARGEN_DECORACION) * TAMANIO_TILE,
-                        lado * TAMANIO_TILE, lado * TAMANIO_TILE));
+                        (y - MARGEN_DECORACION) * TAMANIO_TILE, lado * TAMANIO_TILE,
+                        lado * TAMANIO_TILE));
 }
 
 void ItemCapasMapa::paint(QPainter* pintor, const QStyleOptionGraphicsItem* opcion, QWidget*) {
@@ -49,10 +46,10 @@ void ItemCapasMapa::paint(QPainter* pintor, const QStyleOptionGraphicsItem* opci
     const QRectF zona = opcion->exposedRect;
     const int izquierda = std::max(0, static_cast<int>(std::floor(zona.left() / TAMANIO_TILE)));
     const int arriba = std::max(0, static_cast<int>(std::floor(zona.top() / TAMANIO_TILE)));
-    const int derecha = std::min(this->ancho,
-                                 static_cast<int>(std::ceil(zona.right() / TAMANIO_TILE)));
-    const int abajo = std::min(this->alto,
-                               static_cast<int>(std::ceil(zona.bottom() / TAMANIO_TILE)));
+    const int derecha =
+            std::min(this->ancho, static_cast<int>(std::ceil(zona.right() / TAMANIO_TILE)));
+    const int abajo =
+            std::min(this->alto, static_cast<int>(std::ceil(zona.bottom() / TAMANIO_TILE)));
     const QRect tiles_visibles(izquierda, arriba, derecha - izquierda, abajo - arriba);
 
     dibujar_suelos(pintor, tiles_visibles);
@@ -68,20 +65,19 @@ void ItemCapasMapa::dibujar_suelos(QPainter* pintor, const QRect& tiles_visibles
                         this->mapa->tiles.at(static_cast<int>(capa)).at(fila).at(columna));
                 const QPixmap* imagen = this->imagenes.suelo(id);
                 if (imagen != nullptr) {
-                    pintor->drawPixmap(columna * TAMANIO_TILE, fila * TAMANIO_TILE,
-                                       TAMANIO_TILE, TAMANIO_TILE, *imagen);
+                    pintor->drawPixmap(columna * TAMANIO_TILE, fila * TAMANIO_TILE, TAMANIO_TILE,
+                                       TAMANIO_TILE, *imagen);
                 }
             }
         }
     }
 }
 
-void ItemCapasMapa::dibujar_decoraciones(
-    QPainter* pintor, Capa capa, const QRect& tiles_visibles)
-{
+void ItemCapasMapa::dibujar_decoraciones(QPainter* pintor, Capa capa, const QRect& tiles_visibles) {
     const QRect limites(0, 0, this->ancho, this->alto);
-    const QRect a_recorrer = tiles_visibles.adjusted(-MARGEN_DECORACION, -MARGEN_DECORACION,
-                                                     MARGEN_DECORACION, MARGEN_DECORACION)
+    const QRect a_recorrer = tiles_visibles
+                                     .adjusted(-MARGEN_DECORACION, -MARGEN_DECORACION,
+                                               MARGEN_DECORACION, MARGEN_DECORACION)
                                      .intersected(limites);
     const matriz& ids = this->mapa->tiles.at(static_cast<int>(capa));
 

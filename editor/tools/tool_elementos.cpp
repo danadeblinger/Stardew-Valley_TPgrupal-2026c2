@@ -1,11 +1,13 @@
 #include "tool_elementos.h"
 
-#include <algorithm>
-#include <span>
-
 #include <QFormLayout>
 #include <QLabel>
 #include <QVBoxLayout>
+#include <algorithm>
+#include <span>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace {
 constexpr int LADO_MAXIMO_ELEMENTO = 50;
@@ -50,9 +52,8 @@ void quitar_en_tile(std::vector<Elemento>& elementos, int x, int y) {
 
 template <typename Elemento>
 void quitar_rect_en_tile(std::vector<Elemento>& elementos, int x, int y) {
-    std::erase_if(elementos, [&](const Elemento& e) {
-        return contiene(e.x, e.y, e.ancho, e.alto, x, y);
-    });
+    std::erase_if(elementos,
+                  [&](const Elemento& e) { return contiene(e.x, e.y, e.ancho, e.alto, x, y); });
 }
 
 // Evita que un elemento de varios tiles se salga del mapa
@@ -84,10 +85,10 @@ void ToolAparicion::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolPortal::ToolPortal(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(
-            panel, "Portal",
-            "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
-            "Clic derecho: sacar.");
+    QFormLayout* form =
+            armar_panel(panel, "Portal",
+                        "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
+                        "Clic derecho: sacar.");
 
     this->destino = new QLineEdit(panel);
     this->destino->setPlaceholderText("nombre del mapa destino");
@@ -133,10 +134,10 @@ void ToolPortal::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolEnemigo::ToolEnemigo(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(
-            panel, "Enemigo",
-            "Clic izquierdo: poner. Clic derecho: sacar (también sobre la pareja del "
-            "vampiro).");
+    QFormLayout* form =
+            armar_panel(panel, "Enemigo",
+                        "Clic izquierdo: poner. Clic derecho: sacar (también sobre la pareja del "
+                        "vampiro).");
 
     this->tipo = armar_combo(panel, TIPOS_ENEMIGO);
     this->llama = armar_combo(panel, TIPOS_LLAMA);
@@ -182,8 +183,8 @@ void ToolEnemigo::accion_principal(int x, int y, Mapa& mapa) {
 
 void ToolEnemigo::accion_secundaria(int x, int y, Mapa& mapa) {
     std::erase_if(mapa.enemigos, [&](const Enemigo& e) {
-        const bool es_pareja = e.pareja.has_value() && e.pareja->first == x &&
-                               e.pareja->second == y;
+        const bool es_pareja =
+                e.pareja.has_value() && e.pareja->first == x && e.pareja->second == y;
         return (e.x == x && e.y == y) || es_pareja;
     });
 }
@@ -193,8 +194,7 @@ void ToolEnemigo::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolTrampa::ToolTrampa(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(panel, "Trampa",
-                                    "Clic izquierdo: poner. Clic derecho: sacar.");
+    QFormLayout* form = armar_panel(panel, "Trampa", "Clic izquierdo: poner. Clic derecho: sacar.");
     this->tipo = armar_combo(panel, TIPOS_TRAMPA);
     form->addRow("Tipo:", this->tipo);
 }
@@ -204,9 +204,7 @@ void ToolTrampa::accion_principal(int x, int y, Mapa& mapa) {
     mapa.trampas.push_back(Trampa{this->tipo->currentText().toStdString(), x, y});
 }
 
-void ToolTrampa::accion_secundaria(int x, int y, Mapa& mapa) {
-    quitar_en_tile(mapa.trampas, x, y);
-}
+void ToolTrampa::accion_secundaria(int x, int y, Mapa& mapa) { quitar_en_tile(mapa.trampas, x, y); }
 
 // ====== COFRE DE ORO ======
 
@@ -230,8 +228,8 @@ void ToolCofreOro::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolMineral::ToolMineral(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(panel, "Mineral",
-                                    "Clic izquierdo: poner. Clic derecho: sacar.");
+    QFormLayout* form =
+            armar_panel(panel, "Mineral", "Clic izquierdo: poner. Clic derecho: sacar.");
     this->tipo = armar_combo(panel, TIPOS_MINERAL);
     form->addRow("Tipo:", this->tipo);
 }
@@ -250,8 +248,7 @@ void ToolMineral::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolNPC::ToolNPC(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(panel, "NPC",
-                                    "Clic izquierdo: poner. Clic derecho: sacar.");
+    QFormLayout* form = armar_panel(panel, "NPC", "Clic izquierdo: poner. Clic derecho: sacar.");
     this->tipo = armar_combo(panel, TIPOS_NPC);
     form->addRow("Tipo:", this->tipo);
 }
@@ -261,19 +258,17 @@ void ToolNPC::accion_principal(int x, int y, Mapa& mapa) {
     mapa.npcs.push_back(NPC{this->tipo->currentText().toStdString(), x, y});
 }
 
-void ToolNPC::accion_secundaria(int x, int y, Mapa& mapa) {
-    quitar_en_tile(mapa.npcs, x, y);
-}
+void ToolNPC::accion_secundaria(int x, int y, Mapa& mapa) { quitar_en_tile(mapa.npcs, x, y); }
 
 // ====== CAMA ======
 
 ToolCama::ToolCama(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(
-            panel, "Cama",
-            "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
-            "Clic derecho: sacar.");
+    QFormLayout* form =
+            armar_panel(panel, "Cama",
+                        "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
+                        "Clic derecho: sacar.");
     this->ancho = armar_spin(panel, 1, LADO_MAXIMO_ELEMENTO, 1);
     this->alto = armar_spin(panel, 1, LADO_MAXIMO_ELEMENTO, 2);
     form->addRow("Ancho (tiles):", this->ancho);
@@ -295,10 +290,10 @@ void ToolCama::accion_secundaria(int x, int y, Mapa& mapa) {
 ToolSetComunitario::ToolSetComunitario(QStackedWidget* pila_paneles): Tool(pila_paneles) {
     QWidget* panel = new QWidget();
     registrar_panel(panel);
-    QFormLayout* form = armar_panel(
-            panel, "Set comunitario",
-            "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
-            "Clic derecho: sacar.");
+    QFormLayout* form =
+            armar_panel(panel, "Set comunitario",
+                        "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
+                        "Clic derecho: sacar.");
     this->set = armar_combo(panel, SETS_COMUNITARIOS);
     this->ancho = armar_spin(panel, 1, LADO_MAXIMO_ELEMENTO, 1);
     this->alto = armar_spin(panel, 1, LADO_MAXIMO_ELEMENTO, 1);
@@ -309,10 +304,10 @@ ToolSetComunitario::ToolSetComunitario(QStackedWidget* pila_paneles): Tool(pila_
 
 void ToolSetComunitario::accion_principal(int x, int y, Mapa& mapa) {
     quitar_en_tile(mapa.sets_comunitarios, x, y);
-    mapa.sets_comunitarios.push_back(SetComunitario{
-            this->set->currentText().toStdString(), x, y,
-            ajustar_lado(this->ancho->value(), x, mapa.ancho),
-            ajustar_lado(this->alto->value(), y, mapa.alto)});
+    mapa.sets_comunitarios.push_back(
+            SetComunitario{this->set->currentText().toStdString(), x, y,
+                           ajustar_lado(this->ancho->value(), x, mapa.ancho),
+                           ajustar_lado(this->alto->value(), y, mapa.alto)});
 }
 
 void ToolSetComunitario::accion_secundaria(int x, int y, Mapa& mapa) {

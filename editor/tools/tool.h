@@ -23,10 +23,10 @@ public:
 
     void mostrar_panel();
 
-    //x e y son coordenadas del tile.
-    //La accion principal es la del clic izquierdo
+    // x e y son coordenadas del tile.
+    // La accion principal es la del clic izquierdo
     virtual void accion_principal(int x, int y, Mapa& mapa) = 0;
-    //La accion secundaria es la del clic derecho
+    // La accion secundaria es la del clic derecho
     virtual void accion_secundaria(int x, int y, Mapa& mapa) = 0;
 };
 

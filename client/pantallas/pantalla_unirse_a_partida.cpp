@@ -1,23 +1,20 @@
 #include "pantalla_unirse_a_partida.h"
 
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QPixmap>
+#include <QSize>
+#include <QVBoxLayout>
 #include <exception>
 #include <string>
 
-#include "QLabelConRatio.h"
-#include <QLabel>
-#include <QLineEdit>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPixmap>
-#include <QSize>
-#include <QMessageBox>
-
 #include "client/servicio_lobby.h"
 
-PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby):
-    PantallaQT(),
-    lobby(_lobby)
-{
+#include "QLabelConRatio.h"
+
+PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby): PantallaQT(), lobby(_lobby) {
     QVBoxLayout* layout_principal = this->crear_contenedor_principal();
 
     QLineEdit* campo_nombre = this->apartado_nombre_e_imagen_personje(layout_principal, 3);
@@ -37,42 +34,38 @@ PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby):
     this->boton_unirse = new QPushButton("Unirse");
     cuarto_apartado->addWidget(this->boton_unirse, 0, Qt::AlignBottom);
 
-    QObject::connect(
-        this->boton_volver, &QPushButton::clicked, &(this->ventana),
-        [this]() {
-            this->siguiente = TipoPantalla::TITULO;
-    });
+    QObject::connect(this->boton_volver, &QPushButton::clicked, &(this->ventana),
+                     [this]() { this->siguiente = TipoPantalla::TITULO; });
 
     QObject::connect(
-        this->boton_unirse, &QPushButton::clicked, &(this->ventana),
-        [this, campo_nombre, campo_codigo]() {
-            const std::string nombre_personaje =
-                campo_nombre->text().trimmed().toStdString();
-            bool es_numero = false;
-            const std::uint32_t codigo =
-                campo_codigo->text().trimmed().toUInt(&es_numero);
+            this->boton_unirse, &QPushButton::clicked, &(this->ventana),
+            [this, campo_nombre, campo_codigo]() {
+                const std::string nombre_personaje = campo_nombre->text().trimmed().toStdString();
+                bool es_numero = false;
+                const std::uint32_t codigo = campo_codigo->text().trimmed().toUInt(&es_numero);
 
-            if (nombre_personaje.empty()) return;
-            if (!es_numero) {
-                QMessageBox::warning(&(this->ventana), "Error",
-                    QString::fromUtf8(MSG_CODIGO_INVALIDO));
-                return;
-            }
-
-            try {
-                const RespuestaLobby respuesta =
-                    this->lobby.unirse(codigo, nombre_personaje, this->estilo_elegido);
-                if (!respuesta.exito) {
+                if (nombre_personaje.empty())
+                    return;
+                if (!es_numero) {
                     QMessageBox::warning(&(this->ventana), "Error",
-                        QString::fromUtf8(MSG_ERROR_UNIRSE_PARTIDA));
+                                         QString::fromUtf8(MSG_CODIGO_INVALIDO));
                     return;
                 }
-                this->lobby.comenzar_partida(respuesta);
-                this->siguiente = TipoPantalla::JUEGO;
-            } catch (const std::exception& e) {
-                QMessageBox::critical(&(this->ventana), "Error", e.what());
-            }
-    });
+
+                try {
+                    const RespuestaLobby respuesta =
+                            this->lobby.unirse(codigo, nombre_personaje, this->estilo_elegido);
+                    if (!respuesta.exito) {
+                        QMessageBox::warning(&(this->ventana), "Error",
+                                             QString::fromUtf8(MSG_ERROR_UNIRSE_PARTIDA));
+                        return;
+                    }
+                    this->lobby.comenzar_partida(respuesta);
+                    this->siguiente = TipoPantalla::JUEGO;
+                } catch (const std::exception& e) {
+                    QMessageBox::critical(&(this->ventana), "Error", e.what());
+                }
+            });
     //======================================================================
 
     QString estilo;
@@ -82,9 +75,7 @@ PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby):
 
 TipoPantalla PantallaUnirseAPartida::pedido_cambio_pantalla() const { return this->siguiente; }
 
-std::vector<AccionCliente> PantallaUnirseAPartida::actualizar(
-    std::queue<MensajeServidor>)
-{
+std::vector<AccionCliente> PantallaUnirseAPartida::actualizar(std::queue<MensajeServidor>) {
     if (this->siguiente == TipoPantalla::NINGUNA) {
         if (!this->ventana.isVisible()) {
             this->siguiente = TipoPantalla::SALIR;

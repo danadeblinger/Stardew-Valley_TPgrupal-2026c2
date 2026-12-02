@@ -2,7 +2,8 @@
 
 Esqueleto::Esqueleto(uint32_t id, Posicion pos, const ConfigEnemigo& config):
         Enemigo(id, TipoEnemigo::ESQUELETO, config.vida, config.danio, pos, ANCHO_HITBOX_ESQUELETO,
-            ALTO_HITBOX_ESQUELETO, config.velocidad, config.rango_vision, config.rango_ataque, config.cooldown),
+                ALTO_HITBOX_ESQUELETO, config.velocidad, config.rango_vision, config.rango_ataque,
+                config.cooldown),
         esperando_revivir(false),
         temporizador_resurreccion(0),
         tiempo_espera(SEGUNDOS_REVIVIR_ESQUELETO) {}
@@ -28,7 +29,7 @@ void Esqueleto::actualizar(float delta_time) {
     if (temporizador_resurreccion <= 0) {
         esperando_revivir = false;
         vida.llenar();
-        recompensa_entregada = false; 
+        recompensa_entregada = false;
     }
 }
 

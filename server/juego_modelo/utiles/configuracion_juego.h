@@ -110,8 +110,10 @@ private:
     void leer_enemigos(const toml::table& config);
     void leer_trampas_y_cofres(const toml::table& config);
     void leer_cultivos_y_animales(const toml::table& config);
-    ConfigMineral leer_mineral(const toml::table& tabla, TipoObjeto recurso, TipoObjeto tipo_roca) const;
+    ConfigMineral leer_mineral(const toml::table& tabla, TipoObjeto recurso,
+                               TipoObjeto tipo_roca) const;
     void leer_minerales(const toml::table& config);
+
 public:
     explicit ConfiguracionJuego(const std::string& ruta);
     ConfiguracionJuego(const ConfiguracionJuego&) = delete;

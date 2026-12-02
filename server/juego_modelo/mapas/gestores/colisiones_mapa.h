@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <unordered_map>
+
 #include "server/juego_modelo/entidades/hitbox.h"
 #include "server/juego_modelo/entidades/jugador.h"
 #include "server/juego_modelo/mapas/estructura/mapa.h"
@@ -21,8 +22,8 @@ public:
     ColisionesMapa(const Mapa& mapa, const ObjetosMundo& objetos,
                    const GestorDecoraciones& decoraciones, const GestorItemsSuelo& items_suelo);
 
-    bool esta_libre_de_obstaculos(const Hitbox& hitbox, uint32_t id_objeto =0) const;
-    
+    bool esta_libre_de_obstaculos(const Hitbox& hitbox, uint32_t id_objeto = 0) const;
+
     bool colisiona_con_jugadores(const Hitbox& hitbox, const Jugador* j,
                                  const std::unordered_map<uint32_t, Jugador>& jugadores) const;
 

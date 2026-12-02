@@ -25,7 +25,7 @@ public:
 
     uint8_t get_minuto() const;
 
-    void establecer_dia(uint32_t dia); 
+    void establecer_dia(uint32_t dia);
     Reloj(const Reloj&) = delete;
     Reloj& operator=(const Reloj&) = delete;
 

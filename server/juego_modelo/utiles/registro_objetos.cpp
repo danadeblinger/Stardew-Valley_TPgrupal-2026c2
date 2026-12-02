@@ -65,12 +65,15 @@ void RegistroObjetos::leer_calidades(const toml::table& config) {
     const toml::table* tabla_calidades = config["calidades"].as_table();
 
     for (const auto& [nombre, calidad]: calidades) {
-        multiplicadores_calidad[calidad] = tabla_calidades ? parser.leer_float(*tabla_calidades, nombre, 1.0f) : 1.0f;
+        multiplicadores_calidad[calidad] =
+                tabla_calidades ? parser.leer_float(*tabla_calidades, nombre, 1.0f) : 1.0f;
     }
 }
 
 
-std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config, const std::string& grupo,  CategoriaObjeto categoria) const {
+std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config,
+                                                    const std::string& grupo,
+                                                    CategoriaObjeto categoria) const {
     std::vector<InfoObjeto> resultado;
 
     const toml::array* lista = config["objetos"][grupo].as_array();
@@ -80,7 +83,7 @@ std::vector<InfoObjeto> RegistroObjetos::leer_grupo(const toml::table& config, c
 
     for (const auto& nodo: *lista) {
         const toml::table* tabla = nodo.as_table();
-    
+
         InfoObjeto info;
         info.id = static_cast<TipoObjeto>(parser.leer_uint32(*tabla, "id", 0));
         info.nombre = parser.leer_string(*tabla, "nombre", "");
@@ -126,7 +129,8 @@ std::vector<const InfoObjeto*> RegistroObjetos::de_categoria(CategoriaObjeto cat
 std::string RegistroObjetos::normalizar(const std::string& texto) const {
     std::string resultado;
     for (const char c: texto) {
-        resultado += (c == ' ') ? '_' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        resultado +=
+                (c == ' ') ? '_' : static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     }
     const std::string prefijo = PREFIJO_ORBE;
     if (resultado.compare(0, prefijo.size(), prefijo) == 0) {
@@ -137,7 +141,7 @@ std::string RegistroObjetos::normalizar(const std::string& texto) const {
 
 std::string RegistroObjetos::pasar_a_singular(const std::string& nombre) const {
     std::string resultado;
-    for (char caracter : nombre) {
+    for (char caracter: nombre) {
         if (caracter == '_') {
             if (!resultado.empty() && resultado.back() == 's') {
                 resultado.pop_back();

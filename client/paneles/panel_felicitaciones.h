@@ -16,12 +16,12 @@ private:
     bool visible;
 
     SDL2pp::Rect rect_boton() const;
-    
+
     void dibujar_centrado(SDL2pp::Texture& textura, int centro_x, int centro_y);
 
 public:
     explicit PanelFelicitaciones(SDL2pp::Renderer& renderizador);
-    
+
     PanelFelicitaciones(const PanelFelicitaciones&) = delete;
     PanelFelicitaciones& operator=(const PanelFelicitaciones&) = delete;
 

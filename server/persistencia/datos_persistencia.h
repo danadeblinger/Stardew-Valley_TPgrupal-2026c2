@@ -2,27 +2,28 @@
 #define DATOS_PERSISTENCIA_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
-#include <optional>
+
 #include "common/common_constantes.h"
 #include "common/common_dtos.h"
 
 
-struct DataJugador{
+struct DataJugador {
     std::string nombre;
     std::string mapa;
-    float x =0;
+    float x = 0;
     float y = 0;
     uint32_t oro = 0;
-    uint16_t vida =0 ;
+    uint16_t vida = 0;
     uint16_t energia = 0;
     InventarioDTO inventario{};
     EstiloPelo estilo_pelo = EstiloPelo::LONG;
 };
 
 
-struct DataTileModificado{
+struct DataTileModificado {
     uint16_t x_tile = 0;
     uint16_t y_tile = 0;
     uint32_t id_suelo = 0;
@@ -55,7 +56,7 @@ struct DataCultivo {
     float tiempo_listo_sin_cosechar = 0;
 };
 
-struct DataAnimal{
+struct DataAnimal {
     float x;
     float y;
     TipoObjeto tipo;
@@ -65,7 +66,7 @@ struct DataAnimal{
 };
 
 struct DataCofre {
-    float x =0;
+    float x = 0;
     float y = 0;
     std::string duenio;
     InventarioDTO inventario{};
@@ -102,18 +103,18 @@ struct DataMapa {
     std::vector<DataDecoracion> decoraciones;
 };
 
-struct DataPartida{
+struct DataPartida {
     uint32_t id;
     std::string nombre;
     std::string duenio;
     std::string mundo;
     uint32_t dia_actual = 1;
     uint8_t max_jugadores = 4;
-    std::optional<uint32_t> codigo = std::nullopt; 
+    std::optional<uint32_t> codigo = std::nullopt;
     std::vector<DataJugador> jugadores;
     std::vector<DataSetComunitario> sets_comunitarios;
     std::vector<DataMapa> mapas;
-    
+
     const DataJugador* buscar_jugador(const std::string& nombre) const {
         for (const DataJugador& jugador: jugadores) {
             if (jugador.nombre == nombre) {

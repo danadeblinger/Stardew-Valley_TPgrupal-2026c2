@@ -4,10 +4,10 @@
 #include <cstdint>
 
 #include "common/common_constantes.h"
-#include "server/juego_modelo/entidades/hitbox.h"
-#include "server/juego_modelo/resultado_accion_cliente.h"
 #include "interfaces/clickeable.h"
 #include "interfaces/trabajable.h"
+#include "server/juego_modelo/entidades/hitbox.h"
+#include "server/juego_modelo/resultado_accion_cliente.h"
 
 struct ObjetoMundo {
     uint32_t id;

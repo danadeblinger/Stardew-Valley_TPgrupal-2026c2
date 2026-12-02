@@ -8,8 +8,8 @@
 
 #include "server/juego_modelo/interactuables/cultivo.h"
 #include "server/juego_modelo/mapas/objetos/objetos_mundo.h"
-#include "server/persistencia/datos_persistencia.h"
 #include "server/juego_modelo/utiles/registro_objetos.h"
+#include "server/persistencia/datos_persistencia.h"
 class Cultivos: public Clickeable, public Trabajable {
 private:
     const std::string& nombre_mapa;
@@ -22,7 +22,8 @@ private:
     void actualizar_objeto_mundo(uint32_t id, const Cultivo& cultivo);
 
 public:
-    Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos, const RegistroObjetos& registro);
+    Cultivos(const std::string& nombre_mapa, ObjetosMundo& objetos,
+             const RegistroObjetos& registro);
 
     uint32_t agregar(const Hitbox& zona, const Cultivo& cultivo);
     void cargar(const DataCultivo& data);

@@ -17,8 +17,8 @@ uint32_t GestorItemsSuelo::agregar(TipoObjeto tipo, uint8_t cantidad, const Posi
 void GestorItemsSuelo::soltar(TipoObjeto tipo, uint8_t cantidad, const Posicion& pos,
                               ResultadoAccionCliente& resultado) {
     const uint32_t id = agregar(tipo, cantidad, pos);
-    resultado.a_mapa(nombre_mapa, ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(),
-                                                        estado_de(tipo)});
+    resultado.a_mapa(nombre_mapa,
+                     ObjetoAgregadoMensaje{id, tipo, pos.get_x(), pos.get_y(), estado_de(tipo)});
 }
 
 void GestorItemsSuelo::procesar_recoleccion(std::unordered_map<uint32_t, Jugador>& jugadores,
@@ -68,7 +68,9 @@ bool GestorItemsSuelo::hay_en_zona(const Hitbox& zona) const {
 void GestorItemsSuelo::limpiar() { items.clear(); }
 
 void GestorItemsSuelo::cargar_items(const std::vector<DataItemSuelo>& items) {
-    for (const DataItemSuelo& item: items) { agregar(item.tipo, item.cantidad, Posicion(item.x, item.y)); }
+    for (const DataItemSuelo& item: items) {
+        agregar(item.tipo, item.cantidad, Posicion(item.x, item.y));
+    }
 }
 
 std::vector<DataItemSuelo> GestorItemsSuelo::obtener_datos() const {

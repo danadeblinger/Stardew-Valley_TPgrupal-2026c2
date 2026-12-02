@@ -2,8 +2,8 @@
 
 #include "server/juego_modelo/juego.h"
 
-ComandoCrearJugador::ComandoCrearJugador(
-    uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo):
+ComandoCrearJugador::ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje,
+                                         EstiloPelo estilo_pelo):
         id_jugador(id_jugador), nombre_personaje(nombre_personaje), estilo_pelo(estilo_pelo) {}
 
 ResultadoAccionCliente ComandoCrearJugador::ejecutar(Juego& juego) {
@@ -119,25 +119,26 @@ ResultadoAccionCliente ComandoConsultarCatalogo::ejecutar(Juego& juego) {
 }
 
 ComandoComprar::ComandoComprar(uint32_t id_jugador, const std::string& item, uint8_t cantidad):
-    id_jugador(id_jugador), item(item), cantidad(cantidad) {}
+        id_jugador(id_jugador), item(item), cantidad(cantidad) {}
 ResultadoAccionCliente ComandoComprar::ejecutar(Juego& juego) {
     return juego.comprar_a_npc(id_jugador, item, cantidad);
 }
 
 ComandoVender::ComandoVender(uint32_t id_jugador, const std::string& item, uint8_t cantidad):
-    id_jugador(id_jugador), item(item), cantidad(cantidad) {}
+        id_jugador(id_jugador), item(item), cantidad(cantidad) {}
 ResultadoAccionCliente ComandoVender::ejecutar(Juego& juego) {
     return juego.vender_a_npc(id_jugador, item, cantidad);
 }
 
 ComandoCheat::ComandoCheat(uint32_t id_jugador, const CheatMensaje& cheat):
-    id_jugador(id_jugador), cheat(cheat) {}
+        id_jugador(id_jugador), cheat(cheat) {}
 
 ResultadoAccionCliente ComandoCheat::ejecutar(Juego& juego) {
     return juego.aplicar_cheat(id_jugador, cheat);
 }
 
-ComandoAgregarASet::ComandoAgregarASet(uint32_t id_jugador, const std::string& item, uint16_t cantidad):
+ComandoAgregarASet::ComandoAgregarASet(uint32_t id_jugador, const std::string& item,
+                                       uint16_t cantidad):
         id_jugador(id_jugador), item(item), cantidad(cantidad) {}
 
 ResultadoAccionCliente ComandoAgregarASet::ejecutar(Juego& juego) {
@@ -152,6 +153,4 @@ ResultadoAccionCliente ComandoConsultarSet::ejecutar(Juego& juego) {
 
 ComandoDormir::ComandoDormir(uint32_t id_jugador): id_jugador(id_jugador) {}
 
-ResultadoAccionCliente ComandoDormir::ejecutar(Juego& juego) { 
-    return juego.dormir(id_jugador); 
-}
+ResultadoAccionCliente ComandoDormir::ejecutar(Juego& juego) { return juego.dormir(id_jugador); }

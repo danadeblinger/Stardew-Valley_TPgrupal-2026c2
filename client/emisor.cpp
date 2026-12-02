@@ -4,7 +4,7 @@
 #include <iostream>
 
 Emisor::Emisor(ProtocoloCliente& protocolo, Queue<AccionCliente>& cola):
-    protocolo(protocolo), cola(cola) {}
+        protocolo(protocolo), cola(cola) {}
 
 void Emisor::run() {
     try {

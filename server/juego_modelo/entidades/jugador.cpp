@@ -2,11 +2,13 @@
 
 #include <algorithm>
 #include <limits>
+#include <vector>
 
 #include "server/juego_modelo/herramientas/herramientas.h"
 
-Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion, const std::string& nombre, uint32_t oro_inicial,
-    const ConfigJugador& config, EstiloPelo estilo_pelo):
+Jugador::Jugador(uint32_t id, const std::string& mapa_inicial, Posicion posicion,
+                 const std::string& nombre, uint32_t oro_inicial, const ConfigJugador& config,
+                 EstiloPelo estilo_pelo):
         Personaje(id, config.vida_inicial, config.danio_espada, posicion, ANCHO_HITBOX_JUGADOR,
                   ALTO_HITBOX_JUGADOR, config.velocidad, COOLDOWN_JUGADOR, RANGO_ACCION_JUGADOR),
         nombre(nombre),
@@ -74,7 +76,8 @@ void Jugador::actualizar_defensa(float tiempo_transcurrido) {
 }
 
 uint16_t Jugador::get_danio() const {
-    return esta_grave() ? static_cast<uint16_t>(danio_ataque / DIVISOR_DANIO_VIDA_GRAVE) : danio_ataque;
+    return esta_grave() ? static_cast<uint16_t>(danio_ataque / DIVISOR_DANIO_VIDA_GRAVE) :
+                          danio_ataque;
 }
 
 void Jugador::recibir_danio(uint16_t cantidad) {
@@ -193,9 +196,10 @@ std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
 
-    return JugadorDTO{id, pos.get_x(), pos.get_y(), mapa_actual, direccion, esta_moviendo,
-        vida.get_actual(), energia.get_actual(), oro, vida.get_maximo(), energia.get_maximo(),
-        esta_inconsciente(), esta_grave(), estilo_pelo};
+    return JugadorDTO{id,           pos.get_x(),       pos.get_y(),          mapa_actual,
+                      direccion,    esta_moviendo,     vida.get_actual(),    energia.get_actual(),
+                      oro,          vida.get_maximo(), energia.get_maximo(), esta_inconsciente(),
+                      esta_grave(), estilo_pelo};
 }
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
@@ -225,9 +229,7 @@ void Jugador::despertar() {
     npc_actual.reset();
 }
 
-void Jugador::establecer_posicion_cama(const Posicion& posicion) {
-    posicion_cama = posicion;
-}
+void Jugador::establecer_posicion_cama(const Posicion& posicion) { posicion_cama = posicion; }
 
 const Posicion& Jugador::get_posicion_cama() const { return posicion_cama; }
 
@@ -241,8 +243,9 @@ void Jugador::cargar_datos(const DataJugador& datos) {
 
 DataJugador Jugador::obtener_data() const {
     const Posicion pos = hitbox.get_posicion();
-    return DataJugador{nombre, mapa_actual, pos.get_x(), pos.get_y(), oro, vida.get_actual(),
-                       energia.get_actual(), inventario.get_dto(), estilo_pelo};
+    return DataJugador{nombre,     mapa_actual,       pos.get_x(),          pos.get_y(),
+                       oro,        vida.get_actual(), energia.get_actual(), inventario.get_dto(),
+                       estilo_pelo};
 }
 
 void Jugador::dormir() {

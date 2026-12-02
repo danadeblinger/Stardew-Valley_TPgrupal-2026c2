@@ -17,16 +17,16 @@ class RenderizadorMapa {
 private:
     struct DecoracionVisual {
         SDL2pp::Texture* estatica;
-        std::vector<SDL2pp::Texture>* animada; 
+        std::vector<SDL2pp::Texture>* animada;
         SDL2pp::Rect destino_en_mundo;
     };
 
     SDL2pp::Renderer& renderizador;
     CatalogoTiles catalogo;
-    std::map<std::string, SDL2pp::Texture> texturas; 
+    std::map<std::string, SDL2pp::Texture> texturas;
     MapaDatosDTO mapa;
-    std::vector<SDL2pp::Texture*> texturas_suelo; 
-    std::vector<SDL2pp::Texture*> texturas_detalles; 
+    std::vector<SDL2pp::Texture*> texturas_suelo;
+    std::vector<SDL2pp::Texture*> texturas_detalles;
     std::vector<DecoracionVisual> decoraciones;
     std::vector<DecoracionVisual> techos;
     std::map<std::uint32_t, std::vector<SDL2pp::Texture>> animadas;  // id deco y frames
@@ -36,7 +36,8 @@ private:
     SDL2pp::Texture& textura_de(const DecoracionVisual& decoracion);
     std::vector<SDL2pp::Texture*> resolver_suelos(const std::vector<std::uint32_t>& capa);
     std::vector<DecoracionVisual> resolver_decoraciones(const std::vector<std::uint32_t>& capa);
-    void dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna, int fila, const SDL2pp::Point& camara);
+    void dibujar_tile_suelo(const std::vector<SDL2pp::Texture*>& capa, int columna, int fila,
+                            const SDL2pp::Point& camara);
     void dibujar_capa_decoracion(const std::vector<DecoracionVisual>& capa,
                                  const SDL2pp::Point& camara);
     void cargar_decoraciones_animadas();
@@ -53,7 +54,7 @@ public:
     void dibujar_suelo(const SDL2pp::Point& camara);
     void dibujar_decoracion(const SDL2pp::Point& camara);
     void dibujar_techo(const SDL2pp::Point& camara);
-    
+
     void avanzar(float segundos);
 };
 

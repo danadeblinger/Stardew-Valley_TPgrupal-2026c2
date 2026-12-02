@@ -28,15 +28,16 @@ TEST_F(ClienteYSkt, crear_partida) {
     enviado.nombre_mundo = "valle";
     cliente.enviar_pedido(enviado);
     cliente.apagar();
-    // CREAR | largo (2 bytes) + "mina" | largo (2 bytes) + "dana" | estilo pelo | max_jugadores | mundo
-    const Bytes esperado = {OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a',
-        0x00, 0x04, 'd', 'a', 'n', 'a', 0x02, 2, 0x00, 0x05, 'v', 'a', 'l', 'l', 'e'};
+    // CREAR | largo (2 bytes) + "mina" | largo (2 bytes) + "dana" | estilo pelo | max_jugadores |
+    // mundo
+    const Bytes esperado = {OP_CREAR, 0x00, 0x04, 'm', 'i',  'n',  'a', 0x00, 0x04, 'd', 'a',
+                            'n',      'a',  0x02, 2,   0x00, 0x05, 'v', 'a',  'l',  'l', 'e'};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
 TEST_F(SktYServidor, crear_partida) {
-    skt.escribir({OP_CREAR, 0x00, 0x04, 'm', 'i', 'n', 'a', 0x00, 0x04, 'd', 'a', 'n', 'a', 0x02, 2,
-                  0x00, 0x05, 'v', 'a', 'l', 'l', 'e'});
+    skt.escribir({OP_CREAR, 0x00, 0x04, 'm', 'i',  'n',  'a', 0x00, 0x04, 'd', 'a',
+                  'n',      'a',  0x02, 2,   0x00, 0x05, 'v', 'a',  'l',  'l', 'e'});
     const auto pedido = servidor.recibir_pedido();
     ASSERT_TRUE(pedido.has_value());
     EXPECT_EQ(pedido->nombre_partida, "mina");

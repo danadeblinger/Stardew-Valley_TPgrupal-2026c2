@@ -20,7 +20,7 @@ Hitbox GestorDecoraciones::hitbox_de(TipoObjeto tipo, uint16_t x_tile, uint16_t 
         ancho_px = info.ancho_px;
         alto_px = info.alto_px;
     }
-    //En cliente se dibuja centrado en x y sobre en el borde inferior de y_tile hacia arriba
+    // En cliente se dibuja centrado en x y sobre en el borde inferior de y_tile hacia arriba
     const float pos_x = static_cast<float>(x_tile * TAMANIO_TILE) +
                         static_cast<float>(TAMANIO_TILE - static_cast<int>(ancho_px)) / 2.0F;
     const float pos_y =
@@ -44,7 +44,7 @@ void GestorDecoraciones::cargar(const DataDecoracion& data) {
 bool GestorDecoraciones::ubicacion_valida(TipoObjeto tipo, const Hitbox& zona,
                                           const ColisionesMapa& colisiones) const {
     const Posicion pos = zona.get_posicion();
- 
+
     const uint16_t x_ini = static_cast<uint16_t>(pos.get_x()) / TAMANIO_TILE;
     const uint16_t y_ini = static_cast<uint16_t>(pos.get_y()) / TAMANIO_TILE;
     const uint16_t x_fin =
@@ -59,7 +59,8 @@ bool GestorDecoraciones::ubicacion_valida(TipoObjeto tipo, const Hitbox& zona,
                 return false;
             }
             const Tile& tile = mapa.get_tile(tx, ty);
-            const bool pared = tile.id_suelo >= ID_SUELO_PARED_MIN && tile.id_suelo <= ID_SUELO_PARED_MAX;
+            const bool pared =
+                    tile.id_suelo >= ID_SUELO_PARED_MIN && tile.id_suelo <= ID_SUELO_PARED_MAX;
             if (cuadro) {
                 if (!pared) {
                     return false;
@@ -103,7 +104,7 @@ bool GestorDecoraciones::colocar(Jugador& jugador, uint8_t casillero, TipoObjeto
         resultado.envio_error_a(jugador.get_id(), MSG_LUGAR_OCUPADO);
         return false;
     }
-    
+
     if (colisiones.hay_jugadores_en(zona, jugadores)) {
         resultado.envio_error_a(jugador.get_id(), MSG_ENCIMA_TUYO);
         return false;
@@ -125,9 +126,9 @@ bool GestorDecoraciones::colocar(Jugador& jugador, uint8_t casillero, TipoObjeto
     }
 
     const uint32_t id = agregar(tipo, posicion, zona);
-    resultado.a_mapa(mapa.get_nombre(), ObjetoAgregadoMensaje{id, tipo, posicion.get_x(),
-                                                              posicion.get_y(),
-                                                              EstadoObjeto::ETAPA_0});
+    resultado.a_mapa(mapa.get_nombre(),
+                     ObjetoAgregadoMensaje{id, tipo, posicion.get_x(), posicion.get_y(),
+                                           EstadoObjeto::ETAPA_0});
     return true;
 }
 
@@ -151,7 +152,9 @@ bool GestorDecoraciones::hay_en_zona(const Hitbox& zona) const {
 
 
 void GestorDecoraciones::cargar_decoraciones(const std::vector<DataDecoracion>& datos) {
-    for (const DataDecoracion& data: datos) { cargar(data); }
+    for (const DataDecoracion& data: datos) {
+        cargar(data);
+    }
 }
 std::vector<DataDecoracion> GestorDecoraciones::obtener_datos() const {
     std::vector<DataDecoracion> datos;
@@ -164,7 +167,6 @@ std::vector<DataDecoracion> GestorDecoraciones::obtener_datos() const {
 void GestorDecoraciones::agregar_a_snapshot(std::vector<ObjetoAgregadoMensaje>& salida) const {
     for (const auto& [id, decoracion]: decoraciones) {
         salida.push_back(ObjetoAgregadoMensaje{id, decoracion.tipo, decoracion.posicion.get_x(),
-                                               decoracion.posicion.get_y(),
-                                               EstadoObjeto::ETAPA_0});
+                                               decoracion.posicion.get_y(), EstadoObjeto::ETAPA_0});
     }
 }

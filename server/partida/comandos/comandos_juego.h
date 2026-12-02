@@ -18,8 +18,8 @@ private:
     const EstiloPelo estilo_pelo;
 
 public:
-    ComandoCrearJugador(
-        uint32_t id_jugador, const std::string& nombre_personaje, EstiloPelo estilo_pelo);
+    ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje,
+                        EstiloPelo estilo_pelo);
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
@@ -240,8 +240,8 @@ private:
     const uint32_t id_jugador;
 
 public:
-explicit ComandoDormir(uint32_t id_jugador);
-ResultadoAccionCliente ejecutar(Juego& juego) override;
+    explicit ComandoDormir(uint32_t id_jugador);
+    ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 
 #endif

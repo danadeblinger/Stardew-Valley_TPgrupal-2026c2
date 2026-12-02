@@ -3,12 +3,12 @@
 #include <stdexcept>
 
 HojaMinerales::HojaMinerales(SDL2pp::Renderer& renderizador):
-    renderizador(renderizador), textura(renderizador, RUTA_MINERALES) {}
+        renderizador(renderizador), textura(renderizador, RUTA_MINERALES) {}
 
 std::optional<int> HojaMinerales::fila_de(TipoObjeto mineral) const {
     switch (mineral) {
         case TipoObjeto::PLATA:
-        return ORE_FILA_PLATA;
+            return ORE_FILA_PLATA;
         case TipoObjeto::CARBON:
             return ORE_FILA_CARBON;
         case TipoObjeto::LAPISLAZULI:
@@ -34,13 +34,15 @@ bool HojaMinerales::tiene_sprite(TipoObjeto objeto) const { return fila_de(objet
 void HojaMinerales::dibujar(TipoObjeto mineral, const SDL2pp::Rect& destino) {
     const int fila = obtener_fila(mineral);
     renderizador.Copy(textura,
-        SDL2pp::Rect(ORE_GEMA_X, fila * ORE_CELDA + ORE_GEMA_OFFSET_Y,
-        ORE_GEMA_LADO, ORE_GEMA_LADO), destino);
+                      SDL2pp::Rect(ORE_GEMA_X, fila * ORE_CELDA + ORE_GEMA_OFFSET_Y, ORE_GEMA_LADO,
+                                   ORE_GEMA_LADO),
+                      destino);
 }
 
 // dibuja la roca entera
 void HojaMinerales::dibujar_roca(TipoObjeto mineral, int etapa, const SDL2pp::Rect& destino) {
     const int fila = obtener_fila(mineral);
     renderizador.Copy(textura,
-        SDL2pp::Rect(etapa * ORE_CELDA, fila * ORE_CELDA, ORE_CELDA, ORE_CELDA), destino);
+                      SDL2pp::Rect(etapa * ORE_CELDA, fila * ORE_CELDA, ORE_CELDA, ORE_CELDA),
+                      destino);
 }

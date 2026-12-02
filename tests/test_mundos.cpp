@@ -41,14 +41,23 @@ TEST_F(SktYServidor, respuesta_listar_mundos) {
     servidor.enviar_respuesta_lobby(respuesta);
     servidor.apagar();
     // RESPUESTA_LOBBY | tipo | exito | cantidad (2 bytes) | largo (2 bytes) + "isla"
-    const Bytes esperado = {OP_RESPUESTA_LOBBY, OP_LISTAR_MUNDOS, BYTE_EXITO, 0x00, 0x01,
-                            0x00, 0x04, 'i', 's', 'l', 'a'};
+    const Bytes esperado = {OP_RESPUESTA_LOBBY,
+                            OP_LISTAR_MUNDOS,
+                            BYTE_EXITO,
+                            0x00,
+                            0x01,
+                            0x00,
+                            0x04,
+                            'i',
+                            's',
+                            'l',
+                            'a'};
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
 TEST_F(ClienteYSkt, respuesta_listar_mundos) {
-    skt.escribir({OP_RESPUESTA_LOBBY, OP_LISTAR_MUNDOS, BYTE_EXITO, 0x00, 0x01,
-                  0x00, 0x04, 'i', 's', 'l', 'a'});
+    skt.escribir({OP_RESPUESTA_LOBBY, OP_LISTAR_MUNDOS, BYTE_EXITO, 0x00, 0x01, 0x00, 0x04, 'i',
+                  's', 'l', 'a'});
     const RespuestaLobby respuesta = cliente.recibir_respuesta_lobby();
     EXPECT_EQ(respuesta.tipo, OpcodeCS::LISTAR_MUNDOS);
     ASSERT_EQ(respuesta.mundos.size(), 1U);

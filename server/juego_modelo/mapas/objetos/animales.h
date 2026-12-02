@@ -23,8 +23,8 @@ private:
     std::unordered_map<uint32_t, Animal> animales;
 
 public:
-    Animales(ObjetosMundo& objetos, const ColisionesMapa& colisiones,
-             GestorItemsSuelo& items_suelo, const ConfiguracionJuego& config);
+    Animales(ObjetosMundo& objetos, const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
+             const ConfiguracionJuego& config);
 
     uint32_t agregar(TipoObjeto especie, const Hitbox& hitbox);
     void quitar(uint32_t id);

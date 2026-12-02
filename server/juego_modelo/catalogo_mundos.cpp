@@ -64,7 +64,7 @@ std::vector<std::string> CatalogoMundos::nombres() const {
     return nombres;
 }
 
-std::vector<std::string> CatalogoMundos::validar_mundo(const std::unordered_map<std::string, Mapa>& mapas,
-                                                       uint8_t camas_minimas) {
+std::vector<std::string> CatalogoMundos::validar_mundo(
+        const std::unordered_map<std::string, Mapa>& mapas, uint8_t camas_minimas) {
     return ValidadorMundo(mapas, camas_minimas).validar();
 }
