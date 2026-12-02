@@ -1,5 +1,7 @@
 #include "sala.h"
 
+#include <algorithm>
+#include <iterator>
 #include <memory>
 #include <stdexcept>
 #include <vector>
@@ -172,9 +174,9 @@ void Sala::enviar_a(std::uint32_t id, const MensajeServidor& mensaje) {
 void Sala::enviar_a_todos(const MensajeServidor& mensaje) {
     std::lock_guard<std::mutex> lock(mtx);
     std::vector<std::uint32_t> ids;  // copia de las claves ids
-    for (const auto& entrada: colas_jugadores) {
-        ids.push_back(entrada.first);
-    }
+    ids.reserve(colas_jugadores.size());
+    std::transform(colas_jugadores.begin(), colas_jugadores.end(), std::back_inserter(ids),
+                   [](const auto& entrada) { return entrada.first; });
     for (const std::uint32_t id_jugador: ids) {
         enviar_confiable(id_jugador, mensaje);
     }

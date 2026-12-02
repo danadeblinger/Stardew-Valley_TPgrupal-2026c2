@@ -13,7 +13,7 @@ private:
     ParserToml parser;
 
     // Validaciones de formato
-    static void validar_nombre(std::string nombre);
+    static void validar_nombre(const std::string& nombre);
     static void validar_tipo(int tipo);
     static void validar_tamanio(int ancho, int alto);
 
@@ -37,7 +37,7 @@ public:
 
     std::optional<Mapa> cargar(const std::string& ruta_archivo) const;
 
-    std::string guardar(Mapa& mapa, const std::string& carpeta) const;
+    std::string guardar(const Mapa& mapa, const std::string& carpeta) const;
 };
 
 #endif

@@ -1,6 +1,7 @@
 #include "inventario.h"
 
 #include <algorithm>
+#include <numeric>
 
 Inventario::Inventario(uint8_t capacidad_maxima, uint8_t apilamiento_maximo):
         capacidad_maxima(capacidad_maxima),
@@ -113,13 +114,13 @@ InventarioDTO Inventario::get_dto() const {
 }
 
 uint32_t Inventario::contar(TipoObjeto objeto) const {
-    uint32_t total = 0;
-    for (const auto& casillero: casilleros) {
-        if (!casillero.esta_vacio() && casillero.objeto == objeto) {
-            total += casillero.cantidad;
-        }
-    }
-    return total;
+    return std::accumulate(casilleros.begin(), casilleros.end(), uint32_t{0},
+                           [objeto](uint32_t total, const auto& casillero) -> uint32_t {
+                               if (casillero.esta_vacio() || casillero.objeto != objeto) {
+                                   return total;
+                               }
+                               return total + casillero.cantidad;
+                           });
 }
 
 std::optional<Casillero> Inventario::obtener(uint8_t indice) const {

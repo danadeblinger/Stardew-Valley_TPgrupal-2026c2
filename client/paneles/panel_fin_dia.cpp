@@ -1,6 +1,7 @@
 #include "panel_fin_dia.h"
 
 #include <algorithm>
+#include <numeric>
 #include <sstream>
 
 #include "common/common_constantes.h"
@@ -43,11 +44,10 @@ SDL2pp::Texture PanelFinDia::crear_texto(const std::string& contenido) {
     const std::vector<std::string> lineas = cortar_en_lineas(contenido);
     const int alto_linea = fuente.GetLineSkip();
 
-    int ancho = 1;
-
-    for (const std::string& linea: lineas) {
-        ancho = std::max(ancho, fuente.GetSizeUTF8(linea).x);
-    }
+    const int ancho = std::accumulate(lineas.begin(), lineas.end(), 1,
+                                      [this](int maximo, const std::string& linea) {
+                                          return std::max(maximo, fuente.GetSizeUTF8(linea).x);
+                                      });
 
     const int alto = std::max(1, static_cast<int>(lineas.size()) * alto_linea);
 

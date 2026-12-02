@@ -1,11 +1,12 @@
 #include "gestor_archivo_mapa.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <stdexcept>
 #include <utility>
 #include <vector>
 
-void GestorArchivoMapa::validar_nombre(std::string nombre) {
+void GestorArchivoMapa::validar_nombre(const std::string& nombre) {
     if (nombre.empty()) {
         throw std::runtime_error("El nombre del mapa no puede estar vacio");
     }
@@ -31,12 +32,11 @@ void GestorArchivoMapa::validar_tamanio(int ancho, int alto) {
 void GestorArchivoMapa::validar_en_lista(const std::string& valor,
                                          std::span<const char* const> permitidos,
                                          const std::string& que) {
-    for (const char* permitido: permitidos) {
-        if (valor == permitido) {
-            return;
-        }
+    const bool esta = std::any_of(permitidos.begin(), permitidos.end(),
+                                  [&](const char* permitido) { return valor == permitido; });
+    if (!esta) {
+        throw std::runtime_error(que + " invalido: '" + valor + "'");
     }
-    throw std::runtime_error(que + " invalido: '" + valor + "'");
 }
 
 void GestorArchivoMapa::validar_en_mapa(int x, int y, const Mapa& mapa, const std::string& que) {
@@ -363,7 +363,7 @@ std::optional<Mapa> GestorArchivoMapa::cargar(const std::string& ruta_archivo) c
     return std::nullopt;
 }
 
-std::string GestorArchivoMapa::guardar(Mapa& mapa, const std::string& carpeta) const {
+std::string GestorArchivoMapa::guardar(const Mapa& mapa, const std::string& carpeta) const {
     if (mapa.ancho <= 0 || mapa.alto <= 0 || mapa.nombre.empty()) {
         throw std::runtime_error("No hay un mapa para guardar");
     }

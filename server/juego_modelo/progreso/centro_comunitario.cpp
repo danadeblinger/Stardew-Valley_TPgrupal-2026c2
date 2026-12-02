@@ -1,6 +1,7 @@
 #include "centro_comunitario.h"
 
 #include <algorithm>
+#include <numeric>
 #include <optional>
 #include <utility>
 
@@ -101,10 +102,11 @@ std::uint32_t CentroComunitario::donar_desde_inventario(Jugador& jugador, Requis
     const std::vector<Casillero> retirados =
             jugador.retirar_objetos(requisito.objeto, a_retirar, calidad_minima);
 
-    std::uint32_t donado = 0;
-    for (const Casillero& retirado: retirados) {
-        donado += retirado.cantidad;
-    }
+    const std::uint32_t donado =
+            std::accumulate(retirados.begin(), retirados.end(), std::uint32_t{0},
+                            [](std::uint32_t total, const Casillero& retirado) {
+                                return total + retirado.cantidad;
+                            });
 
     requisito.progreso += donado;
     return donado;

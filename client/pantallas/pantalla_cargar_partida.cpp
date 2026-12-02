@@ -30,8 +30,8 @@ PantallaCargarPartida::PantallaCargarPartida(ServicioLobby& _lobby): PantallaQT(
 
     layout_nombre->addStretch();
 
-    QPushButton* buscar_partidas = new QPushButton("Buscar partidas");
-    primer_apartado->addWidget(buscar_partidas, 1);
+    QPushButton* boton_buscar = new QPushButton("Buscar partidas");
+    primer_apartado->addWidget(boton_buscar, 1);
 
     //======================================================================
 
@@ -48,7 +48,7 @@ PantallaCargarPartida::PantallaCargarPartida(ServicioLobby& _lobby): PantallaQT(
     this->layout_partidas = new QVBoxLayout(contenido);
     this->layout_partidas->setAlignment(Qt::AlignTop);
 
-    QObject::connect(buscar_partidas, &QPushButton::clicked, &(this->ventana),
+    QObject::connect(boton_buscar, &QPushButton::clicked, &(this->ventana),
                      [this]() { this->buscar_partidas(); });
 
     //======================================================================

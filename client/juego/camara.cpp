@@ -19,12 +19,13 @@ SDL2pp::Point Camara::calcular_offset(const SDL2pp::Point& tamanio_ventana,
 
     SDL2pp::Point centro(tamanio_mundo.x / 2, tamanio_mundo.y / 2);
 
-    for (const JugadorDTO& jugador: jugadores) {
-        if (jugador.id == id_jugador_local) {
-            centro.x = static_cast<int>((jugador.x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO);
-            centro.y = static_cast<int>((jugador.y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO);
-            break;
-        }
+    const auto it = std::find_if(jugadores.begin(), jugadores.end(),
+                                 [id_jugador_local](const JugadorDTO& jugador) {
+                                     return jugador.id == id_jugador_local;
+                                 });
+    if (it != jugadores.end()) {
+        centro.x = static_cast<int>((it->x + MITAD_ANCHO_HITBOX_JUGADOR) * ESCALA_MUNDO);
+        centro.y = static_cast<int>((it->y + MITAD_ALTO_HITBOX_JUGADOR) * ESCALA_MUNDO);
     }
 
     return SDL2pp::Point(calcular_eje(centro.x, tamanio_ventana.x, tamanio_mundo.x),

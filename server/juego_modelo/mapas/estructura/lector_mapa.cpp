@@ -17,6 +17,7 @@ Posicion LectorMapa::leer_posicion_tiles(const toml::table& tabla) const {
 std::vector<Posicion> LectorMapa::leer_apariciones(const toml::table& config) const {
     std::vector<Posicion> apariciones;
     for (const toml::table* tabla: parser.leer_tablas(config, "aparicion")) {
+        // cppcheck-suppress useStlAlgorithm
         apariciones.push_back(leer_posicion_tiles(*tabla));
     }
     return apariciones;
@@ -134,6 +135,7 @@ std::vector<SpawnTrampa> LectorMapa::leer_spawns_trampas(const toml::table& conf
 std::vector<SpawnCofre> LectorMapa::leer_spawns_cofres(const toml::table& config) const {
     std::vector<SpawnCofre> spawns;
     for (const toml::table* tabla: parser.leer_tablas(config, "cofre_oro")) {
+        // cppcheck-suppress useStlAlgorithm
         spawns.push_back(SpawnCofre{leer_posicion_tiles(*tabla)});
     }
     return spawns;

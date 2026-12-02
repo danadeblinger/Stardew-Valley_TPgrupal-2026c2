@@ -167,6 +167,7 @@ std::vector<Posicion> GeneradorNivel::reservar_grupo(float ancho, float alto,
         std::vector<Posicion> grupo = completar_grupo(*centro, ancho, alto, cantidad);
         if (grupo.size() == cantidad) {
             for (const Posicion& miembro: grupo) {
+                // cppcheck-suppress useStlAlgorithm
                 ocupados.push_back(con_margen(miembro, ancho, alto));
             }
             return grupo;

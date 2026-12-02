@@ -1,5 +1,6 @@
 #include "pantalla_juego.h"
 
+#include <numeric>
 #include <optional>
 #include <queue>
 #include <utility>
@@ -30,13 +31,13 @@ void PantallaJuego::detener_jugador_local() {
 }
 
 int PantallaJuego::contar_objetos(const InventarioDTO& inventario, TipoObjeto tipo) const {
-    int cantidad_total = 0;
-    for (const CasilleroDTO& casillero: inventario.casilleros) {
-        if (!casillero.esta_vacio && casillero.objeto == tipo) {
-            cantidad_total += casillero.cantidad;
-        }
-    }
-    return cantidad_total;
+    return std::accumulate(inventario.casilleros.begin(), inventario.casilleros.end(), 0,
+                           [tipo](int total, const CasilleroDTO& casillero) -> int {
+                               if (casillero.esta_vacio || casillero.objeto != tipo) {
+                                   return total;
+                               }
+                               return total + casillero.cantidad;
+                           });
 }
 
 void PantallaJuego::reproducir_sonido_recoleccion(const InventarioDTO& inventario_nuevo) {

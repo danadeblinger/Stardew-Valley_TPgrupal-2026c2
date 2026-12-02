@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <numeric>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -148,13 +149,11 @@ uint32_t Npc::precio_de_venta(TipoObjeto objeto, Calidad calidad, const Mercado&
 uint32_t Npc::retirar_y_cobrar(Jugador& jugador, TipoObjeto objeto, uint8_t cantidad,
                                const Mercado& mercado) const {
     const std::vector<Casillero> retirados = jugador.retirar_objetos(objeto, cantidad);
-
-    uint32_t ganancia = 0;
-    for (const Casillero& retirado: retirados) {
-        ganancia += precio_de_venta(objeto, retirado.calidad, mercado) * retirado.cantidad;
-    }
-
-    return ganancia;
+    return std::accumulate(retirados.begin(), retirados.end(), uint32_t{0},
+                           [&](uint32_t total, const Casillero& retirado) {
+                               return total + precio_de_venta(objeto, retirado.calidad, mercado) *
+                                                      retirado.cantidad;
+                           });
 }
 
 bool Npc::vende(TipoObjeto objeto) const {

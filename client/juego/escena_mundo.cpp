@@ -57,6 +57,7 @@ void EscenaMundo::sincronizar_snapshot(const JuegoSnapshot& snapshot) {
     jugadores.clear();
     for (const JugadorDTO& dto: snapshot.jugadores) {
         if (dto.mapa == mapa_actual) {
+            // cppcheck-suppress useStlAlgorithm
             jugadores.push_back(dto);
         }
     }

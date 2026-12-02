@@ -1,15 +1,18 @@
 #include "npcs.h"
 
+#include <algorithm>
+#include <iterator>
 #include <stdexcept>
 
 Npcs::Npcs(ObjetosMundo& objetos, const RegistroObjetos& registro):
         objetos(objetos), registro(registro), siguiente_id(INICIO_ID_NPC) {}
 
 std::vector<TipoObjeto> Npcs::ids_de(CategoriaObjeto categoria) const {
+    const std::vector<const InfoObjeto*> infos = registro.de_categoria(categoria);
     std::vector<TipoObjeto> ids;
-    for (const InfoObjeto* info: registro.de_categoria(categoria)) {
-        ids.push_back(info->id);
-    }
+    ids.reserve(infos.size());
+    std::transform(infos.begin(), infos.end(), std::back_inserter(ids),
+                   [](const InfoObjeto* info) { return info->id; });
     return ids;
 }
 

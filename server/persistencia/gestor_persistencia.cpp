@@ -58,8 +58,9 @@ toml::array GestorPersistencia::guardar_inventario(const InventarioDTO& inventar
         }
         toml::table tabla;
         parser.guardar_int64(tabla, "objeto", static_cast<std::int64_t>(casillero.objeto));
-        parser.guardar_int64(tabla, "cantidad", casillero.cantidad);
+        parser.guardar_in t64(tabla, "cantidad", casillero.cantidad);
         parser.guardar_int64(tabla, "calidad", static_cast<std::int64_t>(casillero.calidad));
+        // cppcheck-suppress useStlAlgorithm
         items.push_back(std::move(tabla));
     }
     return items;
@@ -76,7 +77,9 @@ InventarioDTO GestorPersistencia::leer_inventario(const toml::table& tabla) cons
         casillero.calidad = static_cast<Calidad>(parser.leer_uint8(*item_tabla, "calidad", 0));
         casillero.esta_vacio = (casillero.objeto == TipoObjeto::NINGUNO && casillero.cantidad == 0);
 
+
         if (!casillero.esta_vacio) {
+            // cppcheck-suppress useStlAlgorithm
             inventario.casilleros.push_back(casillero);
         }
     }
@@ -237,43 +240,57 @@ toml::table GestorPersistencia::guardar_mapa(const DataMapa& mapa) const {
     parser.guardar_string(tabla, "nombre", mapa.nombre);
 
     toml::array tiles;
+
     for (const auto& tile: mapa.tiles_modificados) {
+        // cppcheck-suppress useStlAlgorithm
         tiles.push_back(guardar_tile_modificado(tile));
     }
     parser.guardar_array(tabla, "tiles_modificados", std::move(tiles));
 
     toml::array items;
+
     for (const auto& item: mapa.items_suelo) {
+        // cppcheck-suppress useStlAlgorithm
         items.push_back(guardar_item_suelo(item));
     }
     parser.guardar_array(tabla, "items_suelo", std::move(items));
 
     toml::array cultivos;
+
     for (const auto& cultivo: mapa.cultivos) {
+        // cppcheck-suppress useStlAlgorithm
         cultivos.push_back(guardar_cultivo(cultivo));
     }
     parser.guardar_array(tabla, "cultivos", std::move(cultivos));
 
     toml::array animales;
+
     for (const auto& animal: mapa.animales) {
+        // cppcheck-suppress useStlAlgorithm
         animales.push_back(guardar_animal(animal));
     }
     parser.guardar_array(tabla, "animales", std::move(animales));
 
     toml::array cofres;
+
     for (const auto& cofre: mapa.cofres) {
+        // cppcheck-suppress useStlAlgorithm
         cofres.push_back(guardar_cofre(cofre));
     }
     parser.guardar_array(tabla, "cofres", std::move(cofres));
 
     toml::array camas;
+
     for (const DataCama& cama: mapa.camas) {
+        // cppcheck-suppress useStlAlgorithm
         camas.push_back(guardar_cama(cama));
     }
     parser.guardar_array(tabla, "camas", std::move(camas));
 
     toml::array decoraciones;
+
     for (const DataDecoracion& deco: mapa.decoraciones) {
+        // cppcheck-suppress useStlAlgorithm
         decoraciones.push_back(guardar_decoracion(deco));
     }
     parser.guardar_array(tabla, "decoraciones", std::move(decoraciones));
@@ -285,25 +302,39 @@ DataMapa GestorPersistencia::leer_mapa(const toml::table& tabla) const {
     DataMapa mapa;
     mapa.nombre = parser.leer_string(tabla, "nombre", "");
 
+
     for (const toml::table* sub: parser.leer_tablas(tabla, "tiles_modificados")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.tiles_modificados.push_back(leer_tile_modificado(*sub));
     }
+
     for (const toml::table* sub: parser.leer_tablas(tabla, "items_suelo")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.items_suelo.push_back(leer_item_suelo(*sub));
     }
+
     for (const toml::table* sub: parser.leer_tablas(tabla, "cultivos")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.cultivos.push_back(leer_cultivo(*sub));
     }
+
     for (const toml::table* sub: parser.leer_tablas(tabla, "animales")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.animales.push_back(leer_animal(*sub));
     }
+
     for (const toml::table* sub: parser.leer_tablas(tabla, "cofres")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.cofres.push_back(leer_cofre(*sub));
     }
+
     for (const toml::table* cama_tabla: parser.leer_tablas(tabla, "camas")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.camas.push_back(leer_cama(*cama_tabla));
     }
+
     for (const toml::table* deco_tabla: parser.leer_tablas(tabla, "decoraciones")) {
+        // cppcheck-suppress useStlAlgorithm
         mapa.decoraciones.push_back(leer_decoracion(*deco_tabla));
     }
 
@@ -320,10 +351,14 @@ toml::array GestorPersistencia::guardar_sets_comunitarios(
         toml::array progresos_arr;
         for (uint32_t progreso: set.progresos) {
             toml::table prog_tabla;
+
             parser.guardar_int64(prog_tabla, "valor", progreso);
+            // cppcheck-suppress useStlAlgorithm
             progresos_arr.push_back(std::move(prog_tabla));
         }
+
         parser.guardar_array(set_tabla, "progresos", std::move(progresos_arr));
+        // cppcheck-suppress useStlAlgorithm
         sets_arr.push_back(std::move(set_tabla));
     }
     return sets_arr;
@@ -334,10 +369,12 @@ std::vector<DataSetComunitario> GestorPersistencia::leer_sets_comunitarios(
     std::vector<DataSetComunitario> sets;
     for (const toml::table* set_tabla: parser.leer_tablas(tabla, "sets_comunitarios")) {
         DataSetComunitario set;
-        set.id = static_cast<IdSet>(parser.leer_uint8(*set_tabla, "id", 0));
+        set.id = static_cast<IdSet>(p arser.leer_uint8(*set_tabla, "id", 0));
         for (const toml::table* prog_tabla: parser.leer_tablas(*set_tabla, "progresos")) {
+            // cppcheck-suppress useStlAlgorithm
             set.progresos.push_back(parser.leer_uint32(*prog_tabla, "valor", 0));
         }
+        // cppcheck-suppress useStlAlgorithm
         sets.push_back(std::move(set));
     }
     return sets;
@@ -394,8 +431,9 @@ void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
     const uint32_t proximo_id = std::max(parser.leer_uint32(raiz, "proximo_id", 1), datos.id + 1);
 
     toml::array nuevas_partidas;
-    for (const toml::table* entry: parser.leer_tablas(raiz, "partidas")) {
+    for (const toml::table* entry: pars er.leer_tablas(raiz, "partidas")) {
         if (parser.leer_uint32(*entry, "id", 0) != datos.id) {
+            // cppcheck-suppress useStlAlgorithm
             nuevas_partidas.push_back(*entry);
         }
     }
@@ -408,10 +446,14 @@ void GestorPersistencia::actualizar_indice(const DataPartida& datos) const {
     parser.guardar_int64(actual, "codigo", datos.codigo.value_or(0));
 
     toml::array jugadores_arr;
+
     for (const DataJugador& jug: datos.jugadores) {
+        // cppcheck-suppress useStlAlgorithm
         jugadores_arr.push_back(jug.nombre);
     }
+
     parser.guardar_array(actual, "jugadores", std::move(jugadores_arr));
+    // cppcheck-suppress useStlAlgorithm
     nuevas_partidas.push_back(std::move(actual));
 
     toml::table nuevo_indice;
@@ -435,13 +477,17 @@ void GestorPersistencia::guardar_partida(uint32_t id_partida, const DataPartida&
     }
 
     toml::array jugadores;
+
     for (const auto& jugador: datos.jugadores) {
+        // cppcheck-suppress useStlAlgorithm
         jugadores.push_back(guardar_jugador(jugador));
     }
     parser.guardar_array(tabla_principal, "jugadores", std::move(jugadores));
 
     toml::array mapas;
+
     for (const auto& mapa: datos.mapas) {
+        // cppcheck-suppress useStlAlgorithm
         mapas.push_back(guardar_mapa(mapa));
     }
     parser.guardar_array(tabla_principal, "mapas", std::move(mapas));
@@ -474,10 +520,14 @@ std::optional<DataPartida> GestorPersistencia::cargar_partida(uint32_t id_partid
         datos.codigo = std::nullopt;
     }
 
+
     for (const toml::table* t: parser.leer_tablas(config, "jugadores")) {
+        // cppcheck-suppress useStlAlgorithm
         datos.jugadores.push_back(leer_jugador(*t));
     }
+
     for (const toml::table* t: parser.leer_tablas(config, "mapas")) {
+        // cppcheck-suppress useStlAlgorithm
         datos.mapas.push_back(leer_mapa(*t));
     }
     datos.sets_comunitarios = leer_sets_comunitarios(config);
@@ -505,12 +555,9 @@ std::vector<InfoPartida> GestorPersistencia::listar_partidas_de(
 
         // Si no es el dueño, nos fijamos entre los jugadores si esta como jugador invitado
         if (!participa_en_partida) {
-            for (const std::string& jugador: parser.leer_strings(*entradas, "jugadores")) {
-                if (jugador == nombre_personaje) {
-                    participa_en_partida = true;
-                    break;
-                }
-            }
+            const auto invitados = parser.leer_strings(*entradas, "jugadores");
+            participa_en_partida = std::find(invitados.begin(), invitados.end(),
+                                             nombre_personaje) != invitados.end();
         }
 
         if (!participa_en_partida) {
@@ -522,6 +569,7 @@ std::vector<InfoPartida> GestorPersistencia::listar_partidas_de(
         const uint8_t max_jugadores = parser.leer_uint8(*entradas, "max_jugadores", 1);
         const uint32_t codigo = parser.leer_uint32(*entradas, "codigo", 0);
 
+        // cppcheck-suppress useStlAlgorithm
         resultado.push_back(InfoPartida{id, nombre, duenio, 0, max_jugadores, codigo != 0});
     }
     return resultado;

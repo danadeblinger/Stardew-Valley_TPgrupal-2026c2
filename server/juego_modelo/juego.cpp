@@ -157,15 +157,12 @@ std::optional<uint32_t> Juego::buscar_jugador_en_tile(const Jugador& emisor, uin
 void Juego::guardar_jugadores_en_partida(DataPartida& data) const {
     for (const auto& [id, jugador]: jugadores) {
         DataJugador data_actual = jugador.obtener_data();
-        bool actualizado = false;
-        for (DataJugador& guardado: data.jugadores) {
-            if (guardado.nombre == data_actual.nombre) {
-                guardado = data_actual;
-                actualizado = true;
-                break;
-            }
-        }
-        if (!actualizado) {
+        const auto it = std::find_if(
+                data.jugadores.begin(), data.jugadores.end(),
+                [&](const DataJugador& guardado) { return guardado.nombre == data_actual.nombre; });
+        if (it != data.jugadores.end()) {
+            *it = data_actual;
+        } else {
             data.jugadores.push_back(std::move(data_actual));
         }
     }

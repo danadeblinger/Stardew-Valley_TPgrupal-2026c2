@@ -1,6 +1,7 @@
 #ifndef DATOS_PERSISTENCIA_H
 #define DATOS_PERSISTENCIA_H
 
+#include <algorithm>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -116,12 +117,10 @@ struct DataPartida {
     std::vector<DataMapa> mapas;
 
     const DataJugador* buscar_jugador(const std::string& nombre) const {
-        for (const DataJugador& jugador: jugadores) {
-            if (jugador.nombre == nombre) {
-                return &jugador;
-            }
-        }
-        return nullptr;
+        const auto it =
+                std::find_if(jugadores.begin(), jugadores.end(),
+                             [&](const DataJugador& jugador) { return jugador.nombre == nombre; });
+        return it != jugadores.end() ? &(*it) : nullptr;
     }
 };
 

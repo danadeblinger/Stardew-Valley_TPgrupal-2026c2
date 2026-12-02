@@ -1,5 +1,6 @@
 #include "objetos_fijos.h"
 
+#include <algorithm>
 #include <string>
 
 #include "common/common_dtos.h"
@@ -21,12 +22,12 @@ void ObjetosFijos::agregar_mueble_set(IdSet id_set, const Hitbox& zona) {
 }
 
 std::optional<IdSet> ObjetosFijos::obtener_set(uint32_t id) const {
-    for (const MuebleSet& mueble: muebles_set) {
-        if (mueble.id == id) {
-            return mueble.id_set;
-        }
+    const auto it = std::find_if(muebles_set.begin(), muebles_set.end(),
+                                 [id](const MuebleSet& mueble) { return mueble.id == id; });
+    if (it == muebles_set.end()) {
+        return std::nullopt;
     }
-    return std::nullopt;
+    return it->id_set;
 }
 
 uint32_t ObjetosFijos::agregar_cama(const Hitbox& zona, const std::string& duenio,
@@ -45,12 +46,12 @@ void ObjetosFijos::cargar_cama(const DataCama& data) {
 }
 
 std::optional<Posicion> ObjetosFijos::punto_aparicion_cama(const std::string& duenio) const {
-    for (const Cama& cama: camas) {
-        if (cama.duenio == duenio) {
-            return cama.punto_aparicion;
-        }
+    const auto it = std::find_if(camas.begin(), camas.end(),
+                                 [&duenio](const Cama& cama) { return cama.duenio == duenio; });
+    if (it == camas.end()) {
+        return std::nullopt;
     }
-    return std::nullopt;
+    return it->punto_aparicion;
 }
 
 void ObjetosFijos::limpiar_mazmorra() { cofres_mazmorra.clear(); }

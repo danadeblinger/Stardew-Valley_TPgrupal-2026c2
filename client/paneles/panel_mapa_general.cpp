@@ -288,9 +288,9 @@ void PanelMapaGeneral::dibujar(std::uint32_t id_jugador_local) {
     dibujar_boton(rect_boton_cerrar(panel), texto_cerrar, SDL2pp::Color(COLOR_BARRA_VIDA));
 
     if (zona_ampliada.has_value()) {
-        const bool es_granja = (*zona_ampliada == ZonaExterior::GRANJA);
-        SDL2pp::Texture& img = es_granja ? img_granja : img_pueblo;
-        SDL2pp::Texture& titulo = es_granja ? titulo_granja : titulo_pueblo;
+        const bool zoom_es_granja = (*zona_ampliada == ZonaExterior::GRANJA);
+        SDL2pp::Texture& img = zoom_es_granja ? img_granja : img_pueblo;
+        SDL2pp::Texture& titulo = zoom_es_granja ? titulo_granja : titulo_pueblo;
         const SDL2pp::Rect rect_zoom = rect_zona_ampliada(panel, img.GetSize());
 
         const SDL2pp::Point tam_t = titulo.GetSize();

@@ -1,5 +1,7 @@
 #include "renderizador_animales.h"
 
+#include <utility>
+
 #include <SDL2/SDL.h>
 
 #include "common/common_constantes.h"

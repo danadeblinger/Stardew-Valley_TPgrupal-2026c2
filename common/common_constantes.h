@@ -696,7 +696,6 @@ constexpr const char* RUTA_IMAGEN_PUEBLO = "client/Assets/Mapas/mapa_pueblo.png"
 constexpr const char* MAPA_GENERAL_TITULO_GRANJA = "Mapa Granja";
 constexpr const char* MAPA_GENERAL_TITULO_PUEBLO = "Mapa Pueblo";
 constexpr const char* MAPA_GENERAL_SUBTITULO_AYUDA = "Hacé click sobre un mapa para ampliarlo";
-;
 constexpr const char* MAPA_GENERAL_TEXTO_VOLVER = "Volver";
 constexpr const char* MAPA_GENERAL_TEXTO_CERRAR = "Cerrar";
 

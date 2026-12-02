@@ -45,9 +45,8 @@ std::vector<uint32_t> CatalogoTiles::ids_ordenados(
         const std::unordered_map<uint32_t, InfoTile>& tiles) {
     std::vector<uint32_t> ids;
     ids.reserve(tiles.size());
-    for (const auto& par: tiles) {
-        ids.push_back(par.first);
-    }
+    std::transform(tiles.begin(), tiles.end(), std::back_inserter(ids),
+                   [](const auto& par) { return par.first; });
     std::sort(ids.begin(), ids.end());
     return ids;
 }
