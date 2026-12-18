@@ -29,7 +29,7 @@ private:
     bool durmiendo;
     std::optional<uint32_t> npc_actual;
     EstiloPelo estilo_pelo;
-
+    ColorRopa ropa;
     void detener_si_inconsciente();
 
 public:
@@ -39,6 +39,7 @@ public:
 
     const std::string& get_nombre() const;
     EstiloPelo get_estilo_pelo() const;
+    void set_ropa(const ColorRopa& nueva) { ropa = nueva; }
     uint32_t get_oro() const;
     JugadorDTO get_jugador_dto() const;
     InventarioDTO get_inventario_dto() const;

@@ -64,6 +64,7 @@ void JugadorVisual::sincronizar(const JugadorDTO& dto) {
     inconsciente = dto.esta_inconsciente;
     en_servidor = true;
     estilo = dto.estilo_pelo;
+    ropa = dto.ropa;
     mirar_hacia(dto.dir);
 
     if (inconsciente || !es_de_un_solo_disparo()) {

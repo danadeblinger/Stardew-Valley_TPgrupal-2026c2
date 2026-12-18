@@ -14,13 +14,14 @@ public:
     virtual RespuestaLobby crear_partida(const std::string& nombre_partida,
                                          const std::string& nombre_personaje,
                                          EstiloPelo estilo_pelo, std::uint8_t max_jugadores,
-                                         const std::string& nombre_mundo) = 0;
+                                         const std::string& nombre_mundo,
+                                         const ColorRopa& ropa = ColorRopa{}) = 0;
 
     // Nombres de los mundos con los que se puede crear una partida
     virtual std::vector<std::string> listar_mundos() = 0;
 
     virtual RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje,
-                                  EstiloPelo estilo_pelo) = 0;
+                                  EstiloPelo estilo_pelo, const ColorRopa& ropa = ColorRopa{}) = 0;
 
     virtual RespuestaLobby listar_partidas(const std::string& nombre_personaje) = 0;
 

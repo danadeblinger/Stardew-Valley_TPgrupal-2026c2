@@ -72,8 +72,8 @@ TEST_F(ClienteYServidor, nombre_demasiado_largo) {
 
 TEST_F(SktYServidor, dos_pedidos_juntos) {
     // UNIRSE (codigo 258, "dana") y a continuacion un LISTAR ("dana")
-    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01, 0x02, 0x00, 0x04, 'd', 'a', 'n', 'a', 0x00,
-                  OP_LISTAR, 0x00, 0x04, 'd', 'a', 'n', 'a'});
+    skt.escribir({OP_UNIRSE, 0x00, 0x00, 0x01,      0x02, 0x00, 0x04, 'd', 'a', 'n', 'a',
+                  0x00,      0x00, 0x00, OP_LISTAR, 0x00, 0x04, 'd',  'a', 'n', 'a'});
     const auto primero = servidor.recibir_pedido();
     const auto segundo = servidor.recibir_pedido();
     ASSERT_TRUE(primero.has_value());

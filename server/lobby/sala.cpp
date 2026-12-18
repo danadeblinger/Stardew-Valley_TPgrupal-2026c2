@@ -21,7 +21,7 @@ Sala::Sala(std::uint32_t id, const std::string& nombre, const std::string& dueni
 
 std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_personaje,
                                                    const ColaActualizacionPtr& cola,
-                                                   EstiloPelo estilo_pelo) {
+                                                   EstiloPelo estilo_pelo, const ColorRopa& ropa) {
     std::uint32_t id_jugador = 0;
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -33,7 +33,7 @@ std::optional<std::uint32_t> Sala::agregar_jugador(const std::string& nombre_per
     }
     // lo dejo fuera del lock porque push puede bloquear si la cola esta llena
     cola_comandos.push(
-            std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje, estilo_pelo));
+            std::make_shared<ComandoCrearJugador>(id_jugador, nombre_personaje, estilo_pelo, ropa));
     return id_jugador;
 }
 void Sala::quitar_jugador(std::uint32_t id_jugador) {

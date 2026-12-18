@@ -202,6 +202,8 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             enviar_string(pedido.nombre_partida);
             enviar_string(pedido.nombre_personaje);
             enviar_uint8(static_cast<std::uint8_t>(pedido.estilo_pelo));
+            enviar_uint8(pedido.ropa.remera);
+            enviar_uint8(pedido.ropa.pantalon);
             enviar_uint8(pedido.max_jugadores);
             enviar_string(pedido.nombre_mundo);
             break;
@@ -210,6 +212,8 @@ void ProtocoloCliente::enviar_pedido(const PedidoLobby& pedido) {
             enviar_uint32(pedido.codigo);
             enviar_string(pedido.nombre_personaje);
             enviar_uint8(static_cast<std::uint8_t>(pedido.estilo_pelo));
+            enviar_uint8(pedido.ropa.remera);
+            enviar_uint8(pedido.ropa.pantalon);
             break;
 
         case OpcodeCS::LISTAR:
@@ -248,6 +252,8 @@ std::vector<JugadorDTO> ProtocoloCliente::recibir_jugadores() {
         jugador.esta_inconsciente = recibir_bool();
         jugador.esta_grave = recibir_bool();
         jugador.estilo_pelo = static_cast<EstiloPelo>(recibir_uint8());
+        jugador.ropa.remera = recibir_uint8();
+        jugador.ropa.pantalon = recibir_uint8();
         jugadores.push_back(jugador);
     }
 

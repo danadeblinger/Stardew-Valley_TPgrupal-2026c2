@@ -168,6 +168,8 @@ TEST_F(SktYServidor, snapshot_con_jugador) {
             BYTE_FALSO,                                             // inconsciente
             BYTE_FALSO,                                             // grave
             0x00,                                                   // estilo_pelo
+            0x00,                                                   // color_remera
+            0x00,                                                   // color_pantalon
             0x00,           0x00,                                   // cant de enemigos
             0x00,           0x00,                                   // cant de proyectiles
             0x00,           0x00                                    // cant de animales

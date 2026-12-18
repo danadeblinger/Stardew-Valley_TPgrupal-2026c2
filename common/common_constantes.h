@@ -139,6 +139,8 @@ enum class ObjetivoCheat : uint8_t {
     DIA
 };
 
+#include "color_ropa.h"
+
 enum class EstiloPelo : uint8_t {
     BOWL = 0x00,
     CURLY = 0x01,

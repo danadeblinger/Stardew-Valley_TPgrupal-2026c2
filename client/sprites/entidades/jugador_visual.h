@@ -20,6 +20,7 @@ private:
     bool en_servidor;
     EstadoJugador estado;
     EstiloPelo estilo;
+    ColorRopa ropa;
     Animacion animacion;
 
     EstadoJugador estado_base() const;
@@ -41,6 +42,7 @@ public:
     float get_y_pies() const;
 
     EstiloPelo get_estilo_pelo();
+    ColorRopa get_ropa() const { return ropa; }
     bool esta_en_servidor() const;
     EstadoJugador get_estado() const;
     bool esta_mirando_izquierda() const;

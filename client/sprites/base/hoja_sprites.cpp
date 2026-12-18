@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <stdexcept>
+#include <utility>
 
 #include <SDL2/SDL.h>
 
@@ -24,6 +25,14 @@ HojaSprites::HojaSprites(SDL2pp::Renderer& renderizador, const std::string& ruta
 
     ancho_frame = tamanio.x / cantidad_frames;
 }
+
+HojaSprites::HojaSprites(SDL2pp::Renderer& renderizador, SDL2pp::Texture&& textura_lista,
+                         int frames):
+        renderizador(renderizador),
+        textura(std::move(textura_lista)),
+        ancho_frame(textura.GetWidth() / frames),
+        alto_frame(textura.GetHeight()),
+        cantidad_frames(frames) {}
 
 int HojaSprites::get_cantidad_frames() const { return cantidad_frames; }
 

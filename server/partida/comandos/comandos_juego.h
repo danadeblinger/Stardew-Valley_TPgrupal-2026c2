@@ -16,10 +16,11 @@ private:
     const uint32_t id_jugador;
     const std::string nombre_personaje;
     const EstiloPelo estilo_pelo;
+    const ColorRopa ropa;
 
 public:
     ComandoCrearJugador(uint32_t id_jugador, const std::string& nombre_personaje,
-                        EstiloPelo estilo_pelo);
+                        EstiloPelo estilo_pelo, const ColorRopa& ropa = ColorRopa{});
     ResultadoAccionCliente ejecutar(Juego& juego) override;
 };
 

@@ -81,7 +81,8 @@ public:
 
     std::optional<std::uint32_t> agregar_jugador(const std::string& nombre_personaje,
                                                  const ColaActualizacionPtr& cola,
-                                                 EstiloPelo estilo_pelo);
+                                                 EstiloPelo estilo_pelo,
+                                                 const ColorRopa& ropa = ColorRopa{});
 
     void quitar_jugador(std::uint32_t id);
 

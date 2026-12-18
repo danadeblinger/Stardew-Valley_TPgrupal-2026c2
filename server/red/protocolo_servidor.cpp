@@ -21,6 +21,8 @@ PedidoLobby ProtocoloServidor::recibir_pedido_crear() {
     const std::uint8_t pelo = recibir_uint8();
     pedido.estilo_pelo =
             (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+    pedido.ropa.remera = ColorRopa::validar(recibir_uint8());
+    pedido.ropa.pantalon = ColorRopa::validar(recibir_uint8());
     pedido.max_jugadores = recibir_uint8();
     pedido.nombre_mundo = recibir_string();
     return pedido;
@@ -34,6 +36,8 @@ PedidoLobby ProtocoloServidor::recibir_pedido_unirse() {
     const std::uint8_t pelo = recibir_uint8();
     pedido.estilo_pelo =
             (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+    pedido.ropa.remera = ColorRopa::validar(recibir_uint8());
+    pedido.ropa.pantalon = ColorRopa::validar(recibir_uint8());
     return pedido;
 }
 
@@ -310,6 +314,8 @@ void ProtocoloServidor::enviar_jugadores(const std::vector<JugadorDTO>& jugadore
         enviar_bool(jugador.esta_inconsciente);
         enviar_bool(jugador.esta_grave);
         enviar_uint8(static_cast<std::uint8_t>(jugador.estilo_pelo));
+        enviar_uint8(jugador.ropa.remera);
+        enviar_uint8(jugador.ropa.pantalon);
     }
 }
 void ProtocoloServidor::enviar_enemigos(const std::vector<EnemigoDTO>& enemigos) {

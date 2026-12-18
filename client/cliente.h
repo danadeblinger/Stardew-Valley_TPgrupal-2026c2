@@ -71,13 +71,13 @@ public:
 
     RespuestaLobby crear_partida(const std::string& nombre_partida,
                                  const std::string& nombre_personaje, EstiloPelo estilo_pelo,
-                                 std::uint8_t max_jugadores,
-                                 const std::string& nombre_mundo) override;
+                                 std::uint8_t max_jugadores, const std::string& nombre_mundo,
+                                 const ColorRopa& ropa = ColorRopa{}) override;
 
     std::vector<std::string> listar_mundos() override;
 
     RespuestaLobby unirse(std::uint32_t codigo, const std::string& nombre_personaje,
-                          EstiloPelo estilo_pelo) override;
+                          EstiloPelo estilo_pelo, const ColorRopa& ropa = ColorRopa{}) override;
 
     RespuestaLobby listar_partidas(const std::string& nombre_personaje) override;
 

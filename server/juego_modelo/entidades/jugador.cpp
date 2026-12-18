@@ -196,10 +196,21 @@ std::optional<Casillero> Jugador::get_objeto_usado(uint8_t casillero) const {
 JugadorDTO Jugador::get_jugador_dto() const {
     Posicion pos = hitbox.get_posicion();
 
-    return JugadorDTO{id,           pos.get_x(),       pos.get_y(),          mapa_actual,
-                      direccion,    esta_moviendo,     vida.get_actual(),    energia.get_actual(),
-                      oro,          vida.get_maximo(), energia.get_maximo(), esta_inconsciente(),
-                      esta_grave(), estilo_pelo};
+    return JugadorDTO{id,
+                      pos.get_x(),
+                      pos.get_y(),
+                      mapa_actual,
+                      direccion,
+                      esta_moviendo,
+                      vida.get_actual(),
+                      energia.get_actual(),
+                      oro,
+                      vida.get_maximo(),
+                      energia.get_maximo(),
+                      esta_inconsciente(),
+                      esta_grave(),
+                      estilo_pelo,
+                      ropa};
 }
 
 InventarioDTO Jugador::get_inventario_dto() const { return inventario.get_dto(); }
@@ -238,14 +249,22 @@ void Jugador::cargar_datos(const DataJugador& datos) {
     vida.establecer(datos.vida);
     energia.establecer(datos.energia);
     estilo_pelo = datos.estilo_pelo;
+    ropa = datos.ropa;
     inventario.cargar_desde(datos.inventario);
 }
 
 DataJugador Jugador::obtener_data() const {
     const Posicion pos = hitbox.get_posicion();
-    return DataJugador{nombre,     mapa_actual,       pos.get_x(),          pos.get_y(),
-                       oro,        vida.get_actual(), energia.get_actual(), inventario.get_dto(),
-                       estilo_pelo};
+    return DataJugador{nombre,
+                       mapa_actual,
+                       pos.get_x(),
+                       pos.get_y(),
+                       oro,
+                       vida.get_actual(),
+                       energia.get_actual(),
+                       inventario.get_dto(),
+                       estilo_pelo,
+                       ropa};
 }
 
 void Jugador::dormir() {

@@ -36,7 +36,8 @@ private:
     RNG rng;
 
     std::optional<ResultadoUnion> unir_a(Sala& sala, const std::string& nombre_personaje,
-                                         EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola);
+                                         EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola,
+                                         const ColorRopa& ropa = ColorRopa{});
 
     // Pide ids hasta encontrar uno que no este en memoria ni en disco
     uint32_t reservar_id_partida();
@@ -57,15 +58,18 @@ public:
                                                 const std::string& nombre_personaje,
                                                 EstiloPelo estilo_pelo, std::uint8_t max_jugadores,
                                                 const std::string& nombre_mundo,
-                                                const ColaActualizacionPtr& cola);
+                                                const ColaActualizacionPtr& cola,
+                                                const ColorRopa& ropa = ColorRopa{});
 
     std::optional<ResultadoUnion> unirse(uint32_t id_partida, const std::string& nombre_personaje,
-                                         EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola);
+                                         EstiloPelo estilo_pelo, const ColaActualizacionPtr& cola,
+                                         const ColorRopa& ropa = ColorRopa{});
 
     std::optional<ResultadoUnion> unirse_por_codigo(uint32_t codigo,
                                                     const std::string& nombre_personaje,
                                                     EstiloPelo estilo_pelo,
-                                                    const ColaActualizacionPtr& cola);
+                                                    const ColaActualizacionPtr& cola,
+                                                    const ColorRopa& ropa = ColorRopa{});
 
     std::vector<InfoPartida> listar(const std::string& nombre_personaje) const;
 

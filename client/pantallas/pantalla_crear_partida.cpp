@@ -56,7 +56,7 @@ PantallaCrearPartida::PantallaCrearPartida(ServicioLobby& _lobby): PantallaQT(),
                 try {
                     const RespuestaLobby respuesta = this->lobby.crear_partida(
                             nombre_partida, nombre_personaje, this->estilo_elegido, MAX_JUGADORES,
-                            nombre_mundo);
+                            nombre_mundo, this->ropa_elegida);
                     if (!respuesta.exito) {
                         QMessageBox::warning(&(this->ventana), "Error",
                                              QString::fromUtf8(MSG_ERROR_CREAR_PARTIDA));

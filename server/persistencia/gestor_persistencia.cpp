@@ -96,6 +96,8 @@ toml::table GestorPersistencia::guardar_jugador(const DataJugador& jugador) cons
     parser.guardar_int64(tabla, "vida", jugador.vida);
     parser.guardar_int64(tabla, "energia", jugador.energia);
     parser.guardar_int64(tabla, "estilo_pelo", static_cast<std::uint8_t>(jugador.estilo_pelo));
+    parser.guardar_int64(tabla, "color_remera", jugador.ropa.remera);
+    parser.guardar_int64(tabla, "color_pantalon", jugador.ropa.pantalon);
     parser.guardar_int64(tabla, "capacidad_maxima", jugador.inventario.capacidad_maxima);
     parser.guardar_array(tabla, "inventario", guardar_inventario(jugador.inventario));
     return tabla;
@@ -114,6 +116,8 @@ DataJugador GestorPersistencia::leer_jugador(const toml::table& tabla) const {
             parser.leer_uint16(tabla, "estilo_pelo", static_cast<std::uint16_t>(EstiloPelo::LONG));
     jugador.estilo_pelo =
             (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+    jugador.ropa.remera = ColorRopa::validar(parser.leer_uint16(tabla, "color_remera", 0));
+    jugador.ropa.pantalon = ColorRopa::validar(parser.leer_uint16(tabla, "color_pantalon", 0));
     jugador.inventario = leer_inventario(tabla);
     return jugador;
 }

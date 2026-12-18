@@ -53,8 +53,8 @@ PantallaUnirseAPartida::PantallaUnirseAPartida(ServicioLobby& _lobby): PantallaQ
                 }
 
                 try {
-                    const RespuestaLobby respuesta =
-                            this->lobby.unirse(codigo, nombre_personaje, this->estilo_elegido);
+                    const RespuestaLobby respuesta = this->lobby.unirse(
+                            codigo, nombre_personaje, this->estilo_elegido, this->ropa_elegida);
                     if (!respuesta.exito) {
                         QMessageBox::warning(&(this->ventana), "Error",
                                              QString::fromUtf8(MSG_ERROR_UNIRSE_PARTIDA));

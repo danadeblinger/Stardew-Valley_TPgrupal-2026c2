@@ -2,7 +2,8 @@
 
 #include <stdexcept>
 
-CatalogoSpritesJugador::CatalogoSpritesJugador(SDL2pp::Renderer& renderizador) {
+CatalogoSpritesJugador::CatalogoSpritesJugador(SDL2pp::Renderer& renderizador):
+        renderer(renderizador) {
     const EstadoJugador estados[] = {EstadoJugador::QUIETO,   EstadoJugador::CAMINANDO,
                                      EstadoJugador::ATACANDO, EstadoJugador::PICANDO,
                                      EstadoJugador::CAVANDO,  EstadoJugador::REGANDO,
@@ -68,6 +69,37 @@ CatalogoSpritesJugador::DescriptorSprite CatalogoSpritesJugador::describir(
 
 HojaSprites& CatalogoSpritesJugador::get_pelo(EstadoJugador estado, EstiloPelo estilo) {
     return pelos.at(estilo).at(estado);
+}
+
+// Las hojas pintadas se crean la primera vez que se usan y quedan guardadas
+HojaSprites& CatalogoSpritesJugador::get_cuerpo(EstadoJugador estado, const ColorRopa& ropa) {
+    if (ropa.remera == 0 && ropa.pantalon == 0) {
+        return get_cuerpo(estado);
+    }
+    const int clave = (static_cast<int>(estado) * CANTIDAD_COLORES_ROPA + ropa.remera) *
+                              CANTIDAD_COLORES_ROPA +
+                      ropa.pantalon;
+    const auto it = cuerpos_pintados.find(clave);
+    if (it != cuerpos_pintados.end()) {
+        return it->second;
+    }
+    const DescriptorSprite d = describir(estado);
+    SDL2pp::Surface original(ruta_capa(d, CAPA_CUERPO));
+    SDL_Surface* convertida = SDL_ConvertSurfaceFormat(original.Get(), SDL_PIXELFORMAT_RGBA32, 0);
+    if (convertida == nullptr) {
+        throw std::runtime_error(SDL_GetError());
+    }
+    SDL2pp::Surface pintada(convertida);
+    for (int y = 0; y < convertida->h; ++y) {
+        Uint8* fila = static_cast<Uint8*>(convertida->pixels) + y * convertida->pitch;
+        for (int x = 0; x < convertida->w; ++x) {
+            Uint8* pixel = fila + x * 4;
+            paleta_ropa::recolorear(pixel[0], pixel[1], pixel[2], ropa);
+        }
+    }
+    return cuerpos_pintados
+            .try_emplace(clave, renderer, SDL2pp::Texture(renderer, pintada), d.frames)
+            .first->second;
 }
 
 HojaSprites& CatalogoSpritesJugador::get_herramienta(EstadoJugador estado) {

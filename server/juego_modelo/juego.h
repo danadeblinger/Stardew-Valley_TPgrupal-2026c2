@@ -40,7 +40,7 @@ private:
 
     Jugador& cargar_jugador(uint32_t id_jugador, const DataJugador& guardado);
     Jugador& crear_jugador_nuevo(uint32_t id_jugador, const std::string& nombre_personaje,
-                                 EstiloPelo estilo_pelo);
+                                 EstiloPelo estilo_pelo, const ColorRopa& ropa = ColorRopa{});
 
     Jugador* buscar_jugador(uint32_t id);
 
@@ -70,7 +70,8 @@ public:
                    const ConfiguracionJuego& config, std::optional<DataPartida> data);
 
     ResultadoAccionCliente crear_jugador(uint32_t id_jugador, const std::string& nombre_personaje,
-                                         EstiloPelo estilo_pelo);
+                                         EstiloPelo estilo_pelo,
+                                         const ColorRopa& ropa = ColorRopa{});
 
     void iniciar_movimiento_jugador(uint32_t id_jugador, Direccion direccion);
     void detener_movimiento_jugador(uint32_t id_jugador);

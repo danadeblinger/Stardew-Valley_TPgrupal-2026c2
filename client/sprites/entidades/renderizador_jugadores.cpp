@@ -87,7 +87,8 @@ void RenderizadorJugadores::dibujar_uno(std::uint32_t id, const SDL2pp::Point& c
     HojaSprites& cuerpo = catalogo.get_cuerpo(estado);
     const int frame = visual.frame(cuerpo.get_cantidad_frames());
 
-    cuerpo.dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
+    catalogo.get_cuerpo(estado, visual.get_ropa())
+            .dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
     catalogo.get_pelo(estado, visual.get_estilo_pelo())
             .dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);
     catalogo.get_herramienta(estado).dibujar(frame, en_pantalla, ESCALA_MUNDO, espejar);

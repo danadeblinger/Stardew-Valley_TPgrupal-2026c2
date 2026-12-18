@@ -17,6 +17,7 @@ private:
 public:
     HojaSprites(SDL2pp::Renderer& renderizador, const std::string& ruta,
                 std::optional<int> frames_explicitos = std::nullopt);
+    HojaSprites(SDL2pp::Renderer& renderizador, SDL2pp::Texture&& textura_lista, int frames);
 
     int get_cantidad_frames() const;
     void dibujar(int frame, const SDL2pp::Point& centro, int escala, bool espejar);
