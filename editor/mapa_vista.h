@@ -5,6 +5,8 @@
 #include <QGraphicsView>
 #include <QObject>
 #include <QPoint>
+#include <functional>
+#include <utility>
 #include <optional>
 
 #include "editor/items_graficos/item_capas_mapa.h"
@@ -24,6 +26,7 @@ private:
     QGraphicsView* vista_mapa;
     Mapa* mapa = nullptr;
     Tool* tool_actual = nullptr;
+    std::function<void()> al_modificar;
 
     CacheImagenes& imagenes;
     ItemCapasMapa* capas = nullptr;
@@ -42,6 +45,8 @@ public:
     void setear_nuevo_mapa(Mapa& mapa);
     void notificar_cambio_tamanio_mapa();
     void setear_tool(Tool* tool);
+    // Se llama despues de cada clic que usa una herramienta sobre el mapa
+    void set_al_modificar(std::function<void()> funcion) { al_modificar = std::move(funcion); }
 
     void refrescar_tile(int x, int y);
     void refresco_completo();

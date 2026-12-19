@@ -8,6 +8,8 @@
 #include <utility>
 #include <vector>
 
+#include "common/common_constantes.h"
+
 using matriz = std::vector<std::vector<int>>;
 
 constexpr const char* RUTA_DEFAULT = "editor/mapas";
@@ -18,6 +20,19 @@ constexpr int TAMANIO_MAXIMO_MAPA = 500;  // ancho y alto maximos, en tiles
 constexpr std::array<const char*, 5> NOMBRES_TIPO_MAPA = {
         "Granja", "Pueblo", "Caverna", "Interior cabaña", "Interior casa del pueblo"};
 constexpr int CANTIDAD_TIPOS_MAPA = static_cast<int>(NOMBRES_TIPO_MAPA.size());
+
+// Los 5 mapas que forman un mundo (los nombres son los que busca el servidor)
+constexpr int CANTIDAD_MAPAS_MUNDO = 5;
+enum IndiceMapa : int { MAPA_GRANJA = 0, MAPA_CABANA, MAPA_PUEBLO, MAPA_CENTRO, MAPA_CAVERNA };
+constexpr std::array<const char*, CANTIDAD_MAPAS_MUNDO> NOMBRES_MAPAS_MUNDO = {
+        NOMBRE_MAPA_GRANJA, NOMBRE_MAPA_INTERIOR_CABANA, NOMBRE_MAPA_PUEBLO,
+        NOMBRE_MAPA_CENTRO_COMUNITARIO, NOMBRE_MAPA_CAVERNA};
+constexpr std::array<const char*, CANTIDAD_MAPAS_MUNDO> TITULOS_MAPAS_MUNDO = {
+        "Granja", "Interior cabaña", "Pueblo", "Centro comunitario", "Caverna"};
+// Posicion en NOMBRES_TIPO_MAPA que le corresponde a cada mapa del mundo
+constexpr std::array<int, CANTIDAD_MAPAS_MUNDO> TIPOS_MAPAS_MUNDO = {0, 3, 1, 4, 2};
+// Una cama por jugador: igual a max_jugadores de configuracion_juego.toml
+constexpr int CAMAS_MINIMAS_MUNDO = 4;
 
 enum class Capa : int {
     SUELO = 0,

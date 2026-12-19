@@ -22,7 +22,7 @@ public:
 
 class ToolPortal: public Tool {
 private:
-    QLineEdit* destino;
+QComboBox* destino;
     QSpinBox* destino_x;
     QSpinBox* destino_y;
     QSpinBox* ancho;

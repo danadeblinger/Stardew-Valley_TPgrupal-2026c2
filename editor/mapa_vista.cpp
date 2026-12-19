@@ -66,6 +66,9 @@ bool MapaVista::eventFilter(QObject* objeto, QEvent* evento) {
     }
 
     refrescar_tile(tile->x(), tile->y());
+    if (this->al_modificar) {
+        this->al_modificar();
+    }
     return true;
 }
 

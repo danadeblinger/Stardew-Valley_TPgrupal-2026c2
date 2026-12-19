@@ -90,8 +90,7 @@ ToolPortal::ToolPortal(QStackedWidget* pila_paneles): Tool(pila_paneles) {
                         "Clic izquierdo: poner (el clic es la esquina superior izquierda). "
                         "Clic derecho: sacar.");
 
-    this->destino = new QLineEdit(panel);
-    this->destino->setPlaceholderText("nombre del mapa destino");
+    this->destino = armar_combo(panel, NOMBRES_MAPAS_MUNDO);
     this->destino_x = armar_spin(panel, 0, 9999, 0);
     this->destino_y = armar_spin(panel, 0, 9999, 0);
     this->ancho = armar_spin(panel, 1, LADO_MAXIMO_ELEMENTO, 1);
@@ -107,7 +106,7 @@ ToolPortal::ToolPortal(QStackedWidget* pila_paneles): Tool(pila_paneles) {
 }
 
 void ToolPortal::accion_principal(int x, int y, Mapa& mapa) {
-    const std::string nombre = this->destino->text().trimmed().toStdString();
+    const std::string nombre = this->destino->currentText().toStdString();
     if (nombre.empty()) {
         return;  // un portal sin destino no es valido, no se pone
     }

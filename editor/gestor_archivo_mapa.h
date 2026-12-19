@@ -36,6 +36,8 @@ public:
     GestorArchivoMapa& operator=(const GestorArchivoMapa&) = delete;
 
     std::optional<Mapa> cargar(const std::string& ruta_archivo) const;
+    // Igual que cargar, pero si el archivo no sirve lanza una excepcion que dice por que
+    Mapa leer(const std::string& ruta_archivo) const { return cargar_desde(ruta_archivo); }
 
     std::string guardar(const Mapa& mapa, const std::string& carpeta) const;
 };
