@@ -12,6 +12,7 @@ public:
     void avanzar(float segundos);
     int frame(int cantidad_frames, float duracion_frame, bool repetir) const;
     bool termino(int cantidad_frames, float duracion_frame) const;
+    float get_tiempo() const { return tiempo; }
 };
 
 #endif

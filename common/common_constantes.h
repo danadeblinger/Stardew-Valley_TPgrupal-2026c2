@@ -112,8 +112,10 @@ enum class AccionAnimada : uint8_t {
     CAVAR,
     REVIVIR,
     RECIBIR_GOLPE,
-    MORIR
-};
+    MORIR,
+    ORDENAR,      // la vaca entrega la leche
+    PONER_HUEVO   // la gallina pone un huevo
+    };
 
 enum class TipoNotificacion : uint8_t { NECESITA_RIEGO, CULTIVO_LISTO, VACA_LISTA };
 

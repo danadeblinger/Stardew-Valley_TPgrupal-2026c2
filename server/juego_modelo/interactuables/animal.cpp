@@ -52,6 +52,7 @@ void Animal::manejar_producto_listo(uint32_t id, const Hitbox& hitbox,
     }
     if (especie == TipoObjeto::GALLINA) {
         items_suelo.soltar(producto, 1, hitbox.get_posicion(), resultado);
+        resultado.a_todos(AccionRealizadaMensaje{id, AccionAnimada::PONER_HUEVO, direccion});
         producto_listo = false;
         dias_sin_producir = 0;
         return;
@@ -78,6 +79,7 @@ void Animal::interactuar(Jugador& jugador, ResultadoAccionCliente& resultado) {
 
     jugador.guardar_objeto(producto, Calidad::BASE, 1);
     producto_listo = false;
+    resultado.a_todos(AccionRealizadaMensaje{id_en_mapa, AccionAnimada::ORDENAR, direccion});
     dias_sin_producir = 0;
     resultado.a_jugador(jugador.get_id(),
                         InventarioActualizadoMensaje{jugador.get_inventario_dto()});
@@ -87,6 +89,7 @@ void Animal::actualizar(uint32_t id, Hitbox& hitbox, float delta_time,
                         const ColisionesMapa& colisiones, GestorItemsSuelo& items_suelo,
                         const std::unordered_map<uint32_t, Jugador>& jugadores,
                         ResultadoAccionCliente& resultado) {
+    id_en_mapa = id;
     caminar(id, hitbox, delta_time, colisiones, jugadores);
     manejar_producto_listo(id, hitbox, items_suelo, resultado);
 }

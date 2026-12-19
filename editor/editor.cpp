@@ -177,7 +177,9 @@ void Editor::cargar_hoja_de_estilos() {
             " border: 1px solid #3c3c3c; }"
             "QTabBar::tab:selected { background-color: #007acc; color: white; }"
             "QTabBar::tab:disabled { color: #777777; }"
-            "QStatusBar { color: #cccccc; }";
+            "QStatusBar { color: #cccccc; }"
+            "QComboBox QAbstractItemView { background-color: #1e1e1e; color: #e0e0e0;"
+            " selection-background-color: #007acc; selection-color: white; }";
     this->ventana.setStyleSheet(QString::fromUtf8(archivo.readAll()) + extra);
 }
 

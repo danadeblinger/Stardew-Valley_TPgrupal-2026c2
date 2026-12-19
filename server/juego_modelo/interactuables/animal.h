@@ -32,6 +32,7 @@ private:
     bool aviso_pendiente;
 
     RNG rng;
+    uint32_t id_en_mapa = 0;  // lo guarda actualizar() para poder avisar al cliente
 
     void caminar(uint32_t id, Hitbox& hitbox, float dt, const ColisionesMapa& colisiones,
                  const std::unordered_map<uint32_t, Jugador>& jugadores);

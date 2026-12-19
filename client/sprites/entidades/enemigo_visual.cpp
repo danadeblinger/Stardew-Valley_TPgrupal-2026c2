@@ -88,6 +88,15 @@ bool EnemigoVisual::termino_de_morir(int frames_del_estado) const {
            animacion.termino(frames_del_estado, DURACION_FRAME_ANIMACION);
 }
 
+float EnemigoVisual::tiempo_estado() const { return animacion.get_tiempo(); }
+
+bool EnemigoVisual::termino_de_desvanecerse(int frames_del_estado) const {
+    return estado == EstadoVisual::MURIENDO &&
+           animacion.get_tiempo() >= static_cast<float>(frames_del_estado) *
+                                             DURACION_FRAME_ANIMACION +
+                                     DURACION_DESVANECIDO_ENEMIGO;
+}
+
 bool EnemigoVisual::esta_en_servidor() const { return en_servidor; }
 TipoEnemigo EnemigoVisual::get_tipo() const { return tipo; }
 EstadoVisual EnemigoVisual::get_estado() const { return estado; }

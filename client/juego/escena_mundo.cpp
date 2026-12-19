@@ -82,6 +82,7 @@ std::optional<TipoEnemigo> EscenaMundo::tipo_de_enemigo(std::uint32_t id) const 
 
 void EscenaMundo::registrar_accion(const AccionRealizadaMensaje& accion, GestorAudio& audio) {
     enemigos.reaccionar(accion.id, accion.accion);
+    animales.reaccionar(accion.id, accion.accion);
     jugadores_visuales.reaccionar(accion.id, accion.accion, accion.direccion);
     audio.reproducir_accion(accion.accion, tipo_de_enemigo(accion.id));
 }

@@ -34,6 +34,15 @@ HojaSprites::HojaSprites(SDL2pp::Renderer& renderizador, SDL2pp::Texture&& textu
         alto_frame(textura.GetHeight()),
         cantidad_frames(frames) {}
 
+void HojaSprites::dibujar(int frame, const SDL2pp::Point& centro, int escala, bool espejar,
+                          const SDL_Color& tinte, Uint8 alpha) {
+    textura.SetColorMod(tinte.r, tinte.g, tinte.b);
+    textura.SetAlphaMod(alpha);
+    dibujar(frame, centro, escala, espejar);
+    textura.SetColorMod(255, 255, 255);
+    textura.SetAlphaMod(255);
+}
+
 int HojaSprites::get_cantidad_frames() const { return cantidad_frames; }
 
 void HojaSprites::dibujar(int frame, const SDL2pp::Point& centro, int escala, bool espejar) {

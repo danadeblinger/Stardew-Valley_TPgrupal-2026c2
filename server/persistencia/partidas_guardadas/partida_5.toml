@@ -1,4 +1,4 @@
-dia_actual = 2
+dia_actual = 3
 duenio = 'dana'
 id = 5
 max_jugadores = 4
@@ -9,12 +9,12 @@ nombre = 'granjita'
 capacidad_maxima = 9
 color_pantalon = 2
 color_remera = 3
-energia = 500
+energia = 250
 estilo_pelo = 2
 mapa = 'interior_cabana'
 nombre = 'dana'
-oro = 0
-vida = 2000
+oro = 89
+vida = 1000
 x = 266.0
 y = 312.0
 
@@ -37,6 +37,11 @@ y = 312.0
     calidad = 0
     cantidad = 1
     objeto = 4
+
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 3
+    objeto = 7
 
 [[mapas]]
 animales = []
@@ -109,16 +114,16 @@ id = 2
 id = 3
 
     [[sets_comunitarios.progresos]]
-    valor = 0
+    valor = 1
 
     [[sets_comunitarios.progresos]]
-    valor = 0
+    valor = 2
 
     [[sets_comunitarios.progresos]]
-    valor = 0
+    valor = 4
 
     [[sets_comunitarios.progresos]]
-    valor = 0
+    valor = 1
 
 [[sets_comunitarios]]
 id = 4

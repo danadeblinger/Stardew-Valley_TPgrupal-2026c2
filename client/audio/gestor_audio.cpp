@@ -120,7 +120,9 @@ std::optional<EfectoSonido> GestorAudio::efecto_de_accion(
             return std::nullopt;
 
         case AccionAnimada::REVIVIR:
-            return std::nullopt;
+        case AccionAnimada::ORDENAR:
+        case AccionAnimada::PONER_HUEVO:
+        return std::nullopt;
 
         default:
             throw std::invalid_argument("Accion desconocida");

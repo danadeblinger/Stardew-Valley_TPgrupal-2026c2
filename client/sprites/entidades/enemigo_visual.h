@@ -11,6 +11,9 @@
 
 // Estado de presentacion de un enemigo
 // traduce lo que dice el servidor a que animacion mostrar
+// Cuanto tarda un enemigo en desvanecerse despues de terminar su animacion de muerte
+constexpr float DURACION_DESVANECIDO_ENEMIGO = 0.6F;
+
 class EnemigoVisual {
 private:
     TipoEnemigo tipo;
@@ -36,6 +39,8 @@ public:
     void avanzar(float segundos, int frames_del_estado);
     int frame(int frames_del_estado) const;
     bool termino_de_morir(int frames_del_estado) const;
+    bool termino_de_desvanecerse(int frames_del_estado) const;
+    float tiempo_estado() const;
 
     bool esta_en_servidor() const;
     TipoEnemigo get_tipo() const;

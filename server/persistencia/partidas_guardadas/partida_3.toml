@@ -1,4 +1,4 @@
-dia_actual = 2
+dia_actual = 3
 duenio = 'dana'
 id = 3
 max_jugadores = 4
@@ -7,6 +7,8 @@ nombre = 'mi granjaaaa'
 
 [[jugadores]]
 capacidad_maxima = 9
+color_pantalon = 0
+color_remera = 0
 energia = 500
 estilo_pelo = 1
 mapa = 'interior_cabana'
@@ -41,6 +43,11 @@ y = 312.0
     cantidad = 3
     objeto = 7
 
+    [[jugadores.inventario]]
+    calidad = 0
+    cantidad = 6
+    objeto = 14
+
 [[mapas]]
 animales = []
 cofres = []
@@ -70,58 +77,26 @@ tiles_modificados = []
 
     [[mapas.animales]]
     aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
-    tipo = 48
-    x = 361.599609375
-    y = 588.7978515625
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
-    tipo = 48
-    x = 333.19955444335938
-    y = 613.1993408203125
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 1
-    producto_listo = false
-    tipo = 48
-    x = 377.99838256835938
-    y = 483.99362182617188
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 88.666610717773438
+    y = 646.6673583984375
 
     [[mapas.animales]]
     aviso_pendiente = false
     dias_sin_producir = 0
     producto_listo = true
     tipo = 49
-    x = 207.33393859863281
-    y = 626.666748046875
+    x = 144.66654968261719
+    y = 543.99755859375
 
     [[mapas.animales]]
     aviso_pendiente = false
     dias_sin_producir = 0
     producto_listo = true
     tipo = 49
-    x = 166.66690063476562
-    y = 626.00006103515625
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 144.0
-    y = 589.332275390625
-
-    [[mapas.animales]]
-    aviso_pendiente = false
-    dias_sin_producir = 0
-    producto_listo = true
-    tipo = 49
-    x = 150.66665649414062
+    x = 198.00035095214844
     y = 662.6678466796875
 
     [[mapas.animales]]
@@ -129,16 +104,48 @@ tiles_modificados = []
     dias_sin_producir = 0
     producto_listo = true
     tipo = 49
-    x = 191.33357238769531
-    y = 483.33038330078125
+    x = 207.33381652832031
+    y = 589.332275390625
 
     [[mapas.animales]]
     aviso_pendiente = false
     dias_sin_producir = 0
     producto_listo = true
     tipo = 49
-    x = 48.000007629394531
-    y = 624.0
+    x = 148.66676330566406
+    y = 609.99957275390625
+
+    [[mapas.animales]]
+    aviso_pendiente = false
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 49
+    x = 166.66696166992188
+    y = 561.99810791015625
+
+    [[mapas.animales]]
+    aviso_pendiente = true
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 409.597900390625
+    y = 435.5943603515625
+
+    [[mapas.animales]]
+    aviso_pendiente = true
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 333.19955444335938
+    y = 588.7978515625
+
+    [[mapas.animales]]
+    aviso_pendiente = true
+    dias_sin_producir = 0
+    producto_listo = true
+    tipo = 48
+    x = 356.39968872070312
+    y = 662.8023681640625
 
 [[sets_comunitarios]]
 id = 0
