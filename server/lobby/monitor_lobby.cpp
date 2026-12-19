@@ -145,6 +145,16 @@ std::vector<InfoPartida> MonitorLobby::listar(const std::string& nombre_personaj
             info = it->second.obtener_info();
         }
     }
+    // Aspecto con el que ese personaje juega cada partida (lo guardado en disco)
+    for (InfoPartida& info: lista) {
+        const std::optional<DataPartida> guardada = persistencia.cargar_partida(info.id);
+        const DataJugador* jugador =
+                guardada ? guardada->buscar_jugador(nombre_personaje) : nullptr;
+        if (jugador != nullptr) {
+            info.estilo_pelo = jugador->estilo_pelo;
+            info.ropa = jugador->ropa;
+        }
+    }
     return lista;
 }
 

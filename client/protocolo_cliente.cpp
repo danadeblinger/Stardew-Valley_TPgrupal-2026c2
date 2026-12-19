@@ -140,6 +140,11 @@ std::vector<InfoPartida> ProtocoloCliente::recibir_lista_partidas() {
         partida.jugadores_actuales = recibir_uint8();
         partida.max_jugadores = recibir_uint8();
         partida.es_multiplayer = recibir_bool();
+        const std::uint8_t pelo = recibir_uint8();
+        partida.estilo_pelo =
+                (pelo < CANTIDAD_ESTILOS_PELO) ? static_cast<EstiloPelo>(pelo) : EstiloPelo::LONG;
+        partida.ropa.remera = ColorRopa::validar(recibir_uint8());
+        partida.ropa.pantalon = ColorRopa::validar(recibir_uint8());
         partidas.push_back(std::move(partida));
     }
     return partidas;

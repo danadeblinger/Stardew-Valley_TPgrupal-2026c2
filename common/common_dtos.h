@@ -49,7 +49,7 @@ struct JugadorDTO {
     bool esta_inconsciente;
     bool esta_grave;
     EstiloPelo estilo_pelo;
-    ColorRopa ropa;
+    ColorRopa ropa{};
 };
 
 struct EnemigoDTO {

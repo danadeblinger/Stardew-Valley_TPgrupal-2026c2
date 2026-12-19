@@ -1,4 +1,4 @@
-proximo_id = 5
+proximo_id = 6
 
 [[partidas]]
 codigo = 0
@@ -7,3 +7,11 @@ id = 3
 jugadores = [ 'dana' ]
 max_jugadores = 4
 nombre = 'mi granjaaaa'
+
+[[partidas]]
+codigo = 0
+duenio = 'dana'
+id = 5
+jugadores = [ 'dana' ]
+max_jugadores = 4
+nombre = 'granjita'

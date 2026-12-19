@@ -287,6 +287,9 @@ void ProtocoloServidor::enviar_partidas(const std::vector<InfoPartida>& partidas
         enviar_uint8(partida.jugadores_actuales);
         enviar_uint8(partida.max_jugadores);
         enviar_bool(partida.es_multiplayer);
+        enviar_uint8(static_cast<std::uint8_t>(partida.estilo_pelo));
+        enviar_uint8(partida.ropa.remera);
+        enviar_uint8(partida.ropa.pantalon);
     }
 }
 

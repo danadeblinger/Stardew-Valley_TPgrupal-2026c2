@@ -19,7 +19,7 @@ struct PedidoLobby {
     std::string nombre_partida;
     std::string nombre_personaje;
     EstiloPelo estilo_pelo = EstiloPelo::LONG;
-    ColorRopa ropa;
+    ColorRopa ropa{};
     uint8_t max_jugadores = 0;
     uint32_t codigo = 0;
     std::string nombre_mundo;  // solo CREAR_PARTIDA
@@ -134,6 +134,8 @@ struct InfoPartida {
     uint8_t jugadores_actuales = 0;
     uint8_t max_jugadores = 0;
     bool es_multiplayer = false;
+    EstiloPelo estilo_pelo = EstiloPelo::LONG;
+    ColorRopa ropa{};
 };
 
 struct RespuestaLobby {

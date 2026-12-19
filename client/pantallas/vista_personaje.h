@@ -88,12 +88,13 @@ private:
     }
 
 public:
-    VistaPersonaje(const QString& ruta_fondo, EstiloPelo estilo, QWidget* parent = nullptr):
+    VistaPersonaje(const QString& ruta_fondo, EstiloPelo estilo,
+                   const ColorRopa& ropa = ColorRopa{}, QWidget* parent = nullptr):
             QWidget(parent), fondo(ruta_fondo), cuerpo(cargar_tira(CAPA_CUERPO)) {
-        cuerpo_pintado = cuerpo;
+        cuerpo_pintado = (ropa.remera == 0 && ropa.pantalon == 0) ? cuerpo : pintar(cuerpo, ropa);
         recorte = calcular_recorte();
         cambiar_pelo(estilo);
-        setMinimumSize(170, 220);
+        setFixedSize(150, 195);
 
         QTimer* reloj = new QTimer(this);
         QObject::connect(reloj, &QTimer::timeout, this, [this]() {

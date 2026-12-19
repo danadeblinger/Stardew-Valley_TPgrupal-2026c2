@@ -68,8 +68,11 @@ TEST_F(SktYServidor, respuesta_listar) {
             's',  // duenio
             1,    // jugadores actuales
             4,    // jugadores maximos
-            0     // es_multiplayer = false
-    };
+            0,  // es_multiplayer = false
+            0,  // estilo_pelo
+            0,  // color_remera
+            0   // color_pantalon
+            };
     EXPECT_EQ(skt.leer_todo(), esperado);
 }
 
@@ -97,7 +100,7 @@ TEST_F(ClienteYSkt, respuesta_listar) {
                   's',  // duenio
                   1,    // jugadores actuales
                   4,    // jugadores maximos
-                  0});  // es_multiplayer = false
+                  0, 0, 0, 0}); // es_multiplayer, estilo_pelo, color_remera, color_pantalon
     const RespuestaLobby respuesta = cliente.recibir_respuesta_lobby();
     EXPECT_EQ(respuesta.tipo, OpcodeCS::LISTAR);
     ASSERT_EQ(respuesta.partidas.size(), 1U);
